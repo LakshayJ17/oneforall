@@ -40,3 +40,4 @@ desktop.ini
 
 # Local AI assistant settings
 .claude/
+.vercel

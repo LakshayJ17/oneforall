@@ -2,8 +2,10 @@ import { defineConfig } from 'vite';
 import sitePlugin from './build/site-plugin.js';
 
 // BASE_PATH: set when deploying under a sub-path (e.g. BASE_PATH=/tools/). SITE_URL: public origin for sitemap/canonical URLs.
+// On Vercel, SITE_URL falls back to the project's production domain, which Vercel provides at build time.
 const base = process.env.BASE_PATH || '/';
-const siteUrl = process.env.SITE_URL || '';
+const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const siteUrl = process.env.SITE_URL || (vercelUrl ? `https://${vercelUrl}` : '');
 
 export default defineConfig({
   base,
