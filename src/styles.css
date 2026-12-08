@@ -449,3 +449,11 @@ table.data th { background: var(--bg-sunk); position: sticky; top: 0; font-weigh
   .results { padding: 16px; }
 }
 @media (max-width: 420px) { .brand-name { display: none; } }
+
+/* Result restored after Back, and the "opened from" note on the receiving tool */
+.restored { position: relative; display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; padding: 16px; border: 1px solid color-mix(in srgb, var(--brand) 35%, var(--border)); border-radius: var(--radius); background: var(--bg-elev); }
+.restored .results { margin: 0; }
+.restored-hint { display: flex; align-items: center; gap: 8px; margin: 0; padding-right: 80px; color: var(--text-2); font-size: 14px; }
+.restored-close { position: absolute; top: 10px; right: 10px; }
+.from-note { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 12px; color: var(--text-2); font-size: 14px; }
+.from-note a { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }

@@ -30,7 +30,10 @@ async function editor(file, api, formats) {
   const cache = {};
   let base = null; // full-res mask before brush strokes
   let mask = null; // base + strokes
-  const strokes = [];
+  let strokes = [];
+  // Touch-up history: each entry is the stroke list before a change (a stroke, or clearing them all).
+  const undoStack = [];
+  const redoStack = [];
   let busy = false;
 
   const out = makeCanvas(view.width, view.height);
@@ -39,7 +42,20 @@ async function editor(file, api, formats) {
   const wrapEl = h('div', { class: 'i2-canvaswrap' }, out, brushCursor);
   const stage = h('div', { class: 'i2-stage' }, wrapEl);
   const viewSeg = segmented([['result', 'Result'], ['original', 'Original'], ['mask', 'Mask']], st.show, (v) => { st.show = v; render(); });
-  const undoBtn = button('Undo stroke', () => { strokes.pop(); rebuildMask(); }, { variant: 'ghost', iconName: 'Undo2', class: 'btn btn-ghost btn-sm', disabled: true });
+  const undo = () => { if (!undoStack.length) return; redoStack.push(strokes); strokes = undoStack.pop(); rebuildMask(); };
+  const redo = () => { if (!redoStack.length) return; undoStack.push(strokes); strokes = redoStack.pop(); rebuildMask(); };
+  const clearStrokes = () => { if (!strokes.length) return; undoStack.push(strokes); redoStack.length = 0; strokes = []; rebuildMask(); };
+  const undoBtn = button('Undo', undo, { variant: 'ghost', iconName: 'Undo2', class: 'btn btn-ghost btn-sm', disabled: true, title: 'Undo (Ctrl+Z)' });
+  const redoBtn = button('Redo', redo, { variant: 'ghost', iconName: 'Redo2', class: 'btn btn-ghost btn-sm', disabled: true, title: 'Redo (Ctrl+Shift+Z)' });
+  const clearBtn = button('Clear touch-ups', clearStrokes, { variant: 'ghost', iconName: 'Eraser', class: 'btn btn-ghost btn-sm', disabled: true });
+  const syncHistory = () => { undoBtn.disabled = !undoStack.length; redoBtn.disabled = !redoStack.length; clearBtn.disabled = !strokes.length; };
+  const onKey = (e) => {
+    if (!(e.ctrlKey || e.metaKey) || /INPUT|TEXTAREA|SELECT/.test((e.target && e.target.tagName) || '')) return;
+    const k = e.key.toLowerCase();
+    if (k === 'z' && !e.shiftKey) { e.preventDefault(); undo(); } else if ((k === 'z' && e.shiftKey) || k === 'y') { e.preventDefault(); redo(); }
+  };
+  document.addEventListener('keydown', onKey);
+  api.onCleanup(() => document.removeEventListener('keydown', onKey));
 
   function render() {
     octx.clearRect(0, 0, out.width, out.height);
@@ -91,7 +107,7 @@ async function editor(file, api, formats) {
     const m = mask.getContext('2d');
     m.drawImage(base, 0, 0);
     for (const s of strokes) drawStroke(m, s);
-    undoBtn.disabled = !strokes.length;
+    syncHistory();
     render();
   }
 
@@ -124,7 +140,8 @@ async function editor(file, api, formats) {
     if (st.brush === 'none' || !mask) return;
     out.setPointerCapture(e.pointerId);
     cur = { mode: st.brush, size: st.size, pts: [[fx, fy]] };
-    strokes.push(cur);
+    undoStack.push(strokes); redoStack.length = 0;
+    strokes = [...strokes, cur];
     drawStroke(mask.getContext('2d'), cur);
     render();
   });
@@ -144,7 +161,7 @@ async function editor(file, api, formats) {
     cur.pts.push(p);
     render();
   });
-  const end = () => { if (cur) { cur = null; undoBtn.disabled = !strokes.length; } };
+  const end = () => { if (cur) { cur = null; syncHistory(); } };
   out.addEventListener('pointerup', end);
   out.addEventListener('pointercancel', end);
   out.addEventListener('pointerleave', () => { brushCursor.hidden = true; });
@@ -190,7 +207,8 @@ async function editor(file, api, formats) {
     h('div', { class: 'panel stack' },
       group('Touch up', brushSeg),
       field('Brush size', slider(st.size, { min: 2, max: Math.max(50, Math.round(Math.max(W, H) / 6)), onChange: (v) => { st.size = v; }, format: (v) => `${v}px` })),
-      h('div', { class: 'i2-row' }, undoBtn, h('span', { class: 'i2-hint' }, 'Erase removes leftovers; Restore brings back parts of the subject.'))),
+      h('div', { class: 'i2-row' }, undoBtn, redoBtn, clearBtn),
+      h('p', { class: 'i2-hint' }, 'Erase removes leftovers; Restore brings back parts of the subject. The Original view shows the image before any changes.')),
     h('div', { class: 'panel stack' },
       group('New background', segmented([['transparent', 'Transparent'], ['color', 'Color'], ['image', 'Image']], st.bg, (v) => {
         st.bg = v; bgColorEl.hidden = v !== 'color'; bgImgDrop.hidden = v !== 'image';

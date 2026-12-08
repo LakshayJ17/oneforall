@@ -1,5 +1,5 @@
 import './styles.css';
-import { h, icon, errorMessage, formatBytes, presetStore, hooks } from './ui.js';
+import { h, icon, errorMessage, formatBytes, presetStore, hooks, results } from './ui.js';
 import { CATEGORIES, TOOLS, toolById, catById } from './registry.js';
 import { CONVERSIONS, conversionBySlug } from './conversions.js';
 import { toolsForFile, TOOL_INPUTS, extOfName } from './filetypes.js';
@@ -59,6 +59,17 @@ window.addEventListener('popstate', route);
 /* ------------------------------ Handoff (Continue with...) ------------------------------ */
 
 let pendingFiles = null; // Files to feed into the next tool page.
+let pendingFrom = null; // id of the tool those files came from
+// Results passed between tools during this visit, so Back and Forward can bring them back.
+// Each history entry stores a key: `result` on the tool that made the files, `input` on the tool that received them.
+const trail = new Map(); // key → { files, tool }
+const remember = (files, tool) => {
+  const key = `r${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+  trail.set(key, { files, tool });
+  while (trail.size > 20) trail.delete(trail.keys().next().value);
+  return key;
+};
+const setEntry = (patch) => { try { history.replaceState({ ...(history.state || {}), ...patch }, ''); } catch { /* ignore */ } };
 
 function toFile(it) {
   return it.blob instanceof File ? it.blob : new File([it.blob], it.name, { type: it.blob.type || '' });
@@ -82,7 +93,10 @@ hooks.resultsExtra = (items) => {
     const acc = TOOL_INPUTS[x.id];
     return x.id !== current && Array.isArray(acc) && exts.every((e) => acc.includes(e));
   }).sort((a, b) => prio(a.id) - prio(b.id));
-  const send = (x) => { pendingFiles = files; navigate(x.id); };
+  const send = (x) => {
+    setEntry({ result: remember(files, current) }); // Back to this tool shows these files again
+    pendingFiles = files; pendingFrom = current; navigate(x.id);
+  };
   // Always offer "send to phone" (QR File Transfer accepts any file).
   const xfer = toolById['qr-file-transfer'];
   const phoneBtn = xfer && current !== xfer.id ? h('button', { type: 'button', class: 'handoff-btn', style: { '--cat': catById[xfer.cat].color }, onclick: () => send(xfer) },
@@ -107,12 +121,30 @@ function deliverPending(body) {
   if (!pendingFiles) return;
   const files = pendingFiles;
   pendingFiles = null;
+  pendingFrom = null;
   const input = [...body.querySelectorAll('input[type=file]')].find((i) => !i.webkitdirectory && !i.hasAttribute('capture'));
   if (!input) return;
   const dt = new DataTransfer();
   (input.multiple ? files : files.slice(0, 1)).forEach((f) => dt.items.add(f));
   input.files = dt.files;
   input.dispatchEvent(new Event('change', { bubbles: true }));
+}
+
+/** "Your result from before": shown when the user comes back to a tool after sending its result on. */
+function restoredCard(files) {
+  const card = h('div', { class: 'restored' },
+    h('p', { class: 'restored-hint' }, icon('History', 16), t('restoredHint')),
+    results(files.map((f) => ({ name: f.name, blob: f })), { title: t('restoredTitle') }),
+    h('button', { type: 'button', class: 'btn btn-ghost btn-sm restored-close', onclick: () => { card.remove(); setEntry({ result: null }); } }, icon('X', 14), t('restoredDismiss')));
+  return card;
+}
+
+/** "Opened with x.png from Crop Image · Back": shown on a tool that was handed files by another tool. */
+function fromNote(files, from) {
+  const name = files.length > 1 ? t('nFiles', { n: files.length }) : files[0].name;
+  return h('p', { class: 'from-note' }, icon('CornerDownRight', 14),
+    t('openedFrom', { name, tool: tTool(from).name }), ' ',
+    h('a', { href: href(from.id), onclick: (e) => { if (history.length > 1) { e.preventDefault(); history.back(); } } }, icon('ArrowLeft', 14), t('backTo', { tool: tTool(from).name })));
 }
 
 /* ------------------------------ Shell ------------------------------ */
@@ -403,6 +435,15 @@ async function toolPage(tool, conv) {
       sameTool.length ? h('div', { class: 'conv-strip' }, chips(sameTool)) : null,
       h('section', { class: 'related' }, h('h2', {}, t('moreTools', { name: tCat(c).name })), h('div', { class: 'tool-grid-inner' }, related.map(toolCard)))));
   main.replaceChildren(page);
+  // Came back (Back/Forward) to a tool whose result was sent on: show that result again.
+  const st = history.state || {};
+  const made = st.result && trail.get(st.result);
+  if (made && made.tool === tool.id && !pendingFiles) body.before(restoredCard(made.files));
+  // Came forward again to a tool that was given files: give them again.
+  const given = st.input && trail.get(st.input);
+  if (given && !pendingFiles) { pendingFiles = given.files; pendingFrom = given.tool; }
+  if (pendingFiles && pendingFrom && toolById[pendingFrom] && pendingFrom !== tool.id) body.before(fromNote(pendingFiles, toolById[pendingFrom]));
+  if (pendingFiles && !st.input) setEntry({ input: remember(pendingFiles, pendingFrom) });
   const loader = loaderById[tool.id];
   if (!loader) {
     body.replaceChildren(h('div', { class: 'status', 'data-kind': 'error' }, t('toolUnavailable')));

@@ -1,5 +1,5 @@
 // Shared scaffolding for the second batch of image tools (prefix .i2-).
-import { h, dropzone, createStatus, results, errorMessage, makeCanvas } from '../../ui.js';
+import { h, button, dropzone, createStatus, results, errorMessage, makeCanvas } from '../../ui.js';
 import { IMAGE_ACCEPT, decode } from './_image-lib.js';
 import './_image2.css';
 
@@ -14,6 +14,7 @@ export function shell(root, cfg) {
   const resBox = h('div', { class: 'i2-res' });
   root.append(wrap);
   let cleanups = [];
+  let current = []; // files being edited
 
   const api = {
     wrap, status,
@@ -22,7 +23,12 @@ export function shell(root, cfg) {
     layout(stage, side, { wide = false } = {}) {
       resBox.replaceChildren();
       status.clear();
-      wrap.replaceChildren(
+      // File name and a way to start over with another image, available at any point (not only after a download).
+      const many = current.length > 1;
+      const head = current.length ? h('div', { class: 'ofa-img-headrow i2-filebar' },
+        h('h3', { title: many ? '' : current[0].name }, many ? `${current.length} images` : current[0].name),
+        button(many ? 'Change images' : 'Change image', start, { variant: 'ghost', iconName: 'RefreshCw' })) : null;
+      wrap.replaceChildren(head || '',
         h('div', { class: 'ofa-img-layout' + (wide ? ' i2-wide' : '') },
           h('div', { class: 'panel i2-stagepanel' }, stage),
           h('div', { class: 'ofa-img-side' }, ...side.filter(Boolean), status.el)),
@@ -58,6 +64,7 @@ export function shell(root, cfg) {
       accept: cfg.accept || IMAGE_ACCEPT, multiple: !!cfg.multiple, label: cfg.label, hint: cfg.hint,
       onFiles: async (files) => {
         runCleanups();
+        current = [...files];
         wrap.replaceChildren(h('div', { class: 'loading' }, h('span', { class: 'spinner' }), 'Loading...'));
         try { await cfg.onFiles(files, api); } catch (e) {
           console.warn(e);
