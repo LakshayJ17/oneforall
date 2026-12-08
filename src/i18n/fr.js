@@ -52,6 +52,7 @@ export default {
     "openedFrom": "Ouvert avec {name} depuis {tool}.",
     "backTo": "Retour à {tool}",
     "nFiles": "{n} fichiers",
+    "aboutLink": "À propos",
     "continueWith": "Continuer avec un autre outil",
     "continueHint": "Envoyer {name} vers :",
     "continueAll": "Envoyer les {count} fichiers vers :",

@@ -5,6 +5,9 @@ import { CONVERSIONS, conversionBySlug } from './conversions.js';
 import { toolsForFile, TOOL_INPUTS, extOfName } from './filetypes.js';
 import { initLang, setLang, getLang, LANGS, t, tTool, tCat } from './i18n.js';
 import { phoneDropCard } from './lib/phone-drop.js';
+import { seoFor } from './seo/index.js';
+import { HOME, CATEGORY, CONVERSIONS_PAGE, ABOUT } from './seo/site.js';
+import { toolInfoHtml, faqHtml, aboutHtml, fillN } from './seo/render.js';
 
 // Tool modules (helpers/workers start with "_" and are not tools).
 const modules = import.meta.glob(['./tools/*/*.js', '!./tools/*/_*.js']);
@@ -51,7 +54,8 @@ document.addEventListener('click', (e) => {
   if (url.protocol === 'blob:' || url.protocol === 'data:') return;
   if (url.hash && url.pathname === location.pathname && !url.hash.startsWith('#/')) return; // in-page anchor
   e.preventDefault();
-  history.pushState(null, '', url.pathname + url.search);
+  // Old-style "#/tool-id" links mean the tool at that path.
+  history.pushState(null, '', url.hash.startsWith('#/') ? href(url.hash.slice(2)) : url.pathname + url.search);
   route();
 });
 window.addEventListener('popstate', route);
@@ -114,6 +118,11 @@ hooks.resultsExtra = (items) => {
     h('div', { class: 'handoff-list' }, top.map((x) => h('button', {
       type: 'button', class: 'handoff-btn', style: { '--cat': catById[x.cat].color }, onclick: () => send(x),
     }, icon(x.icon, 16), tTool(x).name)), phoneBtn, more));
+};
+
+hooks.openIn = (toolId, files) => {
+  if (!toolById[toolId]) return;
+  pendingFiles = files; pendingFrom = currentToolId; navigate(toolId);
 };
 
 /** Feed pending files into a freshly mounted tool by simulating a file pick. */
@@ -192,7 +201,7 @@ function buildShell() {
       h('div', { class: 'footer-about' },
         h('a', { href: href(), class: 'brand' }, h('span', { class: 'brand-mark', 'aria-hidden': 'true' }, h('i', {}), h('i', {}), h('i', {})), h('span', { class: 'brand-name' }, 'OneForAll')),
         h('p', {}, t('footer', { n: TOOLS.length })),
-        h('p', { class: 'footer-links' }, h('a', { href: href('conversions') }, t('popular')))),
+        h('p', { class: 'footer-links' }, h('a', { href: href('conversions') }, t('popular')), h('a', { href: href('about') }, t('aboutLink')))),
       h('nav', { class: 'footer-cats', 'aria-label': t('categories') },
         h('h2', {}, t('categories')),
         h('ul', {}, CATEGORIES.map((c) => h('li', {}, h('a', { href: href(`category/${c.id}`) }, tCat(c).name, h('span', {}, TOOLS.filter((x) => x.cat === c.id).length))))))));
@@ -307,6 +316,7 @@ const HOME_PREVIEW = 8; // tools shown per category on the home page
 function homePage(activeCat = 'all') {
   let cat = activeCat;
   let query = pendingQuery.trim();
+  const en = getLang() === 'en';
   const grid = h('div', { class: 'tool-grid' });
   const empty = h('p', { class: 'empty', hidden: true }, t('noMatch'));
   const personal = h('div', { class: 'personal' });
@@ -316,6 +326,7 @@ function homePage(activeCat = 'all') {
       h('button', { type: 'button', role: 'tab', class: 'cat-tab', 'data-id': id, style: { '--cat': color }, onclick: () => { cat = id; history.replaceState(null, '', href(id === 'all' ? '' : `category/${id}`)); draw(); syncNav(); } },
         icon(ic, 18), h('span', { class: 'cat-tab-name' }, name), h('span', { class: 'count' }, count(id)))));
   const catTitle = h('div', { class: 'cat-title', hidden: true });
+  const seoBox = h('div', { class: 'seo-info' });
   const syncNav = () => header.querySelectorAll('.cat-nav a').forEach((a) => a.classList.toggle('active', a.dataset.cat === cat));
 
   function drawPersonal() {
@@ -334,6 +345,9 @@ function homePage(activeCat = 'all') {
     tabs.querySelectorAll('.cat-tab').forEach((b) => { const on = b.dataset.id === cat; b.classList.toggle('active', on); b.setAttribute('aria-selected', on); });
     const list = search(query).filter((x) => query || cat === 'all' || x.cat === cat);
     const browsing = !query && cat === 'all';
+    const faq = !en || query ? null : cat === 'all' ? HOME.faq : CATEGORY[cat]?.faq;
+    seoBox.innerHTML = faq ? faqHtml(faq, count(cat)) : '';
+    seoBox.hidden = !faq;
     page.classList.toggle('compact', !browsing);
     personal.hidden = !browsing;
     tabs.hidden = !browsing;
@@ -343,8 +357,8 @@ function homePage(activeCat = 'all') {
       catTitle.style.setProperty('--cat', c.color);
       catTitle.replaceChildren(
         h('nav', { class: 'crumbs' }, h('a', { href: href() }, t('allTools')), icon('ChevronRight', 14), h('span', {}, tCat(c).name)),
-        h('h1', {}, icon(c.icon, 28), t('catTools', { name: tCat(c).name }), h('span', { class: 'count' }, count(cat))),
-        h('p', {}, tCat(c).blurb));
+        h('h1', {}, icon(c.icon, 28), en && CATEGORY[cat] ? CATEGORY[cat].h1 : t('catTools', { name: tCat(c).name }), h('span', { class: 'count' }, count(cat))),
+        h('p', {}, en && CATEGORY[cat] ? fillN(CATEGORY[cat].intro, count(cat)) : tCat(c).blurb));
     }
     if (!browsing) {
       const convs = query ? searchConversions(query) : [];
@@ -384,7 +398,7 @@ function homePage(activeCat = 'all') {
             h('span', {}, icon('BadgeCheck', 16), t('trustFree')),
             h('span', {}, icon('Infinity', 16), t('trustNoLimits')))),
         smartDrop())),
-    h('div', { class: 'container home-body' }, catTitle, tabs, personal, grid, empty));
+    h('div', { class: 'container home-body' }, catTitle, tabs, personal, grid, empty, seoBox));
   drawPersonal();
   draw();
   const typed = !!pendingQuery;
@@ -397,7 +411,16 @@ function homePage(activeCat = 'all') {
 }
 
 function conversionsPage() {
-  return h('div', { class: 'container conv-page' }, h('nav', { class: 'crumbs' }, h('a', { href: href() }, t('allTools')), icon('ChevronRight', 14), h('span', {}, t('popular'))), h('h1', {}, t('popular')), chips(CONVERSIONS, true));
+  const en = getLang() === 'en';
+  return h('div', { class: 'container conv-page' }, h('nav', { class: 'crumbs' }, h('a', { href: href() }, t('allTools')), icon('ChevronRight', 14), h('span', {}, t('popular'))),
+    h('h1', {}, en ? CONVERSIONS_PAGE.h1 : t('popular')), en ? h('p', { class: 'seo-lead' }, fillN(CONVERSIONS_PAGE.intro, CONVERSIONS.length)) : null, chips(CONVERSIONS, true));
+}
+
+function aboutPage() {
+  const body = h('div', { class: 'seo-info about-body' });
+  body.innerHTML = aboutHtml(ABOUT, TOOLS.length);
+  return h('div', { class: 'container about-page' }, h('nav', { class: 'crumbs' }, h('a', { href: href() }, t('allTools')), icon('ChevronRight', 14), h('span', {}, t('aboutLink'))),
+    h('h1', {}, ABOUT.h1), body);
 }
 
 let cleanup = null;
@@ -412,6 +435,15 @@ async function toolPage(tool, conv) {
   const l = tTool(tool);
   const title = conv ? convLabel(conv) : l.name;
   const desc = conv ? t('convDesc', { from: conv.from, to: conv.to }) : l.desc;
+  // English search copy (summary, how-to, FAQ) goes under the tool once its chunk has loaded, so nothing above it moves.
+  const info = h('div', { class: 'seo-slot' });
+  if (getLang() === 'en') {
+    seoFor(tool, conv).then((s) => {
+      if (!s || token !== renderToken) return;
+      setMeta(s.title + SUFFIX, s.desc);
+      info.innerHTML = toolInfoHtml(s, title, conv);
+    });
+  }
   const body = h('div', { class: 'tool-body' }, h('div', { class: 'loading' }, h('span', { class: 'spinner' }), t('loadingTool')));
   const related = TOOLS.filter((x) => x.cat === tool.cat && x.id !== tool.id).slice(0, 8);
   const isFav = favs().includes(tool.id);
@@ -433,6 +465,7 @@ async function toolPage(tool, conv) {
       getLang() !== 'en' ? h('p', { class: 'lang-note' }, icon('Languages', 14), t('toolsLanguageNote')) : null,
       body,
       sameTool.length ? h('div', { class: 'conv-strip' }, chips(sameTool)) : null,
+      info,
       h('section', { class: 'related' }, h('h2', {}, t('moreTools', { name: tCat(c).name })), h('div', { class: 'tool-grid-inner' }, related.map(toolCard)))));
   main.replaceChildren(page);
   // Came back (Back/Forward) to a tool whose result was sent on: show that result again.
@@ -471,11 +504,22 @@ function notFound() {
 
 /* ------------------------------ Router ------------------------------ */
 
+const SUFFIX = ' | OneForAll';
+
 function setMeta(title, desc) {
   document.title = title;
-  let m = document.querySelector('meta[name="description"]');
-  if (!m) { m = h('meta', { name: 'description' }); document.head.append(m); }
-  m.setAttribute('content', desc);
+  const put = (sel, attrs, val) => {
+    let m = document.head.querySelector(sel);
+    if (!m) { m = h('meta', attrs); document.head.append(m); }
+    m.setAttribute('content', val);
+  };
+  put('meta[name="description"]', { name: 'description' }, desc);
+  put('meta[property="og:title"]', { property: 'og:title' }, title);
+  put('meta[property="og:description"]', { property: 'og:description' }, desc);
+  // Prerendered pages carry absolute canonical / og:url values: keep them pointing at the current path.
+  const url = (u) => { try { const x = new URL(u); x.pathname = location.pathname.replace(/\/+$/, '') || '/'; x.search = ''; return x.href; } catch { return u; } };
+  const c = document.head.querySelector('link[rel="canonical"]'); if (c) c.href = url(c.href);
+  const o = document.head.querySelector('meta[property="og:url"]'); if (o) o.content = url(o.content);
 }
 
 function route() {
@@ -496,17 +540,24 @@ function route() {
   });
   document.body.classList.toggle('is-home', !seg || seg === 'category');
   const hs = header.querySelector('.head-search-input'); if (hs && seg) hs.value = '';
-  const suffix = ' | OneForAll';
+  const suffix = SUFFIX;
+  const en = getLang() === 'en';
   if (!seg) {
     main.replaceChildren(homePage());
-    setMeta(`OneForAll | ${t('heroTitleA')} ${t('heroTitleB')}`, t('lead', { n: TOOLS.length }));
+    if (en) setMeta(HOME.title + suffix, fillN(HOME.desc, TOOLS.length));
+    else setMeta(`OneForAll | ${t('heroTitleA')} ${t('heroTitleB')}`, t('lead', { n: TOOLS.length }));
   } else if (seg === 'category' && catById[arg]) {
     main.replaceChildren(homePage(arg));
     const c = tCat(catById[arg]);
-    setMeta(t('catTools', { name: c.name }) + suffix, c.blurb);
+    const s = en && CATEGORY[arg];
+    setMeta(s ? s.title + suffix : t('catTools', { name: c.name }) + suffix, s ? s.desc : c.blurb);
   } else if (seg === 'conversions') {
     main.replaceChildren(conversionsPage());
-    setMeta(t('popular') + suffix, t('lead', { n: TOOLS.length }));
+    if (en) setMeta(CONVERSIONS_PAGE.title + suffix, CONVERSIONS_PAGE.desc);
+    else setMeta(t('popular') + suffix, t('lead', { n: TOOLS.length }));
+  } else if (seg === 'about') {
+    main.replaceChildren(aboutPage());
+    setMeta(ABOUT.title + suffix, ABOUT.desc);
   } else if (toolById[seg]) {
     const l = tTool(toolById[seg]);
     setMeta(l.name + suffix, l.desc);

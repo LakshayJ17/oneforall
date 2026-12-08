@@ -221,6 +221,24 @@ kbd { font-family: var(--mono); font-size: 11px; line-height: 1; padding: 3px 5p
 .tool-body { min-height: 260px; }
 .related { margin-top: 64px; }
 .related h2 { font-size: 17px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); font-stretch: 92%; }
+/* How-to, About and FAQ text under tools and on the home, category and About pages (English). */
+.seo-info { margin-top: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 32px 48px; max-width: 1100px; }
+.seo-info[hidden] { display: none; }
+.seo-block h2 { font-size: 17px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); font-stretch: 92%; }
+.seo-block p, .seo-steps li { color: var(--text-2); font-size: 14.5px; line-height: 1.65; }
+.seo-block p + p { margin-top: 10px; }
+.seo-steps { padding-left: 20px; display: grid; gap: 6px; }
+.seo-steps li::marker { color: var(--text-3); font-weight: 600; }
+.seo-faq, .seo-wide { grid-column: 1 / -1; }
+.seo-wide .seo-lead { margin: 0; }
+.seo-faq h3 { font-size: 14.5px; margin: 16px 0 4px; color: var(--text); }
+.seo-faq h3:first-of-type { margin-top: 0; }
+.seo-faq p { max-width: 80ch; }
+.seo-lead { color: var(--text-2); font-size: 16px; line-height: 1.6; max-width: 72ch; margin: 8px 0 20px; }
+.about-page { padding-top: 24px; padding-bottom: 64px; }
+.about-page h1 { margin: 12px 0 4px; }
+.about-body { margin-top: 8px; display: block; max-width: 760px; }
+.about-body .seo-block { margin-top: 28px; }
 .loading { display: flex; align-items: center; gap: 12px; color: var(--text-2); padding: 40px; justify-content: center; }
 .spinner { width: 20px; height: 20px; border: 2px solid var(--border-strong); border-top-color: var(--text); border-radius: 50%; animation: spin .7s linear infinite; display: inline-block; }
 @keyframes spin { to { transform: rotate(360deg); } }

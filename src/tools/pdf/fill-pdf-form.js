@@ -1,5 +1,5 @@
 // Fill PDF Form: lists every AcroForm field with an input, prefilled; optional flatten.
-import { h, icon, dropzone, button, createStatus, errorMessage, results, checkbox, baseName, readArrayBuffer } from '../../ui.js';
+import { h, icon, dropzone, button, createStatus, errorMessage, results, checkbox, baseName, readArrayBuffer, hooks } from '../../ui.js';
 import { loadPdfLib, getPdfLib, pdfBlob } from '../../lib/pdf.js';
 import { canEncode, nn } from './_pdf3-common.js';
 
@@ -34,7 +34,7 @@ export async function mount(root) {
       button('Change file', reset, { variant: 'ghost', iconName: 'RefreshCw' }));
     if (!fields.length) {
       wrap.replaceChildren(bar, h('div', { class: 'note warn' }, 'This PDF has no fillable form fields. To write on it anyway, use the Edit PDF tool.'),
-        h('a', { class: 'btn btn-secondary', href: '#/edit-pdf', style: { alignSelf: 'flex-start' } }, 'Open Edit PDF'));
+        h('a', { class: 'btn btn-secondary', href: '#/edit-pdf', style: { alignSelf: 'flex-start' }, onclick: (e) => { if (hooks.openIn) { e.preventDefault(); hooks.openIn('edit-pdf', [file]); } } }, 'Open Edit PDF'));
       return;
     }
     const list = h('div', { class: 'p3-form-list' }, fields.map((f) => fieldRow(f, values)));

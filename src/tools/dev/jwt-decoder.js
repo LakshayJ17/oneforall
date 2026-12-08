@@ -39,7 +39,8 @@ export async function verifyJWT(token, key, { secretBase64 = false } = {}) {
   const sig = b64urlToBytes(signature);
   const m = /^(HS|RS|PS|ES)(256|384|512)$/.exec(alg);
   if (alg === 'none') throw new Error('alg "none" means the token is unsigned. Never accept such tokens.');
-  if (!m) throw new Error(`Algorithm "${alg}" is not supported here (EdDSA needs a browser with Ed25519 WebCrypto).`);
+  if (alg === 'EdDSA' || alg === 'Ed25519') return verifyEd25519(key.trim(), header, sig, data);
+  if (!m) throw new Error(`Algorithm "${alg}" is not supported here. Supported: HS, RS, PS and ES (256/384/512) and EdDSA (Ed25519).`);
   const [, fam, bits] = m;
   const hash = HASH[bits];
   if (fam === 'HS') {
@@ -60,6 +61,26 @@ export async function verifyJWT(token, key, { secretBase64 = false } = {}) {
   }
   const vAlgo = fam === 'RS' ? 'RSASSA-PKCS1-v1_5' : fam === 'PS' ? { name: 'RSA-PSS', saltLength: +bits / 8 } : { name: 'ECDSA', hash };
   return crypto.subtle.verify(vAlgo, k, sig, data);
+}
+
+/** EdDSA with Ed25519 (RFC 8037): public key as PEM (SPKI) or JWK {kty:'OKP', crv:'Ed25519', x}. */
+async function verifyEd25519(kt, header, sig, data) {
+  let k;
+  try {
+    if (kt.startsWith('{')) {
+      let jwk;
+      try { jwk = JSON.parse(kt); } catch { throw new Error('The JWK is not valid JSON.'); }
+      if (jwk.keys) jwk = jwk.keys.find((x) => !header.kid || x.kid === header.kid) || jwk.keys[0];
+      if (jwk.crv && jwk.crv !== 'Ed25519') throw new Error(`EdDSA key curve "${jwk.crv}" is not supported here (only Ed25519).`);
+      k = await crypto.subtle.importKey('jwk', jwk, { name: 'Ed25519' }, false, ['verify']);
+    } else {
+      k = await crypto.subtle.importKey('spki', pemToDer(kt), { name: 'Ed25519' }, false, ['verify']);
+    }
+  } catch (e) {
+    if (e && e.name === 'NotSupportedError') throw new Error('This browser cannot verify Ed25519 signatures. Try a current version of Chrome, Edge, Firefox or Safari.');
+    throw e;
+  }
+  return crypto.subtle.verify({ name: 'Ed25519' }, k, sig, data);
 }
 
 function rel(ms) {

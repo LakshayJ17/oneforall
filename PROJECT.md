@@ -48,7 +48,9 @@ npm run dev          # http://localhost:5173
 | `SITE_URL` | Always set it for a public deployment. Enables `sitemap.xml`, canonical links and Open Graph URLs. | `SITE_URL=https://oneforall.example npm run build` |
 | `BASE_PATH` | Only if the site lives in a sub-folder. | `BASE_PATH=/tools/ npm run build` |
 
-- Every page (home, each category, each tool, each conversion) is pre-generated as its own HTML file with the right title and description, so links work on any host and search engines can index each tool.
+- Every page (home, each category, each tool, each conversion, About) is pre-generated as its own HTML file with its own search title, description, how-to steps, FAQ and structured data (JSON-LD), so links work on any host and search engines can index each tool.
+- The build also writes `llms.txt` and `llms-full.txt` (a plain index and the full how-to and FAQ text of every tool, for AI assistants such as ChatGPT, Gemini, Claude and Perplexity), and a `robots.txt` that allows search and AI crawlers.
+- After deploying, add the site in Google Search Console and Bing Webmaster Tools and submit `sitemap.xml`.
 - A `404.html` fallback is included for hosts that use it.
 - The production build includes a service worker, so visitors can install the site as an app and reopen tools they have used while offline.
 
@@ -61,6 +63,7 @@ npm run dev          # http://localhost:5173
 | **Continue with another tool** | Every result offers the next sensible tools (for example compress, then protect, then sign), passing the file along without downloading it. |
 | **Send to phone / QR File Transfer** | Scan a QR code to move files between a phone and the computer in either direction. Received files can be downloaded or opened in any tool. |
 | **Conversion pages** | Pages such as `/png-to-jpg` or `/mp4-to-mp3` open the right tool with the right options already chosen. |
+| **Search engine and AI copy** | In English, every tool and conversion page shows a short summary, how-to steps, details and an FAQ under the tool. The same text is in the pre-generated HTML, the JSON-LD and `llms-full.txt`. The copy lives in `src/seo/` and was checked against each tool's code. |
 | **Favourites and recent** | Star tools; recently used tools appear on the home page. Stored only in the visitor's browser. |
 | **Languages** | English, Hindi, Spanish, French, German, Portuguese and Indonesian for the site, tool names and descriptions. Chosen from the menu, a `?lang=` link, or the browser's language. Tool screens themselves are in English. |
 | **Install and offline** | "Install app" button where the browser supports it; tools already opened keep working without internet. |
@@ -562,13 +565,16 @@ Shortcut pages that open a tool with the right options already set. All of them 
 index.html              page shell
 public/                 icons, app manifest, AI model files (background removal, face detection, pronunciation data)
 build/
-  site-plugin.js        generates per-page HTML, sitemap, robots.txt, 404.html and the service worker
+  site-plugin.js        generates per-page HTML with SEO text and JSON-LD, sitemap, robots.txt, llms.txt, 404.html and the service worker
   sw-template.js        service worker (offline support)
   gen-project-md.mjs    regenerates the catalogue in this file
 src/
   main.js               header, home, category, tool and conversion pages, search, routing, install/offline
   registry.js           the list of every tool and category (id, name, description, keywords, icon)
   conversions.js        the conversion pages and the options each one presets
+  seo/<category>.js     search title, description, summary, how-to, details and FAQ for each tool (seo/conversions.js for conversion pages)
+  seo/site.js           the same for the home, category, conversions and About pages
+  seo/render.js         HTML for those sections, shared by the app and the build
   filetypes.js          which file types each tool accepts (powers "Drop any file" and "Continue with")
   i18n.js, i18n/*.js    translations
   ui.js                 shared interface kit: file picker, file list, form controls, progress, results, downloads
@@ -579,7 +585,7 @@ src/
   tools/<category>/<tool-id>.js    one module per tool
 ```
 
-**Adding a tool:** add an entry to `src/registry.js`, add its accepted file types to `src/filetypes.js`, and create `src/tools/<folder>/<tool-id>.js` exporting `async function mount(root, tool)`. Files starting with `_` are helpers and are never treated as tools. Then add its name to the translation files in `src/i18n/`.
+**Adding a tool:** add an entry to `src/registry.js`, add its accepted file types to `src/filetypes.js`, and create `src/tools/<folder>/<tool-id>.js` exporting `async function mount(root, tool)`. Files starting with `_` are helpers and are never treated as tools. Then add its name to the translation files in `src/i18n/`, and its search copy to `src/seo/<category>.js` (the build warns about pages without one).
 
 ## 6. Libraries and licences
 

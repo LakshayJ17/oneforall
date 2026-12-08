@@ -569,7 +569,8 @@ export function simpleTool(root, cfg) {
  *  - hooks.resultsExtra(items): extra UI appended under results (e.g. "Continue with another tool").
  */
 export const presetStore = { current: null };
-export const hooks = { resultsExtra: null };
+// resultsExtra(items): the "Continue with" block. openIn(toolId, files): open another tool with these files.
+export const hooks = { resultsExtra: null, openIn: null };
 
 /** Yield to the browser so progress paints. */
 export const tick = () => new Promise((r) => setTimeout(r, 0));

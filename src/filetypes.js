@@ -14,7 +14,7 @@ const PDF = ['pdf'];
 export const TOOL_INPUTS = {
   // PDF
   'merge-pdf': PDF, 'split-pdf': PDF, 'organize-pdf': PDF, 'remove-pages': PDF, 'extract-pages': PDF, 'rotate-pdf': PDF,
-  'compress-pdf': PDF, 'pdf-to-image': PDF, 'image-to-pdf': IMG, 'pdf-page-numbers': PDF, 'watermark-pdf': PDF, 'sign-pdf': PDF,
+  'compress-pdf': PDF, 'pdf-to-image': PDF, 'image-to-pdf': [...RASTER, 'svg'], 'pdf-page-numbers': PDF, 'watermark-pdf': PDF, 'sign-pdf': PDF,
   'protect-pdf': PDF, 'unlock-pdf': PDF, 'crop-pdf': PDF, 'grayscale-pdf': PDF, 'pdf-to-text': PDF, 'pdf-to-word': PDF,
   'pdf-to-ppt': PDF, 'pdf-metadata': PDF, 'edit-pdf': PDF, 'fill-pdf-form': PDF, 'redact-pdf': PDF, 'compare-pdf': PDF,
   'ocr-pdf': PDF, 'scan-to-pdf': RASTER, 'html-to-pdf': ['html', 'htm'], 'pdf-header-footer': PDF, 'flatten-pdf': PDF,

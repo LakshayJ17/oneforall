@@ -52,6 +52,7 @@ export default {
     "openedFrom": "{tool} से {name} के साथ खोला गया।",
     "backTo": "{tool} पर वापस जाएँ",
     "nFiles": "{n} फ़ाइलें",
+    "aboutLink": "परिचय",
     "continueWith": "दूसरे टूल से आगे बढ़ें",
     "continueHint": "{name} यहाँ भेजें:",
     "continueAll": "सभी {count} फ़ाइलें यहाँ भेजें:",

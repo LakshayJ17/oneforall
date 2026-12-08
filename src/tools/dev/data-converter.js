@@ -1,4 +1,4 @@
-import { h, select, field, input, checkbox, button } from '../../ui.js';
+import { h, select, field, input, checkbox, button, presetStore } from '../../ui.js';
 import { head, textarea, copyButton, downloadButton, loadTextFile, debounce, kids } from './_dev-common.js';
 import { FORMATS, EXT, detectFormat, parseData, stringifyData } from './_dev-data.js';
 
@@ -13,7 +13,7 @@ const SAMPLE = `{
 }`;
 
 export async function mount(root) {
-  const st = { from: 'auto', to: 'yaml', indent: 2, attrPrefix: '@_', root: 'root', delimiter: 'auto', header: true, inferTypes: true, sortKeys: false, fileName: 'data' };
+  const st = { from: 'auto', to: 'yaml', indent: 2, attrPrefix: '@_', root: 'root', delimiter: 'auto', header: true, inferTypes: true, sortKeys: false, fileName: 'data', ...(presetStore.current || {}) };
   const inTa = textarea({ class: 'textarea dv-ta', placeholder: 'Paste JSON, YAML, XML, TOML or CSV...', 'aria-label': 'Input data' });
   const outTa = textarea({ class: 'textarea dv-ta', readonly: true, 'aria-label': 'Converted output' });
   const msg = h('div', {});

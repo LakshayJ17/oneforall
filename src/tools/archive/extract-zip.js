@@ -1,5 +1,5 @@
 import '../docs/_docs.css';
-import { h, icon, dropzone, button, createStatus, errorMessage, download, formatBytes, baseName } from '../../ui.js';
+import { h, icon, dropzone, button, createStatus, errorMessage, download, formatBytes, baseName, hooks } from '../../ui.js';
 import { readZip, extractEntry, unsupportedReason, mimeFor } from './_archive-unzip.js';
 
 const ACCEPT = '.zip,.zipx,.cbz,.epub,.jar,.apk,.xpi,.docx,.xlsx,.pptx,.odt,.ods,.odp,.rar,.7z,.gz,.tgz,application/zip,application/x-zip-compressed';
@@ -47,7 +47,14 @@ export async function mount(root) {
     } catch (e) {
       console.warn(e);
       status.error(errorMessage(e));
+      // RAR, 7Z and GZIP open in the other extractor: offer to send the file there.
+      if (/RAR archive|7-Zip archive|GZIP/.test(errorMessage(e)) && hooks.openIn) status.el.append(openElsewhere(file));
     }
+  }
+
+  function openElsewhere(file) {
+    return h('p', {}, h('button', { type: 'button', class: 'btn btn-secondary', onclick: () => hooks.openIn('extract-archive', [file]) },
+      icon('PackageOpen', 16), 'Open in Extract RAR / 7Z / TAR'));
   }
 
   function show(file, entries, comment, truncated) {
@@ -165,7 +172,7 @@ export async function mount(root) {
 
     const notes = [];
     if (truncated) notes.push(h('p', { class: 'note warn' }, `This archive has a very large number of entries; only the first ${entries.length.toLocaleString()} are shown.`));
-    if (enc) notes.push(h('p', { class: 'note warn' }, `${enc} file${enc === 1 ? ' is' : 's are'} password-protected (marked with a lock). Encrypted ZIP entries can't be opened in the browser. Use 7-Zip, WinRAR or your system's archive utility for those.`));
+    if (enc) notes.push(h('p', { class: 'note warn' }, `${enc} file${enc === 1 ? ' is' : 's are'} password-protected (marked with a lock). Extract RAR / 7Z / TAR can open them with the password.`), hooks.openIn ? openElsewhere(file) : null);
     else if (unsupported) notes.push(h('p', { class: 'note warn' }, `${unsupported} file${unsupported === 1 ? ' uses' : 's use'} a compression method the browser can't decompress.`));
     if (renamed) notes.push(h('p', { class: 'note' }, `${renamed} entr${renamed === 1 ? 'y has' : 'ies have'} unsafe paths (like "../" or absolute paths) and were renamed so they stay inside the extraction folder.`));
     if (comment && comment.trim()) notes.push(h('p', { class: 'note' }, h('strong', {}, 'Archive comment: '), comment.slice(0, 500)));

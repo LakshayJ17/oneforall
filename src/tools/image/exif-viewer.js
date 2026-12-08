@@ -1,4 +1,4 @@
-import { h, dropzone, button, createStatus, errorMessage, download, baseName, icon } from '../../ui.js';
+import { h, dropzone, button, createStatus, errorMessage, download, baseName, icon, hooks } from '../../ui.js';
 import { copyText } from './_image-lib.js';
 import { readMetadata } from './_image2-exif.js';
 import './_image2.css';
@@ -39,7 +39,7 @@ export async function mount(root) {
         h('div', { class: 'i2-warn' }, 'This photo contains its GPS location'),
         h('div', { class: 'mono small' }, `${m.gps.lat.toFixed(6)}, ${m.gps.lon.toFixed(6)}${m.gps.alt != null ? ` · ${m.gps.alt.toFixed(1)} m` : ''}`)),
       h('a', { class: 'btn btn-secondary', href: `https://www.openstreetmap.org/?mlat=${m.gps.lat.toFixed(6)}&mlon=${m.gps.lon.toFixed(6)}#map=16/${m.gps.lat.toFixed(6)}/${m.gps.lon.toFixed(6)}`, target: '_blank', rel: 'noopener noreferrer' }, icon('ExternalLink', 16), 'Open in OpenStreetMap'),
-      h('a', { class: 'btn btn-ghost', href: '#/remove-exif' }, 'Remove it')) : null;
+      h('a', { class: 'btn btn-ghost', href: '#/remove-exif', onclick: (e) => { if (hooks.openIn) { e.preventDefault(); hooks.openIn('remove-exif', [file]); } } }, 'Remove it')) : null;
 
     const preview = /^(JPEG|PNG|WEBP|GIF|AVIF|BMP)/.test(m.format) ? h('img', { src: url(file), alt: file.name, style: { maxHeight: '260px', borderRadius: '10px', objectFit: 'contain' } }) : null;
     const thumb = m.thumbnail ? h('div', { class: 'stack' }, h('strong', { class: 'small' }, 'Embedded thumbnail'), h('img', { src: url(m.thumbnail), alt: 'EXIF thumbnail', style: { maxWidth: '160px', borderRadius: '8px', border: '1px solid var(--border)' } })) : null;

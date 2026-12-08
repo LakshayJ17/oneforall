@@ -52,6 +52,7 @@ export default {
     "openedFrom": "Dibuka dengan {name} dari {tool}.",
     "backTo": "Kembali ke {tool}",
     "nFiles": "{n} file",
+    "aboutLink": "Tentang",
     "continueWith": "Lanjutkan dengan alat lain",
     "continueHint": "Kirim {name} ke:",
     "continueAll": "Kirim semua {count} file ke:",

@@ -1,8 +1,10 @@
 import { simpleTool, h, field, segmented, select, checkbox, baseName, loadImage, canvasToBlob, makeCanvas, tick } from '../../ui.js';
 import { group } from './_pdf1-place.js';
 import { getPdfLib, pdfBlob, PAPER } from '../../lib/pdf.js';
+import { heicToBlob } from '../image/_image-lib.js';
 
-const ACCEPT = 'image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif,image/svg+xml,.jpg,.jpeg,.jfif,.png,.webp,.gif,.bmp,.avif,.svg';
+const ACCEPT = 'image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif,image/svg+xml,image/heic,image/heif,.jpg,.jpeg,.jfif,.png,.webp,.gif,.bmp,.avif,.svg,.heic,.heif';
+const isHeic = (f) => /\.(heic|heif)$/i.test(f.name || '') || /image\/hei[cf]/i.test(f.type || '');
 const MARGINS = { none: 0, small: 18, big: 40 };
 
 export async function mount(root) {
@@ -10,8 +12,8 @@ export async function mount(root) {
     accept: ACCEPT,
     multiple: true,
     dropLabel: 'Choose images',
-    dropHint: 'JPG, PNG, WEBP, GIF, BMP, AVIF or SVG. Drag to set the page order.',
-    describe: async (f) => { try { const img = await loadImage(f); return `${img.naturalWidth}×${img.naturalHeight}`; } catch { return 'unreadable'; } },
+    dropHint: 'JPG, PNG, WEBP, HEIC (iPhone), GIF, BMP, AVIF or SVG. Drag to set the page order.',
+    describe: async (f) => { if (isHeic(f)) return 'HEIC photo'; try { const img = await loadImage(f); return `${img.naturalWidth}×${img.naturalHeight}`; } catch { return 'unreadable'; } },
     defaults: { size: 'A4', orient: 'auto', margin: 'small', single: true },
     options(state) {
       const o = state.opts;
@@ -75,6 +77,11 @@ function addImagePage(doc, img, o) {
 
 /** Embed an image file; returns {ref, wPt, hPt}. Pixels map to points at 96 DPI (1px = 0.75pt). */
 async function embedImage(doc, file) {
+  // iPhone HEIC/HEIF: decode to JPEG first (most browsers cannot draw HEIC).
+  if (isHeic(file)) {
+    const ref = await doc.embedJpg(new Uint8Array(await (await heicToBlob(file, 'image/jpeg', 0.92)).arrayBuffer()));
+    return { ref, wPt: ref.width * 0.75, hPt: ref.height * 0.75 };
+  }
   const bytes = new Uint8Array(await file.arrayBuffer());
   const kind = sniff(bytes);
   if (kind === 'jpg' && jpegOrientation(bytes) <= 1) {
