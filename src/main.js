@@ -4,6 +4,7 @@ import { CATEGORIES, TOOLS, toolById, catById } from './registry.js';
 import { CONVERSIONS, conversionBySlug } from './conversions.js';
 import { toolsForFile, TOOL_INPUTS, extOfName } from './filetypes.js';
 import { initLang, setLang, getLang, LANGS, t, tTool, tCat } from './i18n.js';
+import { phoneDropCard } from './lib/phone-drop.js';
 
 // Tool modules (helpers/workers start with "_" and are not tools).
 const modules = import.meta.glob(['./tools/*/*.js', '!./tools/*/_*.js']);
@@ -242,8 +243,9 @@ function smartDrop() {
     ].filter(Boolean));
     out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
-  const phone = h('a', { class: 'smart-phone', href: href('qr-file-transfer') }, icon('QrCode', 16), t('phoneTransfer'));
-  return h('div', { class: 'smart' }, h('div', { class: 'smart-panel' }, zone, phone), out);
+  const phoneCard = phoneDropCard({ onFiles: show, joinBase: new URL(href('qr-file-transfer'), location.href).href, t });
+  const phone = h('a', { class: 'smart-phone', href: href('qr-file-transfer') }, icon('QrCode', 16), t(phoneCard.hidden ? 'phoneTransfer' : 'phoneMore'));
+  return h('div', { class: 'smart' }, h('div', { class: 'smart-panel' }, zone, phoneCard, phone), out);
 }
 
 function searchConversions(q) {

@@ -68,7 +68,8 @@ export const TOOL_INPUTS = {
   'diagram-maker': ['mmd', 'mermaid'], 'sitemap-generator': ['xml'], 'html-preview': ['html', 'htm'],
   'sort-lines': TXT, 'find-replace': TXT, 'word-frequency': TXT, 'text-extractor': TXT, 'notepad': ['txt', 'md'],
   'email-viewer': ['eml', 'msg'], 'mbox-viewer': ['mbox'], 'vcard-converter': ['vcf', 'csv', 'xlsx'], 'ics-calendar': ['ics', 'csv', 'xlsx'],
-  'gps-converter': ['gpx', 'kml', 'kmz', 'geojson'], 'notebook-viewer': ['ipynb'], 'comic-converter': ['cbz', 'cbr', 'cb7', 'pdf'],
+  'gps-converter': ['gpx', 'kml', 'kmz', 'geojson'], 'notebook-viewer': ['ipynb'],
+  'resume-checker': ['pdf', 'docx', 'txt', 'md'], 'latex-editor': ['tex', 'ltx'], 'latex-table-generator': XLS, 'readme-generator': ['md', 'markdown', 'json'], 'email-header-analyzer': ['eml', 'txt'], 'email-list-cleaner': ['csv', 'txt', 'xlsx'], 'comic-converter': ['cbz', 'cbr', 'cb7', 'pdf'],
   'font-viewer': ['ttf', 'otf', 'woff', 'woff2'], 'subtitle-editor': ['srt', 'vtt', 'ass', 'ssa', 'sbv', 'sub'],
   'batch-rename': '*', 'duplicate-finder': '*', 'file-splitter': '*',
   'ebook-reader': ['epub', 'mobi', 'azw3', 'azw', 'fb2'], 'ebook-converter': ['mobi', 'azw3', 'azw', 'fb2'],
@@ -111,7 +112,7 @@ export function homeCategory(ext) {
   if (AUD.includes(ext)) return 'audio';
   if (ARC.includes(ext)) return 'archive';
   if (M3D.includes(ext)) return '3d';
-  if (['docx', 'pptx', 'odt', 'rtf', 'epub', 'srt', 'vtt', 'ttf', 'otf', 'woff', 'woff2', 'db', 'sqlite', 'eml', 'msg', 'mbox', 'vcf', 'ics', 'gpx', 'kml', 'kmz', 'geojson', 'ipynb', 'cbz', 'cbr', 'cb7', 'mobi', 'azw3', 'azw', 'fb2', ...XLS].includes(ext)) return 'docs';
+  if (['docx', 'pptx', 'odt', 'rtf', 'tex', 'ltx', 'epub', 'srt', 'vtt', 'ttf', 'otf', 'woff', 'woff2', 'db', 'sqlite', 'eml', 'msg', 'mbox', 'vcf', 'ics', 'gpx', 'kml', 'kmz', 'geojson', 'ipynb', 'cbz', 'cbr', 'cb7', 'mobi', 'azw3', 'azw', 'fb2', ...XLS].includes(ext)) return 'docs';
   if (['json', 'yaml', 'yml', 'xml', 'toml', 'js', 'ts', 'css', 'html', 'sql', 'parquet', 'avro', 'arrow', 'ndjson', 'jsonl'].includes(ext)) return 'dev';
   return 'utils';
 }

@@ -29,7 +29,9 @@ function deviceName() {
 const isLocalHost = (host) => /^(localhost|127\.|\[?::1\]?$|0\.0\.0\.0)/.test(host);
 
 export async function mount(root) {
-  const joinId = new URLSearchParams(location.hash.slice(1)).get('join');
+  const hashParams = new URLSearchParams(location.hash.slice(1));
+  const joinId = hashParams.get('join');
+  const toDrop = hashParams.get('to') === 'drop'; // opened from the home page's "Upload from your phone" QR
   const role = joinId ? 'guest' : 'host';
   const { Peer } = await import('peerjs');
 
@@ -119,7 +121,7 @@ export async function mount(root) {
       c.open = true;
       try { conn.dataChannel.binaryType = 'arraybuffer'; } catch { /* ignore */ }
       conn.dataChannel.send(JSON.stringify({ t: 'hello', device: deviceName() }));
-      if (role === 'guest') setStatus('ok', 'Connected — choose files to send. Files sent from the computer appear below.');
+      if (role === 'guest') setStatus('ok', toDrop ? 'Connected — choose files or photos. They open on your computer, ready to use in any tool.' : 'Connected — choose files to send. Files sent from the computer appear below.');
       renderDevices();
       if (queued.length) sendFiles(queued.splice(0));
     });

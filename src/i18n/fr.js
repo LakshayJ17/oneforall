@@ -35,6 +35,17 @@ export default {
     "viewAll": "Voir les {n}",
     "categories": "Catégories",
     "phoneTransfer": "Des fichiers sur votre téléphone ? Scannez un code QR pour les envoyer ici",
+    "phoneMore": "Plus d'options : envoyer des fichiers dans les deux sens entre appareils",
+    "phoneQrAlt": "Code QR pour envoyer un fichier depuis votre téléphone",
+    "phoneQrTitle": "Importer depuis votre téléphone",
+    "phoneQrSub": "Scannez avec l'appareil photo du téléphone, choisissez une photo ou un fichier : il s'ouvre ici.",
+    "phoneQrStarting": "Préparation du code…",
+    "phoneQrWaiting": "Prêt : scannez pour vous connecter",
+    "phoneQrLocal": "Votre téléphone ne peut pas joindre localhost. Ouvrez ce site via son adresse réseau.",
+    "phoneQrConnected": "Connecté à {device} : choisissez des fichiers sur le téléphone",
+    "phoneQrPhone": "votre téléphone",
+    "phoneQrReceiving": "Réception de {name}… {pct} %",
+    "phoneQrError": "Connexion impossible. Vérifiez votre connexion internet et rechargez.",
     "continueWith": "Continuer avec un autre outil",
     "continueHint": "Envoyer {name} vers :",
     "continueAll": "Envoyer les {count} fichiers vers :",
@@ -1627,6 +1638,61 @@ export default {
       "name": "Modifier les métadonnées vidéo",
       "desc": "Modifiez titre et tags, retirez la localisation et les infos de l'appareil ou changez la couverture.",
       "kw": "métadonnées vidéo gps localisation titre"
+    },
+    "cover-letter-builder": {
+      "name": "Créateur de lettre de motivation",
+      "desc": "Rédigez une lettre de motivation à partir d'un modèle et téléchargez-la en PDF ou Word.",
+      "kw": "lettre de motivation candidature emploi modèle"
+    },
+    "resume-checker": {
+      "name": "Vérificateur ATS de CV",
+      "desc": "Comparez votre CV à une offre d'emploi : score de correspondance, mots-clés manquants et problèmes de mise en forme.",
+      "kw": "cv ats score mots-clés offre emploi"
+    },
+    "latex-editor": {
+      "name": "Éditeur LaTeX",
+      "desc": "Écrivez du LaTeX avec aperçu en direct et exportez en PDF ou HTML.",
+      "kw": "latex tex éditeur maths pdf"
+    },
+    "latex-equation-editor": {
+      "name": "Éditeur d'équations LaTeX",
+      "desc": "Composez des équations avec une palette de symboles et enregistrez-les en PNG, SVG ou MathML.",
+      "kw": "latex équation formule maths mathml"
+    },
+    "latex-table-generator": {
+      "name": "Générateur de tableaux LaTeX",
+      "desc": "Transformez une grille, un CSV ou une feuille Excel en tableau LaTeX.",
+      "kw": "latex tableau tabular csv excel"
+    },
+    "readme-generator": {
+      "name": "Générateur de README",
+      "desc": "Créez un README.md pour votre projet avec sections, badges et aperçu en direct.",
+      "kw": "readme markdown github dépôt documentation"
+    },
+    "mailto-link-generator": {
+      "name": "Générateur de liens mailto",
+      "desc": "Créez un lien ou un code QR qui ouvre un e-mail prérempli : destinataires, objet et message.",
+      "kw": "mailto e-mail lien qr bouton"
+    },
+    "email-writer": {
+      "name": "Rédacteur d'e-mails",
+      "desc": "Rédigez des e-mails professionnels à partir de modèles : relances, demandes, candidatures, excuses et plus.",
+      "kw": "e-mail courriel lettre modèle formel demande"
+    },
+    "email-subject-tester": {
+      "name": "Testeur d'objet d'e-mail",
+      "desc": "Notez un objet d'e-mail et voyez son rendu en boîte de réception, avec contrôle du spam et de la longueur.",
+      "kw": "objet e-mail spam score newsletter"
+    },
+    "email-list-cleaner": {
+      "name": "Nettoyeur de liste d'e-mails",
+      "desc": "Validez, dédoublonnez et nettoyez une liste d'adresses, et repérez les fautes de domaine.",
+      "kw": "liste e-mails valider doublons csv"
+    },
+    "email-header-analyzer": {
+      "name": "Analyseur d'en-têtes d'e-mail",
+      "desc": "Retracez le parcours d'un e-mail et vérifiez SPF, DKIM et DMARC à partir de ses en-têtes.",
+      "kw": "en-têtes e-mail spf dkim dmarc hameçonnage"
     }
   }
 };

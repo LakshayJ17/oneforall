@@ -4,7 +4,7 @@ OneForAll is a free website with hundreds of tools for files and everyday tasks:
 
 **Every tool runs inside the visitor's browser.** Files are processed on their own device and are never uploaded to a server. There are no accounts, no upload limits and no queues.
 
-> Status (8 December 2026): all 304 tools, the 93 conversion pages and the site's shared features are built and tested. The production build contains no GPL code. To refresh the catalogue after changes, run `node build/gen-project-md.mjs`.
+> Status (8 December 2026): all 315 tools, the 93 conversion pages and the site's shared features are built and tested. The production build contains no GPL code. To refresh the catalogue after changes, run `node build/gen-project-md.mjs`.
 
 ---
 
@@ -70,7 +70,7 @@ npm run dev          # http://localhost:5173
 ## 4. Tool catalogue
 
 <!-- catalogue:start -->
-**304 tools in 14 categories** and **93 conversion pages**. Each tool lives at `/<id>` (for example `/merge-pdf`).
+**315 tools in 14 categories** and **93 conversion pages**. Each tool lives at `/<id>` (for example `/merge-pdf`).
 
 | Category | Tools |
 |---|---|
@@ -78,15 +78,15 @@ npm run dev          # http://localhost:5173
 | Image | 41 |
 | Video | 33 |
 | Audio | 29 |
-| Office & Docs | 34 |
+| Office & Docs | 37 |
 | Archive | 5 |
 | 3D | 2 |
-| Text & Writing | 21 |
+| Text & Writing | 24 |
 | Calculators | 17 |
-| Create & Design | 12 |
-| Developer & Data | 31 |
-| Web & SEO | 12 |
-| Security & Privacy | 12 |
+| Create & Design | 14 |
+| Developer & Data | 32 |
+| Web & SEO | 13 |
+| Security & Privacy | 13 |
 | Utilities | 13 |
 
 ### PDF (42)
@@ -262,7 +262,7 @@ Convert, cut, join and adjust audio.
 | Voice Changer | `/voice-changer` | Change a voice to deep, chipmunk, robot, echo, telephone and other effects. |
 | Mic & Camera Test | `/mic-camera-test` | Check that your microphone, webcam and speakers work before a call. |
 
-### Office & Docs (34)
+### Office & Docs (37)
 
 Word, Excel, PowerPoint, Markdown and text conversions.
 
@@ -291,6 +291,9 @@ Word, Excel, PowerPoint, Markdown and text conversions.
 | SQLite Viewer | `/sqlite-viewer` | Open .db/.sqlite files, browse tables and run SQL. |
 | Spreadsheet Editor | `/spreadsheet-editor` | Open, edit and save Excel, ODS and CSV files with formulas. |
 | Markdown Editor | `/markdown-editor` | Write Markdown with live preview, toolbar and export. |
+| LaTeX Editor | `/latex-editor` | Write LaTeX with a live preview and export PDF or HTML. |
+| LaTeX Equation Editor | `/latex-equation-editor` | Build math equations with a symbol palette and save them as PNG, SVG or MathML. |
+| LaTeX Table Generator | `/latex-table-generator` | Turn a grid, CSV or Excel sheet into a LaTeX table. |
 | Email Viewer (EML / MSG) | `/email-viewer` | Open .eml and Outlook .msg emails, save attachments, and convert to PDF. |
 | MBOX Viewer & Extractor | `/mbox-viewer` | Browse a mailbox export (MBOX / Google Takeout), search it and export messages. |
 | vCard / Contacts Converter | `/vcard-converter` | Convert contacts between VCF, CSV and Excel, merge or split vCards, and preview them. |
@@ -324,7 +327,7 @@ View and convert 3D models (STL, OBJ, GLB, PLY).
 | 3D Model Viewer | `/3d-viewer` | View STL, OBJ, GLB/GLTF, PLY, FBX and 3MF models in 3D. |
 | 3D Model Converter | `/3d-converter` | Convert between STL, OBJ, GLB, PLY and more. |
 
-### Text & Writing (21)
+### Text & Writing (24)
 
 Count, clean, sort, transform, encode and compare text.
 
@@ -344,6 +347,9 @@ Count, clean, sort, transform, encode and compare text.
 | Caesar, ROT13 & Classic Ciphers | `/cipher-tools` | Encode and decode ROT13, Caesar, Vigenère, Atbash, A1Z26 and more. |
 | Slug Generator | `/slug-generator` | Turn titles into clean URL slugs, in bulk, with transliteration. |
 | Extract Emails, URLs & Numbers | `/text-extractor` | Pull email addresses, links, phone numbers, hashtags or numbers out of any text. |
+| Email Writer | `/email-writer` | Write professional emails from ready templates: follow-ups, requests, applications, apologies and more. |
+| Email Subject Line Tester | `/email-subject-tester` | Score a subject line and see how it looks in inboxes, with spam-word and length checks. |
+| Email List Cleaner | `/email-list-cleaner` | Validate, de-duplicate and tidy a list of email addresses, and catch domain typos. |
 | Compare Two Lists | `/list-compare` | Find items in both lists, only in one, or missing, with counts. |
 | Word Frequency & Readability | `/word-frequency` | Most used words and phrases, keyword density and readability scores. |
 | Text to Image | `/text-to-image` | Turn text or a quote into a shareable image with fonts, colors and backgrounds. |
@@ -376,7 +382,7 @@ Unit, currency, date, finance, health and math calculators.
 | GPA & Grade Calculator | `/grade-calculator` | GPA, CGPA, weighted grades, percentage and the marks needed on a final. |
 | Timer, Stopwatch & Pomodoro | `/timer-stopwatch` | Countdown timer, stopwatch with laps and a Pomodoro focus timer with alerts. |
 
-### Create & Design (12)
+### Create & Design (14)
 
 Make invoices, resumes, charts, calendars, certificates and graphics.
 
@@ -384,6 +390,8 @@ Make invoices, resumes, charts, calendars, certificates and graphics.
 |---|---|---|
 | Invoice Generator | `/invoice-generator` | Create a professional invoice with your logo, taxes and totals, and download it as PDF. |
 | Resume / CV Builder | `/resume-builder` | Fill in your details, pick a template and download your resume as PDF or Word. |
+| Cover Letter Builder | `/cover-letter-builder` | Write a cover letter from a template and download it as PDF or Word. |
+| Resume ATS Checker | `/resume-checker` | Compare your resume with a job description: match score, missing keywords and formatting issues. |
 | Chart & Graph Maker | `/chart-maker` | Turn a table or CSV into bar, line, pie, area and scatter charts. Export PNG or SVG. |
 | Printable Calendar Maker | `/calendar-maker` | Monthly or yearly printable calendars for any year, with your own events. PDF or PNG. |
 | Certificate Maker | `/certificate-maker` | Design certificates from templates and generate them in bulk from a list of names. |
@@ -395,7 +403,7 @@ Make invoices, resumes, charts, calendars, certificates and graphics.
 | Flashcard Maker | `/flashcard-maker` | Make flashcards from a list or CSV, study them, and print as PDF. |
 | Label & Sticker Sheet Maker | `/label-maker` | Lay out address labels, name tags, barcodes or QR stickers on a printable sheet. |
 
-### Developer & Data (31)
+### Developer & Data (32)
 
 Formatters, converters, encoders and generators for developers.
 
@@ -424,6 +432,7 @@ Formatters, converters, encoders and generators for developers.
 | IP Subnet Calculator | `/ip-subnet-calculator` | IPv4/IPv6 CIDR ranges, masks, broadcast address, host counts and subnet splitting. |
 | Chmod Calculator | `/chmod-calculator` | Convert Unix file permissions between checkboxes, octal and symbolic notation. |
 | cURL Converter | `/curl-converter` | Convert a curl command to JavaScript fetch, Python, Node, PHP, Go and more. |
+| README Generator | `/readme-generator` | Create a README.md for your project with sections, badges and a live preview. |
 | CSS Generator | `/css-generator` | Visual box-shadow, border-radius, text-shadow, glass, clip-path, flexbox and grid builders. |
 | HTML to Markdown | `/html-to-markdown` | Convert HTML or a pasted web page to clean Markdown, and Markdown back to HTML. |
 | String Escape / Unescape | `/string-escape` | Escape and unescape strings for JSON, JavaScript, HTML, XML, SQL, CSV, regex and shell. |
@@ -433,7 +442,7 @@ Formatters, converters, encoders and generators for developers.
 | Parquet / Avro / Arrow Viewer | `/parquet-viewer` | Open Parquet, Avro, Arrow and NDJSON data files, preview rows and export CSV or JSON. |
 | Diagram Maker (Mermaid) | `/diagram-maker` | Write flowcharts, sequence, class, ER and Gantt diagrams as text. Export SVG or PNG. |
 
-### Web & SEO (12)
+### Web & SEO (13)
 
 Meta tags, sitemaps, minifiers, redirects and web helpers.
 
@@ -448,11 +457,12 @@ Meta tags, sitemaps, minifiers, redirects and web helpers.
 | URL Parser & Query Editor | `/url-parser` | Break a URL into its parts, edit query parameters and rebuild it. |
 | HTML / CSS / JS Playground | `/html-preview` | Write HTML, CSS and JavaScript and see the result live. Export a single HTML file. |
 | Email Signature Generator | `/email-signature-generator` | Design an HTML email signature for Gmail, Outlook and Apple Mail. |
+| Mailto Link Generator | `/mailto-link-generator` | Make a link or QR code that opens a pre-filled email with recipients, subject and message. |
 | Color Contrast Checker | `/color-contrast-checker` | Check text and background colors against WCAG AA/AAA and get accessible suggestions. |
 | Screen Size & Responsive Reference | `/responsive-tester` | Common device viewports, breakpoints and a px/rem/em/vw converter. |
 | Privacy Policy & Terms Generator | `/privacy-policy-generator` | Draft a privacy policy, terms of service or cookie notice from a short questionnaire. |
 
-### Security & Privacy (12)
+### Security & Privacy (13)
 
 Encrypt files, check passwords, 2FA codes, keys and certificates.
 
@@ -463,6 +473,7 @@ Encrypt files, check passwords, 2FA codes, keys and certificates.
 | Password Strength Checker | `/password-strength` | See how strong a password is, how long it would take to crack, and how to improve it. |
 | 2FA / TOTP Code Generator | `/totp-generator` | Generate time-based one-time codes from a secret or otpauth QR code. |
 | HMAC Generator | `/hmac-generator` | Compute HMAC signatures (SHA-1/256/384/512) for text or files. |
+| Email Header Analyzer | `/email-header-analyzer` | Trace an email's route and check its SPF, DKIM and DMARC results from the raw headers. |
 | Bcrypt Hash Generator & Verifier | `/bcrypt-generator` | Hash passwords with bcrypt, scrypt or PBKDF2 and verify a password against a hash. |
 | RSA / EC Key Pair Generator | `/key-generator` | Generate RSA, ECDSA and Ed25519 key pairs in PEM, JWK or SSH format. |
 | SSL Certificate & CSR Decoder | `/certificate-decoder` | Decode X.509 certificates and CSRs: subject, issuer, validity, SANs and fingerprints. |
@@ -582,7 +593,7 @@ All code that ships to visitors uses permissive licences (MIT, BSD, Apache-2.0 o
 | AI (on device) | `@huggingface/transformers` (Whisper speech-to-text), `onnxruntime-web` (background removal, stem splitting), `@mediapipe/tasks-vision` (face detection); AI Voice runs the Kokoro model through `@huggingface/transformers` with this project's own English pronunciation engine (`src/tools/audio/_g2p-*.mjs`, data in `public/models/g2p/`) |
 | Office documents | `mammoth` (Word reading), `docx` (Word writing), SheetJS `xlsx` 0.20.3, `pptxgenjs`, `fast-formula-parser` |
 | Archives | `jszip`, `libarchive.js` (RAR, 7z, TAR and more) |
-| Text, data and code | `marked`, `dompurify`, `turndown`, `js-yaml`, `fast-xml-parser`, `smol-toml`, `prettier`, `terser`, `csso`, `svgo`, `sql-formatter`, `sql.js`, `hyparquet`, `apache-arrow`, `jsonpath-plus`, `cronstrue`, `mermaid`, `katex`, `highlight.js`, `codemirror` |
+| Text, data and code | `marked`, `dompurify`, `turndown`, `js-yaml`, `fast-xml-parser`, `smol-toml`, `prettier`, `terser`, `csso`, `svgo`, `sql-formatter`, `sql.js`, `latex.js` (LaTeX preview), `hyparquet`, `apache-arrow`, `jsonpath-plus`, `cronstrue`, `mermaid`, `katex`, `highlight.js`, `codemirror` |
 | Security | `@noble/hashes`, `@noble/curves`, `bcryptjs`, `@zxcvbn-ts/*`, `shamir-secret-sharing`, WebCrypto |
 | Other | `three` (3D), `qrcode`, `jsqr`, `@zxing/*`, `jsbarcode`, `opentype.js`, `wawoff2`, `postal-mime`, `foliate-js`, `libphonenumber-js`, `ua-parser-js` 1.x, `peerjs`, `tesseract.js`, `lucide` (icons) |
 
@@ -603,6 +614,9 @@ Files are never uploaded. These are the only network requests the site makes, an
 | OCR language data | First use of a language | Download from jsDelivr |
 | Currency rates | Opening the Currency Converter | A request for the daily European Central Bank rates (currency codes only) |
 | QR File Transfer | While connecting two devices | A short connection handshake through the free public PeerJS server. File data goes directly between the devices, encrypted. If a direct path is blocked, it passes through PeerJS's relay, still encrypted. |
+| Home page "Upload from your phone" QR | On a desktop, once the drop panel is on screen (not on phones) | The same PeerJS handshake, so the QR code is ready to scan. Nothing is sent until a phone connects and you choose files on it. |
+| README Generator: "Fill from GitHub" | Only when you click it | A request to GitHub's public API for the repository you typed |
+| README Generator: badge preview | While badges are switched on | Badge images load from img.shields.io, as they will on GitHub |
 
 ## 8. Testing
 
@@ -624,6 +638,8 @@ Every tool was tested in a real browser (Playwright, headless Chromium) against 
 - **3D:** FBX, 3MF, DAE and 3DS loading is implemented but untested for lack of sample files. Draco-compressed glTF is not supported.
 - **Unsupported formats:** old binary `.doc` and `.ppt`. Extract ZIP cannot open password-protected entries and points to Extract Archive, which can. The tools say so.
 - **QR File Transfer** needs internet for the handshake and relies on the free PeerJS service. A phone cannot reach `localhost`; use `npm run dev:lan` locally.
+- **LaTeX:** the LaTeX tools preview documents with latex.js, a JavaScript reimplementation, not a TeX engine (TeX engines that run in a browser are GPL/AGPL). Standard documents, maths, tables, figures, footnotes, theorems and custom commands work; TikZ, BibTeX/biblatex, image files and `\input` do not. PDF export uses the browser's print dialog. Generated `.tex` files were checked for structure and escaping but not compiled with a TeX engine during testing.
+- **Resume ATS Checker** is a transparent heuristic, not a real applicant-tracking system, and its word lists are English only.
 - **Languages:** tool screens (options, buttons, messages) are in English in every language.
 
 ## 10. Open decisions and next steps

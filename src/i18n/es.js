@@ -35,6 +35,17 @@ export default {
     "viewAll": "Ver las {n}",
     "categories": "Categorías",
     "phoneTransfer": "¿Archivos en tu teléfono? Escanea un código QR para enviarlos aquí",
+    "phoneMore": "Más opciones: enviar archivos en ambos sentidos entre dispositivos",
+    "phoneQrAlt": "Código QR para subir un archivo desde tu teléfono",
+    "phoneQrTitle": "Subir desde tu teléfono",
+    "phoneQrSub": "Escanéalo con la cámara del teléfono, elige una foto o archivo y se abrirá aquí.",
+    "phoneQrStarting": "Preparando el código…",
+    "phoneQrWaiting": "Listo: escanea para conectar",
+    "phoneQrLocal": "Tu teléfono no puede acceder a localhost. Abre este sitio con su dirección de red.",
+    "phoneQrConnected": "Conectado a {device}: elige archivos en el teléfono",
+    "phoneQrPhone": "tu teléfono",
+    "phoneQrReceiving": "Recibiendo {name}… {pct}%",
+    "phoneQrError": "No se pudo conectar. Revisa tu conexión a internet y recarga.",
     "continueWith": "Continuar con otra herramienta",
     "continueHint": "Enviar {name} a:",
     "continueAll": "Enviar los {count} archivos a:",
@@ -1627,6 +1638,61 @@ export default {
       "name": "Editar metadatos de vídeo",
       "desc": "Edita título y etiquetas, quita ubicación y datos del dispositivo o cambia la portada.",
       "kw": "metadatos vídeo gps ubicación título"
+    },
+    "cover-letter-builder": {
+      "name": "Creador de cartas de presentación",
+      "desc": "Escribe una carta de presentación a partir de una plantilla y descárgala en PDF o Word.",
+      "kw": "carta de presentación solicitud empleo plantilla"
+    },
+    "resume-checker": {
+      "name": "Verificador ATS de currículum",
+      "desc": "Compara tu currículum con una oferta: puntuación de coincidencia, palabras clave que faltan y problemas de formato.",
+      "kw": "currículum cv ats puntuación palabras clave oferta"
+    },
+    "latex-editor": {
+      "name": "Editor de LaTeX",
+      "desc": "Escribe LaTeX con vista previa en vivo y exporta a PDF o HTML.",
+      "kw": "latex tex editor matemáticas pdf"
+    },
+    "latex-equation-editor": {
+      "name": "Editor de ecuaciones LaTeX",
+      "desc": "Crea ecuaciones con una paleta de símbolos y guárdalas como PNG, SVG o MathML.",
+      "kw": "latex ecuación fórmula matemáticas mathml"
+    },
+    "latex-table-generator": {
+      "name": "Generador de tablas LaTeX",
+      "desc": "Convierte una cuadrícula, un CSV o una hoja de Excel en una tabla LaTeX.",
+      "kw": "latex tabla tabular csv excel"
+    },
+    "readme-generator": {
+      "name": "Generador de README",
+      "desc": "Crea un README.md para tu proyecto con secciones, insignias y vista previa en vivo.",
+      "kw": "readme markdown github repositorio documentación"
+    },
+    "mailto-link-generator": {
+      "name": "Generador de enlaces mailto",
+      "desc": "Crea un enlace o código QR que abre un correo con destinatarios, asunto y mensaje ya escritos.",
+      "kw": "mailto correo enlace qr botón"
+    },
+    "email-writer": {
+      "name": "Redactor de correos",
+      "desc": "Escribe correos profesionales con plantillas: seguimientos, solicitudes, candidaturas, disculpas y más.",
+      "kw": "correo email carta plantilla formal solicitud"
+    },
+    "email-subject-tester": {
+      "name": "Probador de asuntos de correo",
+      "desc": "Puntúa un asunto y mira cómo se ve en la bandeja de entrada, con revisión de spam y longitud.",
+      "kw": "asunto correo spam puntuación newsletter"
+    },
+    "email-list-cleaner": {
+      "name": "Limpiador de listas de correo",
+      "desc": "Valida, elimina duplicados y ordena una lista de correos, y detecta errores en los dominios.",
+      "kw": "lista correos validar duplicados csv"
+    },
+    "email-header-analyzer": {
+      "name": "Analizador de cabeceras de correo",
+      "desc": "Sigue la ruta de un correo y revisa SPF, DKIM y DMARC a partir de sus cabeceras.",
+      "kw": "cabeceras correo spf dkim dmarc phishing"
     }
   }
 };

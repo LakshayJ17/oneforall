@@ -35,6 +35,17 @@ export default {
     "viewAll": "Lihat semua {n}",
     "categories": "Kategori",
     "phoneTransfer": "File ada di ponsel? Pindai kode QR untuk mengirimnya ke sini",
+    "phoneMore": "Opsi lain: kirim file dua arah antarperangkat",
+    "phoneQrAlt": "Kode QR untuk mengunggah file dari ponsel",
+    "phoneQrTitle": "Unggah dari ponsel",
+    "phoneQrSub": "Pindai dengan kamera ponsel, pilih foto atau file, lalu file terbuka di sini.",
+    "phoneQrStarting": "Menyiapkan kode…",
+    "phoneQrWaiting": "Siap: pindai untuk terhubung",
+    "phoneQrLocal": "Ponsel tidak bisa menjangkau localhost. Buka situs ini lewat alamat jaringannya.",
+    "phoneQrConnected": "Terhubung ke {device}: pilih file di ponsel",
+    "phoneQrPhone": "ponsel Anda",
+    "phoneQrReceiving": "Menerima {name}… {pct}%",
+    "phoneQrError": "Tidak dapat terhubung. Periksa koneksi internet lalu muat ulang.",
     "continueWith": "Lanjutkan dengan alat lain",
     "continueHint": "Kirim {name} ke:",
     "continueAll": "Kirim semua {count} file ke:",
@@ -1627,6 +1638,61 @@ export default {
       "name": "Edit metadata video",
       "desc": "Ubah judul dan tag, hapus lokasi dan info perangkat, atau ganti sampul.",
       "kw": "metadata video gps lokasi judul"
+    },
+    "cover-letter-builder": {
+      "name": "Pembuat Surat Lamaran",
+      "desc": "Tulis surat lamaran dari templat lalu unduh sebagai PDF atau Word.",
+      "kw": "surat lamaran kerja cover letter templat"
+    },
+    "resume-checker": {
+      "name": "Pemeriksa ATS CV",
+      "desc": "Bandingkan CV Anda dengan lowongan: skor kecocokan, kata kunci yang kurang, dan masalah format.",
+      "kw": "cv resume ats skor kata kunci lowongan"
+    },
+    "latex-editor": {
+      "name": "Editor LaTeX",
+      "desc": "Tulis LaTeX dengan pratinjau langsung dan ekspor ke PDF atau HTML.",
+      "kw": "latex tex editor matematika pdf"
+    },
+    "latex-equation-editor": {
+      "name": "Editor Persamaan LaTeX",
+      "desc": "Susun persamaan dengan palet simbol dan simpan sebagai PNG, SVG, atau MathML.",
+      "kw": "latex persamaan rumus matematika mathml"
+    },
+    "latex-table-generator": {
+      "name": "Pembuat Tabel LaTeX",
+      "desc": "Ubah kisi, CSV, atau lembar Excel menjadi tabel LaTeX.",
+      "kw": "latex tabel tabular csv excel"
+    },
+    "readme-generator": {
+      "name": "Pembuat README",
+      "desc": "Buat README.md untuk proyek Anda dengan bagian, lencana, dan pratinjau langsung.",
+      "kw": "readme markdown github repositori dokumentasi"
+    },
+    "mailto-link-generator": {
+      "name": "Pembuat Tautan Mailto",
+      "desc": "Buat tautan atau kode QR yang membuka email berisi penerima, subjek, dan pesan.",
+      "kw": "mailto email tautan qr tombol"
+    },
+    "email-writer": {
+      "name": "Penulis Email",
+      "desc": "Tulis email profesional dari templat: tindak lanjut, permintaan, lamaran, permintaan maaf, dan lainnya.",
+      "kw": "email surat templat formal izin permintaan"
+    },
+    "email-subject-tester": {
+      "name": "Penguji Subjek Email",
+      "desc": "Nilai baris subjek dan lihat tampilannya di kotak masuk, dengan cek kata spam dan panjang.",
+      "kw": "subjek email spam skor newsletter"
+    },
+    "email-list-cleaner": {
+      "name": "Pembersih Daftar Email",
+      "desc": "Validasi, hapus duplikat, dan rapikan daftar alamat email, serta temukan salah ketik domain.",
+      "kw": "daftar email validasi duplikat csv"
+    },
+    "email-header-analyzer": {
+      "name": "Penganalisis Header Email",
+      "desc": "Lacak rute email dan periksa hasil SPF, DKIM, dan DMARC dari header mentahnya.",
+      "kw": "header email spf dkim dmarc phishing"
     }
   }
 };

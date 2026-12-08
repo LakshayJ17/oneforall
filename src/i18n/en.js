@@ -35,6 +35,17 @@ export default {
     "viewAll": "View all {n}",
     "categories": "Categories",
     "phoneTransfer": "Files on your phone? Scan a QR code to send them here",
+    "phoneMore": "More options: send files both ways between devices",
+    "phoneQrAlt": "QR code to upload a file from your phone",
+    "phoneQrTitle": "Upload from your phone",
+    "phoneQrSub": "Scan with your phone camera, pick a photo or file, and it opens here.",
+    "phoneQrStarting": "Preparing code…",
+    "phoneQrWaiting": "Ready: scan to connect",
+    "phoneQrLocal": "Your phone can't reach localhost. Open this site by its network address.",
+    "phoneQrConnected": "Connected to {device}: choose files on the phone",
+    "phoneQrPhone": "your phone",
+    "phoneQrReceiving": "Receiving {name}… {pct}%",
+    "phoneQrError": "Couldn't connect. Check your internet connection and reload.",
     "continueWith": "Continue with another tool",
     "continueHint": "Send {name} to:",
     "continueAll": "Send all {count} files to:",
@@ -1323,6 +1334,61 @@ export default {
     "video-metadata": {
       "name": "Edit Video Metadata",
       "desc": "Edit title and tags, strip location and device data, or change the cover image of a video."
+    },
+    "cover-letter-builder": {
+      "name": "Cover Letter Builder",
+      "desc": "Write a cover letter from a template and download it as PDF or Word.",
+      "kw": "cover letter job application motivation letter template"
+    },
+    "resume-checker": {
+      "name": "Resume ATS Checker",
+      "desc": "Compare your resume with a job description: match score, missing keywords and formatting issues.",
+      "kw": "resume cv ats score keywords job description match scan"
+    },
+    "latex-editor": {
+      "name": "LaTeX Editor",
+      "desc": "Write LaTeX with a live preview and export PDF or HTML.",
+      "kw": "latex tex overleaf editor preview compile pdf math"
+    },
+    "latex-equation-editor": {
+      "name": "LaTeX Equation Editor",
+      "desc": "Build math equations with a symbol palette and save them as PNG, SVG or MathML.",
+      "kw": "latex equation math formula katex mathml symbol"
+    },
+    "latex-table-generator": {
+      "name": "LaTeX Table Generator",
+      "desc": "Turn a grid, CSV or Excel sheet into a LaTeX table.",
+      "kw": "latex table tabular booktabs csv excel convert"
+    },
+    "readme-generator": {
+      "name": "README Generator",
+      "desc": "Create a README.md for your project with sections, badges and a live preview.",
+      "kw": "readme markdown github repo repository documentation badges"
+    },
+    "mailto-link-generator": {
+      "name": "Mailto Link Generator",
+      "desc": "Make a link or QR code that opens a pre-filled email with recipients, subject and message.",
+      "kw": "mailto email link html button qr subject body cc bcc"
+    },
+    "email-writer": {
+      "name": "Email Writer",
+      "desc": "Write professional emails from ready templates: follow-ups, requests, applications, apologies and more.",
+      "kw": "email letter write template professional formal leave request follow up resignation reply"
+    },
+    "email-subject-tester": {
+      "name": "Email Subject Line Tester",
+      "desc": "Score a subject line and see how it looks in inboxes, with spam-word and length checks.",
+      "kw": "email subject line tester score spam preview open rate newsletter"
+    },
+    "email-list-cleaner": {
+      "name": "Email List Cleaner",
+      "desc": "Validate, de-duplicate and tidy a list of email addresses, and catch domain typos.",
+      "kw": "email list validate clean dedupe verify csv typo disposable"
+    },
+    "email-header-analyzer": {
+      "name": "Email Header Analyzer",
+      "desc": "Trace an email's route and check its SPF, DKIM and DMARC results from the raw headers.",
+      "kw": "email header analyzer trace spf dkim dmarc received spam phishing"
     }
   }
 };

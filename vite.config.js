@@ -11,7 +11,7 @@ export default defineConfig({
   base,
   plugins: [sitePlugin({ siteUrl })],
   optimizeDeps: {
-    include: ['jszip', 'pptxgenjs', 'xlsx', 'jspdf', 'jspdf-autotable', 'mammoth/mammoth.browser.js', 'marked', 'dompurify', 'docx', 'pdfjs-dist', '@cantoo/pdf-lib', 'lucide', 'qrcode', 'jsqr', 'spark-md5', 'gifenc', 'heic2any', 'html2canvas', 'tesseract.js', 'js-yaml', 'fast-xml-parser', 'smol-toml', 'utif', 'ag-psd', 'jsbarcode', '@zxing/browser', '@zxing/library', 'imagetracerjs', 'opentype.js', 'three', 'pkijs', 'asn1js', 'node-forge', 'fast-formula-parser', 'upng-js', '@cantoo/fontkit'],
+    include: ['jszip', 'pptxgenjs', 'xlsx', 'jspdf', 'jspdf-autotable', 'mammoth/mammoth.browser.js', 'marked', 'dompurify', 'docx', 'pdfjs-dist', '@cantoo/pdf-lib', 'lucide', 'qrcode', 'jsqr', 'spark-md5', 'gifenc', 'heic2any', 'html2canvas', 'tesseract.js', 'js-yaml', 'fast-xml-parser', 'smol-toml', 'utif', 'ag-psd', 'jsbarcode', '@zxing/browser', '@zxing/library', 'imagetracerjs', 'opentype.js', 'three', 'pkijs', 'asn1js', 'node-forge', 'fast-formula-parser', 'upng-js', '@cantoo/fontkit', 'latex.js'],
     // ffmpeg.wasm spawns its own worker; pre-bundling breaks the worker URL.
     exclude: ['@ffmpeg/ffmpeg', '@ffmpeg/util'],
   },

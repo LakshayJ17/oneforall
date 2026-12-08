@@ -1,5 +1,6 @@
-// Resume / CV Builder: structured form → ATS-friendly PDF (real text) and DOCX, with JSON import/export.
+// Resume / CV Builder: structured form → ATS-friendly PDF (real text), DOCX and LaTeX, with JSON and JSON Resume import/export.
 import { h, button, icon, download } from '../../ui.js';
+import { toLatex, toJsonResume, fromJsonResume } from './_resume-export.mjs';
 import { PAGES, PX, loadFonts, stack, ensureDocCss, flowToPdf, previewBox } from './_create-doc.js';
 import { esc, draft, txt, area, pick, color, section, grid, field, imageField, exportBar, editorLayout, pdfItem, safeName, listEditor, debounce } from './_create-ui.js';
 
@@ -193,11 +194,23 @@ export async function mount(root) {
   const bar = exportBar([
     { label: 'Download PDF', primary: true, icon: 'FileDown', run: async () => [pdfItem(await makePdf(), `${base()}.pdf`)] },
     { label: 'Word (.docx)', icon: 'FileText', run: async () => [{ name: `${base()}.docx`, blob: await buildDocx(s) }] },
+    { label: 'LaTeX (.tex)', icon: 'FileCode', run: async () => {
+      const { tex, dropped } = toLatex(s);
+      return [{ name: `${base()}.tex`, blob: new Blob([tex], { type: 'application/x-tex' }), note: dropped.length ? `${dropped.length} character${dropped.length > 1 ? 's' : ''} pdfLaTeX can’t print were left out (${dropped.slice(0, 8).join(' ')})` : 'Compiles with pdfLaTeX on Overleaf or TeX Live' }];
+    } },
+    { label: 'JSON Resume', icon: 'Braces', run: async () => [{ name: `${base()}.resume.json`, blob: new Blob([JSON.stringify(toJsonResume(s), null, 2)], { type: 'application/json' }), note: 'jsonresume.org schema v1.0.0' }] },
   ]);
   const importErr = h('div', { class: 'dz-error', hidden: true });
   const importIn = h('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: async (e) => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-    try { const j = JSON.parse(await f.text()); if (typeof j !== 'object' || !j || !('name' in j)) throw new Error('x'); s = { ...blank(), ...j }; d.data = s; importErr.hidden = true; rebuild(); } catch { importErr.textContent = 'That file is not resume data saved from this tool (.json).'; importErr.hidden = false; }
+    try {
+      const j = JSON.parse(await f.text());
+      if (typeof j !== 'object' || !j) throw new Error('x');
+      if (j.basics && typeof j.basics === 'object') s = fromJsonResume(j, blank);
+      else if ('name' in j) s = { ...blank(), ...j };
+      else throw new Error('x');
+      d.data = s; importErr.hidden = true; rebuild();
+    } catch { importErr.textContent = 'That file is not resume data saved from this tool or a JSON Resume file (.json).'; importErr.hidden = false; }
   } });
   const tools = h('div', { class: 'cr-row' },
     button('Load example', () => { if (s.name && !confirm('Replace what you have with the example?')) return; s = structuredClone(SAMPLE); d.data = s; rebuild(); }, { variant: 'ghost', iconName: 'Sparkles' }),
@@ -205,7 +218,7 @@ export async function mount(root) {
     button('Open data', () => importIn.click(), { variant: 'ghost', iconName: 'FolderOpen' }), importIn,
     button('Clear', () => { if (!confirm('Clear everything?')) return; s = blank(); d.data = s; rebuild(); }, { variant: 'ghost', iconName: 'Trash2' }));
 
-  root.append(editorLayout(formHost, [preview.el, info, bar, tools, importErr, h('p', { class: 'field-hint' }, 'Saved automatically on this device. Nothing is uploaded.')]));
+  root.append(editorLayout(formHost, [preview.el, info, bar, tools, importErr, h('p', { class: 'field-hint' }, '“Open data” also reads JSON Resume files (jsonresume.org). Saved automatically on this device. Nothing is uploaded.')]));
   formHost.replaceChildren(...buildForm());
   await fontsReady.catch(() => {});
   render();

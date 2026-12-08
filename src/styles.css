@@ -150,6 +150,17 @@ kbd { font-family: var(--mono); font-size: 11px; line-height: 1; padding: 3px 5p
 .smart-text strong { font-size: 20px; font-weight: 650; letter-spacing: -0.015em; line-height: 1.2; font-stretch: 92%; }
 .smart-text span { color: var(--text-2); font-size: 14px; }
 .smart-drop .btn { position: relative; background: var(--ink); color: var(--ink-fg); border-color: var(--ink); }
+.pd-card { display: flex; align-items: center; gap: 16px; padding: 12px 16px 12px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); }
+.pd-qr-wrap { flex: none; padding: 6px; background: #fff; border-radius: 8px; border: 1px solid var(--border); line-height: 0; }
+.pd-qr { width: 100px; height: 100px; image-rendering: pixelated; }
+.pd-card:not([data-state="ready"]):not([data-state="connected"]) .pd-qr { opacity: .25; }
+.pd-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pd-text strong { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 620; letter-spacing: -0.01em; }
+.pd-sub { color: var(--text-2); font-size: 13.5px; line-height: 1.45; }
+.pd-status { display: flex; align-items: flex-start; gap: 6px; font-size: 12.5px; line-height: 1.4; color: var(--text-3); margin-top: 2px; overflow-wrap: anywhere; }
+.pd-status svg { flex: none; margin-top: 1px; }
+.pd-card[data-state="connected"] .pd-status { color: var(--ok); }
+.pd-card[data-state="error"] .pd-status { color: var(--err); white-space: normal; }
 .smart-phone { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--text-2); padding: 0 4px; }
 .smart-phone:hover { color: var(--text); }
 .smart-out { grid-column: 1 / -1; background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; animation: pop .2s ease-out; }

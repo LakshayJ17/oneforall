@@ -35,6 +35,17 @@ export default {
     "viewAll": "Alle {n} anzeigen",
     "categories": "Kategorien",
     "phoneTransfer": "Dateien auf dem Handy? QR-Code scannen und hierher senden",
+    "phoneMore": "Weitere Optionen: Dateien in beide Richtungen zwischen Geräten senden",
+    "phoneQrAlt": "QR-Code zum Hochladen einer Datei vom Handy",
+    "phoneQrTitle": "Vom Handy hochladen",
+    "phoneQrSub": "Mit der Handykamera scannen, Foto oder Datei wählen – sie öffnet sich hier.",
+    "phoneQrStarting": "Code wird vorbereitet…",
+    "phoneQrWaiting": "Bereit: zum Verbinden scannen",
+    "phoneQrLocal": "Dein Handy erreicht localhost nicht. Öffne die Seite über ihre Netzwerkadresse.",
+    "phoneQrConnected": "Verbunden mit {device}: Dateien auf dem Handy wählen",
+    "phoneQrPhone": "deinem Handy",
+    "phoneQrReceiving": "{name} wird empfangen… {pct} %",
+    "phoneQrError": "Verbindung fehlgeschlagen. Internetverbindung prüfen und neu laden.",
     "continueWith": "Mit einem anderen Tool weitermachen",
     "continueHint": "{name} senden an:",
     "continueAll": "Alle {count} Dateien senden an:",
@@ -1627,6 +1638,61 @@ export default {
       "name": "Video-Metadaten bearbeiten",
       "desc": "Titel und Tags ändern, Standort- und Geräteinfos entfernen oder das Cover ändern.",
       "kw": "metadaten video gps standort titel"
+    },
+    "cover-letter-builder": {
+      "name": "Anschreiben-Generator",
+      "desc": "Schreibe ein Anschreiben nach Vorlage und lade es als PDF oder Word herunter.",
+      "kw": "anschreiben bewerbung motivationsschreiben vorlage"
+    },
+    "resume-checker": {
+      "name": "Lebenslauf-ATS-Check",
+      "desc": "Vergleiche deinen Lebenslauf mit einer Stellenanzeige: Übereinstimmung, fehlende Schlüsselwörter und Formatprobleme.",
+      "kw": "lebenslauf cv ats score schlüsselwörter stellenanzeige"
+    },
+    "latex-editor": {
+      "name": "LaTeX-Editor",
+      "desc": "LaTeX mit Live-Vorschau schreiben und als PDF oder HTML exportieren.",
+      "kw": "latex tex editor mathe pdf"
+    },
+    "latex-equation-editor": {
+      "name": "LaTeX-Formeleditor",
+      "desc": "Formeln mit einer Symbolpalette bauen und als PNG, SVG oder MathML speichern.",
+      "kw": "latex formel gleichung mathe mathml"
+    },
+    "latex-table-generator": {
+      "name": "LaTeX-Tabellengenerator",
+      "desc": "Ein Raster, eine CSV- oder Excel-Tabelle in eine LaTeX-Tabelle umwandeln.",
+      "kw": "latex tabelle tabular csv excel"
+    },
+    "readme-generator": {
+      "name": "README-Generator",
+      "desc": "Erstelle eine README.md für dein Projekt mit Abschnitten, Badges und Live-Vorschau.",
+      "kw": "readme markdown github repository dokumentation"
+    },
+    "mailto-link-generator": {
+      "name": "Mailto-Link-Generator",
+      "desc": "Erstelle einen Link oder QR-Code, der eine vorausgefüllte E-Mail mit Empfängern, Betreff und Text öffnet.",
+      "kw": "mailto e-mail link qr button"
+    },
+    "email-writer": {
+      "name": "E-Mail-Schreiber",
+      "desc": "Professionelle E-Mails aus Vorlagen schreiben: Nachfassen, Anfragen, Bewerbungen, Entschuldigungen und mehr.",
+      "kw": "e-mail brief vorlage formell anfrage urlaub"
+    },
+    "email-subject-tester": {
+      "name": "E-Mail-Betreffzeilen-Test",
+      "desc": "Bewerte eine Betreffzeile und sieh ihre Darstellung im Posteingang, mit Spam- und Längenprüfung.",
+      "kw": "betreff e-mail spam bewertung newsletter"
+    },
+    "email-list-cleaner": {
+      "name": "E-Mail-Listen-Bereiniger",
+      "desc": "Eine Liste von E-Mail-Adressen prüfen, Duplikate entfernen, aufräumen und Tippfehler in Domains finden.",
+      "kw": "e-mail liste prüfen duplikate csv"
+    },
+    "email-header-analyzer": {
+      "name": "E-Mail-Header-Analyse",
+      "desc": "Den Weg einer E-Mail verfolgen und SPF, DKIM und DMARC anhand der Header prüfen.",
+      "kw": "e-mail header spf dkim dmarc phishing"
     }
   }
 };
