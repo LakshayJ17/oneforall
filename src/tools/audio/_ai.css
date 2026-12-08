@@ -1,0 +1,11 @@
+/* AI audio tools. Every selector is prefixed with .ai- */
+.ai-checks { display: flex; flex-direction: column; gap: 6px; }
+.ai-tts { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(280px, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 860px) { .ai-tts { grid-template-columns: 1fr; } }
+.ai-text { min-height: 260px; resize: vertical; font-family: var(--font); font-size: 15px; line-height: 1.55; }
+.ai-count { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.ai-count.over { color: var(--danger, #d33); font-weight: 700; }
+.ai-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ai-voice-meta { font-size: 12px; color: var(--text-3); }
+.ai-live { display: flex; flex-direction: column; gap: 6px; padding: 12px; border: 1px dashed var(--border-strong); border-radius: 12px; font-size: 13px; color: var(--text-2); }
+.ai-live mark { background: color-mix(in srgb, var(--cat) 18%, transparent); color: var(--text); border-radius: 4px; padding: 0 2px; }

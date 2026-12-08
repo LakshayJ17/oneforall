@@ -1,0 +1,88 @@
+/* pdf5 tools: digital signature, verify signature, bookmarks, PDF/A */
+.p5-card { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+.p5-card-title { margin: 0; font-size: 15px; font-weight: 700; }
+.p5-stack { display: flex; flex-direction: column; gap: 10px; }
+.p5-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.p5-wrap { flex-wrap: wrap; }
+.p5-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.p5-checks { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.p5-muted { color: var(--text-3); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.p5-note { margin: 0; font-size: 13px; color: var(--text-2); line-height: 1.5; }
+.p5-note .icon { vertical-align: -3px; }
+.p5-note-info { background: var(--brand-soft); border-radius: var(--radius-sm); padding: 10px 12px; color: var(--text); }
+.p5-reason { margin: 0; color: var(--err); font-weight: 600; font-size: 14px; }
+
+.p5-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.p5-badge .icon { width: 14px; height: 14px; }
+.p5-ok { background: var(--ok-soft); color: var(--ok); }
+.p5-bad { background: var(--err-soft); color: var(--err); }
+.p5-warn { background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); }
+.p5-info { background: var(--brand-soft); color: var(--brand); }
+
+.p5-kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 0; font-size: 14px; }
+.p5-kv dt { color: var(--text-3); }
+.p5-kv dd { margin: 0; overflow-wrap: anywhere; }
+
+.p5-certsum:empty { display: none; }
+.p5-certsum { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--border); padding-top: 12px; }
+
+/* Signature box on the page preview */
+.p5-sigbox { display: flex; align-items: center; gap: 4px; background: rgba(255, 255, 255, .55); padding: 2px 4px; }
+.p5-sigbox.p5-noborder { border-style: dotted; border-color: color-mix(in srgb, var(--brand) 45%, transparent); }
+.p5-sigbox-img { max-height: 100%; max-width: 100%; object-fit: contain; pointer-events: none; flex: 0 0 auto; }
+.p5-sigbox.p5-hasimg .p5-sigbox-img { max-width: 42%; }
+.p5-sigbox-text { color: #1a1a26; font-family: Helvetica, Arial, sans-serif; line-height: 1.22; white-space: nowrap; overflow: hidden; pointer-events: none; min-width: 0; }
+
+/* Verify */
+.p5-summary { display: flex; gap: 14px; align-items: center; border-radius: var(--radius); padding: 16px 18px; border: 1px solid var(--border); }
+.p5-summary strong { font-size: 17px; display: block; margin-bottom: 2px; }
+.p5-summary.ok { background: var(--ok-soft); color: var(--ok); }
+.p5-summary.warn { background: color-mix(in srgb, var(--warn) 14%, var(--bg-elev)); color: var(--warn); }
+.p5-summary.bad { background: var(--err-soft); color: var(--err); }
+.p5-summary > div { color: var(--text); }
+.p5-summary > div strong { color: inherit; }
+.p5-summary.ok > div strong { color: var(--ok); }
+.p5-summary.warn > div strong { color: var(--warn); }
+.p5-summary.bad > div strong { color: var(--err); }
+.p5-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 18px; color: var(--text-2); }
+.p5-empty h3 { margin: 4px 0 0; color: var(--text); }
+.p5-empty p { margin: 0; max-width: 520px; }
+
+/* Bookmarks editor */
+.p5-bm-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 860px) { .p5-bm-layout { grid-template-columns: 1fr; } .p5-sticky { position: static !important; } }
+.p5-sticky { position: sticky; top: 76px; }
+.p5-between { justify-content: space-between; }
+.p5-bm-list { display: flex; flex-direction: column; gap: 3px; max-height: 62vh; overflow: auto; padding: 2px; }
+.p5-bm-row { display: flex; align-items: center; gap: 4px; padding: 3px 4px 3px calc(4px + var(--lvl, 0) * 22px); border-radius: var(--radius-sm); border: 1px solid transparent; position: relative; }
+.p5-bm-row:hover { background: var(--bg-sunk); }
+.p5-bm-row.sel { background: var(--brand-soft); border-color: color-mix(in srgb, var(--brand) 35%, transparent); }
+.p5-bm-row.dragging { opacity: .45; }
+.p5-bm-row.drop-before { box-shadow: inset 0 2px 0 var(--brand); }
+.p5-bm-row.drop-after { box-shadow: inset 0 -2px 0 var(--brand); }
+.p5-bm-row.drop-inside { outline: 2px dashed var(--brand); outline-offset: -2px; }
+.p5-bm-title { flex: 1; min-width: 80px; padding-top: 5px; padding-bottom: 5px; }
+.p5-bm-page { width: 66px; flex: 0 0 auto; padding-top: 5px; padding-bottom: 5px; }
+.p5-bm-acts { display: flex; gap: 1px; flex: 0 0 auto; }
+.p5-grip { color: var(--text-3); cursor: grab; display: grid; place-items: center; flex: 0 0 auto; }
+.p5-ibtn { width: 28px; height: 28px; display: grid; place-items: center; border: none; background: transparent; color: var(--text-2); border-radius: 6px; cursor: pointer; padding: 0; flex: 0 0 auto; }
+.p5-ibtn:hover:not(:disabled) { background: var(--bg-sunk); color: var(--text); }
+.p5-ibtn:disabled { opacity: .3; cursor: default; }
+.p5-ibtn-space { width: 28px; flex: 0 0 auto; }
+.p5-saverow { align-items: flex-end; gap: 14px; border-top: 1px solid var(--border); padding-top: 12px; }
+.p5-saverow .field { min-width: 220px; }
+.p5-saverow .btn-primary { margin-left: auto; }
+@media (max-width: 560px) { .p5-bm-acts .p5-ibtn { width: 24px; } .p5-bm-page { width: 54px; } }
+
+/* PDF/A */
+.p5-findings { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.p5-findings li { display: flex; gap: 8px; align-items: flex-start; line-height: 1.45; }
+.p5-findings li .icon { flex: 0 0 auto; margin-top: 2px; }
+.p5-findings li[hidden] { display: none; }
+.p5-ok-row .icon { color: var(--ok); }
+.p5-warn-row .icon { color: var(--warn); }
+.p5-bad-row .icon { color: var(--err); }
+.p5-info-row .icon { color: var(--brand); }
+.p5-checks-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.p5-checks-list li { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.p5-checks-list .p5-badge { min-width: 52px; justify-content: center; }

@@ -1,0 +1,30 @@
+/* Audio tools. Every selector is prefixed with .a2- */
+.a2-prev { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px dashed var(--border-strong); border-radius: 12px; }
+.a2-prev-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.a2-prev-msg { font-size: 13px; color: var(--text-2); flex: 1; min-width: 160px; }
+.a2-prev-audio { width: 100%; }
+.a2-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.a2-eq { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; padding: 12px 6px 6px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-sunk); }
+.a2-eq-band { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+.a2-eq-band input[type=range] { writing-mode: vertical-lr; direction: rtl; width: 22px; height: 130px; accent-color: var(--cat); margin: 0; }
+.a2-eq-val { font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text); }
+.a2-eq-f { font-size: 10px; color: var(--text-3); white-space: nowrap; }
+.a2-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.a2-presets .btn.active { border-color: var(--cat); color: var(--cat); background: color-mix(in srgb, var(--cat) 10%, var(--bg-elev)); }
+.a2-canvas-wrap { border: 1px solid var(--border); border-radius: 12px; overflow: auto; background: repeating-conic-gradient(var(--bg-sunk) 0 25%, var(--bg-elev) 0 50%) 0 0 / 16px 16px; padding: 10px; }
+.a2-canvas-wrap canvas { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.a2-big { font-size: 64px; font-weight: 850; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1; }
+.a2-bpm-card { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 24px; border: 1px solid var(--border); border-radius: 16px; background: var(--bg-elev); text-align: center; }
+.a2-cands { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.a2-tap { width: 100%; height: 110px; font-size: 22px; font-weight: 800; border-radius: 16px; border: 2px dashed var(--cat); background: color-mix(in srgb, var(--cat) 8%, var(--bg-elev)); color: var(--text); cursor: pointer; user-select: none; }
+.a2-tap:active { transform: scale(.98); background: color-mix(in srgb, var(--cat) 18%, var(--bg-elev)); }
+.a2-tone { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(280px, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 860px) { .a2-tone { grid-template-columns: 1fr; } }
+.a2-freq { font-size: 40px; font-weight: 800; font-variant-numeric: tabular-nums; text-align: center; letter-spacing: -0.02em; }
+.a2-transcript { display: flex; flex-direction: column; gap: 4px; max-height: 460px; overflow: auto; border: 1px solid var(--border); border-radius: 12px; padding: 10px; background: var(--bg); }
+.a2-seg { display: grid; grid-template-columns: 120px 1fr; gap: 10px; padding: 6px 8px; border-radius: 8px; font-size: 14px; }
+.a2-seg:hover { background: var(--bg-sunk); }
+.a2-seg time { font-family: var(--mono); font-size: 12px; color: var(--text-3); padding-top: 2px; cursor: pointer; }
+.a2-seg time:hover { color: var(--cat); }
+.a2-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.a2-thumb { width: 100%; border-radius: 10px; border: 1px solid var(--border); background: #000; display: block; }

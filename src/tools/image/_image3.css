@@ -1,0 +1,70 @@
+/* Image tools: all selectors prefixed with .i3- */
+.i3-h { font-size: 15px; font-weight: 700; }
+.i3-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.i3-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 760px) { .i3-two { grid-template-columns: 1fr; } }
+.i3-modes { display: flex; justify-content: center; }
+.i3-ul { margin: 0; padding-left: 18px; }
+.i3-scroll { overflow-x: auto; }
+
+/* Swatches (colour comes from --sw so no colour lives in the stylesheet) */
+.i3-swatch { padding: 0; border-radius: 8px; border: 1px solid var(--border); background: var(--sw); cursor: pointer; flex: none; }
+.i3-swatch.active { outline: 2px solid var(--brand); outline-offset: 2px; }
+.i3-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.i3-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--sw); margin-right: 7px; }
+.i3-avg { width: 38px; height: 38px; border-radius: 10px; background: var(--sw); border: 1px solid var(--border); flex: none; }
+.i3-avg + div { flex: 1; min-width: 0; }
+
+/* Thumbnail pickers */
+.i3-thumbs { display: flex; gap: 8px; overflow-x: auto; padding: 2px; }
+.i3-thumb { padding: 0; border: 2px solid transparent; border-radius: 10px; background: none; cursor: pointer; line-height: 0; flex: none; overflow: hidden; }
+.i3-thumb.active { border-color: var(--brand); }
+.i3-thumb canvas { border-radius: 7px; }
+
+/* Palette */
+.i3-pal-src { display: flex; align-items: center; gap: 10px; }
+.i3-pal-src canvas { max-width: 96px; max-height: 72px; border-radius: 8px; border: 1px solid var(--border); }
+.i3-pal-strip { display: flex; height: 56px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); margin: 12px 0; }
+.i3-pal-strip span { background: var(--sw); flex: 1 1 0; }
+.i3-pal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.i3-pal-card { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--bg); }
+.i3-pal-chip { display: flex; align-items: flex-end; justify-content: flex-end; width: 100%; height: 76px; border: 0; padding: 8px 10px; background: var(--sw); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.i3-pal-row { display: flex; align-items: center; gap: 8px; padding: 5px 10px; border-top: 1px solid var(--border); }
+.i3-pal-k { font-size: 11px; font-weight: 700; color: var(--text-3); width: 30px; }
+.i3-pal-val { flex: 1; min-width: 0; text-align: left; border: 0; background: none; color: var(--text); font-family: var(--mono); font-size: 12.5px; padding: 2px 0; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.i3-pal-val:hover { color: var(--brand); }
+.i3-hex { width: 110px; font-family: var(--mono); }
+
+/* Histogram */
+.i3-chart canvas { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--border); }
+.i3-stats th, .i3-stats td { width: auto; white-space: nowrap; padding-right: 14px; }
+.i3-stats thead th { font-size: 12px; color: var(--text-3); }
+
+/* Filters */
+.i3-filters { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.i3-filter { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 5px; border-radius: 10px; border: 2px solid transparent; background: var(--bg-sunk); color: var(--text-2); font: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+.i3-filter canvas { width: 100%; height: 64px; object-fit: cover; border-radius: 6px; display: block; }
+.i3-filter.active { border-color: var(--brand); color: var(--text); }
+.i3-tag { left: 8px; }
+
+/* Social sizes */
+.i3-social { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
+.i3-social-item { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.i3-social-item canvas { border-radius: 6px; border: 1px solid var(--border); max-width: 100%; height: auto; }
+.i3-social-item figcaption { display: flex; flex-direction: column; font-size: 12px; color: var(--text-2); max-width: 220px; }
+.i3-social-item figcaption span { color: var(--text-3); }
+.i3-fs { border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px 10px; margin: 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.i3-fs legend { font-size: 12.5px; font-weight: 700; color: var(--text-2); padding: 0 6px; }
+.i3-sizes { max-height: 520px; overflow-y: auto; }
+
+/* Collage */
+.i3-collage-stage canvas { touch-action: none; }
+.i3-tpls { display: flex; flex-wrap: wrap; gap: 8px; }
+.i3-tpl { padding: 4px; border-radius: 10px; border: 2px solid var(--border); background: var(--bg-elev); cursor: pointer; line-height: 0; color: var(--text-2); }
+.i3-tpl.active { border-color: var(--brand); }
+.i3-tpl-free { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 68px; height: 68px; font: inherit; font-size: 10.5px; font-weight: 600; line-height: 1.1; }
+
+/* Profile picture */
+.i3-pfp-stage { touch-action: none; }
+.i3-pfp-stage canvas { width: min(100%, 420px); height: auto; }
+.i3-count { align-self: center; margin-left: 6px; }

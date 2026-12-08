@@ -1,0 +1,66 @@
+/* Batch "media3". Every selector is prefixed with .m3- ; colours come from the shared CSS variables only. */
+.m3-wave { position: relative; height: 96px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-sunk); touch-action: none; user-select: none; }
+.m3-wave canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.m3-handle { position: absolute; top: 0; bottom: 0; width: 18px; margin-left: -9px; cursor: ew-resize; display: grid; place-items: center; }
+.m3-handle::before { content: ''; width: 4px; height: 60%; border-radius: 2px; background: var(--cat, var(--brand)); }
+.m3-handle:focus-visible::before { outline: 2px solid var(--text); outline-offset: 2px; }
+.m3-kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-size: 13px; margin: 0; }
+.m3-kv dt { color: var(--text-3); }
+.m3-kv dd { margin: 0; word-break: break-word; }
+.m3-big { font-size: 56px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.m3-center { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.m3-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.m3-grow { flex: 1; min-width: 0; }
+.m3-beats { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.m3-beat { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--border-strong); background: var(--bg-sunk); padding: 0; cursor: pointer; }
+.m3-beat.accent { border-color: var(--cat, var(--brand)); }
+.m3-beat.mute { opacity: .35; border-style: dashed; }
+.m3-beat.on { background: var(--cat, var(--brand)); border-color: var(--cat, var(--brand)); }
+.m3-meter { height: 12px; border-radius: 999px; background: var(--bg-sunk); border: 1px solid var(--border); overflow: hidden; }
+.m3-meter > div { height: 100%; width: 0; background: var(--ok); transition: width .05s linear; }
+.m3-needle { position: relative; height: 64px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-sunk); overflow: hidden; }
+.m3-needle .zone { position: absolute; top: 0; bottom: 0; left: 45%; width: 10%; background: color-mix(in srgb, var(--ok) 22%, transparent); }
+.m3-needle .mid { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--border-strong); }
+.m3-needle .pin { position: absolute; top: 6px; bottom: 6px; width: 6px; margin-left: -3px; border-radius: 3px; background: var(--text-3); left: 50%; transition: left .08s linear; }
+.m3-needle .pin.ok { background: var(--ok); }
+.m3-needle .pin.off { background: var(--warn); }
+.m3-ticks { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.m3-strings { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.m3-strings .btn.on { border-color: var(--cat, var(--brand)); color: var(--cat, var(--brand)); }
+.m3-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.m3-chips .btn.on { border-color: var(--cat, var(--brand)); color: var(--cat, var(--brand)); background: color-mix(in srgb, var(--cat, var(--brand)) 10%, var(--bg-elev)); }
+.m3-canvas { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg-sunk); }
+.m3-video { display: block; width: 100%; max-height: 360px; border-radius: var(--radius-sm); background: var(--bg-sunk); }
+.m3-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.m3-table th, .m3-table td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.m3-table th { color: var(--text-3); font-weight: 600; position: sticky; top: 0; background: var(--bg-elev); z-index: 1; }
+.m3-table tr.sel td { background: color-mix(in srgb, var(--cat, var(--brand)) 9%, transparent); }
+.m3-table .input { height: 34px; min-width: 0; width: 100%; }
+.m3-table textarea.input { height: auto; min-height: 34px; padding: 6px 8px; resize: vertical; font-family: var(--font); }
+.m3-scroll { overflow: auto; max-height: 440px; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.m3-cover { width: 132px; height: 132px; border-radius: var(--radius-sm); border: 1px dashed var(--border-strong); background: var(--bg-sunk); display: grid; place-items: center; color: var(--text-3); overflow: hidden; flex: none; font-size: 12px; text-align: center; }
+.m3-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.m3-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+.m3-thumbs figure { margin: 0; }
+.m3-thumbs img { width: 100%; display: block; border-radius: 6px; border: 1px solid var(--border); }
+.m3-thumbs figcaption { font-size: 11px; color: var(--text-3); text-align: center; font-variant-numeric: tabular-nums; }
+.m3-layout { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.m3-layout button { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-elev); color: var(--text-2); font-size: 12px; cursor: pointer; }
+.m3-layout button.on { border-color: var(--cat, var(--brand)); color: var(--text); }
+.m3-layout .pic { width: 56px; height: 36px; display: grid; gap: 2px; }
+.m3-layout .pic i { background: var(--border-strong); border-radius: 2px; }
+.m3-layout button.on .pic i { background: var(--cat, var(--brand)); }
+.m3-cam { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-sm); background: var(--bg-sunk); border: 1px solid var(--border); overflow: hidden; display: grid; place-items: center; color: var(--text-3); }
+.m3-cam video { width: 100%; height: 100%; object-fit: contain; }
+.m3-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 860px) { .m3-two { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .m3-big { font-size: 44px; } .m3-hide-sm { display: none; } }
+/* Caption editor: on phones each caption becomes a small card (times + buttons, then the text). */
+@media (max-width: 640px) {
+  .m3-captions thead { display: none; }
+  .m3-captions tr { display: grid; grid-template-columns: auto 1fr 1fr auto; gap: 6px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .m3-captions td { display: block; padding: 0; border: 0; width: auto !important; }
+  .m3-captions td:nth-child(5) { order: 4; }
+  .m3-captions td:nth-child(4) { order: 5; grid-column: 1 / -1; }
+  .m3-captions .input.mono { width: 100% !important; }
+}

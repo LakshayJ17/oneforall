@@ -1,0 +1,76 @@
+/* Image tools: all selectors prefixed with .i2- */
+.i2-wide { grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); }
+@media (max-width: 860px) { .i2-wide { grid-template-columns: 1fr; } }
+.i2-stagepanel { padding: 12px; }
+.i2-stage { position: relative; display: flex; justify-content: center; align-items: center; min-height: 280px; border-radius: 12px; overflow: hidden; user-select: none; touch-action: none;
+  background: repeating-conic-gradient(var(--bg-sunk) 0 25%, var(--bg-elev) 0 50%) 0 0 / 20px 20px; border: 1px solid var(--border); padding: 10px; }
+.i2-stage canvas, .i2-stage img { display: block; max-width: 100%; max-height: 64vh; }
+.i2-canvaswrap { position: relative; display: inline-block; line-height: 0; max-width: 100%; }
+.i2-canvaswrap > canvas { max-width: 100%; max-height: 64vh; }
+.i2-overlay { position: absolute; inset: 0; pointer-events: none; }
+.i2-cross { cursor: crosshair; }
+.i2-grab { cursor: grab; }
+.i2-grab:active { cursor: grabbing; }
+.i2-toolbar { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
+.i2-tbtn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-elev); color: var(--text-2); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.i2-tbtn:hover { color: var(--text); border-color: var(--border-strong); }
+.i2-tbtn.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+.i2-tbtn:disabled { opacity: .4; cursor: default; }
+.i2-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.i2-grow { flex: 1; min-width: 0; }
+.i2-hint { font-size: 12px; color: var(--text-3); }
+.i2-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; background: var(--bg-sunk); border: 1px solid var(--border); font-size: 12px; font-weight: 600; color: var(--text-2); }
+
+/* Face / region boxes */
+.i2-box { position: absolute; border: 2px solid #22c55e; border-radius: 4px; pointer-events: auto; cursor: pointer; box-shadow: 0 0 0 1px rgba(0,0,0,.35); }
+.i2-box.off { border-style: dashed; border-color: #f59e0b; background: rgba(245,158,11,.08); }
+.i2-box.manual { border-color: #3b82f6; }
+.i2-box .i2-boxx { position: absolute; top: -11px; right: -11px; width: 20px; height: 20px; border-radius: 50%; border: 0; background: #ef4444; color: #fff; font-size: 13px; line-height: 20px; text-align: center; padding: 0; cursor: pointer; }
+.i2-drawrect { position: absolute; border: 2px dashed #3b82f6; background: rgba(59,130,246,.12); pointer-events: none; }
+
+/* Compare */
+.i2-cmp { position: relative; display: inline-block; line-height: 0; max-width: 100%; touch-action: none; cursor: ew-resize; }
+.i2-cmp canvas { max-width: 100%; max-height: 64vh; display: block; }
+.i2-cmp-top { position: absolute; inset: 0; overflow: hidden; }
+.i2-cmp-top canvas { max-width: none; max-height: none; }
+.i2-cmp-line { position: absolute; top: 0; bottom: 0; width: 2px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.4); pointer-events: none; }
+.i2-cmp-knob { position: absolute; top: 50%; left: -15px; width: 32px; height: 32px; margin-top: -16px; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.35); display: grid; place-items: center; color: #333; font-weight: 800; font-size: 13px; }
+.i2-cmp-label { position: absolute; top: 8px; padding: 3px 8px; border-radius: 6px; background: rgba(0,0,0,.6); color: #fff; font-size: 12px; line-height: 1.4; pointer-events: none; }
+.i2-sbs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+.i2-sbs figure { margin: 0; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.i2-sbs figcaption { font-size: 12px; color: var(--text-2); font-weight: 600; }
+.i2-sbs canvas { max-width: 100%; max-height: 56vh; }
+.i2-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 640px) { .i2-two { grid-template-columns: 1fr; } }
+.i2-slot { display: flex; flex-direction: column; gap: 8px; }
+.i2-slot .dropzone { min-height: 180px; }
+.i2-slot img { max-height: 180px; object-fit: contain; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-sunk); }
+
+/* Metadata tables */
+.i2-meta { width: 100%; border-collapse: collapse; font-size: 13px; }
+.i2-meta th { text-align: left; color: var(--text-2); font-weight: 600; padding: 6px 10px 6px 0; vertical-align: top; width: 38%; word-break: break-word; }
+.i2-meta td { padding: 6px 0; word-break: break-word; font-family: var(--mono); font-size: 12.5px; }
+.i2-meta tr + tr th, .i2-meta tr + tr td { border-top: 1px solid var(--border); }
+.i2-section { margin-top: 6px; }
+.i2-section summary { cursor: pointer; font-weight: 700; padding: 8px 0; display: flex; align-items: center; gap: 8px; }
+.i2-section summary .i2-pill { font-weight: 600; }
+.i2-warn { color: var(--err); font-weight: 700; }
+.i2-mapbox { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 12px; border-radius: 12px; background: var(--err-soft); border: 1px solid color-mix(in srgb, var(--err) 30%, transparent); }
+
+/* ASCII */
+.i2-ascii { margin: 0; font-family: var(--mono); line-height: 1; white-space: pre; overflow: auto; max-height: 62vh; padding: 12px; border-radius: 10px; background: #0b0b10; color: #e8e8f0; border: 1px solid var(--border); }
+.i2-ascii.light { background: #fff; color: #111; }
+
+/* Layers list (PSD) */
+.i2-layers { display: flex; flex-direction: column; gap: 6px; max-height: 300px; overflow: auto; }
+.i2-layer { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; background: var(--bg); }
+.i2-layer canvas { width: 40px; height: 40px; object-fit: contain; background: repeating-conic-gradient(var(--bg-sunk) 0 25%, var(--bg-elev) 0 50%) 0 0 / 8px 8px; border-radius: 4px; }
+.i2-layer span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Brush cursor */
+.i2-brush { position: absolute; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.6); border-radius: 50%; pointer-events: none; transform: translate(-50%, -50%); }
+
+/* Passport */
+.i2-pp { position: relative; overflow: hidden; touch-action: none; cursor: grab; background: #fff; box-shadow: 0 2px 14px rgba(0,0,0,.18); }
+.i2-pp:active { cursor: grabbing; }
+.i2-pp canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; }

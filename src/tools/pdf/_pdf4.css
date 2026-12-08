@@ -1,0 +1,18 @@
+/* Styles for pdf4 tools. All selectors prefixed with .p4- */
+.p4-preview { margin-top: 4px; }
+.p4-preview h4 { font-size: 14px; margin: 0 0 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.p4-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.p4-table-wrap { overflow: auto; max-height: 380px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-elev); }
+.p4-table { border-collapse: collapse; font-size: 12.5px; min-width: 100%; }
+.p4-table td, .p4-table th { border: 1px solid var(--border); padding: 4px 8px; white-space: nowrap; max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+.p4-table th { background: var(--bg-sunk); position: sticky; top: 0; font-weight: 600; color: var(--text-3); font-size: 11px; }
+.p4-table td.p4-num { text-align: right; font-variant-numeric: tabular-nums; color: var(--brand); }
+.p4-iframe { width: 100%; height: 460px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+.p4-code { max-height: 460px; }
+.p4-layout { display: flex; justify-content: center; align-items: center; background: var(--bg-sunk); border: 1px solid var(--border); border-radius: 10px; padding: 12px; min-height: 180px; }
+.p4-layout canvas { max-width: 100%; max-height: 260px; box-shadow: 0 1px 6px rgba(0,0,0,.2); background: #fff; }
+.p4-ink { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px; background: var(--bg-sunk); border: 1px solid var(--border); color: var(--text-3); }
+.p4-ink.p4-blank { background: var(--err-soft); color: var(--err); border-color: color-mix(in srgb, var(--err) 40%, transparent); }
+.p4-report { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.p4-report li { margin-left: 18px; }
+.p4-imgs-note { font-size: 13px; color: var(--text-2); }

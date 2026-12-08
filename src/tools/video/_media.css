@@ -1,0 +1,52 @@
+/* Video and audio tools. Every selector is prefixed with .mt- */
+.mt-opts { display: flex; flex-direction: column; gap: 14px; }
+.mt-preview { display: flex; flex-direction: column; gap: 8px; }
+.mt-video { width: 100%; max-height: 340px; border-radius: 10px; background: #000; display: block; }
+.mt-audio { width: 100%; display: block; }
+.mt-info { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-2); font-variant-numeric: tabular-nums; flex-wrap: wrap; }
+.mt-dot { color: var(--text-3); }
+.mt-spin { width: 14px; height: 14px; border-width: 2px; }
+.mt-noplay { display: flex; align-items: center; gap: 10px; padding: 16px; border-radius: 10px; background: var(--bg-sunk); border: 1px dashed var(--border-strong); color: var(--text-2); font-size: 13px; }
+
+/* Range editor */
+.mt-range { display: flex; flex-direction: column; gap: 10px; }
+.mt-track { --mt-wave: color-mix(in srgb, var(--cat) 70%, var(--text-3)); position: relative; height: 46px; border-radius: 10px; background: var(--bg-sunk); border: 1px solid var(--border); touch-action: none; cursor: pointer; user-select: none; overflow: visible; }
+.mt-track.wave { height: 84px; }
+.mt-wave { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 10px; pointer-events: none; }
+.mt-sel { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--cat) 16%, transparent); border-top: 2px solid var(--cat); border-bottom: 2px solid var(--cat); pointer-events: none; }
+.mt-shade { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--bg) 55%, transparent); pointer-events: none; }
+.mt-shade:first-of-type { border-radius: 10px 0 0 10px; }
+.mt-handle { position: absolute; top: -4px; bottom: -4px; width: 14px; margin-left: -7px; border-radius: 6px; background: var(--cat); cursor: ew-resize; box-shadow: 0 1px 4px rgba(0,0,0,.25); z-index: 2; }
+.mt-handle::after { content: ''; position: absolute; left: 5px; right: 5px; top: 35%; bottom: 35%; border-left: 1px solid rgba(255,255,255,.8); border-right: 1px solid rgba(255,255,255,.8); }
+.mt-handle.drag, .mt-handle:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
+.mt-playhead { position: absolute; top: -2px; bottom: -2px; width: 2px; margin-left: -1px; background: var(--text); pointer-events: none; z-index: 1; }
+.mt-scale { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-3); font-variant-numeric: tabular-nums; margin-top: -4px; }
+.mt-times { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 520px) { .mt-times { grid-template-columns: 1fr; } }
+.mt-tin { display: flex; gap: 6px; }
+.mt-tin .input { min-width: 0; }
+.mt-tin .btn { height: 40px; }
+.mt-len { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; color: var(--text-2); flex-wrap: wrap; }
+.mt-len strong { color: var(--text); }
+
+/* Recorders */
+.mt-rec { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(280px, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 860px) { .mt-rec { grid-template-columns: 1fr; } }
+.mt-stage { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; background: #0b0b10; display: grid; place-items: center; overflow: hidden; color: #9a9ab0; }
+.mt-stage video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+.mt-stage-empty { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 20px; font-size: 14px; }
+.mt-badge { position: absolute; top: 12px; left: 12px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(0,0,0,.65); color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; font-size: 14px; }
+.mt-dotrec { width: 10px; height: 10px; border-radius: 50%; background: #ff3b3b; animation: mt-blink 1s steps(2) infinite; }
+.mt-badge.paused .mt-dotrec { animation: none; background: #f5a524; }
+@keyframes mt-blink { 50% { opacity: .2; } }
+.mt-ctrls { display: flex; gap: 10px; flex-wrap: wrap; }
+.mt-ctrls .btn { flex: 1; }
+.mt-timer { font-size: 44px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; text-align: center; }
+.mt-meter { height: 10px; border-radius: 999px; background: var(--bg-sunk); border: 1px solid var(--border); overflow: hidden; }
+.mt-meter > div { height: 100%; width: 0; background: linear-gradient(90deg, #30a46c, #f5a524 75%, #e5484d); transition: width .06s linear; }
+.mt-mic { display: grid; place-items: center; width: 120px; height: 120px; margin: 6px auto; border-radius: 50%; background: color-mix(in srgb, var(--cat) 14%, transparent); color: var(--cat); transition: transform .08s linear; }
+.mt-takes { display: flex; flex-direction: column; gap: 10px; }
+.mt-take { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
+.mt-take-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; }
+.mt-take-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.mt-frame-row { display: flex; gap: 8px; flex-wrap: wrap; }
