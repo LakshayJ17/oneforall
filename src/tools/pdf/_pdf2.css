@@ -1,4 +1,4 @@
-/* Styles for pdf2 tools (sign, crop, text, …). All selectors prefixed with .p2- */
+/* Styles for pdf2 tools (sign, crop, text, ...). All selectors prefixed with .p2- */
 .p2-filebar { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 8px 8px 16px; }
 .p2-fname { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .p2-area { display: flex; flex-direction: column; gap: 20px; }

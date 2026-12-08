@@ -163,7 +163,7 @@ function readPixel(u8, p, depth) {
 
 /**
  * Encode canvases as one (multi-page) baseline TIFF, RGB or RGBA (unassociated alpha), 8-bit, single strip.
- * compression: 'none' | 'deflate' (zlib, TIFF compression 8 — lossless).
+ * compression: 'none' | 'deflate' (zlib, TIFF compression 8 - lossless).
  */
 export async function encodeTiff(canvases, { compression = 'deflate', dpi = 72 } = {}) {
   const pages = [];

@@ -100,7 +100,7 @@ async function editor(file, api) {
   api.layout(pre, [
     h('div', { class: 'panel stack' },
       field('Width (characters)', slider(st.width, { min: 20, max: 300, onChange: (v) => { st.width = v; render(); }, format: (v) => `${v}` })),
-      field('Characters', select([['standard', 'Standard  .:-=+*#%@'], ['detailed', 'Detailed (70 levels)'], ['blocks', 'Blocks ░▒▓█'], ['simple', 'Simple .oO@'], ['binary', 'Binary 01'], ['dots', 'Braille dots'], ['custom', 'Custom…']], st.set, (v) => { st.set = v; customIn.hidden = v !== 'custom'; render(); })),
+      field('Characters', select([['standard', 'Standard  .:-=+*#%@'], ['detailed', 'Detailed (70 levels)'], ['blocks', 'Blocks ░▒▓█'], ['simple', 'Simple .oO@'], ['binary', 'Binary 01'], ['dots', 'Braille dots'], ['custom', 'Custom...']], st.set, (v) => { st.set = v; customIn.hidden = v !== 'custom'; render(); })),
       customIn,
       field('Contrast', slider(st.contrast, { min: -100, max: 150, onChange: (v) => { st.contrast = v; render(); }, format: (v) => `${v}` })),
       field('Preview font size', slider(st.fontSize, { min: 4, max: 16, onChange: (v) => { st.fontSize = v; render(); }, format: (v) => `${v}px` })),

@@ -53,7 +53,7 @@ export const TOOLS = [
   { id: 'pdf-to-html', cat: 'pdf', icon: 'FileCode', name: 'PDF to HTML / Markdown', desc: 'Convert PDF text into HTML or Markdown.', kw: 'md web convert' },
   { id: 'extract-pdf-images', cat: 'pdf', icon: 'Images', name: 'Extract Images from PDF', desc: 'Save every embedded image in a PDF.', kw: 'pictures photos export' },
   { id: 'n-up-pdf', cat: 'pdf', icon: 'LayoutGrid', name: 'N-up / Booklet', desc: 'Put 2, 4, 6, 9 pages on one sheet, or make a printable booklet.', kw: 'multiple pages per sheet booklet imposition print' },
-  { id: 'resize-pdf', cat: 'pdf', icon: 'Scaling', name: 'Resize PDF Pages', desc: 'Change the page size (A4, Letter…) or scale content.', kw: 'page size paper a4 letter scale' },
+  { id: 'resize-pdf', cat: 'pdf', icon: 'Scaling', name: 'Resize PDF Pages', desc: 'Change the page size (A4, Letter...) or scale content.', kw: 'page size paper a4 letter scale' },
   { id: 'alternate-mix-pdf', cat: 'pdf', icon: 'Shuffle', name: 'Alternate & Mix', desc: 'Interleave pages of two PDFs (e.g. front and back scans).', kw: 'interleave duplex odd even scans' },
   { id: 'remove-blank-pages', cat: 'pdf', icon: 'FileX', name: 'Remove Blank Pages', desc: 'Detect and delete empty pages automatically.', kw: 'empty white pages delete' },
   { id: 'repair-pdf', cat: 'pdf', icon: 'Wrench', name: 'Repair PDF', desc: 'Try to recover a damaged or corrupted PDF.', kw: 'fix broken corrupted recover' },
@@ -82,7 +82,7 @@ export const TOOLS = [
 
   { id: 'remove-background', cat: 'image', icon: 'Eraser', name: 'Remove Background', desc: 'Cut out the subject automatically with AI, or remove a solid color.', kw: 'transparent background cutout bg remover ai' },
   { id: 'blur-face', cat: 'image', icon: 'ScanFace', name: 'Blur Faces & Areas', desc: 'Auto-detect and blur or pixelate faces, or any area you choose.', kw: 'privacy pixelate censor anonymize' },
-  { id: 'upscale-image', cat: 'image', icon: 'ZoomIn', name: 'Upscale Image', desc: 'Enlarge images 2×–4× with high-quality resampling and sharpening.', kw: 'enlarge enhance increase resolution' },
+  { id: 'upscale-image', cat: 'image', icon: 'ZoomIn', name: 'Upscale Image', desc: 'Enlarge images 2×-4× with high-quality resampling and sharpening.', kw: 'enlarge enhance increase resolution' },
   { id: 'meme-generator', cat: 'image', icon: 'Laugh', name: 'Meme Generator', desc: 'Add top and bottom captions to any image.', kw: 'caption funny text' },
   { id: 'add-text-image', cat: 'image', icon: 'Type', name: 'Add Text & Draw on Image', desc: 'Annotate images with text, arrows, shapes and freehand drawing.', kw: 'annotate write draw arrow markup' },
   { id: 'image-splitter', cat: 'image', icon: 'Grid3x3', name: 'Split Image', desc: 'Slice an image into a grid of tiles (e.g. for Instagram).', kw: 'grid tiles slice cut instagram' },
@@ -109,7 +109,7 @@ export const TOOLS = [
   { id: 'video-to-images', cat: 'video', icon: 'Camera', name: 'Video to Images', desc: 'Grab frames from a video as JPG or PNG.', kw: 'frames screenshot snapshot thumbnail' },
   { id: 'screen-recorder', cat: 'video', icon: 'MonitorPlay', name: 'Screen Recorder', desc: 'Record your screen, a window or a tab, with optional audio.', kw: 'capture record screencast' },
 
-  { id: 'crop-video', cat: 'video', icon: 'Crop', name: 'Crop Video', desc: 'Crop a video visually or to an aspect ratio (9:16, 1:1…).', kw: 'aspect ratio vertical square reels' },
+  { id: 'crop-video', cat: 'video', icon: 'Crop', name: 'Crop Video', desc: 'Crop a video visually or to an aspect ratio (9:16, 1:1...).', kw: 'aspect ratio vertical square reels' },
   { id: 'watermark-video', cat: 'video', icon: 'Stamp', name: 'Add Text / Logo to Video', desc: 'Overlay text or a logo image on a video.', kw: 'watermark logo overlay caption' },
   { id: 'add-audio-to-video', cat: 'video', icon: 'Music2', name: 'Add Audio to Video', desc: 'Add background music or replace a video\'s soundtrack.', kw: 'music soundtrack replace audio' },
   { id: 'loop-video', cat: 'video', icon: 'Repeat2', name: 'Loop Video', desc: 'Repeat a video several times.', kw: 'repeat loop' },
@@ -185,10 +185,10 @@ export const TOOLS = [
   { id: 'convert-archive', cat: 'archive', icon: 'Repeat', name: 'Convert Archive', desc: 'Convert RAR, 7Z, TAR and GZ archives into ZIP.', kw: 'rar to zip 7z to zip' },
 
   // ---------------- Utilities ----------------
-  { id: 'ocr', cat: 'utils', icon: 'ScanText', name: 'OCR — Image to Text', desc: 'Recognize text in images and scanned PDFs.', kw: 'scan recognize extract text pdf image tesseract' },
+  { id: 'ocr', cat: 'utils', icon: 'ScanText', name: 'OCR: Image to Text', desc: 'Recognize text in images and scanned PDFs.', kw: 'scan recognize extract text pdf image tesseract' },
   { id: 'qr-generator', cat: 'utils', icon: 'QrCode', name: 'QR Code Generator', desc: 'Create QR codes for links, text, Wi-Fi and contacts.', kw: 'barcode wifi vcard url' },
   { id: 'qr-scanner', cat: 'utils', icon: 'ScanLine', name: 'QR Code Scanner', desc: 'Read QR codes from an image or your camera.', kw: 'read decode camera' },
-  { id: 'qr-file-transfer', cat: 'utils', icon: 'QrCode', name: 'QR File Transfer', desc: 'Scan a QR code to send files and photos between your phone and this computer — directly, device to device.', kw: 'phone mobile send share transfer airdrop receive device wifi qr' },
+  { id: 'qr-file-transfer', cat: 'utils', icon: 'QrCode', name: 'QR File Transfer', desc: 'Scan a QR code to send files and photos between your phone and this computer, directly from device to device.', kw: 'phone mobile send share transfer airdrop receive device wifi qr' },
   { id: 'hash-generator', cat: 'utils', icon: 'Fingerprint', name: 'File Hash / Checksum', desc: 'MD5, SHA-1, SHA-256, SHA-384 and SHA-512 for files or text.', kw: 'checksum md5 sha256 verify' },
   { id: 'base64', cat: 'utils', icon: 'Binary', name: 'Base64 Encode / Decode', desc: 'Encode or decode text and files as Base64.', kw: 'encode decode' },
   { id: 'json-formatter', cat: 'utils', icon: 'Braces', name: 'JSON Formatter', desc: 'Validate, format and minify JSON.', kw: 'beautify prettify validate minify' },

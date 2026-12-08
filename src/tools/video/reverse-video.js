@@ -19,7 +19,7 @@ export async function mount(root) {
       const f = state.files[0];
       if (s.forFile !== f) { s.forFile = f; s.start = 0; s.end = null; s.duration = null; }
       const warn = h('div', { class: 'note warn', hidden: true });
-      const slot = h('div', {}, h('div', { class: 'loading' }, h('span', { class: 'spinner' }), 'Reading video…'));
+      const slot = h('div', {}, h('div', { class: 'loading' }, h('span', { class: 'spinner' }), 'Reading video...'));
       const check = () => {
         if (!s.duration || !s.info) return;
         const est = estimate(s);

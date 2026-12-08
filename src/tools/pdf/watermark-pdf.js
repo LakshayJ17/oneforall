@@ -54,8 +54,8 @@ export async function mount(root) {
       const doc = await loadPdfLib(f);
       const total = doc.getPageCount();
       const idx = state.opts.pages.trim() ? parseRanges(state.opts.pages, total) : [...Array(total).keys()];
-      await applyWatermark(doc, idx, state.opts, (k) => status.progress(k / idx.length, `Watermarking page ${idx[k] + 1}…`));
-      status.busy('Saving…', 1);
+      await applyWatermark(doc, idx, state.opts, (k) => status.progress(k / idx.length, `Watermarking page ${idx[k] + 1}...`));
+      status.busy('Saving...', 1);
       const bytes = await doc.save({ useObjectStreams: true });
       return [{ name: `${baseName(f.name)}_watermarked.pdf`, blob: pdfBlob(bytes), note: `${idx.length} page${idx.length > 1 ? 's' : ''}` }];
     },

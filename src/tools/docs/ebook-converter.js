@@ -15,9 +15,9 @@ export async function mount(root) {
   const listBox = h('div', { class: 'stack' }); const optsBox = h('div', {}); const out = h('div', {});
 
   const add = async (files) => {
-    status.busy('Reading…'); put(out);
+    status.busy('Reading...'); put(out);
     for (const [i, file] of files.entries()) {
-      if (files.length > 1) status.progress(i / files.length, `Reading ${i + 1} of ${files.length}…`);
+      if (files.length > 1) status.progress(i / files.length, `Reading ${i + 1} of ${files.length}...`);
       const entry = { file };
       try {
         entry.book = await openBook(file);
@@ -40,7 +40,7 @@ export async function mount(root) {
     const items = []; const uniq = uniqueNamer(); const notes = [];
     try {
       for (const [i, b] of ok.entries()) {
-        const step = (f, label) => status.progress((i + Math.min(1, f)) / ok.length, ok.length > 1 ? `${label} (${i + 1} of ${ok.length})…` : `${label}…`);
+        const step = (f, label) => status.progress((i + Math.min(1, f)) / ok.length, ok.length > 1 ? `${label} (${i + 1} of ${ok.length})...` : `${label}...`);
         step(0, 'Reading the book');
         const model = await readBook(b.book, { onProgress: (f) => step(f * 0.4, 'Reading the book') });
         const base = safeName(b.meta.title || b.file.name.replace(/\.[^.]+$/, ''), 'book');
@@ -59,7 +59,7 @@ export async function mount(root) {
         } else {
           const r = await writePdf(model, { page: o.page, fontSizePt: o.fontSize, images: o.images, onProgress: (f) => step(0.4 + f * 0.6, 'Laying out PDF pages') });
           items.push({ name: uniq(`${base}.pdf`), blob: r.blob, note: `${r.pages} pages${r.bookmarks ? ` · ${r.bookmarks} bookmarks` : ''}${r.raster ? ' · pages saved as images so every letter shows' : ''}` });
-          if (r.raster) notes.push(`“${b.meta.title || b.file.name}” uses letters the standard PDF fonts do not have, so its pages were saved as images (text is not selectable). EPUB or HTML keep real text.`);
+          if (r.raster) notes.push(`"${b.meta.title || b.file.name}" uses letters the standard PDF fonts do not have, so its pages were saved as images (text is not selectable). EPUB or HTML keep real text.`);
         }
         await yieldUI();
       }
@@ -99,7 +99,7 @@ export async function mount(root) {
       fmtOpts.push(h('div', { class: 'grid2' },
         field('Title', input({ value: o.title, oninput: (e) => { o.title = e.target.value; } })),
         field('Author(s)', input({ value: o.author, placeholder: 'Separate several with ;', oninput: (e) => { o.author = e.target.value; } }))),
-      field('Language code', input({ value: o.language, placeholder: 'e.g. en, ru, pt-BR', 'aria-label': 'Language code', oninput: (e) => { o.language = e.target.value; } }), normLang(o.language) === 'und' ? 'Not set in the book: add one (like “en”) so readers pick the right hyphenation and voice.' : null));
+      field('Language code', input({ value: o.language, placeholder: 'e.g. en, ru, pt-BR', 'aria-label': 'Language code', oninput: (e) => { o.language = e.target.value; } }), normLang(o.language) === 'und' ? 'Not set in the book: add one (like "en") so readers pick the right hyphenation and voice.' : null));
     }
     const hint = { epub: 'EPUB 3 with an EPUB 2 contents file, so it works on Kobo, Apple Books, Google Play Books, PocketBook and in Send to Kindle.', pdf: 'Each chapter starts on a new page; the contents become PDF bookmarks.', html: 'One web page with the contents at the top and pictures built in. Opens in any browser.', txt: 'Plain UTF-8 text, paragraphs separated by blank lines. Pictures and formatting are left out.' }[o.to];
     put(optsBox, h('div', { class: 'fx-panel stack' },

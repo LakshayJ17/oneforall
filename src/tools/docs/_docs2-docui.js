@@ -54,7 +54,7 @@ export function docConverter(root, opts) {
   const start = () => { status.clear(); wrap.replaceChildren(drop); };
 
   async function load(file) {
-    wrap.replaceChildren(h('div', { class: 'loading' }, h('span', { class: 'spinner' }), `Opening ${file.name}…`), status.el);
+    wrap.replaceChildren(h('div', { class: 'loading' }, h('span', { class: 'spinner' }), `Opening ${file.name}...`), status.el);
     let doc;
     try {
       doc = await opts.parse(file, status);
@@ -77,25 +77,25 @@ export function docConverter(root, opts) {
       try { await fn(); } catch (e) { console.warn(e); status.error(errorMessage(e)); }
     };
     const out = {
-      docx: () => button('Word (.docx)', () => busy('Building Word document…', async () => {
+      docx: () => button('Word (.docx)', () => busy('Building Word document...', async () => {
         const blob = await htmlToDocx(doc.html, { page: o.page, landscape: o.orient === 'landscape', marginMm: Math.max(10, o.margin), title: name, sizePt: o.size, font: o.font === 'serif' ? 'Times New Roman' : 'Calibri' });
         download(blob, `${base}.docx`); status.success(`Saved ${base}.docx`);
       }), { iconName: 'FileType', variant: 'secondary' }),
-      pdf: () => button('PDF', () => busy('Laying out pages…', async () => {
-        const res = await htmlToPdf(doc.html, { page: PAGE_SIZES[o.page], landscape: o.orient === 'landscape', marginMm: o.margin, font: o.font, fontSizePt: o.size, title: name, onProgress: (p) => status.progress(p, 'Laying out pages…') });
+      pdf: () => button('PDF', () => busy('Laying out pages...', async () => {
+        const res = await htmlToPdf(doc.html, { page: PAGE_SIZES[o.page], landscape: o.orient === 'landscape', marginMm: o.margin, font: o.font, fontSizePt: o.size, title: name, onProgress: (p) => status.progress(p, 'Laying out pages...') });
         download(res.blob, `${base}.pdf`);
-        if (res.unsupported) status.info(`Saved ${base}.pdf (${res.pages} pages). ${res.unsupported} character(s) like “${res.samples.join(' ')}” can't be shown with standard PDF fonts and became “?”. Use Print / Save as PDF to keep them.`);
+        if (res.unsupported) status.info(`Saved ${base}.pdf (${res.pages} pages). ${res.unsupported} character(s) like "${res.samples.join(' ')}" can't be shown with standard PDF fonts and became "?". Use Print / Save as PDF to keep them.`);
         else status.success(`Saved ${base}.pdf (${res.pages} page${res.pages > 1 ? 's' : ''})`);
       }), { iconName: 'FileText', variant: 'secondary' }),
-      html: () => button('HTML', () => busy('Saving…', async () => {
+      html: () => button('HTML', () => busy('Saving...', async () => {
         download(new Blob([standaloneHtml(doc.html, { title: name, font: o.font, fontSizePt: o.size })], { type: 'text/html' }), `${base}.html`);
         status.success(`Saved ${base}.html`);
       }), { iconName: 'FileCode', variant: 'secondary' }),
-      txt: () => button('Text (.txt)', () => busy('Saving…', async () => {
+      txt: () => button('Text (.txt)', () => busy('Saving...', async () => {
         download(new Blob([htmlToText(doc.html)], { type: 'text/plain;charset=utf-8' }), `${base}.txt`);
         status.success(`Saved ${base}.txt`);
       }), { iconName: 'FileText', variant: 'secondary' }),
-      md: () => button('Markdown', () => busy('Saving…', async () => {
+      md: () => button('Markdown', () => busy('Saving...', async () => {
         download(new Blob([htmlToMarkdown(doc.html)], { type: 'text/markdown;charset=utf-8' }), `${base}.md`);
         status.success(`Saved ${base}.md`);
       }), { iconName: 'FileCode', variant: 'secondary' }),

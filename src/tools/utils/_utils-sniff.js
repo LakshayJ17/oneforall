@@ -21,7 +21,7 @@ export function sniffBytes(b) {
   // --- documents
   if (starts(b, [0x25, 0x50, 0x44, 0x46])) return T('PDF document', 'pdf', 'application/pdf', ['pdf'], 'pdf');
   if (ascii(b, 0, 5) === '{\\rtf') return T('Rich Text Format', 'rtf', 'application/rtf', ['rtf'], 'document');
-  if (starts(b, [0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1])) return T('Microsoft Office 97–2003 (DOC/XLS/PPT/MSG)', 'doc', 'application/x-ole-storage', ['doc', 'xls', 'ppt', 'msg', 'dot', 'xlt', 'pot', 'msi', 'vsd', 'pub'], 'document');
+  if (starts(b, [0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1])) return T('Microsoft Office 97-2003 (DOC/XLS/PPT/MSG)', 'doc', 'application/x-ole-storage', ['doc', 'xls', 'ppt', 'msg', 'dot', 'xlt', 'pot', 'msi', 'vsd', 'pub'], 'document');
   if (ascii(b, 0, 4) === '%!PS') return T('PostScript', 'ps', 'application/postscript', ['ps', 'eps', 'ai'], 'document');
   // --- images
   if (starts(b, [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) return T('PNG image', 'png', 'image/png', ['png', 'apng'], 'image');

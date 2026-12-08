@@ -134,7 +134,7 @@ const URL_ATTR = /^(href|src|srcset|poster|action|formaction|data|background|low
 const isRemote = (v) => /^\s*(?:https?:|ftp:)?\/\//i.test(v);
 const isLocalUrl = (v) => /^\s*(blob:|data:(?!text\/html))/i.test(v);
 
-/** Remove remote url(…) and @import from CSS unless remote loading is allowed. */
+/** Remove remote url(...) and @import from CSS unless remote loading is allowed. */
 export function cleanCss(css, { remote = false } = {}, stats = {}) {
   let s = String(css).replace(/expression\s*\(/gi, '(').replace(/javascript:/gi, '');
   if (remote) return s;
@@ -325,7 +325,7 @@ class Resources {
     this.items.push(item);
     return item;
   }
-  /** Replace blob:/data: url(…) references in CSS with paths made by `rel`. Unknown ones are dropped. */
+  /** Replace blob:/data: url(...) references in CSS with paths made by `rel`. Unknown ones are dropped. */
   async rewriteCss(css, rel) {
     const urls = [...new Set([...css.matchAll(/url\(\s*(["']?)((?:blob|data):[^"')]+)\1\s*\)/gi)].map((m) => m[2]))];
     for (const u of urls) {
@@ -398,12 +398,12 @@ export async function readBook(book, { onProgress, signal } = {}) {
       const t = it.href ? await resolve(it.href) : null;
       const children = await walk(it.subitems, depth + 1);
       let label = String(it.label ?? '').replace(/\s+/g, ' ').trim();
-      // titles made of several lines (FB2 <title><p>…</p><p>…</p>) come through glued together: re-split them
+      // titles made of several lines (FB2 <title><p>...</p><p>...</p>) come through glued together: re-split them
       const titleEl = t ? (t.el || sections[t.index]?.doc?.body.querySelector('.title, h1, h2')) : null;
       const sq = (x) => String(x || '').replace(/\s+/g, '');
       if (titleEl && titleEl.children.length > 1 && sq(titleEl.textContent) === sq(label)) {
         const lines = [...titleEl.children].map((c) => c.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean);
-        if (lines.length > 1 && sq(lines.join('')) === sq(label)) label = lines.join(' — ');
+        if (lines.length > 1 && sq(lines.join('')) === sq(label)) label = lines.join(': ');
       }
       if (!t && !children.length) continue;
       out.push({ label: label || 'Untitled', index: t ? t.index : children[0].index, el: t ? t.el : null, children });

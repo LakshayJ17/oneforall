@@ -134,8 +134,8 @@ export const METHOD_NAMES = { 0: 'Stored', 8: 'Deflate', 9: 'Deflate64', 12: 'BZ
 
 /** Why an entry can't be extracted, or null. */
 export function unsupportedReason(entry) {
-  if (entry.encrypted) return 'Password-protected — encrypted entries can’t be extracted in the browser.';
-  if (entry.method !== 0 && entry.method !== 8) return `Uses ${METHOD_NAMES[entry.method] || `method ${entry.method}`} compression, which isn’t supported here.`;
+  if (entry.encrypted) return 'Password-protected: encrypted entries can\'t be extracted in the browser.';
+  if (entry.method !== 0 && entry.method !== 8) return `Uses ${METHOD_NAMES[entry.method] || `method ${entry.method}`} compression, which isn't supported here.`;
   return null;
 }
 
@@ -156,13 +156,13 @@ export async function extractEntry(file, entry, type = '') {
   const check = new TransformStream({
     transform(chunk, ctl) {
       total += chunk.length;
-      if (total > limit) throw new Error(`${entry.path}: data is larger than the archive says — the file may be damaged or malicious.`);
+      if (total > limit) throw new Error(`${entry.path}: data is larger than the archive says. The file may be damaged or malicious.`);
       for (let i = 0; i < chunk.length; i++) crc = CRC_TABLE[(crc ^ chunk[i]) & 0xff] ^ (crc >>> 8);
       ctl.enqueue(chunk);
     },
     flush() {
-      if (total !== limit) throw new Error(`${entry.path}: size mismatch — the archive is damaged.`);
-      if (((crc ^ 0xffffffff) >>> 0) !== entry.crc) throw new Error(`${entry.path}: checksum mismatch — the archive is damaged.`);
+      if (total !== limit) throw new Error(`${entry.path}: size mismatch: the archive is damaged.`);
+      if (((crc ^ 0xffffffff) >>> 0) !== entry.crc) throw new Error(`${entry.path}: checksum mismatch: the archive is damaged.`);
     },
   });
   try {

@@ -62,7 +62,7 @@ export async function mount(root) {
     stage.innerHTML = svg;
     const el = stage.firstElementChild; if (el) { el.removeAttribute('width'); el.removeAttribute('height'); el.style.width = '100%'; el.style.height = 'auto'; el.style.display = 'block'; }
     const pts = data.series.reduce((a, x) => a + x.values.filter((v) => v !== null).length, 0);
-    info.textContent = pts ? `${data.labels.length} rows · ${data.series.length} series · ${pts} values${s.type === 'scatter' && data.x.some((v) => v === null) ? ' · scatter needs numbers in the first column' : ''}${(s.type === 'pie' || s.type === 'donut') && data.series.length > 1 ? ` · pie uses the first series (“${data.series[0].name}”)` : ''}` : 'No numeric columns found yet. Put labels in the first column and numbers in the others.';
+    info.textContent = pts ? `${data.labels.length} rows · ${data.series.length} series · ${pts} values${s.type === 'scatter' && data.x.some((v) => v === null) ? ' · scatter needs numbers in the first column' : ''}${(s.type === 'pie' || s.type === 'donut') && data.series.length > 1 ? ` · pie uses the first series ("${data.series[0].name}")` : ''}` : 'No numeric columns found yet. Put labels in the first column and numbers in the others.';
   };
   const change = debounce(() => { d.data = s; render(); }, 120);
 
@@ -91,10 +91,10 @@ export async function mount(root) {
     section('Chart', [
       field('Type', segmented(TYPES, s.type, (v) => { s.type = v; change(); })),
       grid(field('Title', txt(s, 'title', change)), field('Subtitle', txt(s, 'subtitle', change)), field('X-axis label', txt(s, 'xLabel', change)), field('Y-axis label', txt(s, 'yLabel', change))),
-      grid3(field('Colours', pick(s, 'palette', [...Object.keys(PALETTES).map((k) => [k, k[0].toUpperCase() + k.slice(1)]), ['custom', 'Custom…']], change)),
+      grid3(field('Colours', pick(s, 'palette', [...Object.keys(PALETTES).map((k) => [k, k[0].toUpperCase() + k.slice(1)]), ['custom', 'Custom...']], change)),
         field('Legend', pick(s, 'legend', [['auto', 'Automatic'], ['always', 'Always'], ['none', 'Hidden']], change)),
         field('Size', pick(s, 'size', [['standard', 'Standard 3:2'], ['wide', 'Wide 16:9'], ['square', 'Square'], ['tall', 'Tall 4:5']], change))),
-      field('Custom colours (hex codes, used when “Custom…” is chosen)', txt(s, 'custom', change, { placeholder: '#1f3a5f, #c0792a, #4c9f70' })),
+      field('Custom colours (hex codes, used when "Custom..." is chosen)', txt(s, 'custom', change, { placeholder: '#1f3a5f, #c0792a, #4c9f70' })),
       h('div', { class: 'cr-row' }, toggle(s, 'values', 'Show values', change), toggle(s, 'grid', 'Grid lines', change), toggle(s, 'markers', 'Line markers', change), toggle(s, 'transparent', 'Transparent background', change)),
       field('Background colour', color(s, 'background', change)),
     ]),

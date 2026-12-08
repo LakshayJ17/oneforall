@@ -3,9 +3,9 @@ import { MEDIA_ACCEPT, mediaPreview } from '../video/_media-common.js';
 import { decodeAudio, resample, monoMix, note } from './_audio2-common.js';
 
 const MODELS = [
-  ['onnx-community/whisper-tiny', 'Tiny — fastest', 41],
-  ['onnx-community/whisper-base', 'Base — better accuracy (recommended)', 77],
-  ['onnx-community/whisper-small', 'Small — best accuracy, slow', 249],
+  ['onnx-community/whisper-tiny', 'Tiny: fastest', 41],
+  ['onnx-community/whisper-base', 'Base: better accuracy (recommended)', 77],
+  ['onnx-community/whisper-small', 'Small: best accuracy, slow', 249],
 ];
 const GPU_SIZES = { 'onnx-community/whisper-tiny': 120, 'onnx-community/whisper-base': 206, 'onnx-community/whisper-small': 586 };
 const LANGS = [['auto', 'Detect automatically'], ['english', 'English'], ['spanish', 'Spanish'], ['french', 'French'], ['german', 'German'], ['italian', 'Italian'], ['portuguese', 'Portuguese'], ['dutch', 'Dutch'], ['russian', 'Russian'], ['ukrainian', 'Ukrainian'], ['polish', 'Polish'], ['turkish', 'Turkish'], ['arabic', 'Arabic'], ['hindi', 'Hindi'], ['bengali', 'Bengali'], ['urdu', 'Urdu'], ['chinese', 'Chinese'], ['japanese', 'Japanese'], ['korean', 'Korean'], ['vietnamese', 'Vietnamese'], ['indonesian', 'Indonesian'], ['thai', 'Thai'], ['swedish', 'Swedish'], ['greek', 'Greek'], ['hebrew', 'Hebrew']];
@@ -65,7 +65,7 @@ export async function mount(root) {
     h('div', { class: 'run-row' }, runBtn, cancelBtn),
     status.el);
 
-  const dz = dropzone({ accept: MEDIA_ACCEPT, label: 'Choose audio or video', hint: 'MP3, WAV, M4A, MP4, MOV, WEBM… Speech in ~99 languages.', onFiles: ([f]) => pick(f) });
+  const dz = dropzone({ accept: MEDIA_ACCEPT, label: 'Choose audio or video', hint: 'MP3, WAV, M4A, MP4, MOV, WEBM... Speech in ~99 languages.', onFiles: ([f]) => pick(f) });
   left.append(dz);
   root.append(h('div', { class: 'work-grid' }, left, opts), out);
 
@@ -95,7 +95,7 @@ export async function mount(root) {
     out.replaceChildren();
     const live = h('div', { class: 'output-box', style: { whiteSpace: 'pre-wrap', wordBreak: 'normal', fontFamily: 'var(--font)', fontSize: '14px' } });
     try {
-      status.busy('Decoding audio…');
+      status.busy('Decoding audio...');
       const ab = await decodeAudio(file, (x) => status.busy(x));
       const mono16 = await resample(ab, 16000, 1);
       const audio = new Float32Array(monoMix(mono16));
@@ -110,9 +110,9 @@ export async function mount(root) {
         worker.onmessage = ({ data: m }) => {
           if (m.type === 'download') {
             const frac = m.total ? m.loaded / m.total : null;
-            status.busy(`Downloading model… ${formatBytes(m.loaded)}${m.total ? ` of ${formatBytes(m.total)}` : ''}`, frac);
+            status.busy(`Downloading model... ${formatBytes(m.loaded)}${m.total ? ` of ${formatBytes(m.total)}` : ''}`, frac);
           } else if (m.type === 'status') status.busy(m.text);
-          else if (m.type === 'progress') status.busy(`Transcribing… ${m.done}/${m.total} part${m.total > 1 ? 's' : ''} (${formatTime(duration)} of audio)`, m.total ? m.done / m.total : null);
+          else if (m.type === 'progress') status.busy(`Transcribing... ${m.done}/${m.total} part${m.total > 1 ? 's' : ''} (${formatTime(duration)} of audio)`, m.total ? m.done / m.total : null);
           else if (m.type === 'partial') { live.textContent += m.text; live.scrollTop = live.scrollHeight; }
           else if (m.type === 'result') resolve(m);
           else if (m.type === 'error') reject(new Error(m.message));
@@ -127,7 +127,7 @@ export async function mount(root) {
       console.warn(e);
       cancelBtn.hidden = true;
       const m = errorMessage(e);
-      status.error(/fetch|network|Failed to load|404/i.test(m) ? `Could not download the speech model — check your internet connection and try again. (${m})` : m);
+      status.error(/fetch|network|Failed to load|404/i.test(m) ? `Could not download the speech model. Check your internet connection and try again. (${m})` : m);
     } finally {
       runBtn.disabled = !file;
     }

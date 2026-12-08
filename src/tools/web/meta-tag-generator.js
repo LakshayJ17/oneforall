@@ -74,8 +74,8 @@ export async function mount(root) {
     out.set(buildMeta(m));
     const tPx = Math.round(textWidth(m.title, '20px Arial')); const dPx = Math.round(textWidth(m.description, '14px Arial'));
     const tN = [...m.title].length; const dN = [...m.description].length;
-    titleInfo.replaceChildren(meter(tPx, LIMITS.titlePx, `${tN} characters · ${tPx} of ${LIMITS.titlePx} px${tPx > LIMITS.titlePx ? ' — will be cut off in Google' : tN && tN < 30 ? ' — a bit short' : ''}`));
-    descInfo.replaceChildren(meter(dPx, LIMITS.descPxDesktop, `${dN} characters · ${dPx} of ${LIMITS.descPxDesktop} px (desktop), ${LIMITS.descPxMobile} px (mobile)${dPx > LIMITS.descPxDesktop ? ' — will be cut off' : dN && dN < 70 ? ' — a bit short' : ''}`));
+    titleInfo.replaceChildren(meter(tPx, LIMITS.titlePx, `${tN} characters · ${tPx} of ${LIMITS.titlePx} px${tPx > LIMITS.titlePx ? '. Will be cut off in Google' : tN && tN < 30 ? '. A bit short' : ''}`));
+    descInfo.replaceChildren(meter(dPx, LIMITS.descPxDesktop, `${dN} characters · ${dPx} of ${LIMITS.descPxDesktop} px (desktop), ${LIMITS.descPxMobile} px (mobile)${dPx > LIMITS.descPxDesktop ? '. Will be cut off' : dN && dN < 70 ? '. A bit short' : ''}`));
     renderPreviews();
   }, 120);
 
@@ -96,18 +96,18 @@ export async function mount(root) {
     if (localImage) URL.revokeObjectURL(localImage);
     localImage = URL.createObjectURL(f);
     const im = new Image();
-    im.onload = () => { m.imageW = String(im.naturalWidth); m.imageH = String(im.naturalHeight); form.querySelector('[data-k=imageW]').value = m.imageW; form.querySelector('[data-k=imageH]').value = m.imageH; imgNote.textContent = `${f.name} — ${im.naturalWidth}×${im.naturalHeight}px${im.naturalWidth < 1200 ? '. Recommended: at least 1200×630.' : ''} (preview only; upload it to your site and enter its URL above)`; update(); };
+    im.onload = () => { m.imageW = String(im.naturalWidth); m.imageH = String(im.naturalHeight); form.querySelector('[data-k=imageW]').value = m.imageW; form.querySelector('[data-k=imageH]').value = m.imageH; imgNote.textContent = `${f.name}: ${im.naturalWidth}×${im.naturalHeight}px${im.naturalWidth < 1200 ? '. Recommended: at least 1200×630.' : ''} (preview only; upload it to your site and enter its URL above)`; update(); };
     im.src = localImage;
   } });
   const imgNote = h('span', { class: 'field-hint' }, 'Recommended 1200×630 px. The image you pick stays on your device and is only used for the previews.');
   const robotsExtras = [['noarchive', 'noarchive'], ['nosnippet', 'nosnippet'], ['noimageindex', 'noimageindex'], ['max-image-preview:large', 'max-image-preview:large'], ['max-snippet:-1', 'max-snippet:-1']];
   const form = h('div', { class: 'wb-stack' },
     card('Page basics',
-      field('Page title', bind('title', { placeholder: 'Blue Widgets — Free Shipping | Acme', maxlength: 300 })), titleInfo,
+      field('Page title', bind('title', { placeholder: 'Blue Widgets: Free Shipping | Acme', maxlength: 300 })), titleInfo,
       field('Meta description', area('description', { placeholder: 'One or two sentences that make people want to click.' })), descInfo,
       h('div', { class: 'wb-grid' },
         h('div', { class: 'wb-wide' }, field('Canonical URL', bind('canonical', { type: 'url', placeholder: 'https://example.com/page' }), 'The one true address of this page. Also used for og:url.')),
-        field('Language', bind('lang', { placeholder: 'en' }), 'For <html lang="…"> (shown in the audit).'),
+        field('Language', bind('lang', { placeholder: 'en' }), 'For <html lang="..."> (shown in the audit).'),
         field('Author', bind('author')),
         field('Theme colour', h('div', { class: 'wb-row' }, h('input', { type: 'color', class: 'input color', value: /^#[0-9a-f]{6}$/i.test(m.themeColor) ? m.themeColor : '#ffffff', 'aria-label': 'Pick theme colour', oninput: (e) => { m.themeColor = e.target.value; form.querySelector('[data-k=themeColor]').value = e.target.value; update(); } }), bind('themeColor', { placeholder: '#0f172a', 'aria-label': 'Theme colour value' })))),
       h('div', { class: 'wb-row' },
@@ -164,13 +164,13 @@ export async function mount(root) {
     const wa = h('div', { class: 'wb-sc wa' }, imgEl(), h('div', { class: 'wb-sc-body' }, h('div', { class: 'wb-sc-title', style: { fontSize: '14px' } }, sTitle), h('div', { class: 'wb-sc-desc', style: { fontSize: '13px' } }, sDesc), h('div', { class: 'wb-sc-dom' }, host)));
     const block = (label, el) => h('div', { class: 'dv-col' }, h('div', { class: 'field-label' }, label), el);
     previews.replaceChildren(
-      block('Google — desktop', google(false)), block('Google — mobile', google(true)),
-      block('Facebook', fb), block(m.twCard === 'summary' ? 'X (Twitter) — summary card' : 'X (Twitter) — large image card', x), block('LinkedIn', li), block('WhatsApp / iMessage', wa),
+      block('Google: desktop', google(false)), block('Google: mobile', google(true)),
+      block('Facebook', fb), block(m.twCard === 'summary' ? 'X (Twitter): summary card' : 'X (Twitter): large image card', x), block('LinkedIn', li), block('WhatsApp / iMessage', wa),
       h('p', { class: 'dv-muted' }, 'Previews are close imitations. Each site crops and truncates slightly differently and changes its layout from time to time.'));
   }
 
   // ---------- import + audit
-  const pasteTa = textarea({ class: 'textarea dv-ta', placeholder: 'Paste the HTML source of a page (or just its <head>) here…', 'aria-label': 'HTML to audit' });
+  const pasteTa = textarea({ class: 'textarea dv-ta', placeholder: 'Paste the HTML source of a page (or just its <head>) here...', 'aria-label': 'HTML to audit' });
   const auditOut = h('div', { class: 'wb-msgs' });
   const foundOut = h('div', {});
   let lastX = null;

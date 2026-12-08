@@ -97,18 +97,18 @@ export async function mount(root) {
             const manifest = { format: 'oneforall-split/1', name: file.name, size: file.size, type: file.type || '', created: new Date().toISOString(), sha256: '', parts: [] };
             let done = 0;
             for (const it of items) {
-              status.busy(`Computing checksums… part ${manifest.parts.length + 1} of ${items.length}`, done / (file.size * 2));
+              status.busy(`Computing checksums... part ${manifest.parts.length + 1} of ${items.length}`, done / (file.size * 2));
               const hx = await sha256Blob(it.blob, (p) => status.progress((done + it.blob.size * p) / (file.size * 2)));
               manifest.parts.push({ name: it.name, size: it.blob.size, sha256: hx });
               done += it.blob.size;
             }
-            status.busy('Computing checksum of the whole file…', 0.5);
+            status.busy('Computing checksum of the whole file...', 0.5);
             manifest.sha256 = await sha256Blob(file, (p) => status.progress(0.5 + p / 2));
             items.push({ name: `${file.name}.manifest.json`, blob: new Blob([JSON.stringify(manifest, null, 2)], { type: 'application/json' }), note: 'checksums for the joiner', preview: false });
           }
           status.clear();
           put(out, results(items, { zipName: `${file.name}-parts.zip`, title: `${parts.length} parts ready` }),
-            h('p', { class: 'note' }, 'To rebuild the file, use “Join parts” here, or on a computer: ', h('code', {}, `cat "${file.name}".0* > "${file.name}"`), ' (macOS/Linux) or ', h('code', {}, `copy /b "${file.name}.001"+"${file.name}.002"+… "${file.name}"`), ' (Windows).'));
+            h('p', { class: 'note' }, 'To rebuild the file, use "Join parts" here, or on a computer: ', h('code', {}, `cat "${file.name}".0* > "${file.name}"`), ' (macOS/Linux) or ', h('code', {}, `copy /b "${file.name}.001"+"${file.name}.002"+... "${file.name}"`), ' (Windows).'));
         } catch (e) { status.error(errorMessage(e)); } finally { runBtn.disabled = false; }
       }
     };
@@ -121,7 +121,7 @@ export async function mount(root) {
     const status = createStatus();
     let files = [];
     const work = h('div', {});
-    const drop = dropzone({ multiple: true, label: 'Choose all the parts', hint: 'Select every part (.001, .002, …) and the .manifest.json file if you have it.', onFiles: (fs) => { files = [...files, ...fs]; show(); } });
+    const drop = dropzone({ multiple: true, label: 'Choose all the parts', hint: 'Select every part (.001, .002, ...) and the .manifest.json file if you have it.', onFiles: (fs) => { files = [...files, ...fs]; show(); } });
     const show = async () => {
       if (!files.length) { put(work, drop); return; }
       const manifestFile = files.find((f) => /\.manifest\.json$/i.test(f.name));
@@ -133,16 +133,16 @@ export async function mount(root) {
       if (manifest) {
         const byName = new Map(partsOnly.map((f) => [f.name, f]));
         const absent = manifest.parts.filter((p) => !byName.has(p.name)).map((p) => p.name);
-        if (absent.length) problems.push(`Missing part${absent.length > 1 ? 's' : ''}: ${absent.slice(0, 6).join(', ')}${absent.length > 6 ? '…' : ''}`);
+        if (absent.length) problems.push(`Missing part${absent.length > 1 ? 's' : ''}: ${absent.slice(0, 6).join(', ')}${absent.length > 6 ? '...' : ''}`);
         else ord = { ...ord, ordered: manifest.parts.map((p) => byName.get(p.name)), base: manifest.name, missing: [], dupes: [] };
         const extra = partsOnly.filter((f) => !manifest.parts.some((p) => p.name === f.name));
         if (extra.length && !absent.length) problems.push(`Ignored ${extra.length} file(s) that are not listed in the manifest.`);
       } else {
         if (!partsOnly.length) problems.push('Only a manifest was selected. Add the part files too.');
-        if (ord.missing.length) problems.push(`Missing part number${ord.missing.length > 1 ? 's' : ''}: ${ord.missing.slice(0, 12).join(', ')}${ord.missing.length > 12 ? '…' : ''}`);
+        if (ord.missing.length) problems.push(`Missing part number${ord.missing.length > 1 ? 's' : ''}: ${ord.missing.slice(0, 12).join(', ')}${ord.missing.length > 12 ? '...' : ''}`);
         if (ord.dupes.length) problems.push(`Part number ${ord.dupes[0]} appears more than once.`);
         if (ord.mixed) problems.push('The parts seem to belong to different files (different base names).');
-        if (!ord.numbered && partsOnly.length > 1) problems.push('The files have no part numbers (.001, .002 …); they will be joined in name order. Check the order below.');
+        if (!ord.numbered && partsOnly.length > 1) problems.push('The files have no part numbers (.001, .002 ...); they will be joined in name order. Check the order below.');
       }
       const total = ord.ordered.reduce((s, f) => s + f.size, 0);
       const outName = (manifest && manifest.name) || ord.base || 'joined-file';
@@ -167,7 +167,7 @@ export async function mount(root) {
             let done = 0;
             for (let i = 0; i < ord.ordered.length; i++) {
               const f = ord.ordered[i]; const p = manifest.parts[i];
-              status.busy(`Verifying part ${i + 1} of ${ord.ordered.length}…`, done / (total * 2));
+              status.busy(`Verifying part ${i + 1} of ${ord.ordered.length}...`, done / (total * 2));
               if (f.size !== p.size) throw new Error(`${f.name} is ${formatBytes(f.size)} but the manifest expects ${formatBytes(p.size)}. The part is incomplete or damaged.`);
               const hx = await sha256Blob(f, (q) => status.progress((done + f.size * q) / (total * 2)));
               if (p.sha256 && hx !== p.sha256) throw new Error(`${f.name} is damaged: its checksum does not match the manifest.`);
@@ -177,7 +177,7 @@ export async function mount(root) {
           const joined = new File(ord.ordered, outName, { type: (manifest && manifest.type) || 'application/octet-stream' });
           if (manifest) {
             if (manifest.size !== joined.size) throw new Error(`The joined file is ${formatBytes(joined.size)} but should be ${formatBytes(manifest.size)}.`);
-            status.busy('Verifying the joined file…', 0.5);
+            status.busy('Verifying the joined file...', 0.5);
             const hx = await sha256Blob(joined, (q) => status.progress(0.5 + q / 2));
             if (manifest.sha256 && hx !== manifest.sha256) throw new Error('The joined file does not match the original checksum.');
             note = 'verified: identical to the original (SHA-256)';

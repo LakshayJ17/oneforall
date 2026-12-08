@@ -59,7 +59,7 @@ export async function mount(root) {
         field('Is it aimed at children?', select([['no', 'No'], ['yes', 'Yes, children may use it']], a.children, (v) => { a.children = v; update(); })),
         field('Minimum age', select([[13, '13'], [16, '16'], [18, '18']], a.minAge, (v) => { a.minAge = +v; update(); })),
         field('Data protection officer contact (optional)', bind('dpo')), field('EU representative (optional)', bind('euRep'))),
-      field('How long you keep data (optional — leave blank for standard wording)', area('retention'))));
+      field('How long you keep data (optional; leave blank for standard wording)', area('retention'))));
   const termsQs = () => card('Terms options',
     h('div', { class: 'wb-checks' }, yes('accounts', 'People can create accounts'), yes('ugc', 'People can post or upload content'), yes('paid', 'You sell something'), yes('subscription', 'Subscriptions that renew automatically'), yes('trial', 'Free trial'), yes('arbitration', 'Disputes go to arbitration (US-style)')),
     h('div', { class: 'wb-grid' },
@@ -91,9 +91,9 @@ export async function mount(root) {
   const fileBase = () => `${DOCS[a.doc][0].toLowerCase().replace(/\s+/g, '-')}${a.name.trim() ? `-${a.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}` : ''}`;
   const save_ = (text, ext, type) => download(new Blob([text], { type: `${type};charset=utf-8` }), `${fileBase()}.${ext}`);
   async function exportBin(kind) {
-    status.busy(kind === 'pdf' ? 'Creating PDF…' : 'Creating Word document…');
+    status.busy(kind === 'pdf' ? 'Creating PDF...' : 'Creating Word document...');
     try {
-      const html = toHtml(doc); const title = `${doc.title} — ${doc.subtitle}`;
+      const html = toHtml(doc); const title = `${doc.title}: ${doc.subtitle}`;
       if (kind === 'pdf') { const { htmlToPdf, PAGE_SIZES } = await import('../docs/_docs-htmlpdf.js'); const out = await htmlToPdf(html, { page: PAGE_SIZES.a4, marginMm: 20, font: 'serif', fontSizePt: 11, title }); download(out.blob, `${fileBase()}.pdf`); if (out.unsupported) { status.info(`PDF saved. ${out.unsupported} character(s) outside the Latin alphabet could not be drawn in the PDF; use the Word or HTML download for those.`); return; } }
       else { const { htmlToDocx } = await import('../docs/_docs2-html2docx.js'); const out = await htmlToDocx(html, { page: 'a4', font: 'Calibri', sizePt: 11, title }); download(out instanceof Blob ? out : (out.blob || new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' })), `${fileBase()}.docx`); }
       status.clear();

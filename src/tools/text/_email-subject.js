@@ -46,9 +46,9 @@ export function analyse(subject, { preheader = '', sender = '' } = {}) {
   if (!trimmed) return { score: 0, grade: 'empty', checks: [], stats, spam: [], urgency: [], caps: [] };
 
   // 1. Length
-  if (chars < 10) add('length', 'fail', `Very short (${chars} characters)`, 'Under 10 characters rarely tells readers enough to open. Aim for about 30–50.', 12);
-  else if (chars < 20) add('length', 'warn', `Short (${chars} characters)`, 'Short subjects can work, but 30–50 characters usually gives enough context.', 4);
-  else if (chars <= 50) add('length', 'pass', `Good length (${chars} characters)`, 'Within the 20–50 character range that suits most inboxes.');
+  if (chars < 10) add('length', 'fail', `Very short (${chars} characters)`, 'Under 10 characters rarely tells readers enough to open. Aim for about 30-50.', 12);
+  else if (chars < 20) add('length', 'warn', `Short (${chars} characters)`, 'Short subjects can work, but 30-50 characters usually gives enough context.', 4);
+  else if (chars <= 50) add('length', 'pass', `Good length (${chars} characters)`, 'Within the 20-50 character range that suits most inboxes.');
   else add('length', 'warn', `Long (${chars} characters)`, 'Over 50 characters. Put the most important words first.', 3);
 
   // 2. Words
@@ -60,10 +60,10 @@ export function analyse(subject, { preheader = '', sender = '' } = {}) {
   // 3. Mobile / desktop truncation
   const mobileCut = g.slice(0, MOBILE_CHARS).join('');
   if (chars <= MOBILE_CHARS) add('mobile', 'pass', 'Fits on phones', `Phones show roughly the first ${MOBILE_CHARS} characters, so the whole subject is visible.`);
-  else add('mobile', 'warn', 'Cut off on phones', `Phones show roughly the first ${MOBILE_CHARS} characters: "${mobileCut.trim()}…"`, chars > 50 ? 5 : 3);
-  if (chars <= 60) add('desktop', 'pass', 'Fits on desktop', 'Desktop inboxes show about 60–70 characters, depending on window width.');
-  else if (chars <= 70) add('desktop', 'warn', 'May be cut off on desktop', 'Desktop inboxes show about 60–70 characters; the end may be hidden in narrower windows.', 4);
-  else add('desktop', 'fail', 'Cut off on desktop', `Desktop inboxes show about 60–70 characters. Everything after "${g.slice(0, DESKTOP_CHARS).join('').trim()}" is likely hidden.`, 10);
+  else add('mobile', 'warn', 'Cut off on phones', `Phones show roughly the first ${MOBILE_CHARS} characters: "${mobileCut.trim()}..."`, chars > 50 ? 5 : 3);
+  if (chars <= 60) add('desktop', 'pass', 'Fits on desktop', 'Desktop inboxes show about 60-70 characters, depending on window width.');
+  else if (chars <= 70) add('desktop', 'warn', 'May be cut off on desktop', 'Desktop inboxes show about 60-70 characters; the end may be hidden in narrower windows.', 4);
+  else add('desktop', 'fail', 'Cut off on desktop', `Desktop inboxes show about 60-70 characters. Everything after "${g.slice(0, DESKTOP_CHARS).join('').trim()}" is likely hidden.`, 10);
 
   // 4. ALL CAPS
   const capsWords = words.filter((w) => { const l = w.replace(/[^\p{L}]/gu, ''); return l.length >= 4 && l === l.toUpperCase() && l !== l.toLowerCase(); });
@@ -109,14 +109,14 @@ export function analyse(subject, { preheader = '', sender = '' } = {}) {
   // 9. Personalisation tokens
   const tks = tokens(trimmed);
   const broken = /[{}]|\*\||\|\*/.test(trimmed.replace(TOKEN_RX, ''));
-  if (broken) add('tokens', 'fail', 'Broken merge tag', 'There is an unmatched {, }, *| or % — readers may see the raw tag instead of their name.', 10);
+  if (broken) add('tokens', 'fail', 'Broken merge tag', 'There is an unmatched {, }, *| or %. Readers may see the raw tag instead of their name.', 10);
   else if (tks.length) add('tokens', 'pass', `Personalised (${tks.join(', ')})`, 'Make sure your email tool fills this in, and has a fallback for contacts without a name. The previews show "Alex".');
   else add('tokens', 'info', 'Not personalised', 'Optional. A merge tag like {first_name} can lift opens when your list has good name data.');
 
   // 10. Numbers and question form (informational)
   if (/\p{N}/u.test(trimmed)) add('numbers', 'pass', 'Contains a number', 'Specific numbers ("5 tips", "20% off", "3 days") catch the eye.');
   else add('numbers', 'info', 'No numbers', 'Optional. A specific number can make a subject more concrete.');
-  if (/\?\s*$/.test(trimmed) && !repeated) add('question', 'pass', 'Asked as a question', 'Questions can invite curiosity — make sure the email answers it.');
+  if (/\?\s*$/.test(trimmed) && !repeated) add('question', 'pass', 'Asked as a question', 'Questions can invite curiosity. Make sure the email answers it.');
   else add('question', 'info', 'Not a question', 'Optional. Questions can work well for some messages.');
 
   // 11. Fake reply / forward
@@ -128,12 +128,12 @@ export function analyse(subject, { preheader = '', sender = '' } = {}) {
 
   // 13. Preview text
   const pre = String(preheader || '').trim();
-  if (!pre) add('preheader', 'info', 'No preview text', 'Without it, inboxes show the first line of your email (often "View in browser"). Add 40–100 characters that build on the subject.');
+  if (!pre) add('preheader', 'info', 'No preview text', 'Without it, inboxes show the first line of your email (often "View in browser"). Add 40-100 characters that build on the subject.');
   else {
     const pl = graphemes(pre).length;
     if (pre.toLowerCase() === trimmed.toLowerCase()) add('preheader', 'warn', 'Preview text repeats the subject', 'Use the preview text to add something new rather than repeat the subject.', 3);
-    else if (pl < 30) add('preheader', 'warn', `Short preview text (${pl} characters)`, 'Inboxes will fill the rest with the start of the email. Aim for 40–100 characters.', 2);
-    else if (pl > 140) add('preheader', 'warn', `Long preview text (${pl} characters)`, 'Most inboxes show 40–140 characters of preview text; the rest is hidden.', 1);
+    else if (pl < 30) add('preheader', 'warn', `Short preview text (${pl} characters)`, 'Inboxes will fill the rest with the start of the email. Aim for 40-100 characters.', 2);
+    else if (pl > 140) add('preheader', 'warn', `Long preview text (${pl} characters)`, 'Most inboxes show 40-140 characters of preview text; the rest is hidden.', 1);
     else add('preheader', 'pass', `Preview text: ${pl} characters`, 'A good length to complement the subject.');
   }
 
@@ -142,7 +142,7 @@ export function analyse(subject, { preheader = '', sender = '' } = {}) {
   if (snd) {
     const sl = graphemes(snd).length;
     if (/no-?reply|do-?not-?reply/i.test(snd)) add('sender', 'warn', 'Sender name says "no reply"', 'People are more likely to open mail from a person or a brand they recognise, and to trust one they can reply to.', 4);
-    else if (sl > 25) add('sender', 'warn', `Long sender name (${sl} characters)`, 'Phones show about 20–25 characters of the sender name.', 2);
+    else if (sl > 25) add('sender', 'warn', `Long sender name (${sl} characters)`, 'Phones show about 20-25 characters of the sender name.', 2);
     else if (snd.length >= 6 && snd === snd.toUpperCase() && snd !== snd.toLowerCase()) add('sender', 'warn', 'Sender name in capitals', 'Use normal capitalisation for the sender name.', 2);
     else add('sender', 'pass', 'Sender name looks fine', `"${snd}" fits in inbox lists.`);
   }

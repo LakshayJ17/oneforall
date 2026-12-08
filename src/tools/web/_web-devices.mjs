@@ -1,6 +1,6 @@
 // Reference data: device viewports (CSS px + device pixel ratio) and framework breakpoints. Plus unit and clamp() maths.
 
-// [name, kind, width, height, dpr, year]  — portrait for phones/tablets, landscape for laptops/desktops.
+// [name, kind, width, height, dpr, year]  - portrait for phones/tablets, landscape for laptops/desktops.
 export const DEVICES = [
   ['iPhone 16 Pro Max', 'phone', 440, 956, 3, 2024], ['iPhone 16 Pro', 'phone', 402, 874, 3, 2024], ['iPhone 16 Plus / 15 Plus / 15 Pro Max', 'phone', 430, 932, 3, 2023],
   ['iPhone 16 / 15 / 15 Pro / 14 Pro', 'phone', 393, 852, 3, 2022], ['iPhone 14 / 13 / 12', 'phone', 390, 844, 3, 2020], ['iPhone 14 Plus / 13 Pro Max', 'phone', 428, 926, 3, 2021],

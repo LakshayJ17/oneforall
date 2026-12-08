@@ -208,7 +208,7 @@ export async function mount(root) {
       return;
     }
     const file = models[0];
-    status.busy(`Loading ${file.name}…`);
+    status.busy(`Loading ${file.name}...`);
     try {
       view.hidden = false;
       ensureRenderer();

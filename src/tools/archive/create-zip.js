@@ -62,7 +62,7 @@ export async function mount(root) {
       h('span', { class: 'dx-name', title: it.path }, it.path),
       h('span', { class: 'dx-size' }, it.file ? formatBytes(it.file.size) : 'folder'),
       h('button', { type: 'button', class: 'icon-btn danger', title: 'Remove', 'aria-label': `Remove ${it.path}`, onclick: () => { items.splice(items.indexOf(it), 1); render(); } }, icon('X', 16))))));
-    if (items.length > shown.length) listEl.append(h('li', { class: 'dx-row muted small' }, `…and ${items.length - shown.length} more.`));
+    if (items.length > shown.length) listEl.append(h('li', { class: 'dx-row muted small' }, `...and ${items.length - shown.length} more.`));
   }
 
   const zone = h('div', { class: 'dropzone', tabindex: 0, role: 'button', 'aria-label': 'Add files or folders',
@@ -78,7 +78,7 @@ export async function mount(root) {
       const plain = [...e.dataTransfer.files];
       const out = [];
       try {
-        status.busy('Reading dropped items…');
+        status.busy('Reading dropped items...');
         if (entries.some(Boolean)) { for (const en of entries) if (en) await readEntry(en, '', out); }
         else plain.forEach((f) => out.push({ path: f.name, file: f }));
         add(out);
@@ -101,7 +101,7 @@ export async function mount(root) {
       h('div', { class: 'opts' }, h('div', {},
         field('Archive name', nameInput, '.zip is added automatically'),
         field('Compression', select([[0, 'None (store only, fastest)'], [1, 'Fast'], [6, 'Normal (recommended)'], [9, 'Maximum (smallest, slowest)']], o.level, (v) => { o.level = +v; })),
-        h('p', { class: 'note' }, 'Photos, videos and other already-compressed files barely shrink; “None” is fastest for those.'))),
+        h('p', { class: 'note' }, 'Photos, videos and other already-compressed files barely shrink; "None" is fastest for those.'))),
       h('div', { class: 'run-row' }, runBtn),
       status.el));
 
@@ -122,12 +122,12 @@ export async function mount(root) {
         if (it.file) zip.file(it.path, it.file, { date: zipDate(it.file.lastModified || Date.now()) });
         else zip.file(it.path.replace(/\/$/, ''), null, { dir: true, date: zipDate(Date.now()) });
       }
-      status.busy('Compressing…', 0);
+      status.busy('Compressing...', 0);
       const blob = await zip.generateAsync({
         type: 'blob', streamFiles: true, platform: 'DOS',
         compression: o.level === 0 ? 'STORE' : 'DEFLATE',
         compressionOptions: { level: o.level || 1 },
-      }, (m) => status.progress(m.percent / 100, m.currentFile ? `Compressing ${m.currentFile}` : 'Compressing…'));
+      }, (m) => status.progress(m.percent / 100, m.currentFile ? `Compressing ${m.currentFile}` : 'Compressing...'));
       const name = (o.name.trim() || 'archive').replace(/\.zip$/i, '').replace(/[\\/:*?"<>|]+/g, '_');
       status.clear();
       const original = files.reduce((s, i) => s + i.file.size, 0);

@@ -20,12 +20,12 @@ export function decode(text, mode) {
 
 export async function mount(root) {
   const st = { op: 'encode', mode: 'component' };
-  const inTa = textarea({ class: 'textarea dv-ta-sm', placeholder: 'Text or URL…', 'aria-label': 'Input' });
+  const inTa = textarea({ class: 'textarea dv-ta-sm', placeholder: 'Text or URL...', 'aria-label': 'Input' });
   const outTa = textarea({ class: 'textarea dv-ta-sm', readonly: true, 'aria-label': 'Output' });
   const note = h('div', { class: 'dv-muted' });
 
   const NOTES = {
-    component: 'encodeURIComponent: encodes everything except A–Z a–z 0–9 - _ . ! ~ * \' ( ). Use for a single query value or path segment.',
+    component: 'encodeURIComponent: encodes everything except A-Z a-z 0-9 - _ . ! ~ * \' ( ). Use for a single query value or path segment.',
     uri: 'encodeURI: keeps URL structure characters (: / ? # & = etc.). Use for a whole URL.',
     form: 'Form encoding (application/x-www-form-urlencoded): spaces become +. Used by HTML forms and URLSearchParams.',
   };

@@ -30,9 +30,9 @@ export async function mount(root) {
     issuesBox.replaceChildren(...kids(
       !kindsFound.length && !res.mixedWords.length ? h('p', { class: 'note' }, 'Nothing unusual found: no hidden, invisible or look-alike characters.') : null,
       kindsFound.length ? table([{ label: 'Found' }, { label: 'Count', num: true }, { label: 'Why it matters' }], kindsFound.map(([k, n]) => [KINDS[k].label, fmt(n), KINDS[k].why]), { rowClass: (r, i) => `tx-flag${KINDS[kindsFound[i][0]].severity === 'high' ? ' high' : ''}` }) : null,
-      res.mixedWords.length ? h('div', { class: 'note warn' }, `Words mixing alphabets (possible spoofing): ${res.mixedWords.slice(0, 12).map((w) => `“${w.word}”${w.latin ? ` (reads like “${w.latin}”)` : ` (${w.scripts.join(' + ')})`}`).join(', ')}${res.mixedWords.length > 12 ? '…' : ''}`) : null,
-      payload.tags ? h('div', { class: 'note warn' }, `Hidden text stored in invisible tag characters: “${payload.tags.slice(0, 300)}”`) : null,
-      payload.variationSelectors ? h('div', { class: 'note warn' }, `Hidden data stored in variation selectors decodes to: “${payload.variationSelectors.slice(0, 300)}”`) : null));
+      res.mixedWords.length ? h('div', { class: 'note warn' }, `Words mixing alphabets (possible spoofing): ${res.mixedWords.slice(0, 12).map((w) => `"${w.word}"${w.latin ? ` (reads like "${w.latin}")` : ` (${w.scripts.join(' + ')})`}`).join(', ')}${res.mixedWords.length > 12 ? '...' : ''}`) : null,
+      payload.tags ? h('div', { class: 'note warn' }, `Hidden text stored in invisible tag characters: "${payload.tags.slice(0, 300)}"`) : null,
+      payload.variationSelectors ? h('div', { class: 'note warn' }, `Hidden data stored in variation selectors decodes to: "${payload.variationSelectors.slice(0, 300)}"`) : null));
 
     // Marked view + per-character table (first part of large texts)
     if (res.chars) {
@@ -45,19 +45,19 @@ export async function mount(root) {
         const vis = glyph(c.ch, c.kind);
         html += `<mark class="${sev === 'high' ? 'tx-bad' : sev === 'low' ? 'tx-soft' : ''}" title="${uplus(c.cp)} ${esc(KINDS[c.kind].label)}">${vis ? esc(vis) : `[${uplus(c.cp)}]`}</mark>`;
       }
-      marked.innerHTML = html + (chars.length > lim ? '…' : ''); // escaped text + <mark> only
+      marked.innerHTML = html + (chars.length > lim ? '...' : ''); // escaped text + <mark> only
       const list = (onlyFlagged ? chars.filter((c) => c.kind) : chars).slice(0, MAX_ROWS);
       tableBox.replaceChildren(...kids(table([{ label: '#', num: true }, { label: 'Char' }, { label: 'Code point', mono: true }, { label: 'Name' }, { label: 'Category' }, { label: 'Script' }, { label: 'UTF-8', mono: true }, { label: 'UTF-16', mono: true }, { label: 'Note' }],
-        list.map((c) => { const e = encodings(c.cp); const conf = c.kind === 'confusable' ? ` → looks like “${confusableOf(c.ch)}”` : ''; return [String(c.i + 1), h('span', { class: 'tx-glyph' }, glyph(c.ch, c.kind) || '∅'), uplus(c.cp), names ? nameOf(c.cp, names) : nameOf(c.cp, null) || '…', categoryOf(c.ch).label, scriptOf(c.ch), e.utf8, e.utf16, c.kind ? KINDS[c.kind].label + conf : '']; }),
+        list.map((c) => { const e = encodings(c.cp); const conf = c.kind === 'confusable' ? ` → looks like "${confusableOf(c.ch)}"` : ''; return [String(c.i + 1), h('span', { class: 'tx-glyph' }, glyph(c.ch, c.kind) || '∅'), uplus(c.cp), names ? nameOf(c.cp, names) : nameOf(c.cp, null) || '...', categoryOf(c.ch).label, scriptOf(c.ch), e.utf8, e.utf16, c.kind ? KINDS[c.kind].label + conf : '']; }),
         { rowClass: (r, i) => (list[i].kind ? `tx-flag${KINDS[list[i].kind].severity === 'high' ? ' high' : ''}` : '') }),
       (onlyFlagged ? res.flagged : chars.length) > MAX_ROWS ? h('div', { class: 'dv-muted' }, `Showing the first ${fmt(MAX_ROWS)} rows.`) : null));
     } else { marked.textContent = 'Large text: the summary above covers everything; the character table is shown for texts under 400,000 characters.'; tableBox.replaceChildren(); }
 
     const c = clean(text, o); cleaned = c.text;
-    cleanOut.value = cleaned.length > 400000 ? `${cleaned.slice(0, 400000)}\n…` : cleaned;
+    cleanOut.value = cleaned.length > 400000 ? `${cleaned.slice(0, 400000)}\n...` : cleaned;
     cleanMsg.textContent = c.removed || c.replaced ? `${fmt(c.removed)} removed, ${fmt(c.replaced)} replaced.` : 'Nothing to clean with these settings.';
   };
-  const inp = textInput({ label: 'Text to inspect', short: true, prose: true, sample: SAMPLE, onChange: render, placeholder: 'Paste text to reveal hidden and look-alike characters…' });
+  const inp = textInput({ label: 'Text to inspect', short: true, prose: true, sample: SAMPLE, onChange: render, placeholder: 'Paste text to reveal hidden and look-alike characters...' });
   const set = (k) => (v) => { o[k] = v; render(); };
   root.append(h('div', { class: 'tx' }, inp.el, summary, issuesBox,
     card(h('div', { class: 'dv-head' }, h('h3', {}, 'Where they are')), marked),

@@ -69,7 +69,7 @@ export async function mount(root) {
       params.length ? rowsEl : h('p', { class: 'dv-muted' }, 'No query parameters.'),
       h('div', { class: 'wb-row' },
         button('Add parameter', () => { params.push({ k: '', v: '' }); render(); }, { variant: 'secondary', iconName: 'Plus', class: 'btn btn-secondary btn-sm' }),
-        params.length > 1 ? button('Sort A–Z', () => { params.sort((a, b) => a.k.localeCompare(b.k)); rebuild(); render(); }, { variant: 'ghost', class: 'btn btn-ghost btn-sm' }) : null,
+        params.length > 1 ? button('Sort A-Z', () => { params.sort((a, b) => a.k.localeCompare(b.k)); rebuild(); render(); }, { variant: 'ghost', class: 'btn btn-ghost btn-sm' }) : null,
         tracked ? button(`Strip ${tracked} tracking parameter${tracked === 1 ? '' : 's'}`, () => { urlIn.value = stripTracking(url.href); parse(); }, { variant: 'secondary', iconName: 'Eraser', class: 'btn btn-secondary btn-sm' }) : null,
         params.length ? button('Remove all', () => { params = []; rebuild(); render(); }, { variant: 'ghost', class: 'btn btn-ghost btn-sm' }) : null),
       h('p', { class: 'dv-muted' }, 'Values are shown decoded. Editing a name or value rebuilds the URL above with correct encoding.')));
@@ -85,7 +85,7 @@ export async function mount(root) {
     const a = parseLoose(aIn.value); const b = parseLoose(bIn.value);
     if (!a || !b) { cmpOut.replaceChildren(h('div', { class: 'wb-msg err' }, icon('CircleX', 16), h('span', {}, `${!a ? 'The first' : 'The second'} URL is not valid.`))); return; }
     const r = compareUrls(a, b);
-    const cell = (v) => h('td', { class: 'dv-mono' }, v === '' ? '—' : v);
+    const cell = (v) => h('td', { class: 'dv-mono' }, v === '' ? '-' : v);
     cmpOut.replaceChildren(
       h('div', { class: 'wb-row', 'data-same': String(r.same) }, badge(r.same ? 'ok' : 'bad', r.identical ? 'Identical' : r.same ? (r.orderOnly ? 'Same, parameters in a different order' : 'Equivalent') : 'Different')),
       h('div', { class: 'wb-scroll' }, h('table', { class: 'dv-table' }, h('thead', {}, h('tr', {}, h('th', {}, 'Part'), h('th', {}, 'First'), h('th', {}, 'Second'), h('th', {}, ''))),

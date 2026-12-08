@@ -1,4 +1,4 @@
-// HMAC Generator — HMAC-SHA-1/256/384/512 over text or a file (streamed), hex or Base64 output, with verification.
+// HMAC Generator - HMAC-SHA-1/256/384/512 over text or a file (streamed), hex or Base64 output, with verification.
 import { hmac } from '@noble/hashes/hmac.js';
 import { sha1 } from '@noble/hashes/legacy.js';
 import { sha256, sha384, sha512 } from '@noble/hashes/sha2.js';
@@ -29,7 +29,7 @@ async function hmacFile(alg, key, file, onProgress) {
 export async function mount(root) {
   const st = { source: 'text', alg: 'SHA-256', keyFormat: 'text', out: 'hex', file: null };
   const status = createStatus();
-  const msg = textarea({ placeholder: 'Message to sign…', 'aria-label': 'Message' });
+  const msg = textarea({ placeholder: 'Message to sign...', 'aria-label': 'Message' });
   const keyIn = h('input', { class: 'input mono', type: 'text', placeholder: 'Secret key', autocomplete: 'off', spellcheck: 'false', 'aria-label': 'Secret key' });
   const outEl = h('textarea', { class: 'textarea sec-out', readOnly: true, rows: 3, 'aria-label': 'HMAC', id: 'hmac-out' });
   const expectIn = h('input', { class: 'input mono', type: 'text', placeholder: 'Paste a signature to compare (optional)', spellcheck: 'false', 'aria-label': 'Expected signature' });
@@ -61,7 +61,7 @@ export async function mount(root) {
       const key = keyBytes(keyIn.value, st.keyFormat);
       if (st.source === 'text') mac = hmacBytes(st.alg, key, enc.encode(msg.value));
       else if (st.file) {
-        status.busy('Reading file…', 0);
+        status.busy('Reading file...', 0);
         const r = await hmacFile(st.alg, key, st.file, (f) => { if (my === seq) status.progress(Math.min(1, f)); });
         if (my !== seq) return;
         status.clear();

@@ -4,7 +4,7 @@ export default {
     "heroTitleA": "Alle Datei-Tools, die du brauchst,",
     "heroTitleB": "an einem Ort.",
     "lead": "{n} kostenlose Tools für PDF, Bilder, Video, Audio, Office-Dokumente, Archive und mehr. Deine Dateien werden auf deinem eigenen Gerät verarbeitet und verlassen nie deinen Computer.",
-    "searchPlaceholder": "Tools durchsuchen… z. B. „pdf komprimieren“, „mp4 zu gif“, „heic“",
+    "searchPlaceholder": "Tools durchsuchen... z. B. \"pdf komprimieren\", \"mp4 zu gif\", \"heic\"",
     "searchLabel": "Tools durchsuchen",
     "trustPrivate": "Privat: kein Upload",
     "trustFast": "Schnell, keine Warteschlange",
@@ -14,7 +14,7 @@ export default {
     "catTools": "{name}-Tools",
     "moreTools": "Weitere {name}-Tools",
     "noMatch": "Keine Tools passen zu deiner Suche.",
-    "loadingTool": "Tool wird geladen…",
+    "loadingTool": "Tool wird geladen...",
     "notFound": "Seite nicht gefunden",
     "backHome": "Zurück zu allen Tools",
     "toolUnavailable": "Dieses Tool ist noch nicht verfügbar.",
@@ -38,13 +38,13 @@ export default {
     "phoneMore": "Weitere Optionen: Dateien in beide Richtungen zwischen Geräten senden",
     "phoneQrAlt": "QR-Code zum Hochladen einer Datei vom Handy",
     "phoneQrTitle": "Vom Handy hochladen",
-    "phoneQrSub": "Mit der Handykamera scannen, Foto oder Datei wählen – sie öffnet sich hier.",
-    "phoneQrStarting": "Code wird vorbereitet…",
+    "phoneQrSub": "Mit der Handykamera scannen, Foto oder Datei wählen. Sie öffnet sich hier.",
+    "phoneQrStarting": "Code wird vorbereitet...",
     "phoneQrWaiting": "Bereit: zum Verbinden scannen",
     "phoneQrLocal": "Dein Handy erreicht localhost nicht. Öffne die Seite über ihre Netzwerkadresse.",
     "phoneQrConnected": "Verbunden mit {device}: Dateien auf dem Handy wählen",
     "phoneQrPhone": "deinem Handy",
-    "phoneQrReceiving": "{name} wird empfangen… {pct} %",
+    "phoneQrReceiving": "{name} wird empfangen... {pct} %",
     "phoneQrError": "Verbindung fehlgeschlagen. Internetverbindung prüfen und neu laden.",
     "continueWith": "Mit einem anderen Tool weitermachen",
     "continueHint": "{name} senden an:",
@@ -57,7 +57,7 @@ export default {
     "toggleTheme": "Dunkelmodus umschalten",
     "popular": "Beliebte Umwandlungen",
     "convName": "{from} zu {to}",
-    "convDesc": "Wandle {from} kostenlos in {to} um – direkt im Browser. Kein Upload, keine Anmeldung.",
+    "convDesc": "Wandle {from} kostenlos in {to} um, direkt im Browser. Kein Upload, keine Anmeldung.",
     "toolsLanguageNote": "Die Bedienelemente der Tools sind auf Englisch."
   },
   "cats": {
@@ -286,7 +286,7 @@ export default {
     },
     "resize-pdf": {
       "name": "PDF-Seitengröße ändern",
-      "desc": "Seitenformat ändern (A4, Letter…) oder Inhalt skalieren.",
+      "desc": "Seitenformat ändern (A4, Letter...) oder Inhalt skalieren.",
       "kw": "seitengröße format a4 skalieren"
     },
     "alternate-mix-pdf": {
@@ -416,7 +416,7 @@ export default {
     },
     "upscale-image": {
       "name": "Bild vergrößern",
-      "desc": "Bilder 2×–4× mit hochwertiger Interpolation und Schärfung vergrößern.",
+      "desc": "Bilder 2×-4× mit hochwertiger Interpolation und Schärfung vergrößern.",
       "kw": "vergrößern hochskalieren auflösung"
     },
     "meme-generator": {
@@ -536,7 +536,7 @@ export default {
     },
     "crop-video": {
       "name": "Video zuschneiden",
-      "desc": "Ein Video visuell oder auf ein Seitenverhältnis zuschneiden (9:16, 1:1…).",
+      "desc": "Ein Video visuell oder auf ein Seitenverhältnis zuschneiden (9:16, 1:1...).",
       "kw": "zuschneiden seitenverhältnis hochformat quadrat reels"
     },
     "watermark-video": {
@@ -845,7 +845,7 @@ export default {
       "kw": "rar zu zip 7z umwandeln"
     },
     "ocr": {
-      "name": "OCR – Bild zu Text",
+      "name": "OCR: Bild zu Text",
       "desc": "Text in Bildern und gescannten PDFs erkennen.",
       "kw": "ocr texterkennung scannen text extrahieren"
     },
@@ -861,7 +861,7 @@ export default {
     },
     "qr-file-transfer": {
       "name": "QR-Dateiübertragung",
-      "desc": "QR-Code scannen und Dateien und Fotos zwischen Handy und diesem Computer senden – direkt von Gerät zu Gerät.",
+      "desc": "QR-Code scannen und Dateien und Fotos zwischen Handy und diesem Computer senden, direkt von Gerät zu Gerät.",
       "kw": "handy telefon senden teilen übertragen"
     },
     "hash-generator": {

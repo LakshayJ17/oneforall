@@ -59,7 +59,7 @@ export function icon(name, size = 20, extraClass = '') {
 /* ------------------------------------------------------------------ */
 
 export function formatBytes(n) {
-  if (!Number.isFinite(n)) return '—';
+  if (!Number.isFinite(n)) return '-';
   if (n < 1024) return `${n} B`;
   const u = ['KB', 'MB', 'GB', 'TB'];
   let i = -1;
@@ -198,7 +198,7 @@ export function parseRanges(input, total, { keepOrder = false } = {}) {
     } else {
       throw new Error(`"${p}" is not a valid page or range.`);
     }
-    if (a < 1 || b < 1 || a > total || b > total) throw new Error(`"${p}" is outside 1–${total}.`);
+    if (a < 1 || b < 1 || a > total || b > total) throw new Error(`"${p}" is outside 1-${total}.`);
     if (a <= b) for (let i = a; i <= b; i++) out.push(i - 1);
     else for (let i = a; i >= b; i--) out.push(i - 1);
   }
@@ -446,7 +446,7 @@ export function results(items, { zipName = 'files.zip', originalSize, onReset, t
       button('Download', () => download(it.blob, it.name), { variant: items.length > 1 ? 'secondary' : 'primary', iconName: 'Download' }))));
   const actions = h('div', { class: 'res-actions' },
     items.length > 1 ? button(`Download all (.zip)`, async (e) => {
-      const b = e.currentTarget; b.disabled = true; const old = b.lastChild.textContent; b.lastChild.textContent = 'Zipping…';
+      const b = e.currentTarget; b.disabled = true; const old = b.lastChild.textContent; b.lastChild.textContent = 'Zipping...';
       try { download(await zipFiles(items), zipName); } finally { b.disabled = false; b.lastChild.textContent = old; }
     }, { iconName: 'FileArchive' }) : null,
     onReset ? button('Start over', onReset, { variant: 'ghost', iconName: 'RotateCcw' }) : null);
@@ -534,7 +534,7 @@ export function simpleTool(root, cfg) {
 
     async function run() {
       runBtn.disabled = true;
-      status.busy('Working…');
+      status.busy('Working...');
       const t0 = performance.now();
       try {
         let res = await cfg.run(state, status);
@@ -545,7 +545,7 @@ export function simpleTool(root, cfg) {
         const origSize = cfg.showOriginalSize ? (res.originalSize ?? state.files.reduce((s, f) => s + f.size, 0)) : undefined;
         const resEl = results(res.items, { zipName: res.zipName, title: res.title, originalSize: origSize,
           onReset: () => { state.files = []; renderStart(); } });
-        resEl.append(h('p', { class: 'res-time' }, `Done in ${secs}s — processed entirely on your device.`));
+        resEl.append(h('p', { class: 'res-time' }, `Done in ${secs}s. Processed entirely on your device.`));
         // Keep the work area so the user can tweak options and re-run.
         wrap.querySelector('.results')?.remove();
         wrap.append(resEl);

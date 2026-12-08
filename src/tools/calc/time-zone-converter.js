@@ -33,8 +33,8 @@ export async function mount(root) {
   const dateIn = h('input', { class: 'input', type: 'date', value: `${String(now.y).padStart(4, '0')}-${pad(now.m)}-${pad(now.d)}`, oninput: calc });
   const timeIn = h('input', { class: 'input', type: 'time', value: `${pad(now.h)}:${pad(now.mi)}`, oninput: calc });
   const fromLabel = h('strong', {});
-  const fromPick = zonePicker(zones, 'Search a city or time zone…', (z) => { st.from = z; calc(); });
-  const addPick = zonePicker(zones, 'Add a city or time zone…', (z) => { if (!st.targets.includes(z)) st.targets.push(z); save(); calc(); });
+  const fromPick = zonePicker(zones, 'Search a city or time zone...', (z) => { st.from = z; calc(); });
+  const addPick = zonePicker(zones, 'Add a city or time zone...', (z) => { if (!st.targets.includes(z)) st.targets.push(z); save(); calc(); });
   const out = outBox();
   const planner = outBox();
   const save = () => prefs.set('tz-targets', st.targets);
@@ -63,7 +63,7 @@ export async function mount(root) {
       addPick.el,
       h('div', { class: 'calc-sub' }, `UTC: ${new Date(inst.ms).toISOString().replace('.000Z', 'Z')}`));
 
-    // Meeting planner: each hour of the chosen day in the source zone, across all zones; 9:00–17:59 counts as working time.
+    // Meeting planner: each hour of the chosen day in the source zone, across all zones; 9:00-17:59 counts as working time.
     const all = [...new Set([st.from, ...st.targets])];
     const day0 = Z.zonedToInstant({ ...src, h: 0, mi: 0 }, st.from).ms;
     const hours = Array.from({ length: 24 }, (_, i) => day0 + i * 3600000);

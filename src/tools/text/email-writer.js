@@ -18,7 +18,7 @@ export async function mount(root) {
   const tpl = () => TEMPLATES.find((t) => t.id === st.tpl);
 
   /* ---------- template library ---------- */
-  const search = input({ type: 'search', placeholder: 'Search templates…', 'aria-label': 'Search templates', oninput: () => renderList() });
+  const search = input({ type: 'search', placeholder: 'Search templates...', 'aria-label': 'Search templates', oninput: () => renderList() });
   const list = h('div', { class: 'em-lib-list', role: 'listbox', 'aria-label': 'Templates' });
   function renderList() {
     const q = search.value.trim().toLowerCase();
@@ -125,7 +125,7 @@ export async function mount(root) {
   /* ---------- layout ---------- */
   const optsRow = h('div', { class: 'dv-opts' }, field('Tone', toneSeg), field('Length', lenSeg), field('Greeting', greetSel), field('Sign-off', signSel));
   root.append(h('div', { class: 'em' },
-    note('Templates, not AI — edit the text to make it yours. Everything stays in your browser.'),
+    note('Templates, not AI. Edit the text to make it yours. Everything stays in your browser.'),
     h('div', { class: 'em-writer' },
       h('aside', { class: 'em-lib' }, search, list),
       h('div', { class: 'em' },

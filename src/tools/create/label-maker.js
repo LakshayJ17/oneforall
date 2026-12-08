@@ -122,7 +122,7 @@ export async function mount(root) {
     const c = s.custom;
     return [
       section('Label sheet', [
-        field('Sheet type', pick(s, 'sheet', [...Object.entries(LABEL_SHEETS).map(([k, v]) => [k, v.label]), ['custom', 'Custom size…']], () => { rebuild(); })),
+        field('Sheet type', pick(s, 'sheet', [...Object.entries(LABEL_SHEETS).map(([k, v]) => [k, v.label]), ['custom', 'Custom size...']], () => { rebuild(); })),
         s.sheet === 'custom' ? h('div', { class: 'cr-list-body' },
           grid(field('Page width (mm)', num(c, 'pageW', change, { min: 20, step: 'any' })), field('Page height (mm)', num(c, 'pageH', change, { min: 20, step: 'any' })), field('Label width (mm)', num(c, 'w', change, { min: 5, step: 'any' })), field('Label height (mm)', num(c, 'h', change, { min: 5, step: 'any' }))),
           grid(field('Columns', num(c, 'cols', change, { min: 1, max: 20, step: 1 })), field('Rows', num(c, 'rows', change, { min: 1, max: 40, step: 1 })), field('Left margin (mm)', num(c, 'left', change, { min: 0, step: 'any' })), field('Top margin (mm)', num(c, 'top', change, { min: 0, step: 'any' })), field('Gap between columns (mm)', num(c, 'gapX', change, { min: 0, step: 'any' })), field('Gap between rows (mm)', num(c, 'gapY', change, { min: 0, step: 'any' })))) : null,
@@ -131,7 +131,7 @@ export async function mount(root) {
       section('Content', [
         field('What goes on the labels', pick(s, 'mode', [['same', 'The same label repeated'], ['data', 'A different label per row of a list (mail merge)']], () => { rebuild(); })),
         ...(s.mode === 'same' ? [field('Label text', ta('text', 4)), field('Sheets to fill', num(s, 'sheets', change, { min: 1, max: 50, step: 1 }))]
-          : [field('Your list (first row = column names; paste from a spreadsheet or CSV)', ta('data', 6)), field('Label layout — use column names in {braces}', ta('template', 3)), field('Copies of each label', num(s, 'copies', change, { min: 1, max: 100, step: 1 }))]),
+          : [field('Your list (first row = column names; paste from a spreadsheet or CSV)', ta('data', 6)), field('Label layout (use column names in {braces})', ta('template', 3)), field('Copies of each label', num(s, 'copies', change, { min: 1, max: 100, step: 1 }))]),
         grid(field('Add a code', pick(s, 'code', [['none', 'No code'], ['qr', 'QR code'], ['barcode', 'Barcode (Code 128)']], () => { rebuild(); })), s.code !== 'none' ? field(s.mode === 'data' ? 'Code content (may use {columns})' : 'Code content', h('input', { class: 'input', value: s.codeValue, placeholder: s.mode === 'data' ? '{sku}' : 'https://example.com', oninput: (e) => { s.codeValue = e.target.value; change(); } })) : null),
       ]),
       section('Style', [grid3(field('Font', pick(s, 'font', [['sans', 'Sans-serif'], ['serif', 'Serif']], change)), field('Text size (pt)', num(s, 'size', change, { min: 5, max: 40, step: 0.5 })), field('Align', pick(s, 'align', [['left', 'Left'], ['center', 'Centre']], change))),
@@ -149,10 +149,10 @@ export async function mount(root) {
     try {
       await Promise.all([...host.querySelectorAll('img')].map((im) => (im.complete ? null : new Promise((r) => { im.onload = im.onerror = r; }))));
       fitLabels(pages);
-      const bytes = await opsToPdf(pages.map((p) => collectOps(p)), { title: 'Labels', onProgress: (f) => status.progress(f, 'Laying out labels…') });
+      const bytes = await opsToPdf(pages.map((p) => collectOps(p)), { title: 'Labels', onProgress: (f) => status.progress(f, 'Laying out labels...') });
       return [pdfItem(bytes, 'labels.pdf', `${count} labels · ${pages.length} sheet${pages.length > 1 ? 's' : ''} · ${Math.round(spec.pageW)} × ${Math.round(spec.pageH)} mm`)];
     } finally { host.remove(); }
-  } }], { note: 'Print at 100% / “Actual size” (not “Fit to page”), or the labels will drift. Try one sheet on plain paper first and hold it against the label sheet.' });
+  } }], { note: 'Print at 100% / "Actual size" (not "Fit to page"), or the labels will drift. Try one sheet on plain paper first and hold it against the label sheet.' });
   root.append(editorLayout(formHost, [preview.el, info, bar]));
   formHost.replaceChildren(...buildForm());
   await fontsReady.catch(() => {});

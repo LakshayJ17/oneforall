@@ -143,7 +143,7 @@ export async function signPdf(fileBytes, opts, onStatus) {
   const lib = await getPdfLib();
   const { PDFName, PDFArray, PDFDict, PDFRef, PDFHexString, PDFNumber } = lib;
   const original = fileBytes instanceof Uint8Array ? fileBytes : new Uint8Array(fileBytes);
-  onStatus && onStatus('Reading PDF…');
+  onStatus && onStatus('Reading PDF...');
   const doc = await loadPdfLib(original.slice().buffer);
   const ctx = doc.context;
   const origMax = ctx.largestObjectNumber;
@@ -226,7 +226,7 @@ export async function signPdf(fileBytes, opts, onStatus) {
   const refs = [...changed.values()];
   for (const [ref] of ctx.enumerateIndirectObjects()) if (ref.objectNumber > origMax) refs.push(ref);
 
-  onStatus && onStatus('Preparing signature…');
+  onStatus && onStatus('Preparing signature...');
   const { bytes, offsets } = appendUpdate(original, ctx, refs);
 
   // --- Locate placeholders inside the signature dictionary we just wrote.
@@ -245,7 +245,7 @@ export async function signPdf(fileBytes, opts, onStatus) {
   bytes.set(enc.encode(repl), sigOff + brMatch.index);
 
   // --- Sign the covered byte ranges.
-  onStatus && onStatus('Signing…');
+  onStatus && onStatus('Signing...');
   const data = new Uint8Array(byteRange[1] + byteRange[3]);
   data.set(bytes.subarray(0, byteRange[1]), 0);
   data.set(bytes.subarray(byteRange[2]), byteRange[1]);
@@ -388,7 +388,7 @@ export async function verifyPdf(bytes) {
     // The gap must be exactly the <hex> Contents string.
     if (bytes[br[1]] !== 0x3c || bytes[br[2] - 1] !== 0x3e) {
       r.structureOk = false;
-      r.result = { valid: false, reason: 'The signature\'s byte range does not exclude exactly the signature value — possible manipulation.' };
+      r.result = { valid: false, reason: 'The signature\'s byte range does not exclude exactly the signature value: possible manipulation.' };
       results.push(r);
       continue;
     }

@@ -27,7 +27,7 @@ export function tokenize(src) {
       let raw = []; // \xHH and octal escapes are bytes: decode runs of them as UTF-8
       const flush = () => { if (!raw.length) return; const u8 = new Uint8Array(raw); raw = []; try { cur += new TextDecoder('utf-8', { fatal: true }).decode(u8); } catch { cur += String.fromCharCode(...u8); } };
       for (;;) {
-        if (i >= n) throw new Error("Unterminated $'…' string in the command.");
+        if (i >= n) throw new Error("Unterminated $'...' string in the command.");
         const d = s[i];
         if (d === "'") { flush(); i++; break; }
         if (d === '\\') {
@@ -151,7 +151,7 @@ export function parseCurl(command) {
         if (eq > 0) v = t.slice(eq + 1); else { i++; if (i >= tokens.length) throw new Error(`Option ${name} needs a value.`); v = tokens[i]; }
         take(name, WITH_ARG[name], v);
       } else if (FLAGS[name]) req[FLAGS[name] === 'location' ? 'follow' : FLAGS[name]] = true;
-      // other long flags (--silent, --http2, --fail, …) do not change the request
+      // other long flags (--silent, --http2, --fail, ...) do not change the request
       continue;
     }
     if (t.startsWith('-') && t.length > 1) {

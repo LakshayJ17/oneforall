@@ -74,7 +74,7 @@ export async function mount(root) {
   const doc = () => store.docs.find((d) => d.id === store.active);
 
   /* ---------------- DOM ---------------- */
-  const src = h('textarea', { class: 'ed-src', spellcheck: 'true', 'aria-label': 'Markdown source', placeholder: 'Start writing Markdown…' });
+  const src = h('textarea', { class: 'ed-src', spellcheck: 'true', 'aria-label': 'Markdown source', placeholder: 'Start writing Markdown...' });
   const article = h('article', { class: 'ofa-doc' });
   const prev = h('div', { class: 'ed-prev', 'aria-label': 'Preview' }, h('style', {}, docCss()), article);
   const count = h('span', {});
@@ -150,7 +150,7 @@ export async function mount(root) {
     }
   }
   function schedulePersist() {
-    saved.textContent = 'Saving…';
+    saved.textContent = 'Saving...';
     clearTimeout(saveTimer);
     saveTimer = setTimeout(persist, 400);
   }
@@ -431,10 +431,10 @@ export async function mount(root) {
     try {
       ensure();
       btn.disabled = true;
-      status.busy('Creating PDF…', 0);
+      status.busy('Creating PDF...', 0);
       const out = await htmlToPdf(exportHtmlBody(['[ ] ', '[x] ']), { page: PAGE_SIZES.a4, marginMm: 18, font: 'sans', title: title(), onProgress: (p) => status.progress(p) });
       download(out.blob, `${safeFile(title())}.pdf`);
-      if (out.unsupported) status.info(`PDF saved (${out.pages} page${out.pages > 1 ? 's' : ''}). ${out.unsupported} character(s) such as “${[...out.samples].join(' ')}” can’t be shown with the standard PDF fonts.`);
+      if (out.unsupported) status.info(`PDF saved (${out.pages} page${out.pages > 1 ? 's' : ''}). ${out.unsupported} character(s) such as "${[...out.samples].join(' ')}" can't be shown with the standard PDF fonts.`);
       else status.success(`PDF saved (${out.pages} page${out.pages > 1 ? 's' : ''}).`);
     } catch (e) { console.error(e); status.error(errorMessage(e)); } finally { btn.disabled = false; }
   }
@@ -442,7 +442,7 @@ export async function mount(root) {
     try {
       ensure();
       btn.disabled = true;
-      status.busy('Creating Word document…');
+      status.busy('Creating Word document...');
       const { htmlToDocx } = await import('./_docs2-html2docx.js');
       const blob = await htmlToDocx(exportHtmlBody(['☐ ', '☑ ']), { title: title() });
       download(blob, `${safeFile(title())}.docx`);

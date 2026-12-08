@@ -2,7 +2,7 @@
 import './_latex.css';
 import { h, button, field, segmented, slider, colorInput, checkbox, createStatus, errorMessage, download } from '../../ui.js';
 import { loadCM } from './_latex-cm.js';
-import { PALETTE, EXAMPLES, previewOf, katexErrorText, mathml, equationSvg, equationPng } from './_latex-eq.js';
+import { PALETTE, EXAMPLES, previewOf, katexErrorText, mathml, equationSvg, equationPng, packagesFor } from './_latex-eq.js';
 
 const STORE = 'ofa-latex-eq-v1';
 
@@ -67,8 +67,12 @@ export async function mount(root) {
 
   /* ---------------- render ---------------- */
   let lastError = null;
+  const needs = h('p', { class: 'lx-note', hidden: true });
   function update() {
     const tex = getTex();
+    const pk = packagesFor(tex);
+    needs.hidden = !pk.length;
+    needs.textContent = pk.length ? `In a LaTeX document this needs \\usepackage{${pk.join(',')}} in the preamble.` : '';
     render.classList.toggle('lx-checker', o.transparent);
     out.style.fontSize = `${o.size}px`;
     out.style.color = o.color;
@@ -123,13 +127,13 @@ export async function mount(root) {
     download(new Blob([xml], { type: 'application/mathml+xml' }), 'equation.mml');
   });
   const dlSvg = act(async () => {
-    status.busy('Creating SVG…');
+    status.busy('Creating SVG...');
     const { svg, width, height } = await equationSvg(katex, ensure(), opts());
     download(new Blob([svg], { type: 'image/svg+xml' }), 'equation.svg');
     flash(`SVG saved (${width} × ${height}, fonts embedded).`);
   });
   const dlPng = act(async () => {
-    status.busy('Creating PNG…');
+    status.busy('Creating PNG...');
     const blob = await equationPng(katex, ensure(), opts());
     const bmp = await createImageBitmap(blob);
     download(blob, 'equation.png');
@@ -148,6 +152,7 @@ export async function mount(root) {
       h('div', { class: 'lx-row' },
         button('LaTeX', copyTex, { variant: 'secondary', iconName: 'Copy', class: 'btn btn-secondary btn-sm' }),
         button('MathML', copyMathml, { variant: 'secondary', iconName: 'Copy', class: 'btn btn-secondary btn-sm' })),
+      needs,
       h('p', { class: 'lx-note' }, 'MathML pastes into Microsoft Word as an editable equation.')),
     h('div', { class: 'card' },
       h('h3', {}, 'Download'),

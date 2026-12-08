@@ -82,7 +82,7 @@ export function buildInvoice(s) {
   const headRight = `<div class="title">${esc(KINDS[s.kind]).toUpperCase() === 'INVOICE' && taxOn && s.taxMode === 'gst' ? 'Tax Invoice' : esc(KINDS[s.kind])}</div><div class="meta">${meta.map(([a, b]) => `<span>${esc(a)}</span><span>${esc(b)}</span>`).join('')}</div>`;
   const rows = s.items.map((it, i) => {
     const l = c.lines[i];
-    return `<tr data-keep><td>${esc(it.desc || '—')}</td><td>${esc(String(Number(it.qty) || 0))}</td><td>${m(Number(it.rate) || 0)}</td>${anyDisc ? `<td>${Number(it.disc) ? `${esc(String(it.disc))}%` : '—'}</td>` : ''}${taxOn ? `<td>${l.rate}%</td>` : ''}<td>${m(l.amount)}</td></tr>`;
+    return `<tr data-keep><td>${esc(it.desc || '-')}</td><td>${esc(String(Number(it.qty) || 0))}</td><td>${m(Number(it.rate) || 0)}</td>${anyDisc ? `<td>${Number(it.disc) ? `${esc(String(it.disc))}%` : '-'}</td>` : ''}${taxOn ? `<td>${l.rate}%</td>` : ''}<td>${m(l.amount)}</td></tr>`;
   }).join('');
   const tot = [];
   tot.push(['Subtotal', m(c.subtotal)]);
@@ -171,7 +171,7 @@ export async function mount(root) {
       ]),
       section('Notes & terms', [
         field('Notes', area(s, 'notes', change, { placeholder: 'Thank you for your business.' })),
-        field('Terms / payment details', area(s, 'terms', change, { placeholder: 'Bank details, payment terms…' })),
+        field('Terms / payment details', area(s, 'terms', change, { placeholder: 'Bank details, payment terms...' })),
       ], { open: false }),
     ];
   }

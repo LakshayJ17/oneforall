@@ -74,7 +74,7 @@ export async function mount(root) {
       const byQuick = new Map();
       for (const it of cand) {
         if (signal.aborted) throw new Error('Cancelled.');
-        status.busy(`Comparing ${cand.length.toLocaleString()} same-size files…`, (n++ / Math.max(1, cand.length)) * 0.3);
+        status.busy(`Comparing ${cand.length.toLocaleString()} same-size files...`, (n++ / Math.max(1, cand.length)) * 0.3);
         let q;
         try { q = await quickHash(it.file); } catch { continue; }
         const k = `${it.file.size}:${q}`;
@@ -113,7 +113,7 @@ export async function mount(root) {
         let k = 0;
         for (const it of imgs) {
           if (signal.aborted) throw new Error('Cancelled.');
-          status.busy(`Comparing images… ${++k} of ${imgs.length}`, 0.9 + (k / imgs.length) * 0.1);
+          status.busy(`Comparing images... ${++k} of ${imgs.length}`, 0.9 + (k / imgs.length) * 0.1);
           const d = await dHash(it.file);
           if (d) hashes.push({ it, d });
         }
@@ -151,13 +151,13 @@ export async function mount(root) {
       groups.length ? h('div', { class: 'fx-row' },
         button('Export report (CSV)', () => download(csv(), 'duplicate-files.csv'), { variant: 'secondary', iconName: 'FileSpreadsheet' }),
         button(`Download unique files as ZIP (${formatBytes(uniqueBytes)})`, async (e) => {
-          const b = e.currentTarget; b.disabled = true; status.busy('Building ZIP…');
+          const b = e.currentTarget; b.disabled = true; status.busy('Building ZIP...');
           try {
             if (uniqueBytes > 1.5 * 1024 ** 3) throw new Error('The unique files total more than 1.5 GB, which is too large to zip in the browser. Use the CSV report to clean up instead.');
             const { default: JSZip } = await import('jszip');
             const zip = new JSZip();
             for (const x of unique) zip.file(x.path, x.file, { date: new Date(x.file.lastModified) });
-            const blob = await zip.generateAsync({ type: 'blob', compression: 'STORE', streamFiles: true }, (m) => status.progress(m.percent / 100, 'Building ZIP…'));
+            const blob = await zip.generateAsync({ type: 'blob', compression: 'STORE', streamFiles: true }, (m) => status.progress(m.percent / 100, 'Building ZIP...'));
             status.clear();
             put(zipHolder, results([{ name: 'unique-files.zip', blob, note: `${unique.length} files without the duplicate copies` }], { title: 'Unique files' }));
           } catch (err) { status.error(errorMessage(err)); } finally { b.disabled = false; }

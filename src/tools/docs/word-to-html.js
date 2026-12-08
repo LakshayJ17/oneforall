@@ -15,7 +15,7 @@ export async function mount(root) {
   wrap.append(drop, status.el);
 
   async function load(file) {
-    status.busy(`Converting ${file.name}…`);
+    status.busy(`Converting ${file.name}...`);
     try {
       const [{ html, messages }, text] = await Promise.all([docxToHtml(file), docxToText(file)]);
       status.clear();

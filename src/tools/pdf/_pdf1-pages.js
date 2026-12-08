@@ -87,7 +87,7 @@ export function pageTool(root, cfg) {
 
   async function addSources(files, fresh) {
     const st = fresh ? startStatus : status;
-    st.busy('Reading PDF…');
+    st.busy('Reading PDF...');
     const added = [];
     for (const file of files) {
       try {
@@ -343,13 +343,13 @@ export function pageTool(root, cfg) {
     const msg = cfg.validate ? cfg.validate(ctx) : null;
     if (msg) { status.error(msg); return; }
     runBtn.disabled = true;
-    status.busy('Working…');
+    status.busy('Working...');
     const t0 = performance.now();
     try {
       const items = await cfg.run(ctx, status);
       status.clear();
       const resEl = results(items, { zipName: `${baseName(ctx.file.name)}.zip`, onReset: renderStart });
-      resEl.append(h('p', { class: 'res-time' }, `Done in ${((performance.now() - t0) / 1000).toFixed(1)}s — processed entirely on your device.`));
+      resEl.append(h('p', { class: 'res-time' }, `Done in ${((performance.now() - t0) / 1000).toFixed(1)}s, processed entirely on your device.`));
       resultsHolder.replaceChildren(resEl);
       resEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     } catch (e) {
@@ -372,7 +372,7 @@ export async function buildFromItems(ctx, items, status) {
   const { PDFDocument, degrees } = await getPdfLib();
   const libDocs = [];
   for (let i = 0; i < ctx.sources.length; i++) {
-    status && status.busy(`Loading ${ctx.sources[i].name}…`);
+    status && status.busy(`Loading ${ctx.sources[i].name}...`);
     libDocs.push(await loadPdfLib(ctx.sources[i].file));
   }
   const out = await PDFDocument.create();
@@ -380,7 +380,7 @@ export async function buildFromItems(ctx, items, status) {
   const firstReal = items.find((x) => !x.blank);
   for (let i = 0; i < items.length; i++) {
     const it = items[i];
-    status && status.progress(i / items.length, `Building page ${i + 1} of ${items.length}…`);
+    status && status.progress(i / items.length, `Building page ${i + 1} of ${items.length}...`);
     if (it.blank) {
       let size = [595.28, 841.89];
       if (firstReal) { const ref = libDocs[firstReal.src].getPage(firstReal.page); const s = ref.getSize(); size = [s.width, s.height]; }
@@ -393,7 +393,7 @@ export async function buildFromItems(ctx, items, status) {
     if (it.rot) p.setRotation(degrees(normRot(base + it.rot)));
     out.addPage(p);
   }
-  status && status.busy('Saving…', 1);
+  status && status.busy('Saving...', 1);
   copyInfo(libDocs[0], out);
   return out.save({ useObjectStreams: true });
 }

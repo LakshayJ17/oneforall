@@ -20,7 +20,7 @@ export async function mount(root) {
       const extra = h('div', { class: 'stack' });
       const draw = () => {
         explain.textContent = o.mode === 'vector'
-          ? 'Merges each field and annotation’s own appearance into the page. Text stays sharp and selectable, and the file stays small. Annotations without a stored appearance are removed.'
+          ? 'Merges each field and annotation\'s own appearance into the page. Text stays sharp and selectable, and the file stays small. Annotations without a stored appearance are removed.'
           : 'Re-renders every page exactly as it looks on screen into an image. Guaranteed to look the same everywhere, but text is no longer selectable and the file may be larger.';
         extra.replaceChildren(...(o.mode === 'vector'
           ? [checkbox('Keep clickable links', o.keepLinks, (v) => { o.keepLinks = v; })]
@@ -37,11 +37,11 @@ export async function mount(root) {
       for (let fi = 0; fi < state.files.length; fi++) {
         const file = state.files[fi];
         const prefix = state.files.length > 1 ? `${file.name}: ` : '';
-        status.busy(`${prefix}flattening…`, fi / state.files.length);
+        status.busy(`${prefix}flattening...`, fi / state.files.length);
         let bytes, note;
         try {
           if (o.mode === 'vector') ({ bytes, note } = await flattenVector(file, o));
-          else ({ bytes, note } = await flattenRaster(file, o, (f) => status.progress((fi + f) / state.files.length, `${prefix}rendering pages…`)));
+          else ({ bytes, note } = await flattenRaster(file, o, (f) => status.progress((fi + f) / state.files.length, `${prefix}rendering pages...`)));
         } catch (e) { throw new Error(`${file.name}: ${e.message}`); }
         items.push({ name: `${baseName(file.name)}-flattened.pdf`, blob: pdfBlob(bytes), note });
       }

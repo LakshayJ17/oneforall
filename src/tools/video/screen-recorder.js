@@ -196,7 +196,7 @@ export async function mount(root) {
           args: ['-i', 'rec.webm', '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', 'rec.mp4'],
           output: 'rec.mp4', duration: secs, label: 'Converting to MP4',
         });
-        convStatus.success('MP4 ready, downloading…');
+        convStatus.success('MP4 ready, downloading...');
         download(outBlob(res.data, 'video/mp4'), `${base}.mp4`);
       } catch (e) { convStatus.error(errorMessage(e)); } finally { convBtn.disabled = false; }
     }, { variant: 'secondary', iconName: 'Repeat' });

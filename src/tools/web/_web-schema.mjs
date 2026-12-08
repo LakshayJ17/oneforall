@@ -26,7 +26,7 @@ const ADDR = (p = '') => [F(`${p}street`, 'Street address', 'text', 'R'), F(`${p
 /** minutes → ISO 8601 duration */
 export const isoDuration = (min) => { const m = num(min); if (m === undefined || m <= 0) return undefined; const h = Math.floor(m / 60); const r = Math.round(m % 60); return `PT${h ? `${h}H` : ''}${r || !h ? `${r}M` : ''}`; };
 const rating = (value, count, kind = 'ratingCount') => (value && count ? { '@type': 'AggregateRating', ratingValue: num(value), [kind]: num(count) } : undefined);
-const AVAIL = [['', '—'], ['InStock', 'In stock'], ['OutOfStock', 'Out of stock'], ['PreOrder', 'Pre-order'], ['BackOrder', 'Back order'], ['Discontinued', 'Discontinued'], ['LimitedAvailability', 'Limited availability'], ['SoldOut', 'Sold out']];
+const AVAIL = [['', '-'], ['InStock', 'In stock'], ['OutOfStock', 'Out of stock'], ['PreOrder', 'Pre-order'], ['BackOrder', 'Back order'], ['Discontinued', 'Discontinued'], ['LimitedAvailability', 'Limited availability'], ['SoldOut', 'Sold out']];
 
 export const SCHEMAS = {
   Article: {
@@ -52,9 +52,9 @@ export const SCHEMAS = {
       F('brand', 'Brand', 'text', 'r'), F('sku', 'SKU', 'text', 'r'), F('gtin', 'GTIN / EAN / UPC', 'text', 'r'), F('mpn', 'MPN'),
       F('price', 'Price', 'number', 'R', { step: 'any' }), F('currency', 'Currency (ISO 4217)', 'text', 'R', { ph: 'USD' }),
       F('availability', 'Availability', 'select', 'r', { options: AVAIL }), F('url', 'Product page URL', 'url', 'r'),
-      F('priceValidUntil', 'Price valid until', 'date'), F('condition', 'Condition', 'select', '', { options: [['', '—'], ['NewCondition', 'New'], ['UsedCondition', 'Used'], ['RefurbishedCondition', 'Refurbished']] }),
+      F('priceValidUntil', 'Price valid until', 'date'), F('condition', 'Condition', 'select', '', { options: [['', '-'], ['NewCondition', 'New'], ['UsedCondition', 'Used'], ['RefurbishedCondition', 'Refurbished']] }),
       F('ratingValue', 'Average rating', 'number', 'r', { step: 'any' }), F('reviewCount', 'Number of reviews', 'number', 'r'),
-      G('reviews', 'Reviews', [F('author', 'Reviewer', 'text', 'R'), F('rating', 'Rating (1–5)', 'number', 'R', { step: 'any' }), F('body', 'Review text', 'textarea'), F('date', 'Date', 'date')]),
+      G('reviews', 'Reviews', [F('author', 'Reviewer', 'text', 'R'), F('rating', 'Rating (1-5)', 'number', 'R', { step: 'any' }), F('body', 'Review text', 'textarea'), F('date', 'Date', 'date')]),
     ],
     build: (v) => ({ '@type': 'Product', name: v.name, description: v.description, image: oneOrMany(lines(v.image)), brand: v.brand ? { '@type': 'Brand', name: v.brand } : undefined,
       sku: v.sku, mpn: v.mpn, ...gtinProp(v.gtin),
@@ -156,7 +156,7 @@ export const SCHEMAS = {
   VideoObject: {
     label: 'Video',
     fields: [F('name', 'Title', 'text', 'R'), F('description', 'Description', 'textarea', 'r'), F('thumbnail', 'Thumbnail URLs (one per line)', 'textarea', 'R'), F('uploadDate', 'Upload date', 'datetime-local', 'R'),
-      F('durationMin', 'Duration — minutes', 'number', 'r'), F('durationSec', 'Duration — seconds', 'number', 'r'), F('contentUrl', 'Video file URL', 'url', 'r'), F('embedUrl', 'Embed / player URL', 'url', 'r'), F('views', 'View count', 'number')],
+      F('durationMin', 'Duration (minutes)', 'number', 'r'), F('durationSec', 'Duration (seconds)', 'number', 'r'), F('contentUrl', 'Video file URL', 'url', 'r'), F('embedUrl', 'Embed / player URL', 'url', 'r'), F('views', 'View count', 'number')],
     build: (v) => { const s = (num(v.durationMin) || 0) * 60 + (num(v.durationSec) || 0); const h = Math.floor(s / 3600); const m = Math.floor((s % 3600) / 60); const sec = s % 60;
       return { '@type': 'VideoObject', name: v.name, description: v.description, thumbnailUrl: oneOrMany(lines(v.thumbnail)), uploadDate: dt(v.uploadDate, v), duration: s > 0 ? `PT${h ? `${h}H` : ''}${m ? `${m}M` : ''}${sec || (!h && !m) ? `${sec}S` : ''}` : undefined,
         contentUrl: v.contentUrl, embedUrl: v.embedUrl, interactionStatistic: v.views !== '' && v.views != null ? { '@type': 'InteractionCounter', interactionType: { '@type': 'WatchAction' }, userInteractionCount: num(v.views) } : undefined }; },
@@ -167,7 +167,7 @@ export const SCHEMAS = {
     fields: [F('title', 'Job title', 'text', 'R'), F('description', 'Full description (HTML allowed)', 'textarea', 'R'), F('datePosted', 'Date posted', 'date', 'R'), F('validThrough', 'Apply until', 'datetime-local', 'r'),
       F('company', 'Company name', 'text', 'R'), F('companyUrl', 'Company website', 'url'), F('companyLogo', 'Company logo URL', 'url'),
       F('remote', 'Fully remote', 'checkbox'), ...ADDR(), F('remoteCountry', 'Remote: country applicants must be in', 'text', '', { ph: 'USA' }),
-      F('employmentType', 'Employment type', 'select', 'r', { options: [['', '—'], ['FULL_TIME', 'Full time'], ['PART_TIME', 'Part time'], ['CONTRACTOR', 'Contractor'], ['TEMPORARY', 'Temporary'], ['INTERN', 'Intern'], ['VOLUNTEER', 'Volunteer'], ['PER_DIEM', 'Per diem'], ['OTHER', 'Other']] }),
+      F('employmentType', 'Employment type', 'select', 'r', { options: [['', '-'], ['FULL_TIME', 'Full time'], ['PART_TIME', 'Part time'], ['CONTRACTOR', 'Contractor'], ['TEMPORARY', 'Temporary'], ['INTERN', 'Intern'], ['VOLUNTEER', 'Volunteer'], ['PER_DIEM', 'Per diem'], ['OTHER', 'Other']] }),
       F('salaryMin', 'Salary from', 'number', 'r', { step: 'any' }), F('salaryMax', 'Salary to', 'number', '', { step: 'any' }), F('currency', 'Currency', 'text', 'r', { ph: 'USD' }),
       F('salaryUnit', 'Per', 'select', 'r', { options: [['YEAR', 'Year'], ['MONTH', 'Month'], ['WEEK', 'Week'], ['DAY', 'Day'], ['HOUR', 'Hour']] }), F('jobId', 'Job ID', 'text', 'r'), F('directApply', 'Candidates can apply directly on this page', 'checkbox')],
     build: (v) => {
@@ -186,7 +186,7 @@ export const SCHEMAS = {
     note: 'Google needs a name, an offer (use price 0 for free apps) and a rating or review.',
     fields: [F('subtype', 'Type', 'select', '', { options: [['SoftwareApplication', 'Software application'], ['MobileApplication', 'Mobile app'], ['WebApplication', 'Web app'], ['VideoGame', 'Video game']] }),
       F('name', 'App name', 'text', 'R'), F('description', 'Description', 'textarea'), F('os', 'Operating system', 'text', 'r', { ph: 'Windows, macOS, Android, iOS' }),
-      F('category', 'Category', 'select', 'r', { options: [['', '—'], ...['GameApplication', 'SocialNetworkingApplication', 'TravelApplication', 'ShoppingApplication', 'SportsApplication', 'LifestyleApplication', 'BusinessApplication', 'DesignApplication', 'DeveloperApplication', 'DriverApplication', 'EducationalApplication', 'HealthApplication', 'FinanceApplication', 'SecurityApplication', 'BrowserApplication', 'CommunicationApplication', 'DesktopEnhancementApplication', 'EntertainmentApplication', 'MultimediaApplication', 'HomeApplication', 'UtilitiesApplication', 'ReferenceApplication'].map((x) => [x, x.replace(/Application$/, '').replace(/([a-z])([A-Z])/g, '$1 $2')])] }),
+      F('category', 'Category', 'select', 'r', { options: [['', '-'], ...['GameApplication', 'SocialNetworkingApplication', 'TravelApplication', 'ShoppingApplication', 'SportsApplication', 'LifestyleApplication', 'BusinessApplication', 'DesignApplication', 'DeveloperApplication', 'DriverApplication', 'EducationalApplication', 'HealthApplication', 'FinanceApplication', 'SecurityApplication', 'BrowserApplication', 'CommunicationApplication', 'DesktopEnhancementApplication', 'EntertainmentApplication', 'MultimediaApplication', 'HomeApplication', 'UtilitiesApplication', 'ReferenceApplication'].map((x) => [x, x.replace(/Application$/, '').replace(/([a-z])([A-Z])/g, '$1 $2')])] }),
       F('price', 'Price (0 = free)', 'number', 'R', { step: 'any' }), F('currency', 'Currency', 'text', 'R', { ph: 'USD' }),
       F('ratingValue', 'Average rating', 'number', 'R', { step: 'any' }), F('ratingCount', 'Number of ratings', 'number', 'R'),
       F('url', 'App page URL', 'url'), F('image', 'Screenshot URL', 'url'), F('version', 'Version'), F('downloadUrl', 'Download URL', 'url')],
@@ -251,7 +251,7 @@ export function validate(type, values) {
   }
   for (const k of ['ratingValue']) if (!empty(values[k]) && (Number(values[k]) < 0 || Number(values[k]) > 5)) problems.push('Average rating should be between 0 and 5.');
   if (!empty(values.currency) && !/^[A-Za-z]{3}$/.test(String(values.currency).trim())) problems.push('Currency should be a 3-letter ISO 4217 code such as USD, EUR or INR.');
-  for (const k of ['country']) if (!empty(values[k]) && !/^[A-Za-z]{2}$/.test(String(values[k]).trim()) && String(values[k]).trim().length < 4) problems.push('Country should be a 2-letter ISO code (US, GB, IN…) or the full country name.');
+  for (const k of ['country']) if (!empty(values[k]) && !/^[A-Za-z]{2}$/.test(String(values[k]).trim()) && String(values[k]).trim().length < 4) problems.push('Country should be a 2-letter ISO code (US, GB, IN...) or the full country name.');
   if (def.check) problems.push(...def.check(values));
   return { missing, recommended, problems };
 }

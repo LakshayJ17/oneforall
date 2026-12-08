@@ -26,7 +26,7 @@ export const SAMPLE = {
 };
 
 const bulletsOf = (s) => String(s || '').split('\n').map((x) => x.replace(/^\s*[-•*]\s*/, '').trim()).filter(Boolean);
-const range = (a, b) => [a, b].filter(Boolean).join(' – ');
+const range = (a, b) => [a, b].filter(Boolean).join(' - ');
 
 let cssDone = false;
 function css() {
@@ -133,7 +133,7 @@ export async function buildDocx(s) {
     if (key === 'custom') for (const e of s.custom.filter((x) => x.title && x.body)) { H(e.title); if (/\n/.test(e.body.trim())) bullets(e.body); else P([R(e.body.trim())]); }
   }
   const m = convertMillimetersToTwip(margin);
-  const doc = new Document({ creator: s.name || 'OneForAll', title: `${s.name || 'Resume'} — Resume`, sections: [{ properties: { page: { size: { width: convertMillimetersToTwip(pageW), height: convertMillimetersToTwip(pageHmm) }, margin: { top: m, bottom: m, left: m, right: m } } }, children: out }] });
+  const doc = new Document({ creator: s.name || 'OneForAll', title: `${s.name || 'Resume'}: Resume`, sections: [{ properties: { page: { size: { width: convertMillimetersToTwip(pageW), height: convertMillimetersToTwip(pageHmm) }, margin: { top: m, bottom: m, left: m, right: m } } }, children: out }] });
   return Packer.toBlob(doc);
 }
 
@@ -151,7 +151,7 @@ export async function mount(root) {
     const { el, page } = buildResume(s);
     el.style.minHeight = `${page.h / PX}px`; el.style.paddingTop = '46px'; el.style.paddingBottom = '46px';
     preview.set([el]);
-    requestAnimationFrame(() => { const n = Math.max(1, Math.ceil((el.offsetHeight - 92) / (page.h / PX - 92) - 0.02)); info.textContent = n > 1 ? `About ${n} pages — most recruiters prefer one or two.` : 'Fits on one page.'; });
+    requestAnimationFrame(() => { const n = Math.max(1, Math.ceil((el.offsetHeight - 92) / (page.h / PX - 92) - 0.02)); info.textContent = n > 1 ? `About ${n} pages. Most recruiters prefer one or two.` : 'Fits on one page.'; });
   };
   const change = debounce(() => { d.data = s; render(); }, 150);
   const formHost = h('div', { class: 'cr-form' });
@@ -181,22 +181,22 @@ export async function mount(root) {
       section('Profile', field('Summary', area(s, 'summary', change, { rows: 4, placeholder: 'Two or three sentences about who you are and what you do best.' }))),
       section('Experience', listEditor(s.experience, { render: (e) => [grid(field('Job title', txt(e, 'role', change)), field('Company', txt(e, 'company', change)), field('Start', txt(e, 'start', change, { placeholder: 'Mar 2021' })), field('End', txt(e, 'end', change, { placeholder: 'Present' }))), field('Location', txt(e, 'location', change)), field('Achievements (one per line)', area(e, 'bullets', change, { rows: 4 }))], add: () => ({ role: '', company: '', location: '', start: '', end: '', bullets: '' }), addLabel: 'Add job', onChange: change })),
       section('Education', listEditor(s.education, { render: (e) => [grid(field('Degree / course', txt(e, 'degree', change)), field('School', txt(e, 'school', change)), field('Start', txt(e, 'start', change)), field('End', txt(e, 'end', change))), field('Location', txt(e, 'location', change)), field('Details (optional, one per line)', area(e, 'details', change, { rows: 2 }))], add: () => ({ degree: '', school: '', location: '', start: '', end: '', details: '' }), addLabel: 'Add education', onChange: change })),
-      section('Skills', listEditor(s.skills, { render: (e) => grid(field('Group (optional)', txt(e, 'name', change, { placeholder: 'Tools' })), field('Skills', txt(e, 'items', change, { placeholder: 'Figma, SQL, …' }))), add: () => ({ name: '', items: '' }), addLabel: 'Add skill group', onChange: change })),
+      section('Skills', listEditor(s.skills, { render: (e) => grid(field('Group (optional)', txt(e, 'name', change, { placeholder: 'Tools' })), field('Skills', txt(e, 'items', change, { placeholder: 'Figma, SQL, ...' }))), add: () => ({ name: '', items: '' }), addLabel: 'Add skill group', onChange: change })),
       section('Projects', listEditor(s.projects, { render: (e) => [grid(field('Name', txt(e, 'name', change)), field('Link (optional)', txt(e, 'link', change))), field('Description', area(e, 'desc', change, { rows: 2 }))], add: () => ({ name: '', link: '', desc: '' }), addLabel: 'Add project', onChange: change }), { open: false }),
-      section('Custom sections', listEditor(s.custom, { render: (e) => [field('Heading', txt(e, 'title', change, { placeholder: 'Certifications, Awards, Languages…' })), field('Content (several lines become a bullet list)', area(e, 'body', change, { rows: 3 }))], add: () => ({ title: '', body: '' }), addLabel: 'Add section', onChange: change }), { open: false }),
+      section('Custom sections', listEditor(s.custom, { render: (e) => [field('Heading', txt(e, 'title', change, { placeholder: 'Certifications, Awards, Languages...' })), field('Content (several lines become a bullet list)', area(e, 'body', change, { rows: 3 }))], add: () => ({ title: '', body: '' }), addLabel: 'Add section', onChange: change }), { open: false }),
       section('Section order', orderEditor(), { open: false }),
     ];
   }
   const rebuild = () => { formHost.replaceChildren(...buildForm()); change(); };
 
-  const makePdf = async () => { await fontsReady; const { el, page } = buildResume(s); return flowToPdf(el, { pageH: page.h / PX, top: 46, bottom: 46, title: `${s.name || 'Resume'} — Resume`, author: s.name, subject: s.title }); };
+  const makePdf = async () => { await fontsReady; const { el, page } = buildResume(s); return flowToPdf(el, { pageH: page.h / PX, top: 46, bottom: 46, title: `${s.name || 'Resume'}: Resume`, author: s.name, subject: s.title }); };
   const base = () => safeName(`${s.name || 'resume'} resume`).replace(/\s+/g, '-');
   const bar = exportBar([
     { label: 'Download PDF', primary: true, icon: 'FileDown', run: async () => [pdfItem(await makePdf(), `${base()}.pdf`)] },
     { label: 'Word (.docx)', icon: 'FileText', run: async () => [{ name: `${base()}.docx`, blob: await buildDocx(s) }] },
     { label: 'LaTeX (.tex)', icon: 'FileCode', run: async () => {
       const { tex, dropped } = toLatex(s);
-      return [{ name: `${base()}.tex`, blob: new Blob([tex], { type: 'application/x-tex' }), note: dropped.length ? `${dropped.length} character${dropped.length > 1 ? 's' : ''} pdfLaTeX can’t print were left out (${dropped.slice(0, 8).join(' ')})` : 'Compiles with pdfLaTeX on Overleaf or TeX Live' }];
+      return [{ name: `${base()}.tex`, blob: new Blob([tex], { type: 'application/x-tex' }), note: dropped.length ? `${dropped.length} character${dropped.length > 1 ? 's' : ''} pdfLaTeX can't print were left out (${dropped.slice(0, 8).join(' ')})` : 'Compiles with pdfLaTeX on Overleaf or TeX Live' }];
     } },
     { label: 'JSON Resume', icon: 'Braces', run: async () => [{ name: `${base()}.resume.json`, blob: new Blob([JSON.stringify(toJsonResume(s), null, 2)], { type: 'application/json' }), note: 'jsonresume.org schema v1.0.0' }] },
   ]);
@@ -218,7 +218,7 @@ export async function mount(root) {
     button('Open data', () => importIn.click(), { variant: 'ghost', iconName: 'FolderOpen' }), importIn,
     button('Clear', () => { if (!confirm('Clear everything?')) return; s = blank(); d.data = s; rebuild(); }, { variant: 'ghost', iconName: 'Trash2' }));
 
-  root.append(editorLayout(formHost, [preview.el, info, bar, tools, importErr, h('p', { class: 'field-hint' }, '“Open data” also reads JSON Resume files (jsonresume.org). Saved automatically on this device. Nothing is uploaded.')]));
+  root.append(editorLayout(formHost, [preview.el, info, bar, tools, importErr, h('p', { class: 'field-hint' }, '"Open data" also reads JSON Resume files (jsonresume.org). Saved automatically on this device. Nothing is uploaded.')]));
   formHost.replaceChildren(...buildForm());
   await fontsReady.catch(() => {});
   render();

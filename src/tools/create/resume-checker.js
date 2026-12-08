@@ -97,7 +97,7 @@ function isMultiColumn(segs, left, width) {
 
 async function readDocx(file) {
   const head = new Uint8Array(await file.slice(0, 4).arrayBuffer());
-  if (head[0] === 0xd0 && head[1] === 0xcf) throw new Error('This is an old Word 97–2003 (.doc) file. Save it as .docx or PDF first.');
+  if (head[0] === 0xd0 && head[1] === 0xcf) throw new Error('This is an old Word 97-2003 (.doc) file. Save it as .docx or PDF first.');
   if (!(head[0] === 0x50 && head[1] === 0x4b)) throw new Error('This file is not a valid .docx document.');
   const buf = await file.arrayBuffer();
   const mammoth = await import('mammoth/mammoth.browser.js').then((m) => m.default || m);
@@ -188,18 +188,18 @@ export async function mount(root) {
     h('p', { class: 'field-hint rs-disclaimer' }, 'This is a heuristic check that imitates how applicant tracking systems read resumes. Real ATS products differ and none of them publish their rules, so treat the score as a guide, not a prediction. Your files are read on this device and never uploaded.')));
 
   async function run() {
-    runBtn.disabled = true; report.replaceChildren(); status.busy('Reading your resume…');
+    runBtn.disabled = true; report.replaceChildren(); status.busy('Reading your resume...');
     try {
       let doc;
       if (st.mode === 'file') {
-        if (!st.file) throw new Error('Choose a resume file first, or switch to “Paste text”.');
+        if (!st.file) throw new Error('Choose a resume file first, or switch to "Paste text".');
         doc = await readResume(st.file);
         doc.fileName = st.file.name;
       } else {
         if (st.paste.trim().split(/\s+/).length < 20) throw new Error('Paste the full text of your resume first.');
         doc = { units: unitsFromText(st.paste), kind: 'text' };
       }
-      status.busy('Checking…');
+      status.busy('Checking...');
       const res = analyze(doc);
       const text = doc.units.map((u) => u.text).join('\n');
       const jd = st.jd.trim();
@@ -244,13 +244,13 @@ function renderReport(res, match, kw, text, doc) {
       h('h3', { class: 'rs-h' }, 'Keywords from the job description'),
       h('div', { class: 'rs-kw-cols' },
         h('div', {}, h('div', { class: 'rs-kw-head' }, icon('CircleX', 16), `Missing (${match.missing.length})`),
-          match.missing.length ? h('div', { class: 'rs-kws' }, match.missing.map((k) => pill(k, false))) : h('p', { class: 'field-hint' }, 'None — every term was found.')),
+          match.missing.length ? h('div', { class: 'rs-kws' }, match.missing.map((k) => pill(k, false))) : h('p', { class: 'field-hint' }, 'None. Every term was found.')),
         h('div', {}, h('div', { class: 'rs-kw-head' }, icon('CircleCheck', 16), `Found (${match.matched.length})`),
           match.matched.length ? h('div', { class: 'rs-kws' }, match.matched.map((k) => pill(k, true))) : h('p', { class: 'field-hint' }, 'None of the terms were found.'))),
-      h('p', { class: 'field-hint' }, 'Most important first. ×2 means the term appears twice in the job description. Only add terms that are true for you, ideally in context (“Built REST APIs in Go”) rather than as a list.'),
+      h('p', { class: 'field-hint' }, 'Most important first. ×2 means the term appears twice in the job description. Only add terms that are true for you, ideally in context ("Built REST APIs in Go") rather than as a list.'),
       h('details', { class: 'rs-how' }, h('summary', {}, 'How the score is calculated'),
-        h('p', {}, `The checker picks the ${match.total} most important terms in the job description: single words and two- or three-word phrases, ignoring common words and job-advert filler (“team”, “strong”, “experience”…). Each term gets a weight: the number of times it appears, doubled for recognised skills and tools, ×1.5 for names written with capitals or symbols (AWS, C++, Node.js), and ×1.2 for phrases. Plurals, letter case and common spellings (JS/JavaScript, k8s/Kubernetes, ML/machine learning) are treated as the same term.`),
-        h('p', {}, 'The score is the share of total weight whose terms appear somewhere in your resume. It does not judge context, seniority or how well you write — a human reader will.'))));
+        h('p', {}, `The checker picks the ${match.total} most important terms in the job description: single words and two- or three-word phrases, ignoring common words and job-advert filler ("team", "strong", "experience"...). Each term gets a weight: the number of times it appears, doubled for recognised skills and tools, ×1.5 for names written with capitals or symbols (AWS, C++, Node.js), and ×1.2 for phrases. Plurals, letter case and common spellings (JS/JavaScript, k8s/Kubernetes, ML/machine learning) are treated as the same term.`),
+        h('p', {}, 'The score is the share of total weight whose terms appear somewhere in your resume. It does not judge context, seniority or how well you write. A human reader will.'))));
   }
 
   const groups = ['File', 'Contact', 'Structure', 'Content'];

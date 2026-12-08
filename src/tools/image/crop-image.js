@@ -149,7 +149,7 @@ export async function mount(root) {
     const resBox = h('div');
     const cropBtn = button('Crop image', async () => {
       cropBtn.disabled = true;
-      status.busy('Cropping…');
+      status.busy('Cropping...');
       try {
         const x = Math.round(r.x), y = Math.round(r.y);
         const w = Math.max(1, Math.min(Math.round(r.w), W - x)), hh = Math.max(1, Math.min(Math.round(r.h), H - y));

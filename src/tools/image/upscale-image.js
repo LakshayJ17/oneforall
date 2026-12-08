@@ -55,7 +55,7 @@ export async function mount(root) {
       for (let i = 0; i < n; i++) {
         const f = state.files[i];
         const tag = n > 1 ? ` (${i + 1}/${n})` : '';
-        status.busy(`Reading ${f.name}${tag}…`, i / n);
+        status.busy(`Reading ${f.name}${tag}...`, i / n);
         const dec = await decode(f);
         const c = makeCanvas(dec.width, dec.height);
         c.getContext('2d').drawImage(dec.src, 0, 0);
@@ -64,10 +64,10 @@ export async function mount(root) {
         if (dw <= c.width && dh <= c.height) throw new Error(`${f.name} is already at the maximum output size (${c.width}×${c.height}).`);
         const out = await lanczosResize(c, dw, dh, {
           sharpen: state.opts.sharpen, radius: Math.max(1, (dw / c.width) * 0.6),
-          onProgress: (p) => status.progress((i + p) / n, `Upscaling ${f.name}${tag}… ${Math.round(p * 100)}%`),
+          onProgress: (p) => status.progress((i + p) / n, `Upscaling ${f.name}${tag}... ${Math.round(p * 100)}%`),
         });
         const fmt = state.opts.format === 'auto' ? (formats.some(([k]) => k === formatOf(f)) ? formatOf(f) : 'png') : state.opts.format;
-        status.busy(`Encoding ${f.name}${tag}…`, (i + 0.98) / n);
+        status.busy(`Encoding ${f.name}${tag}...`, (i + 0.98) / n);
         const blob = await encode(out, fmt, 0.93);
         items.push({ name: outName(f, fmt, `-${state.opts.factor}x`), blob, note: `${c.width}×${c.height} → ${dw}×${dh}${capped ? ' (capped)' : ''}` });
       }

@@ -59,7 +59,7 @@ export function slugify(text, o = {}) {
   return words.join(sep);
 }
 
-/** One slug per line; duplicates get -2, -3… */
+/** One slug per line; duplicates get -2, -3... */
 export function slugifyBulk(text, o = {}) {
   const sep = o.separator ?? '-';
   const seen = new Map();

@@ -4,7 +4,7 @@ import { parseCron, nextRuns, buildCron } from './_dev2-cron.js';
 
 const EXAMPLES = [
   ['*/5 * * * *', 'Every 5 minutes'], ['0 * * * *', 'Every hour'], ['0 9 * * 1-5', 'Weekdays at 9:00'], ['30 2 * * *', 'Daily at 2:30'],
-  ['0 0 1 * *', 'First of every month'], ['0 0 * * 0', 'Every Sunday at midnight'], ['0 9 1-7 * 1', '9:00 on day 1–7 or any Monday'], ['@daily', 'Alias: once a day'],
+  ['0 0 1 * *', 'First of every month'], ['0 0 * * 0', 'Every Sunday at midnight'], ['0 9 1-7 * 1', '9:00 on day 1-7 or any Monday'], ['@daily', 'Alias: once a day'],
   ['0 0 12 ? * MON-FRI', 'Quartz: weekdays at noon'], ['0 0 0 L * ?', 'Quartz: last day of month'], ['cron(0 18 ? * MON-FRI *)', 'AWS: weekdays 18:00 UTC'], ['*/10 * * * * *', 'Every 10 seconds (6 fields)'],
 ];
 const FIELD_NAMES = { second: 'Second', minute: 'Minute', hour: 'Hour', dom: 'Day of month', month: 'Month', dow: 'Day of week', year: 'Year' };
@@ -40,7 +40,7 @@ export async function mount(root) {
         if (f.any) return f.q ? 'no specific value' : 'every value';
         let vals = [...f.set].sort((a, b) => a - b).map((v) => (n === 'dow' ? DAY_NAMES[v] : n === 'month' ? new Date(2000, v - 1, 1).toLocaleString('en', { month: 'short' }) : String(v)));
         const sp = f.special.map((s) => ({ last: s.off ? `${s.off} days before the last day` : 'last day', lastWeekday: 'last weekday', nearestWeekday: `weekday nearest the ${s.day}`, lastDow: `last ${DAY_NAMES[s.dow]}`, nthDow: `${DAY_NAMES[s.dow]} #${s.nth}` }[s.t]));
-        if (vals.length > 16) vals = [...vals.slice(0, 14), `… (${vals.length} values)`];
+        if (vals.length > 16) vals = [...vals.slice(0, 14), `... (${vals.length} values)`];
         return [...vals, ...sp].join(', ');
       };
       fieldsEl.replaceChildren(h('div', { style: { overflowX: 'auto' } }, h('table', { class: 'dv-table' }, h('thead', {}, h('tr', {}, h('th', {}, 'Field'), h('th', {}, 'Value'), h('th', {}, 'Matches'))),
@@ -71,17 +71,17 @@ export async function mount(root) {
     const parts = [];
     if (b.every === 'minute') parts.push(num('n', 1, 59, 'Every N minutes'));
     if (b.every === 'hour') parts.push(num('n', 1, 23, 'Every N hours'), num('minute', 0, 59, 'At minute'));
-    if (['day', 'week', 'month', 'year'].includes(b.every)) parts.push(num('hour', 0, 23, 'Hour (0–23)'), num('minute', 0, 59, 'Minute'));
+    if (['day', 'week', 'month', 'year'].includes(b.every)) parts.push(num('hour', 0, 23, 'Hour (0-23)'), num('minute', 0, 59, 'Minute'));
     if (b.every === 'day') parts.push(num('n', 1, 31, 'Every N days'));
     if (b.every === 'month') parts.push(num('dom', 1, 31, 'Day of month'), num('n', 1, 12, 'Every N months'));
-    if (b.every === 'year') parts.push(num('dom', 1, 31, 'Day of month'), num('month', 1, 12, 'Month (1–12)'));
+    if (b.every === 'year') parts.push(num('dom', 1, 31, 'Day of month'), num('month', 1, 12, 'Month (1-12)'));
     builderBody.replaceChildren(...parts);
     daysRow.hidden = b.every !== 'week';
   }
   const daysRow = h('div', { class: 'd2-row' }, DAY_NAMES.map((d, i) => checkbox(d, b.days.includes(i), (on) => { b.days = on ? [...new Set([...b.days, i])].sort() : b.days.filter((x) => x !== i); apply(); })));
   const everySeg = segmented([['minute', 'Minutes'], ['hour', 'Hourly'], ['day', 'Daily'], ['week', 'Weekly'], ['month', 'Monthly'], ['year', 'Yearly']], b.every, (v) => { b.every = v; b.n = 1; renderBuilder(); apply(); });
 
-  const fmtSel = select([['auto', 'Detect automatically'], ['unix', 'Unix / Linux cron (5 fields)'], ['seconds', 'With seconds (6 fields)'], ['quartz', 'Quartz / Spring (6–7 fields)'], ['aws', 'AWS EventBridge (6 fields)']], st.format, (v) => { st.format = v; run(); });
+  const fmtSel = select([['auto', 'Detect automatically'], ['unix', 'Unix / Linux cron (5 fields)'], ['seconds', 'With seconds (6 fields)'], ['quartz', 'Quartz / Spring (6-7 fields)'], ['aws', 'AWS EventBridge (6 fields)']], st.format, (v) => { st.format = v; run(); });
   const tzSel = select(zones.map((z) => [z, z === localTz ? `${z} (your time zone)` : z]), st.tz, (v) => { st.tz = v; run(); });
 
   root.append(h('div', { class: 'd2-stack' },

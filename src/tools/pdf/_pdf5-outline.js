@@ -103,16 +103,16 @@ export async function headingsOutline(pdf, { levels = 3, minRatio = 1.15, onProg
     if (page.cleanup) page.cleanup();
     if (onProgress) onProgress(i + 1, n);
   }
-  if (!all.length) return { items: [], body: 0, reason: 'No text was found — the PDF may be scanned. Run OCR first, or use “One per page”.' };
+  if (!all.length) return { items: [], body: 0, reason: 'No text was found. The PDF may be scanned. Run OCR first, or use "One per page".' };
   // Body size = font size with the most characters.
   let body = 0, best = -1;
   for (const [s, c] of sizeChars) if (c > best) { best = c; body = s; }
-  // Running headers/footers repeat on many pages — ignore them.
+  // Running headers/footers repeat on many pages - ignore them.
   const freq = new Map();
   for (const l of all) { const k = l.text.toLowerCase().replace(/\d+/g, '#'); freq.set(k, (freq.get(k) || new Set()).add(l.page)); }
   const repeated = (l) => n >= 4 && freq.get(l.text.toLowerCase().replace(/\d+/g, '#')).size > Math.max(2, n * 0.3);
   const cands = all.filter((l) => l.size >= body * minRatio && l.text.length <= 160 && /\p{L}/u.test(l.text) && !repeated(l));
-  if (!cands.length) return { items: [], body, reason: 'No headings were found (no text noticeably larger than the body text). Try “One per page”.' };
+  if (!cands.length) return { items: [], body, reason: 'No headings were found (no text noticeably larger than the body text). Try "One per page".' };
   // Merge headings that wrap onto two lines.
   const merged = [];
   for (const l of cands) {
@@ -137,7 +137,7 @@ export async function perPageOutline(pdf, { useText = true, onProgress } = {}) {
       const page = await pdf.getPage(i + 1);
       const lines = await pageLines(page).catch(() => []);
       const first = lines.find((l) => /\p{L}/u.test(l.text) && l.text.length > 1);
-      if (first) title = `${i + 1}. ${first.text.length > 80 ? first.text.slice(0, 77) + '…' : first.text}`;
+      if (first) title = `${i + 1}. ${first.text.length > 80 ? first.text.slice(0, 77) + '...' : first.text}`;
       if (page.cleanup) page.cleanup();
     }
     items.push(makeItem({ title, page: i, level: 0 }));

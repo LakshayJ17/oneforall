@@ -23,7 +23,7 @@ export async function mount(root) {
       mixBox.hidden = s.mode !== 'mix';
       const tIn = (key) => { const i = h('input', { class: 'input mono', value: timeStr(s[key]), onchange: () => { const t = parseTime(i.value); if (Number.isFinite(t)) s[key] = t; i.value = timeStr(s[key]); } }); return i; };
       return h('div', { class: 'stack' },
-        field('Audio file (MP3, WAV, M4A, OGG…)', audioIn), info,
+        field('Audio file (MP3, WAV, M4A, OGG...)', audioIn), info,
         field('How to add it', segmented([['replace', 'Replace original audio'], ['mix', 'Mix with original audio']], s.mode, (v) => { s.mode = v; mixBox.hidden = v !== 'mix'; })),
         field('New audio volume', slider(s.musicVol, { min: 0, max: 200, step: 5, format: (v) => `${v}%`, onChange: (v) => { s.musicVol = v; } })),
         mixBox,

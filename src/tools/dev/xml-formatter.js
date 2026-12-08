@@ -141,7 +141,7 @@ export function runXPath(xml, expr) {
 
 export async function mount(root) {
   const st = { mode: 'format', indent: '  ', removeComments: true, fileName: 'document' };
-  const inTa = textarea({ class: 'textarea dv-ta', placeholder: 'Paste XML here…', 'aria-label': 'XML input' });
+  const inTa = textarea({ class: 'textarea dv-ta', placeholder: 'Paste XML here...', 'aria-label': 'XML input' });
   const outTa = textarea({ class: 'textarea dv-ta', readonly: true, 'aria-label': 'Result' });
   const msg = h('div', {});
   const xpIn = input({ placeholder: 'XPath, e.g. //book[@lang="en"]/title', 'aria-label': 'XPath expression', style: { fontFamily: 'var(--mono)' } });

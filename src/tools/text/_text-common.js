@@ -84,12 +84,12 @@ const SHOW_LIMIT = 400_000; // characters rendered in an output box; the full te
  */
 export function textInput(o = {}) {
   let huge = null; // text too large to edit comfortably in a textarea is held here
-  const ta = h('textarea', { class: `textarea tx-ta${o.prose ? ' prose' : ''}${o.short ? ' tx-short' : ''}`, spellcheck: 'false', placeholder: o.placeholder || 'Type or paste text here, or drop a text file…', 'aria-label': o.ariaLabel || o.label || 'Input text' });
+  const ta = h('textarea', { class: `textarea tx-ta${o.prose ? ' prose' : ''}${o.short ? ' tx-short' : ''}`, spellcheck: 'false', placeholder: o.placeholder || 'Type or paste text here, or drop a text file...', 'aria-label': o.ariaLabel || o.label || 'Input text' });
   const stats = h('div', { class: 'tx-stats', 'aria-live': 'off' });
   const api = {
     get value() { return huge ?? ta.value; },
     set(text, { silent = false } = {}) {
-      if (text.length > 2_000_000) { huge = text; ta.value = `${text.slice(0, 200_000)}\n\n… (${fmt(text.length)} characters loaded; only the start is shown here, the whole text is processed)`; ta.readOnly = true; }
+      if (text.length > 2_000_000) { huge = text; ta.value = `${text.slice(0, 200_000)}\n\n... (${fmt(text.length)} characters loaded; only the start is shown here, the whole text is processed)`; ta.readOnly = true; }
       else { huge = null; ta.readOnly = false; ta.value = text; }
       if (!silent) changed(true);
     },
@@ -147,7 +147,7 @@ export function textOutput(o = {}) {
     ta,
     set(text) {
       full = text ?? '';
-      ta.value = full.length > SHOW_LIMIT ? `${full.slice(0, SHOW_LIMIT)}\n\n… (showing the first ${fmt(SHOW_LIMIT)} of ${fmt(full.length)} characters; Copy and Download give the whole result)` : full;
+      ta.value = full.length > SHOW_LIMIT ? `${full.slice(0, SHOW_LIMIT)}\n\n... (showing the first ${fmt(SHOW_LIMIT)} of ${fmt(full.length)} characters; Copy and Download give the whole result)` : full;
       if (o.stats !== false) stats.textContent = statsLine(full);
     },
     setMessage(text = '', kind = '') { msg.textContent = text; msg.className = `tx-msg${kind ? ` ${kind}` : ''}`; },

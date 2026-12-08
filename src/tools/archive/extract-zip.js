@@ -34,12 +34,12 @@ export async function mount(root) {
   const status = createStatus();
   const wrap = h('div', { class: 'dx-wrap' });
   root.append(wrap);
-  const drop = dropzone({ accept: ACCEPT, label: 'Choose a ZIP file', hint: 'ZIP and ZIP-based files (EPUB, CBZ, JAR, APK, DOCX…). Nothing is uploaded.', onFiles: ([f]) => open(f) });
+  const drop = dropzone({ accept: ACCEPT, label: 'Choose a ZIP file', hint: 'ZIP and ZIP-based files (EPUB, CBZ, JAR, APK, DOCX...). Nothing is uploaded.', onFiles: ([f]) => open(f) });
   wrap.append(drop, status.el);
   let aborted = false;
 
   async function open(file) {
-    status.busy(`Reading ${file.name}…`);
+    status.busy(`Reading ${file.name}...`);
     try {
       const { entries, comment, truncated } = await readZip(file);
       status.clear();
@@ -71,10 +71,10 @@ export async function mount(root) {
       const z = new JSZip();
       try {
         for (let i = 0; i < list.length; i++) {
-          status.busy(`Extracting ${i + 1} / ${list.length}…`, i / list.length);
+          status.busy(`Extracting ${i + 1} / ${list.length}...`, i / list.length);
           z.file(list[i].rel, await extractEntry(file, list[i].entry), { date: (list[i].entry.date ? new Date(list[i].entry.date.getTime() - list[i].entry.date.getTimezoneOffset() * 60000) : new Date()) });
         }
-        status.busy('Zipping…', 1);
+        status.busy('Zipping...', 1);
         download(await z.generateAsync({ type: 'blob', compression: 'DEFLATE' }), `${label}.zip`);
         status.clear();
       } catch (e) { status.error(errorMessage(e)); }
@@ -102,7 +102,7 @@ export async function mount(root) {
         const fl = [...node.files].sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
         const items = [...dirs.map((d) => dirNode(d, `${path}${d.name}/`, depth + 1)), ...fl.map((f) => fileRow(f, path + f.name))];
         sub.append(...items.slice(0, MAX_RENDER_CHILDREN));
-        if (items.length > MAX_RENDER_CHILDREN) sub.append(h('li', { class: 'dx-row muted small' }, `…and ${items.length - MAX_RENDER_CHILDREN} more items (use “Download all” to get them).`));
+        if (items.length > MAX_RENDER_CHILDREN) sub.append(h('li', { class: 'dx-row muted small' }, `...and ${items.length - MAX_RENDER_CHILDREN} more items (use "Download all" to get them).`));
       };
       const row = h('div', { class: 'dx-row dx-dir', role: 'button', tabindex: 0, 'aria-expanded': String(!(collapse && depth > 0)),
         onclick: (ev) => { if (ev.target.closest('button')) return; build(); li.classList.toggle('dx-collapsed'); row.setAttribute('aria-expanded', String(!li.classList.contains('dx-collapsed'))); },
@@ -111,7 +111,7 @@ export async function mount(root) {
       h('span', { class: 'dx-ico' }, icon('Folder', 16)),
       h('span', { class: 'dx-name' }, node.name),
       h('span', { class: 'dx-size' }, `${node.count} file${node.count === 1 ? '' : 's'} · ${formatBytes(node.size)}`),
-      h('button', { type: 'button', class: 'icon-btn', title: `Download folder “${node.name}” as ZIP`, 'aria-label': `Download folder ${node.name} as ZIP`, onclick: () => zipFolder(node, node.name) }, icon('FileArchive', 16)));
+      h('button', { type: 'button', class: 'icon-btn', title: `Download folder "${node.name}" as ZIP`, 'aria-label': `Download folder ${node.name} as ZIP`, onclick: () => zipFolder(node, node.name) }, icon('FileArchive', 16)));
       li.append(row, sub);
       if (!(collapse && depth > 0)) build();
       return li;
@@ -121,12 +121,12 @@ export async function mount(root) {
     const topDirs = [...tree.children.values()].sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
     const topFiles = [...tree.files].sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
     rootList.append(...topDirs.map((d) => dirNode(d, `${d.name}/`, 1)), ...topFiles.slice(0, MAX_RENDER_CHILDREN).map((f) => fileRow(f, f.name)));
-    if (topFiles.length > MAX_RENDER_CHILDREN) rootList.append(h('li', { class: 'dx-row muted small' }, `…and ${topFiles.length - MAX_RENDER_CHILDREN} more files.`));
+    if (topFiles.length > MAX_RENDER_CHILDREN) rootList.append(h('li', { class: 'dx-row muted small' }, `...and ${topFiles.length - MAX_RENDER_CHILDREN} more files.`));
 
     const canFolder = typeof window.showDirectoryPicker === 'function';
     const extractable = files.filter((e) => !unsupportedReason(e));
 
-    const toFolderBtn = canFolder ? button('Extract all to a folder…', async () => {
+    const toFolderBtn = canFolder ? button('Extract all to a folder...', async () => {
       let dir;
       try { dir = await window.showDirectoryPicker({ mode: 'readwrite' }); } catch { return; }
       aborted = false;
@@ -154,7 +154,7 @@ export async function mount(root) {
       try {
         for (let i = 0; i < extractable.length; i++) {
           if (aborted) break;
-          status.busy(`Downloading ${i + 1} / ${extractable.length}…`, i / extractable.length);
+          status.busy(`Downloading ${i + 1} / ${extractable.length}...`, i / extractable.length);
           const e = extractable[i];
           download(await extractEntry(file, e, mimeFor(e.path)), e.path.split('/').pop());
           await new Promise((r) => setTimeout(r, 250));
@@ -165,9 +165,9 @@ export async function mount(root) {
 
     const notes = [];
     if (truncated) notes.push(h('p', { class: 'note warn' }, `This archive has a very large number of entries; only the first ${entries.length.toLocaleString()} are shown.`));
-    if (enc) notes.push(h('p', { class: 'note warn' }, `${enc} file${enc === 1 ? ' is' : 's are'} password-protected (marked with a lock). Encrypted ZIP entries can’t be opened in the browser. Use 7-Zip, WinRAR or your system’s archive utility for those.`));
-    else if (unsupported) notes.push(h('p', { class: 'note warn' }, `${unsupported} file${unsupported === 1 ? ' uses' : 's use'} a compression method the browser can’t decompress.`));
-    if (renamed) notes.push(h('p', { class: 'note' }, `${renamed} entr${renamed === 1 ? 'y has' : 'ies have'} unsafe paths (like “../” or absolute paths) and were renamed so they stay inside the extraction folder.`));
+    if (enc) notes.push(h('p', { class: 'note warn' }, `${enc} file${enc === 1 ? ' is' : 's are'} password-protected (marked with a lock). Encrypted ZIP entries can't be opened in the browser. Use 7-Zip, WinRAR or your system's archive utility for those.`));
+    else if (unsupported) notes.push(h('p', { class: 'note warn' }, `${unsupported} file${unsupported === 1 ? ' uses' : 's use'} a compression method the browser can't decompress.`));
+    if (renamed) notes.push(h('p', { class: 'note' }, `${renamed} entr${renamed === 1 ? 'y has' : 'ies have'} unsafe paths (like "../" or absolute paths) and were renamed so they stay inside the extraction folder.`));
     if (comment && comment.trim()) notes.push(h('p', { class: 'note' }, h('strong', {}, 'Archive comment: '), comment.slice(0, 500)));
 
     wrap.replaceChildren(

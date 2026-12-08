@@ -76,7 +76,7 @@ export async function mount(root) {
     const resBox = h('div');
     const saveBtn = button('Apply & download', async () => {
       saveBtn.disabled = true;
-      status.busy('Applying adjustments at full resolution…');
+      status.busy('Applying adjustments at full resolution...');
       try {
         await new Promise((r) => setTimeout(r, 30));
         const c = renderAdjusted(dec.src, W, H, adj, 1);

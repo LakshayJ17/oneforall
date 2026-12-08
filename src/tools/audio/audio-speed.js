@@ -17,7 +17,7 @@ export async function mount(root) {
       const s = state.opts;
       const media = ctx.preview && ctx.preview.media;
       const sp = () => (s.speed === 'custom' ? s.custom : +s.speed);
-      const customF = field('Custom speed (0.25× – 4×)', numberInput(s.custom, { min: 0.25, max: 4, step: 0.05, onChange: (v) => { s.custom = v; upd(); } }));
+      const customF = field('Custom speed (0.25× - 4×)', numberInput(s.custom, { min: 0.25, max: 4, step: 0.05, onChange: (v) => { s.custom = v; upd(); } }));
       const upd = () => {
         customF.hidden = s.speed !== 'custom';
         const v = sp();

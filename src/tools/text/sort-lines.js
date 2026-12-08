@@ -15,7 +15,7 @@ export async function mount(root) {
     const s = r.stats;
     out.setMessage([`${fmt(s.input)} lines in, ${fmt(s.output)} out`, s.removedDuplicates ? `${fmt(s.removedDuplicates)} duplicate${s.removedDuplicates === 1 ? '' : 's'} removed` : '', s.removedEmpty ? `${fmt(s.removedEmpty)} empty removed` : ''].filter(Boolean).join(' · '));
   };
-  const inp = textInput({ label: 'Lines', sample: SAMPLE, onChange: run, placeholder: 'One item per line…' });
+  const inp = textInput({ label: 'Lines', sample: SAMPLE, onChange: run, placeholder: 'One item per line...' });
   const set = (k) => (v) => { o[k] = v; run(); };
   const colWrap = h('div', { class: 'dv-opts' },
     field('Sort by column', numberInput(0, { min: 0, max: 999, onChange: (v) => set('column')(Number.isFinite(v) ? v : 0) }), '0 = whole line'),

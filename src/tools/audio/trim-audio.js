@@ -15,7 +15,7 @@ export async function mount(root) {
       const s = state.opts;
       const f = state.files[0];
       if (s.forFile !== f) { s.forFile = f; s.start = 0; s.end = null; s.duration = null; s.peaks = computePeaks(f); }
-      const slot = h('div', {}, h('div', { class: 'loading' }, h('span', { class: 'spinner' }), 'Reading audio…'));
+      const slot = h('div', {}, h('div', { class: 'loading' }, h('span', { class: 'spinner' }), 'Reading audio...'));
       ctx.preview.ready.then((info) => {
         if (!Number.isFinite(info.duration) || info.duration <= 0) { slot.replaceChildren(h('div', { class: 'note warn' }, 'Could not read the audio length.')); return; }
         s.duration = info.duration;

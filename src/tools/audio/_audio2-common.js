@@ -58,7 +58,7 @@ export async function decodeAudio(file, onStatus) {
     try {
       return await ctx.decodeAudioData(await file.arrayBuffer());
     } catch {
-      onStatus && onStatus('Decoding with the media engine…');
+      onStatus && onStatus('Decoding with the media engine...');
       const name = inName(file);
       const [res] = await runFFmpeg({
         inputs: [{ name, file }],
@@ -176,7 +176,7 @@ export async function probeAudio(file, status) {
   return i;
 }
 
-/** "Preview 10 s" — renders a short excerpt with the current settings, plays it next to the original. */
+/** "Preview 10 s" - renders a short excerpt with the current settings, plays it next to the original. */
 function previewBox(state, ctx, cfg) {
   const player = h('audio', { class: 'a2-prev-audio', controls: true, hidden: true });
   const msg = h('span', { class: 'a2-prev-msg' }, 'Hear the effect on 10 seconds before processing the whole file.');
@@ -186,7 +186,7 @@ function previewBox(state, ctx, cfg) {
     const f = state.files[0];
     const s = state.opts;
     btn.disabled = true;
-    msg.textContent = 'Rendering preview…';
+    msg.textContent = 'Rendering preview...';
     try {
       const media = ctx.preview && ctx.preview.media;
       const dur = await getDuration(f);

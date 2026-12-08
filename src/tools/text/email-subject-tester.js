@@ -39,8 +39,8 @@ function previews(variants, sender) {
   const filler = [{ from: 'Team calendar', subject: 'Weekly planning moved to Thursday', pre: 'The room is booked from 10 to 11.', time: '8:12 AM' }, { from: 'Jordan Lee', subject: 'Photos from Saturday', pre: 'Here are the ones I promised, enjoy!', time: 'Yesterday' }];
   const desk = h('div', { class: 'em-pv-desk', 'aria-label': 'Desktop inbox preview' },
     rows.map((r) => h('div', { class: 'em-pv-drow' }, h('span', { class: 'em-pv-box' }), h('span', { class: 'em-pv-from' }, from),
-      h('span', { class: 'em-pv-line' }, r.tag ? h('span', { class: 'em-pv-tag' }, r.tag) : null, h('b', {}, r.subject), ` – ${r.pre}`), h('span', { class: 'em-pv-time' }, r.time))),
-    filler.map((f) => h('div', { class: 'em-pv-drow dim' }, h('span', { class: 'em-pv-box' }), h('span', { class: 'em-pv-from' }, f.from), h('span', { class: 'em-pv-line' }, h('b', {}, f.subject), ` – ${f.pre}`), h('span', { class: 'em-pv-time' }, f.time))));
+      h('span', { class: 'em-pv-line' }, r.tag ? h('span', { class: 'em-pv-tag' }, r.tag) : null, h('b', {}, r.subject), ` - ${r.pre}`), h('span', { class: 'em-pv-time' }, r.time))),
+    filler.map((f) => h('div', { class: 'em-pv-drow dim' }, h('span', { class: 'em-pv-box' }), h('span', { class: 'em-pv-from' }, f.from), h('span', { class: 'em-pv-line' }, h('b', {}, f.subject), ` - ${f.pre}`), h('span', { class: 'em-pv-time' }, f.time))));
   const ios = h('div', { class: 'em-pv-phone ios', 'aria-label': 'iPhone-style inbox preview' }, h('div', { class: 'em-pv-bar' }, 'Inbox'),
     rows.map((r) => h('div', { class: 'em-pv-irow' }, h('div', { class: 'em-pv-ihead' }, h('span', { class: 'em-pv-ifrom' }, r.tag ? h('span', { class: 'em-pv-tag' }, r.tag) : null, from), h('span', { class: 'em-pv-itime' }, r.time)),
       h('div', { class: 'em-pv-isubj' }, r.subject), h('div', { class: 'em-pv-ipre' }, r.pre))),
@@ -89,7 +89,7 @@ export async function mount(root) {
       const setCount = () => { count.textContent = `${[...v.subject.trim()].length} characters`; };
       setCount();
       const subj = input({ value: v.subject, placeholder: i === 0 ? 'e.g. Your March invoice is ready' : 'Another version of the subject', 'data-field': 'subject', 'aria-label': `Subject ${TAGS[i]}`, oninput: (e) => { v.subject = e.target.value; setCount(); update(); } });
-      const pre = input({ value: v.preheader, placeholder: 'e.g. Paid automatically on the 5th — nothing to do', 'data-field': 'preheader', 'aria-label': `Preview text ${TAGS[i]}`, oninput: (e) => { v.preheader = e.target.value; update(); } });
+      const pre = input({ value: v.preheader, placeholder: 'e.g. Paid automatically on the 5th. Nothing to do', 'data-field': 'preheader', 'aria-label': `Preview text ${TAGS[i]}`, oninput: (e) => { v.preheader = e.target.value; update(); } });
       return h('div', { class: 'em-variant' }, h('span', { class: 'em-variant-tag' }, TAGS[i]),
         h('div', { class: 'em-variant-fields' }, field(h('span', {}, 'Subject line ', count), subj), field('Preview text (optional)', pre)),
         multi ? h('button', { type: 'button', class: 'icon-btn danger', title: 'Remove this version', 'aria-label': `Remove version ${TAGS[i]}`, style: { marginTop: '24px' }, onclick: () => { st.variants.splice(i, 1); renderInputs(); update(); } }, icon('X', 16)) : h('span'));

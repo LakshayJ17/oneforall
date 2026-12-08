@@ -85,7 +85,7 @@ export async function mount(root) {
   const out = h('div', {});
 
   async function scanFile(file) {
-    out.replaceChildren(h('div', { class: 'status' }, 'Scanning…'));
+    out.replaceChildren(h('div', { class: 'status' }, 'Scanning...'));
     try {
       const img = await loadImage(file);
       const r = await decodeImage(img);
@@ -111,7 +111,7 @@ export async function mount(root) {
     stopCamera();
     out.replaceChildren();
     const video = h('video', { playsinline: true, muted: true, autoplay: true });
-    const msg = h('div', { class: 'muted small' }, 'Starting camera…');
+    const msg = h('div', { class: 'muted small' }, 'Starting camera...');
     body.replaceChildren(h('div', { class: 'ut-cam' }, video, h('div', { class: 'ut-cam-frame' })), msg,
       h('div', { class: 'ut-toolbar' }, button('Stop camera', () => { stopCamera(); renderIdle(); }, { variant: 'secondary', iconName: 'CameraOff' })));
     if (!navigator.mediaDevices?.getUserMedia) { msg.textContent = 'Camera access is not available in this browser (it requires HTTPS).'; return; }
@@ -151,7 +151,7 @@ export async function mount(root) {
 
   function renderIdle(label = 'Start camera') {
     body.replaceChildren(h('div', { class: 'card stack', style: { alignItems: 'center', textAlign: 'center', padding: '32px' } },
-      h('p', { class: 'muted' }, 'Scan barcodes (EAN, UPC, Code 128, Code 39, ITF, Data Matrix, PDF417…) and QR codes with your camera. Video stays on your device.'),
+      h('p', { class: 'muted' }, 'Scan barcodes (EAN, UPC, Code 128, Code 39, ITF, Data Matrix, PDF417...) and QR codes with your camera. Video stays on your device.'),
       button(label, startCamera, { iconName: 'Camera', class: 'btn btn-primary btn-lg' })));
   }
   function render() {

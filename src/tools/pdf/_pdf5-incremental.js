@@ -1,10 +1,10 @@
 // Incremental-update writer for pdf-lib documents.
 // Appends only new/changed objects after the original bytes (plus a new xref section), so the original
-// file — and any existing digital signatures — stay byte-for-byte intact.
+// file - and any existing digital signatures - stay byte-for-byte intact.
 
 const enc = new TextEncoder();
 
-/** Serialize a pdf-lib object (dict, array, stream…) to bytes. */
+/** Serialize a pdf-lib object (dict, array, stream...) to bytes. */
 export function objBytes(obj) {
   const n = obj.sizeInBytes();
   const buf = new Uint8Array(n);
@@ -53,7 +53,7 @@ function concat(chunks) {
   return out;
 }
 
-/** Group sorted object numbers into xref subsections [[start, [entries…]], …]. */
+/** Group sorted object numbers into xref subsections [[start, [entries...]], ...]. */
 function subsections(entries) {
   const out = [];
   for (const e of entries) {

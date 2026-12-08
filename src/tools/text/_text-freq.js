@@ -19,7 +19,7 @@ export function stopSet(langs = ['en']) {
 const WORD_RE = /[\p{L}\p{N}\p{M}]+(?:['’\-‑][\p{L}\p{N}\p{M}]+)*/gu;
 const NO_SPACE_SCRIPT = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]/u;
 
-/** Words in order. Uses Intl.Segmenter only where spaces do not separate words (Chinese, Japanese, Thai…). */
+/** Words in order. Uses Intl.Segmenter only where spaces do not separate words (Chinese, Japanese, Thai...). */
 export function tokenize(text) {
   if (NO_SPACE_SCRIPT.test(text) && typeof Intl !== 'undefined' && Intl.Segmenter) {
     const seg = new Intl.Segmenter(undefined, { granularity: 'word' });
@@ -129,7 +129,7 @@ export function readability(text) {
   const cli = 0.0588 * ((c.letters / W) * 100) - 0.296 * ((S / W) * 100) - 15.8;
   const ari = 4.71 * (c.chars / W) + 0.5 * wps - 21.43;
   const lix = wps + (c.longWords * 100) / W;
-  const level = fre >= 90 ? 'Very easy (age 11)' : fre >= 80 ? 'Easy' : fre >= 70 ? 'Fairly easy' : fre >= 60 ? 'Plain English (age 13–15)' : fre >= 50 ? 'Fairly difficult' : fre >= 30 ? 'Difficult (college level)' : 'Very difficult (graduate level)';
+  const level = fre >= 90 ? 'Very easy (age 11)' : fre >= 80 ? 'Easy' : fre >= 70 ? 'Fairly easy' : fre >= 60 ? 'Plain English (age 13-15)' : fre >= 50 ? 'Fairly difficult' : fre >= 30 ? 'Difficult (college level)' : 'Very difficult (graduate level)';
   return { counts: c, fleschReadingEase: round(fre), fleschKincaidGrade: round(fk), gunningFog: round(fog), smog: round(smog), colemanLiau: round(cli), ari: round(ari), lix: round(lix), level,
     wordsPerSentence: round(wps), syllablesPerWord: round(spw, 2), averageGrade: round((fk + fog + smog + cli + ari) / 5) };
 }

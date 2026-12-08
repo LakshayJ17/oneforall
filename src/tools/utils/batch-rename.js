@@ -127,7 +127,7 @@ export async function mount(root) {
 
   async function load(its, ctx) {
     dirHandle = ctx.dirHandle || null;
-    status.busy('Reading files…');
+    status.busy('Reading files...');
     items = [];
     let i = 0;
     for (const it of its) {
@@ -154,7 +154,7 @@ export async function mount(root) {
     const refresh = async () => {
       if (/\{exif/.test(r.pattern) || r.order === 'exif') {
         const need = items.filter((x) => x.exif === null);
-        if (need.length) { status.busy('Reading photo dates…'); for (const x of need) x.exif = (await exifDate(x.file)) || false; status.clear(); }
+        if (need.length) { status.busy('Reading photo dates...'); for (const x of need) x.exif = (await exifDate(x.file)) || false; status.clear(); }
       }
       list = ordered();
       let res;
@@ -179,7 +179,7 @@ export async function mount(root) {
     const zipBtn = button('Download renamed files (ZIP)', makeZip, { iconName: 'FileArchive' });
     const csvBtn = button('Name list (CSV)', () => download(csvBlob([['Folder', 'Old name', 'New name'], ...list.map((x, i) => [x.dir, x.file.name, names[i]])]), 'rename-list.csv'), { variant: 'secondary', iconName: 'FileSpreadsheet' });
     const canInPlace = hasFsAccess() && items.some((x) => x.handle && x.parent);
-    const inBtn = canInPlace ? button('Rename the real files…', confirmInPlace, { variant: 'secondary', iconName: 'FolderPen' }) : null;
+    const inBtn = canInPlace ? button('Rename the real files...', confirmInPlace, { variant: 'secondary', iconName: 'FolderPen' }) : null;
     const confirmBox = h('div', {});
 
     put(body, 
@@ -205,14 +205,14 @@ export async function mount(root) {
     refresh();
 
     async function makeZip() {
-      zipBtn.disabled = true; status.busy('Building ZIP…');
+      zipBtn.disabled = true; status.busy('Building ZIP...');
       try {
         const total = list.reduce((s, x) => s + x.file.size, 0);
-        if (total > 1.5 * 1024 ** 3) throw new Error('These files total more than 1.5 GB, too large to zip in the browser. Use “Rename the real files” (Chrome/Edge) or the CSV list instead.');
+        if (total > 1.5 * 1024 ** 3) throw new Error('These files total more than 1.5 GB, too large to zip in the browser. Use "Rename the real files" (Chrome/Edge) or the CSV list instead.');
         const { default: JSZip } = await import('jszip');
         const zip = new JSZip();
         list.forEach((x, i) => zip.file((x.dir ? `${x.dir}/` : '') + names[i], x.file, { date: new Date(x.file.lastModified) }));
-        const blob = await zip.generateAsync({ type: 'blob', compression: 'STORE', streamFiles: true }, (m) => status.progress(m.percent / 100, 'Building ZIP…'));
+        const blob = await zip.generateAsync({ type: 'blob', compression: 'STORE', streamFiles: true }, (m) => status.progress(m.percent / 100, 'Building ZIP...'));
         status.clear();
         put(out, results([{ name: 'renamed-files.zip', blob, note: `${list.length} files` }], { title: 'Renamed files ready' }));
       } catch (e) { status.error(errorMessage(e)); } finally { zipBtn.disabled = false; }
@@ -222,14 +222,14 @@ export async function mount(root) {
       const changes = list.map((x, i) => [x, names[i]]).filter(([x, n]) => x.handle && n !== x.file.name);
       let ok = false;
       const go = button(`Rename ${changes.length} files now`, async () => {
-        go.disabled = true; status.busy('Renaming…', 0);
+        go.disabled = true; status.busy('Renaming...', 0);
         try {
           const res = await applyInPlace(list, names, (p) => status.progress(p));
           undoList = res;
           status.success(`Renamed ${res.undo.length} file${res.undo.length === 1 ? '' : 's'}${res.skipped.length ? `; skipped ${res.skipped.length} because a file with the new name already exists` : ''}.`);
           put(confirmBox, h('div', { class: 'fx-panel fx-row' }, h('span', { class: 'fx-grow' }, 'Changed your mind? You can undo while this page stays open.'),
             button('Undo rename', async (e) => {
-              e.currentTarget.disabled = true; status.busy('Undoing…');
+              e.currentTarget.disabled = true; status.busy('Undoing...');
               try { for (const u of [...undoList.undo].reverse()) await undoList.renameOne(u.parent, u.handle, u.to, u.from); status.success('The original names were restored.'); confirmBox.replaceChildren(); } catch (err) { status.error(errorMessage(err)); }
             }, { variant: 'secondary', iconName: 'Undo2' })));
           // refresh file objects so the preview shows the new state
@@ -238,7 +238,7 @@ export async function mount(root) {
         } catch (e) { status.error(errorMessage(e)); go.disabled = false; }
       }, { iconName: 'FolderPen', disabled: true });
       put(confirmBox, h('div', { class: 'fx-panel stack' },
-        h('p', { class: 'note warn' }, `This renames ${changes.length} real file${changes.length === 1 ? '' : 's'} in ${dirHandle ? `“${dirHandle.name}”` : 'the chosen folder'} on your device. File contents are not changed.`),
+        h('p', { class: 'note warn' }, `This renames ${changes.length} real file${changes.length === 1 ? '' : 's'} in ${dirHandle ? `"${dirHandle.name}"` : 'the chosen folder'} on your device. File contents are not changed.`),
         checkbox('I have checked the preview and want to rename these files', ok, (v) => { ok = v; go.disabled = !v; }),
         h('div', { class: 'fx-row' }, go, button('Cancel', () => confirmBox.replaceChildren(), { variant: 'ghost' }))));
     }

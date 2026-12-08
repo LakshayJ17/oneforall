@@ -1,4 +1,4 @@
-/* Web & SEO tools — every selector is prefixed with .wb- (tool chrome comes from shared classes) */
+/* Web & SEO tools - every selector is prefixed with .wb- (tool chrome comes from shared classes) */
 .wb-stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .wb-tabs { align-self: flex-start; }
 .wb-card-title { font-size: 15px; font-weight: 700; }

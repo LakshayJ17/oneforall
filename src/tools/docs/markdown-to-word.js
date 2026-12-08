@@ -113,7 +113,7 @@ export async function mount(root) {
 
   const exportBtn = button('Download .docx', async () => {
     exportBtn.disabled = true;
-    status.busy('Building Word document…');
+    status.busy('Building Word document...');
     try {
       clearTimeout(timer);
       render();

@@ -8,7 +8,7 @@ import { readOutline, headingsOutline, perPageOutline, makeItem, subtreeEnd, has
 export async function mount(root) {
   return singleFileFlow(root, {
     dropLabel: 'Choose a PDF',
-    dropHint: 'Add, edit, reorder and nest bookmarks — or generate them from headings.',
+    dropHint: 'Add, edit, reorder and nest bookmarks, or generate them from headings.',
     onFile: (file, area, { reset, status }) => editor(file, area, reset, status),
   });
 }
@@ -19,7 +19,7 @@ async function editor(file, area, reset, status) {
   const bytes = new Uint8Array(await file.arrayBuffer());
   const pdf = await openPdfjs(bytes);
   const N = pdf.numPages;
-  status.busy('Reading bookmarks…');
+  status.busy('Reading bookmarks...');
   let list = await readOutline(pdf);
   const hadOutline = list.length > 0;
   status.clear();
@@ -101,7 +101,7 @@ async function editor(file, area, reset, status) {
         if (e.key === 'Tab') { e.preventDefault(); (e.shiftKey ? act.outdent : act.indent)(list.indexOf(it)); focusTitle(it.id); }
         else if (e.key === 'Enter') { e.preventDefault(); addItem(it.page ?? preview.index, it); }
       } });
-    const page = h('input', { class: 'input p5-bm-page', type: 'number', min: 1, max: N, value: it.page != null ? it.page + 1 : '', placeholder: it.url ? 'link' : '—', 'aria-label': 'Target page', title: it.url ? `Opens ${it.url}` : 'Target page',
+    const page = h('input', { class: 'input p5-bm-page', type: 'number', min: 1, max: N, value: it.page != null ? it.page + 1 : '', placeholder: it.url ? 'link' : '-', 'aria-label': 'Target page', title: it.url ? `Opens ${it.url}` : 'Target page',
       onfocus: () => select_(it.id),
       onchange: (e) => {
         const v = Math.round(e.target.valueAsNumber);
@@ -199,7 +199,7 @@ async function editor(file, area, reset, status) {
   const genHeadings = button('From headings', async (e) => {
     const b = e.currentTarget; b.disabled = true;
     try {
-      const r = await headingsOutline(pdf, { levels: opts.levels, onProgress: (i, n) => status.progress(i / n, `Scanning text… page ${i} of ${n}`) });
+      const r = await headingsOutline(pdf, { levels: opts.levels, onProgress: (i, n) => status.progress(i / n, `Scanning text... page ${i} of ${n}`) });
       if (!r.items.length) { status.info(r.reason); return; }
       snapshot(); list = r.items; selected = list[0].id; render();
       status.success(`Found ${list.length} heading${list.length > 1 ? 's' : ''} (body text ≈ ${r.body}pt). Review them, then save.${history.length ? ' Use Undo to restore the previous bookmarks.' : ''}`);
@@ -229,14 +229,14 @@ async function editor(file, area, reset, status) {
     try {
       const blank = list.filter((x) => !x.title.trim());
       if (blank.length) { status.error(`${blank.length} bookmark${blank.length > 1 ? 's have' : ' has'} no title.`); return; }
-      status.busy('Writing bookmarks…');
+      status.busy('Writing bookmarks...');
       const lib = await getPdfLib();
       const doc = await loadPdfLib(bytes.slice().buffer);
       const items = normalizeLevels(list.map((x) => ({ ...x, title: x.title.trim() })));
       writeOutline(doc, lib, items, { zoom: opts.zoom, showPanel: opts.panel });
       const out = await doc.save();
       // Read the result back to make sure every bookmark is there and points where intended.
-      status.busy('Checking the result…');
+      status.busy('Checking the result...');
       const check = await openPdfjs(out);
       const back = await readOutline(check);
       check.destroy();

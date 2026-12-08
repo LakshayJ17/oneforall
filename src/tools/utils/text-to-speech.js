@@ -1,7 +1,7 @@
 import { h, select, field, slider, button } from '../../ui.js';
 import { head, textarea, loadTextFile, kids } from '../dev/_dev-common.js';
 
-const SAMPLE = 'Welcome to OneForAll. This text is read aloud by your device’s built-in voices. Pick a voice, adjust the speed and pitch, and press Play.';
+const SAMPLE = 'Welcome to OneForAll. This text is read aloud by your device\'s built-in voices. Pick a voice, adjust the speed and pitch, and press Play.';
 const MAX_CHUNK = 220; // long utterances get cut off in some browsers, so speak sentence-sized chunks
 
 /** Split text into chunks of whole sentences (or words) no longer than max, remembering offsets. */
@@ -69,8 +69,8 @@ export async function mount(root) {
   function renderVoices() {
     const list = voices.filter((v) => st.lang === 'all' || v.lang.split('-')[0] === st.lang);
     voiceSel.replaceChildren(...list.map((v) => h('option', { value: v.voiceURI, selected: v.voiceURI === st.voice || (!st.voice && v.default) },
-      `${v.name} — ${v.lang}${v.localService ? '' : ' (online)'}${v.default ? ' · default' : ''}`)));
-    if (!list.length) voiceSel.append(h('option', { value: '' }, voices.length ? 'No voices for this language' : 'Loading voices…'));
+      `${v.name} (${v.lang})${v.localService ? '' : ' (online)'}${v.default ? ' · default' : ''}`)));
+    if (!list.length) voiceSel.append(h('option', { value: '' }, voices.length ? 'No voices for this language' : 'Loading voices...'));
     st.voice = voiceSel.value;
     describeVoice();
   }
@@ -105,7 +105,7 @@ export async function mount(root) {
       if (!len) { const m = /^\S+/.exec(fullText.slice(s)); len = m ? m[0].length : 1; }
       showReader(s, s + len);
     };
-    u.onstart = () => { statusEl.textContent = `Speaking… (${idx + 1}/${chunks.length})`; };
+    u.onstart = () => { statusEl.textContent = `Speaking... (${idx + 1}/${chunks.length})`; };
     u.onend = () => { idx++; speakNext(); };
     u.onerror = (e) => {
       if (e.error === 'interrupted' || e.error === 'canceled') return;
@@ -116,7 +116,7 @@ export async function mount(root) {
   }
 
   function play() {
-    if (paused) { synth.resume(); paused = false; playing = true; updateButtons(); statusEl.textContent = 'Speaking…'; return; }
+    if (paused) { synth.resume(); paused = false; playing = true; updateButtons(); statusEl.textContent = 'Speaking...'; return; }
     fullText = ta.value;
     if (!fullText.trim()) { statusEl.textContent = 'Enter some text first.'; return; }
     synth.cancel();

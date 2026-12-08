@@ -31,23 +31,23 @@ export default function sitePlugin({ siteUrl = '' } = {}) {
       const abs = (p) => `${site}${base}${p}`;
 
       const pages = [];
-      const home = { path: '', title: `OneForAll — ${en.ui.heroTitleA} ${en.ui.heroTitleB}`, desc: en.ui.lead.replace('{n}', TOOLS.length), h1: `${en.ui.heroTitleA} ${en.ui.heroTitleB}`, links: TOOLS.map((t) => [t.id, t.name]) };
+      const home = { path: '', title: `OneForAll | ${en.ui.heroTitleA} ${en.ui.heroTitleB}`, desc: en.ui.lead.replace('{n}', TOOLS.length), h1: `${en.ui.heroTitleA} ${en.ui.heroTitleB}`, links: TOOLS.map((t) => [t.id, t.name]) };
       pages.push(home);
       for (const c of CATEGORIES) {
-        pages.push({ path: `category/${c.id}`, title: `${c.name} tools — OneForAll`, desc: c.blurb, h1: `${c.name} tools`, links: TOOLS.filter((t) => t.cat === c.id).map((t) => [t.id, t.name]) });
+        pages.push({ path: `category/${c.id}`, title: `${c.name} tools | OneForAll`, desc: c.blurb, h1: `${c.name} tools`, links: TOOLS.filter((t) => t.cat === c.id).map((t) => [t.id, t.name]) });
       }
       for (const t of TOOLS) {
         const c = catById[t.cat];
-        pages.push({ path: t.id, title: `${t.name} — Free & private | OneForAll`, desc: `${t.desc} Free, no sign-up — runs in your browser, files never uploaded.`, h1: t.name, intro: t.desc,
+        pages.push({ path: t.id, title: `${t.name}: Free & private | OneForAll`, desc: `${t.desc} Free, no sign-up. Runs in your browser, files never uploaded.`, h1: t.name, intro: t.desc,
           links: TOOLS.filter((x) => x.cat === t.cat && x.id !== t.id).slice(0, 8).map((x) => [x.id, x.name]), crumb: [`category/${c.id}`, c.name] });
       }
       for (const cv of CONVERSIONS) {
         const name = en.ui.convName.replace('{from}', cv.from).replace('{to}', cv.to);
         const desc = en.ui.convDesc.replace('{from}', cv.from).replace('{to}', cv.to);
-        pages.push({ path: cv.slug, title: `${name} — Free online converter | OneForAll`, desc, h1: name, intro: desc,
+        pages.push({ path: cv.slug, title: `${name}: Free online converter | OneForAll`, desc, h1: name, intro: desc,
           links: CONVERSIONS.filter((x) => x.tool === cv.tool && x.slug !== cv.slug).map((x) => [x.slug, en.ui.convName.replace('{from}', x.from).replace('{to}', x.to)]) });
       }
-      pages.push({ path: 'conversions', title: `${en.ui.popular} — OneForAll`, desc: en.ui.lead.replace('{n}', TOOLS.length), h1: en.ui.popular,
+      pages.push({ path: 'conversions', title: `${en.ui.popular} | OneForAll`, desc: en.ui.lead.replace('{n}', TOOLS.length), h1: en.ui.popular,
         links: CONVERSIONS.map((x) => [x.slug, en.ui.convName.replace('{from}', x.from).replace('{to}', x.to)]) });
 
       const render = (p) => {
@@ -78,7 +78,7 @@ export default function sitePlugin({ siteUrl = '' } = {}) {
         fs.mkdirSync(dir, { recursive: true });
         fs.writeFileSync(path.join(dir, 'index.html'), render(p));
       }
-      // SPA fallback for hosts that serve 404.html for unknown paths (GitHub Pages, Netlify, Cloudflare Pages…).
+      // SPA fallback for hosts that serve 404.html for unknown paths (GitHub Pages, Netlify, Cloudflare Pages...).
       fs.writeFileSync(path.join(out, '404.html'), render({ ...home, title: 'OneForAll', h1: 'OneForAll' }));
 
       if (site) {

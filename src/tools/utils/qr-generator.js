@@ -81,7 +81,7 @@ export async function mount(root) {
     const d = st.data;
     const forms = {
       url: () => [inp('url', 'Website URL', { type: 'url', placeholder: 'https://example.com' })],
-      text: () => [area('text', 'Text', { placeholder: 'Any text…' })],
+      text: () => [area('text', 'Text', { placeholder: 'Any text...' })],
       wifi: () => [
         inp('ssid', 'Network name (SSID)', { placeholder: 'MyWiFi', autocomplete: 'off' }),
         field('Security', select([['WPA', 'WPA / WPA2 / WPA3'], ['WEP', 'WEP'], ['nopass', 'None (open network)']], d.enc || 'WPA', (v) => { d.enc = v; renderForm(); update(); })),
@@ -125,8 +125,8 @@ export async function mount(root) {
       preview.replaceChildren(canvas);
       const qr = QRCode.create(payload, { errorCorrectionLevel: st.ecl });
       info.textContent = `Version ${qr.version} · ${qr.modules.size}×${qr.modules.size} modules · ${new TextEncoder().encode(payload).length} bytes encoded`;
-      if (!st.transparent && luminance(st.dark) > luminance(st.light)) warn.append(h('div', { class: 'note warn' }, 'The code is lighter than its background. Many scanners can’t read inverted QR codes.'));
-      else if (!st.transparent && (luminance(st.light) + 0.05) / (luminance(st.dark) + 0.05) < 3) warn.append(h('div', { class: 'note warn' }, 'Low contrast between colors — the code may be hard to scan.'));
+      if (!st.transparent && luminance(st.dark) > luminance(st.light)) warn.append(h('div', { class: 'note warn' }, 'The code is lighter than its background. Many scanners can\'t read inverted QR codes.'));
+      else if (!st.transparent && (luminance(st.light) + 0.05) / (luminance(st.dark) + 0.05) < 3) warn.append(h('div', { class: 'note warn' }, 'Low contrast between colors. The code may be hard to scan.'));
     } catch (e) {
       preview.replaceChildren(h('div', { class: 'ut-err' }, /too big|amount of data/i.test(e.message) ? 'Too much data for a QR code. Shorten the content or lower the error correction level.' : e.message));
       [btnPng, btnSvg, btnJpg].forEach((b) => { b.disabled = true; });

@@ -34,7 +34,7 @@ export async function mount(root) {
   const formats = await availableFormats(['png', 'jpg', 'webp']);
   let mode = 'from';
   const area = h('div');
-  const modeSeg = segmented([['from', 'TIFF / PSD / TGA → JPG, PNG…'], ['to', 'Images → TIFF']], mode, (v) => { mode = v; draw(); });
+  const modeSeg = segmented([['from', 'TIFF / PSD / TGA → JPG, PNG...'], ['to', 'Images → TIFF']], mode, (v) => { mode = v; draw(); });
   root.append(h('div', { style: { marginBottom: '16px' } }, modeSeg), area);
 
   function draw() {
@@ -71,7 +71,7 @@ function fromTool(root, formats) {
       const fmt = state.opts.format;
       for (let i = 0; i < state.files.length; i++) {
         const f = state.files[i];
-        status.busy(`Converting ${f.name}…`, i / state.files.length);
+        status.busy(`Converting ${f.name}...`, i / state.files.length);
         let o;
         try { o = await openCached(f); } catch (e) { throw new Error(`${f.name}: ${e.message}`); }
         const pages = state.opts.pages === 'first' ? o.pages.slice(0, 1) : o.pages;
@@ -109,7 +109,7 @@ function toTool(root) {
       const canvases = [];
       for (let i = 0; i < state.files.length; i++) {
         const f = state.files[i];
-        status.busy(`Reading ${f.name}…`, i / state.files.length);
+        status.busy(`Reading ${f.name}...`, i / state.files.length);
         const u8 = new Uint8Array(await f.slice(0, 8).arrayBuffer());
         if (isTiff(u8) || isPsd(u8) || isTga(f.name)) {
           const o = await openCached(f);
@@ -123,7 +123,7 @@ function toTool(root) {
           canvases.push({ canvas: c, file: f });
         }
       }
-      status.busy('Writing TIFF…', 0.95);
+      status.busy('Writing TIFF...', 0.95);
       const opt = { compression: state.opts.compression };
       if (state.opts.combine === 'one') {
         const blob = await encodeTiff(canvases.map((x) => x.canvas), opt);

@@ -27,7 +27,7 @@ export async function mount(root) {
         const row = (keys, pos) => h('div', { class: 'p3-hf-row', style: pos }, keys.map((k) => h('span', { style: { color: o.color, fontFamily: o.font.startsWith('Times') ? 'Times, serif' : o.font.startsWith('Courier') ? 'Courier, monospace' : 'Helvetica, Arial, sans-serif', fontWeight: /Bold/.test(o.font) ? 700 : 400 } }, fill(o[k], ctx))));
         preview.replaceChildren(row(['hl', 'hc', 'hr'], { top: '4%' }), h('div', { class: 'p3-hf-lines' }), row(['fl', 'fc', 'fr'], { bottom: '4%' }));
       };
-      const slot = (k, label) => field(label, input({ value: o[k], placeholder: '—', oninput: (e) => { o[k] = e.target.value; drawPreview(); } }));
+      const slot = (k, label) => field(label, input({ value: o[k], placeholder: '-', oninput: (e) => { o[k] = e.target.value; drawPreview(); } }));
       drawPreview();
       return h('div', {},
         h('strong', {}, 'Header'),
@@ -65,7 +65,7 @@ export async function mount(root) {
       const now = new Date();
       for (let fi = 0; fi < state.files.length; fi++) {
         const file = state.files[fi];
-        status.busy(`Stamping ${file.name}…`, fi / state.files.length);
+        status.busy(`Stamping ${file.name}...`, fi / state.files.length);
         const pdf = await loadPdfLib(file).catch((e) => { throw new Error(`${file.name}: ${e.message}`); });
         const pages = pdf.getPages();
         const total = pages.length;

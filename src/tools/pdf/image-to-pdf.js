@@ -33,7 +33,7 @@ export async function mount(root) {
       const out = [];
       for (let i = 0; i < files.length; i++) {
         const f = files[i];
-        status.progress(i / files.length, `Adding ${f.name} (${i + 1}/${files.length})…`);
+        status.progress(i / files.length, `Adding ${f.name} (${i + 1}/${files.length})...`);
         await tick();
         if (!single) doc = await PDFDocument.create();
         let img;
@@ -42,7 +42,7 @@ export async function mount(root) {
         if (!single) out.push({ name: `${baseName(f.name)}.pdf`, blob: pdfBlob(await doc.save()), note: '1 page' });
       }
       if (single) {
-        status.busy('Saving…', 1);
+        status.busy('Saving...', 1);
         const name = files.length === 1 ? `${baseName(files[0].name)}.pdf` : 'images.pdf';
         out.push({ name, blob: pdfBlob(await doc.save()), note: `${doc.getPageCount()} page${doc.getPageCount() > 1 ? 's' : ''}` });
       }

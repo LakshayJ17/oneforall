@@ -44,7 +44,7 @@ export async function mount(root) {
   let saved = '';
   try { saved = localStorage.getItem(STORE_KEY) || ''; } catch { /* storage unavailable */ }
 
-  const editor = h('textarea', { class: 'textarea dx-editor', spellcheck: 'false', 'aria-label': 'Markdown source', placeholder: 'Write Markdown here…', value: saved || SAMPLE });
+  const editor = h('textarea', { class: 'textarea dx-editor', spellcheck: 'false', 'aria-label': 'Markdown source', placeholder: 'Write Markdown here...', value: saved || SAMPLE });
   const article = h('article', { class: 'ofa-doc' });
   const preview = h('div', { class: 'dx-paper' }, h('style', {}, docCss()), article);
   const counter = h('span', {});
@@ -77,10 +77,10 @@ export async function mount(root) {
     try {
       ensure();
       pdfBtn.disabled = true;
-      status.busy('Creating PDF…', 0);
+      status.busy('Creating PDF...', 0);
       const out = await htmlToPdf(html, { page: PAGE_SIZES[o.page], marginMm: o.margin, font: o.font, title: title(), onProgress: (p) => status.progress(p) });
       download(out.blob, `${fileBase()}.pdf`);
-      if (out.unsupported) status.info(`PDF saved (${out.pages} pages). ${out.unsupported} character(s) like “${out.samples.join(' ')}” can’t be shown with standard PDF fonts; use Print / Save as PDF to keep them.`);
+      if (out.unsupported) status.info(`PDF saved (${out.pages} pages). ${out.unsupported} character(s) like "${out.samples.join(' ')}" can't be shown with standard PDF fonts; use Print / Save as PDF to keep them.`);
       else status.success(`PDF saved (${out.pages} page${out.pages > 1 ? 's' : ''}).`);
     } catch (e) { console.error(e); status.error(errorMessage(e)); } finally { pdfBtn.disabled = false; }
   }, { iconName: 'FileDown' });

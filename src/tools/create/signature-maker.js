@@ -150,7 +150,7 @@ export async function mount(root) {
     section('Signature', [field('How do you want to sign?', segmented([['draw', 'Draw'], ['type', 'Type']], s.mode, (v) => { s.mode = v; d.save(); show(); })), panes,
       h('div', { class: 'cr-row' }, field('Ink colour', swatches), thick)]),
     h('div', { class: 'run-row' }, exportBtn), err, out,
-    h('p', { class: 'field-hint' }, 'The files have a transparent background, ready to place on documents — for example with Sign PDF. Nothing leaves your device.')));
+    h('p', { class: 'field-hint' }, 'The files have a transparent background, ready to place on documents, for example with Sign PDF. Nothing leaves your device.')));
   show();
   const debResize = debounce(resize, 100); window.addEventListener('resize', debResize);
   return () => { ro.disconnect(); window.removeEventListener('resize', debResize); };

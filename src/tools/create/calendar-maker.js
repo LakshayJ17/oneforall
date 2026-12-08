@@ -61,7 +61,7 @@ export function buildCalendar(s) {
     const wd = nm.wd('narrow');
     const listed = [];
     const months = Array.from({ length: 12 }, (_, m) => {
-      const cells = monthGrid(y, m, ws).flat().map((d, i) => { if (!d) return '<div class="d"></div>'; const e = eventsFor(ev, y, m, d); if (e.length) listed.push(`${nm.month(m, 'short')} ${nm.digits(d)} — ${e.join(', ')}`); return `<div class="d${e.length ? ' e' : isWe(i % 7) && s.weekends ? ' we' : ''}">${nm.digits(d)}</div>`; }).join('');
+      const cells = monthGrid(y, m, ws).flat().map((d, i) => { if (!d) return '<div class="d"></div>'; const e = eventsFor(ev, y, m, d); if (e.length) listed.push(`${nm.month(m, 'short')} ${nm.digits(d)}: ${e.join(', ')}`); return `<div class="d${e.length ? ' e' : isWe(i % 7) && s.weekends ? ' we' : ''}">${nm.digits(d)}</div>`; }).join('');
       return `<div class="m"><h3>${esc(nm.month(m))}</h3><div class="mg">${wd.map((w, i) => `<div class="h${isWe(i) && s.weekends ? ' we' : ''}">${esc(w)}</div>`).join('')}${cells}</div></div>`;
     }).join('');
     const max = land ? 9 : 18;
@@ -82,7 +82,7 @@ export function buildCalendar(s) {
         return (s.weekNumbers ? `<div class="wk">${isoWeek(yy, m, wk[ws === 1 ? 0 : 1] || firstDay)}</div>` : '') + wk.map((d, i) => {
           if (!d) return '<div class="cell out"></div>';
           const e = eventsFor(ev, yy, m, d);
-          return `<div class="cell${isWe(i) && s.weekends ? ' we' : ''}"><div class="dn">${nm.digits(d)}</div>${e.slice(0, 3).map((t) => `<div class="ev">${esc(t.length > 42 ? `${t.slice(0, 40)}…` : t)}</div>`).join('')}${e.length > 3 ? `<div class="ev">+${e.length - 3} more</div>` : ''}</div>`;
+          return `<div class="cell${isWe(i) && s.weekends ? ' we' : ''}"><div class="dn">${nm.digits(d)}</div>${e.slice(0, 3).map((t) => `<div class="ev">${esc(t.length > 42 ? `${t.slice(0, 39)}...` : t)}</div>`).join('')}${e.length > 3 ? `<div class="ev">+${e.length - 3} more</div>` : ''}</div>`;
         }).join('');
       }).join('');
       const p = pageEl(W, H, { class: cls, lang: s.locale || navigator.language, style: { '--a': s.accent, '--cols': cols } });
@@ -105,10 +105,10 @@ export async function mount(root) {
   const render = () => {
     const { pages, bad } = buildCalendar(norm());
     preview.set(pages.slice(0, 3));
-    info.textContent = `${pages.length} page${pages.length > 1 ? 's' : ''}${pages.length > 3 ? ' (first 3 shown)' : ''}${bad.length ? ` · ${bad.length} event line${bad.length > 1 ? 's' : ''} not understood: “${bad[0].slice(0, 30)}”` : ''}`;
+    info.textContent = `${pages.length} page${pages.length > 1 ? 's' : ''}${pages.length > 3 ? ' (first 3 shown)' : ''}${bad.length ? ` · ${bad.length} event line${bad.length > 1 ? 's' : ''} not understood: "${bad[0].slice(0, 30)}"` : ''}`;
   };
   const change = debounce(() => { d.data = s; render(); }, 150);
-  const evTa = h('textarea', { class: 'textarea', rows: 6, spellcheck: false, placeholder: '2027-01-26 Republic Day\n14/02/2027 Anniversary dinner\n08-15 Mum’s birthday   (month-day = every year)', oninput: (e) => { s.events = e.target.value; change(); } }, s.events);
+  const evTa = h('textarea', { class: 'textarea', rows: 6, spellcheck: false, placeholder: '2027-01-26 Republic Day\n14/02/2027 Anniversary dinner\n08-15 Mum\'s birthday   (month-day = every year)', oninput: (e) => { s.events = e.target.value; change(); } }, s.events);
   const err = h('div', { class: 'dz-error', hidden: true });
   const icsIn = h('input', { type: 'file', accept: '.ics,text/calendar', hidden: true, onchange: async (e) => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;

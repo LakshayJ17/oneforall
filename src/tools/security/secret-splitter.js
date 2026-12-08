@@ -1,4 +1,4 @@
-// Secret Sharing (Shamir) — split a secret into N shares, any K of which restore it.
+// Secret Sharing (Shamir) - split a secret into N shares, any K of which restore it.
 import { h, button, segmented, field, numberInput, createStatus, errorMessage, download } from '../../ui.js';
 import { textarea, copyButton, toolbar } from '../utils/_utils-common.js';
 import { panel } from './_security-common.js';
@@ -11,7 +11,7 @@ export async function mount(root) {
   function renderSplit() {
     const st = { n: 5, k: 3 };
     const status = createStatus(); const out = h('div', { class: 'stack' });
-    const input = textarea({ placeholder: 'Password, recovery phrase, private key…', 'aria-label': 'Secret', rows: 4, style: { minHeight: '96px' } });
+    const input = textarea({ placeholder: 'Password, recovery phrase, private key...', 'aria-label': 'Secret', rows: 4, style: { minHeight: '96px' } });
     const go = button('Split secret', async () => {
       try {
         const S = await import('./_security-shamir.js');
@@ -41,12 +41,12 @@ export async function mount(root) {
         field('Number of shares', numberInput(st.n, { min: 2, max: 255, 'aria-label': 'Number of shares', onChange: (v) => { st.n = v; } })),
         field('Shares needed to restore', numberInput(st.k, { min: 2, max: 255, 'aria-label': 'Shares needed to restore', onChange: (v) => { st.k = v; } }))),
       h('div', { class: 'run-row' }, go), status.el,
-      h('p', { class: 'sec-muted' }, 'Uses Shamir’s secret sharing over GF(256). The secret and shares are created on your device and are not stored.')), out);
+      h('p', { class: 'sec-muted' }, 'Uses Shamir\'s secret sharing over GF(256). The secret and shares are created on your device and are not stored.')), out);
   }
 
   function renderCombine() {
     const status = createStatus(); const out = h('div', { class: 'stack' });
-    const input = textarea({ placeholder: 'Paste the shares here, one per line…', 'aria-label': 'Shares', rows: 6 });
+    const input = textarea({ placeholder: 'Paste the shares here, one per line...', 'aria-label': 'Shares', rows: 6 });
     const qrIn = h('input', { type: 'file', accept: 'image/*', multiple: true, hidden: true, onchange: async (e) => {
       const files = [...e.target.files]; e.target.value = '';
       const { default: jsQR } = await import('jsqr');
@@ -69,7 +69,7 @@ export async function mount(root) {
       try {
         const S = await import('./_security-shamir.js');
         const lines = input.value.split(/\n/).map((l) => l.replace(/^.*?(OFASS1-)/, '$1').trim()).filter((l) => l.startsWith('OFASS1-'));
-        if (!lines.length && input.value.trim()) throw new Error('No shares found. Each share starts with “OFASS1-”.');
+        if (!lines.length && input.value.trim()) throw new Error('No shares found. Each share starts with "OFASS1-".');
         const r = await S.combineShares(lines);
         status.clear();
         const text = S.bytesToText(r.secret);

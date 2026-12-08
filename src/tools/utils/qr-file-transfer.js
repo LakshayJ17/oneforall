@@ -93,7 +93,7 @@ export async function mount(root) {
           button('Use in a tool', () => {
             if (handoffSlot.childNodes.length) { handoffSlot.replaceChildren(); return; }
             const extra = hooks.resultsExtra ? hooks.resultsExtra([it]) : null;
-            handoffSlot.replaceChildren(extra || h('p', { class: 'xfer-meta' }, 'No tool takes this file type directly — try File Inspector or Create ZIP.'));
+            handoffSlot.replaceChildren(extra || h('p', { class: 'xfer-meta' }, 'No tool takes this file type directly. Try File Inspector or Create ZIP.'));
           }, { variant: 'ghost', iconName: 'WandSparkles' }),
           button('Download', () => download(it.blob, it.name), { variant: 'secondary', iconName: 'Download' })),
         handoffSlot);
@@ -111,7 +111,7 @@ export async function mount(root) {
     sendCard.hidden = !open.length;
     devicesEl.replaceChildren(...open.map((c) => h('div', { class: 'xfer-device' }, icon('Smartphone', 16), h('span', {}, `Connected: ${c.device || 'device'}`),
       h('button', { type: 'button', class: 'btn btn-ghost btn-sm', onclick: () => c.conn.close() }, 'Disconnect'))));
-    if (role === 'host') setStatus(open.length ? 'ok' : 'wait', open.length ? `${open.length} device${open.length > 1 ? 's' : ''} connected — send or receive files.` : queuedText() || 'Waiting for a device to scan the code…');
+    if (role === 'host') setStatus(open.length ? 'ok' : 'wait', open.length ? `${open.length} device${open.length > 1 ? 's' : ''} connected. Send or receive files.` : queuedText() || 'Waiting for a device to scan the code...');
   }
 
   function attach(conn) {
@@ -121,7 +121,7 @@ export async function mount(root) {
       c.open = true;
       try { conn.dataChannel.binaryType = 'arraybuffer'; } catch { /* ignore */ }
       conn.dataChannel.send(JSON.stringify({ t: 'hello', device: deviceName() }));
-      if (role === 'guest') setStatus('ok', toDrop ? 'Connected — choose files or photos. They open on your computer, ready to use in any tool.' : 'Connected — choose files to send. Files sent from the computer appear below.');
+      if (role === 'guest') setStatus('ok', toDrop ? 'Connected. Choose files or photos. They open on your computer, ready to use in any tool.' : 'Connected. Choose files to send. Files sent from the computer appear below.');
       renderDevices();
       if (queued.length) sendFiles(queued.splice(0));
     });
@@ -160,7 +160,7 @@ export async function mount(root) {
   // ---------- Sending ----------
   const pendingAcks = new Map();
   const queued = []; // files chosen before any device connected
-  const queuedText = () => (queued.length ? `${queued.length} file${queued.length > 1 ? 's' : ''} ready (${queued.map((f) => f.name).join(', ').slice(0, 80)}) — ${role === 'host' ? 'scan the QR code with your phone' : 'waiting for the connection'}; they'll be sent as soon as a device connects.` : '');
+  const queuedText = () => (queued.length ? `${queued.length} file${queued.length > 1 ? 's' : ''} ready (${queued.map((f) => f.name).join(', ').slice(0, 80)}). ${role === 'host' ? 'Scan the QR code with your phone' : 'Waiting for the connection'}; they'll be sent as soon as a device connects.` : '');
   let sendQueue = Promise.resolve();
 
   function progressRow(label, total) {
@@ -229,7 +229,7 @@ export async function mount(root) {
   };
 
   function startHost(tries = 0) {
-    setStatus('wait', queuedText() || 'Creating a secure connection code…');
+    setStatus('wait', queuedText() || 'Creating a secure connection code...');
     peer = new Peer(`ofa-${randomId()}`, { debug: 0 });
     peer.on('open', (id) => { qrBox.show(id); renderDevices(); });
     peer.on('connection', attach);
@@ -242,11 +242,11 @@ export async function mount(root) {
   }
 
   function startGuest() {
-    setStatus('wait', 'Connecting to the other device…');
+    setStatus('wait', 'Connecting to the other device...');
     peer = new Peer({ debug: 0 });
     peer.on('open', () => attach(peer.connect(joinId, { reliable: true, serialization: 'raw' })));
     peer.on('error', (e) => setStatus('err', peerErr(e)));
-    setTimeout(() => { if (!destroyed && ![...conns.values()].some((c) => c.open) && !statusEl.classList.contains('err')) setStatus('err', 'Still connecting… Make sure the page with the QR code is still open on the other device.'); }, 20000);
+    setTimeout(() => { if (!destroyed && ![...conns.values()].some((c) => c.open) && !statusEl.classList.contains('err')) setStatus('err', 'Still connecting... Make sure the page with the QR code is still open on the other device.'); }, 20000);
   }
 
   if (typeof RTCPeerConnection === 'undefined') setStatus('err', 'This browser does not support direct device connections (WebRTC).');

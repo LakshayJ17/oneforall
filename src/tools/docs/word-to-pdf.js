@@ -43,16 +43,16 @@ export async function mount(root) {
       for (let i = 0; i < state.files.length; i++) {
         const f = state.files[i];
         const pre = state.files.length > 1 ? `(${i + 1}/${state.files.length}) ` : '';
-        status.busy(`${pre}Reading ${f.name}…`, i / state.files.length);
+        status.busy(`${pre}Reading ${f.name}...`, i / state.files.length);
         let res;
         try { res = await convert(f); } catch (e) { cache.delete(f); throw e; }
         if (!res.html.trim()) throw new Error(`"${f.name}" has no readable content.`);
-        status.busy(`${pre}Laying out pages…`, i / state.files.length);
+        status.busy(`${pre}Laying out pages...`, i / state.files.length);
         const out = await htmlToPdf(res.html, {
           page: PAGE_SIZES[o.page], landscape: o.orient === 'landscape', marginMm: o.margin, font: o.font, fontSizePt: o.size, title: baseName(f.name),
           onProgress: (p) => status.progress((i + p) / state.files.length),
         });
-        if (out.unsupported) warnings.push(`${f.name}: ${out.unsupported} character(s) like “${out.samples.join(' ')}” can't be shown with standard PDF fonts and were replaced with “?”. Use Print / Save as PDF instead.`);
+        if (out.unsupported) warnings.push(`${f.name}: ${out.unsupported} character(s) like "${out.samples.join(' ')}" can't be shown with standard PDF fonts and were replaced with "?". Use Print / Save as PDF instead.`);
         items.push({ name: `${baseName(f.name)}.pdf`, blob: out.blob, note: `${out.pages} page${out.pages > 1 ? 's' : ''}` });
       }
       if (warnings.length) setTimeout(() => tool.status.info(warnings.join(' ')), 0);

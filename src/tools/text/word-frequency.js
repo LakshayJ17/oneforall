@@ -21,11 +21,11 @@ export async function mount(root) {
     const r = res.readability;
     read.replaceChildren(...kids(r && card(h('div', { class: 'dv-head' }, h('h3', {}, 'Readability (English formulas)'), h('span', { class: 'dv-badge info' }, r.level)),
       table([{ label: 'Score' }, { label: 'Value', num: true }, { label: 'What it means' }], [
-        ['Flesch Reading Ease', fmt(r.fleschReadingEase), '0–100. Higher is easier; 60–70 is plain English.'],
-        ['Flesch–Kincaid Grade', fmt(r.fleschKincaidGrade), 'US school grade needed to understand the text.'],
+        ['Flesch Reading Ease', fmt(r.fleschReadingEase), '0-100. Higher is easier; 60-70 is plain English.'],
+        ['Flesch-Kincaid Grade', fmt(r.fleschKincaidGrade), 'US school grade needed to understand the text.'],
         ['Gunning Fog', fmt(r.gunningFog), 'Years of education needed; under 12 suits a wide audience.'],
         ['SMOG', fmt(r.smog), 'Grade level, based on words of 3+ syllables.'],
-        ['Coleman–Liau', fmt(r.colemanLiau), 'Grade level, based on letters per word.'],
+        ['Coleman-Liau', fmt(r.colemanLiau), 'Grade level, based on letters per word.'],
         ['Automated Readability', fmt(r.ari), 'Grade level, based on characters per word.'],
         ['Average grade', fmt(r.averageGrade), 'Mean of the five grade scores.']]),
       h('div', { class: 'dv-muted' }, `${fmt(r.wordsPerSentence)} words per sentence · ${fmt(r.syllablesPerWord)} syllables per word · ${fmt(r.counts.polysyllables)} words with 3+ syllables. Syllables are estimated, and these formulas are designed for English.`))));
@@ -53,7 +53,7 @@ export async function mount(root) {
     card(h('div', { class: 'dv-opts' },
       field('Common words to ignore', select(LANGS, lang, (v) => { lang = v; applyStops(); })),
       field('Shortest word to count', numberInput(1, { min: 1, max: 30, onChange: (v) => set('minLength')(Number.isFinite(v) ? v : 1) }), 'letters')),
-    h('div', { class: 'dv-opts' }, checkbox('Ignore common words (the, and, of…)', stopOn, (v) => { stopOn = v; applyStops(); }), checkbox('Ignore upper/lower case', o.ignoreCase, set('ignoreCase')), checkbox('Count numbers', o.numbers, set('numbers')))),
+    h('div', { class: 'dv-opts' }, checkbox('Ignore common words (the, and, of...)', stopOn, (v) => { stopOn = v; applyStops(); }), checkbox('Ignore upper/lower case', o.ignoreCase, set('ignoreCase')), checkbox('Count numbers', o.numbers, set('numbers')))),
     msg, stats, read,
     card(h('div', { class: 'dv-head' }, tabs, button('Download CSV', () => { const rows = rowsOf(); if (rows.length) downloadText(freqCsv(rows), `${view === 'words' ? 'word' : 'phrase'}-frequency.csv`, 'text/csv'); }, { variant: 'ghost', iconName: 'Download' })), tableBox)));
 }

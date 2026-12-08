@@ -15,14 +15,14 @@ const LEVELS = [
 export async function mount(root) {
   return singleFileFlow(root, {
     dropLabel: 'Choose a PDF to convert to PDF/A',
-    dropHint: 'Long-term archiving format (ISO 19005). Converted in your browser — nothing is uploaded.',
+    dropHint: 'Long-term archiving format (ISO 19005). Converted in your browser. Nothing is uploaded.',
     onFile: (file, area, { reset, status }) => flow(file, area, reset, status),
   });
 }
 
 async function flow(file, area, reset, status) {
   const bytes = new Uint8Array(await file.arrayBuffer());
-  status.busy('Inspecting the PDF…');
+  status.busy('Inspecting the PDF...');
   let an;
   try {
     an = await analyze(bytes);
@@ -39,7 +39,7 @@ function askPassword(area, bytes, status) {
   return new Promise((resolve) => {
     const pw = input({ type: 'password', placeholder: 'PDF password', autocomplete: 'current-password' });
     const go = async () => {
-      try { status.busy('Unlocking…'); resolve(await analyze(bytes, { password: pw.value })); } catch (e) { status.error(errorMessage(e)); }
+      try { status.busy('Unlocking...'); resolve(await analyze(bytes, { password: pw.value })); } catch (e) { status.error(errorMessage(e)); }
     };
     pw.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
     area.replaceChildren(card('This PDF is password-protected',
@@ -55,7 +55,7 @@ function render(file, bytes, an, area, reset, status) {
   const fontsSub = an.fonts.filter((f) => !f.embedded && f.substitute);
   const fontsBad = an.fonts.filter((f) => !f.fixable);
   const uniq = (arr) => [...new Set(arr)];
-  const pagesTxt = (ps) => (ps.length > 12 ? `${ps.slice(0, 12).map((p) => p + 1).join(', ')}, …` : ps.map((p) => p + 1).join(', '));
+  const pagesTxt = (ps) => (ps.length > 12 ? `${ps.slice(0, 12).map((p) => p + 1).join(', ')}, ...` : ps.map((p) => p + 1).join(', '));
 
   const findings = h('ul', { class: 'p5-findings' });
   const transpItem = h('li', {});
@@ -65,7 +65,7 @@ function render(file, bytes, an, area, reset, status) {
     if (an.encrypted) rows.push(['warn', 'Password protection will be removed (not allowed in PDF/A).']);
     rows.push(fontsEmb.length || !an.fonts.length ? ['ok', an.fonts.length ? `${fontsEmb.length} font${fontsEmb.length > 1 ? 's' : ''} already embedded.` : 'No fonts (image-only pages).'] : null);
     if (fontsSub.length) rows.push(['warn', `${fontsSub.length} font${fontsSub.length > 1 ? 's are' : ' is'} not embedded: ${uniq(fontsSub.map((f) => f.name)).join(', ')}. ${fontsSub.length > 1 ? 'They' : 'It'} will be embedded with metric-compatible open fonts (${uniq(fontsSub.map((f) => f.substitute.replace(/-?(Regular)?$/, ''))).join(', ')}), so text keeps its exact position.`]);
-    if (fontsBad.length) rows.push(['bad', `${fontsBad.length} font${fontsBad.length > 1 ? 's' : ''} cannot be embedded (${uniq(fontsBad.map((f) => f.name)).join(', ')} — the font program is not in the file and no free substitute exists). ${an.unfixableFontPages.length ? `Page${an.unfixableFontPages.length > 1 ? 's' : ''} ${pagesTxt(an.unfixableFontPages)} will be converted to images with an invisible text layer.` : ''}`]);
+    if (fontsBad.length) rows.push(['bad', `${fontsBad.length} font${fontsBad.length > 1 ? 's' : ''} cannot be embedded (${uniq(fontsBad.map((f) => f.name)).join(', ')}: the font program is not in the file and no free substitute exists). ${an.unfixableFontPages.length ? `Page${an.unfixableFontPages.length > 1 ? 's' : ''} ${pagesTxt(an.unfixableFontPages)} will be converted to images with an invisible text layer.` : ''}`]);
     if (an.js || an.actions) rows.push(['warn', `${an.js + an.actions} JavaScript or forbidden action${an.js + an.actions > 1 ? 's' : ''} will be removed.`]);
     if (an.hiddenAnnots || an.forbiddenAnnots) rows.push(['warn', `${an.hiddenAnnots + an.forbiddenAnnots} hidden or unsupported annotation${an.hiddenAnnots + an.forbiddenAnnots > 1 ? 's' : ''} (e.g. media) will be removed.`]);
     if (an.embeddedFiles) rows.push(['warn', 'File attachments: kept only for PDF/A-3b, removed otherwise.']);
@@ -81,7 +81,7 @@ function render(file, bytes, an, area, reset, status) {
     transpItem.className = opts.part === 1 ? 'p5-warn-row' : 'p5-ok-row';
     transpItem.replaceChildren(icon(opts.part === 1 ? 'TriangleAlert' : 'CircleCheck', 16), h('span', {},
       opts.part === 1
-        ? (opts.rasterize ? `Page${t.length > 1 ? 's' : ''} ${pagesTxt(t.map((x) => x.page))} use transparency, which PDF/A-1 forbids — ${t.length > 1 ? 'they' : 'it'} will be flattened into images (text stays searchable).` : `Page${t.length > 1 ? 's' : ''} ${pagesTxt(t.map((x) => x.page))} use transparency, which PDF/A-1 forbids. Enable rasterizing or choose PDF/A-2b.`)
+        ? (opts.rasterize ? `Page${t.length > 1 ? 's' : ''} ${pagesTxt(t.map((x) => x.page))} use transparency, which PDF/A-1 forbids, so ${t.length > 1 ? 'they' : 'it'} will be flattened into images (text stays searchable).` : `Page${t.length > 1 ? 's' : ''} ${pagesTxt(t.map((x) => x.page))} use transparency, which PDF/A-1 forbids. Enable rasterizing or choose PDF/A-2b.`)
         : `Transparency on ${t.length} page${t.length > 1 ? 's' : ''} is allowed in PDF/A-${opts.part}b and kept as is.`));
   }
 
@@ -89,21 +89,21 @@ function render(file, bytes, an, area, reset, status) {
   const levelCard = card('Conformance level',
     segmented(LEVELS.map(([v, l]) => [v, l]), '2', (v) => { opts.part = +v; levelHint.textContent = LEVELS.find((x) => x[0] === v)[2]; updateTransp(); }),
     levelHint,
-    checkbox('Convert pages that can’t be made compliant into images (keeps text searchable)', opts.rasterize, (v) => { opts.rasterize = v; updateTransp(); }),
+    checkbox('Convert pages that can\'t be made compliant into images (keeps text searchable)', opts.rasterize, (v) => { opts.rasterize = v; updateTransp(); }),
     field('Image resolution for converted pages', select([['150', '150 dpi (smaller)'], ['200', '200 dpi'], ['300', '300 dpi (sharper)']], '200', (v) => { opts.dpi = +v; })));
 
   const go = button('Convert to PDF/A', async () => {
     go.disabled = true;
     try {
       const r = await convertToPdfA(bytes, { part: opts.part, password: an.password, rasterize: opts.rasterize, dpi: opts.dpi, onStatus: (m) => status.busy(m) });
-      status.busy('Checking the result…');
+      status.busy('Checking the result...');
       const checks = await checkPdfA(r.bytes, opts.part);
       const failed = checks.filter((c) => !c.ok);
       status.clear();
-      if (failed.length) status.error(`Converted, but ${failed.length} check${failed.length > 1 ? 's' : ''} failed — see below.`);
+      if (failed.length) status.error(`Converted, but ${failed.length} check${failed.length > 1 ? 's' : ''} failed. See below.`);
       else status.success(`Converted to PDF/A-${opts.part}b. All ${checks.length} checks passed.`);
       const name = `${baseName(file.name)}-pdfa${opts.part}b.pdf`;
-      const res = results([{ blob: pdfBlob(r.bytes), name, note: `PDF/A-${opts.part}b` }], { onReset: reset, title: failed.length ? 'Converted — with issues' : 'Your PDF/A file is ready' });
+      const res = results([{ blob: pdfBlob(r.bytes), name, note: `PDF/A-${opts.part}b` }], { onReset: reset, title: failed.length ? 'Converted, with issues' : 'Your PDF/A file is ready' });
       area.replaceChildren(res, reportView(r.report, checks, opts.part));
     } catch (e) {
       console.error(e);

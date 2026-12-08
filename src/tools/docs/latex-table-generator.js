@@ -158,7 +158,7 @@ export async function mount(root) {
   /* ---------------- import ---------------- */
   async function importFile(f) {
     try {
-      status.busy(`Reading ${f.name}…`);
+      status.busy(`Reading ${f.name}...`);
       const XLSX = await import('xlsx');
       const ext = extOf(f.name);
       const wb = ['csv', 'tsv', 'txt'].includes(ext)
@@ -193,7 +193,7 @@ export async function mount(root) {
     sel = null;
     focus = { r: 0, c: 0 };
     changed(true);
-    status.success(`Loaded ${rows.length} rows × ${rows[0].length} columns${fileName ? ` from ${fileName}` : ''}${name && sheetBook.SheetNames.length > 1 ? ` (sheet “${name}”)` : ''}.${truncated ? ` Only the first ${MAX_ROWS} rows and ${MAX_COLS} columns are used.` : ''}`);
+    status.success(`Loaded ${rows.length} rows × ${rows[0].length} columns${fileName ? ` from ${fileName}` : ''}${name && sheetBook.SheetNames.length > 1 ? ` (sheet "${name}")` : ''}.${truncated ? ` Only the first ${MAX_ROWS} rows and ${MAX_COLS} columns are used.` : ''}`);
   }
 
   /* ---------------- options ---------------- */

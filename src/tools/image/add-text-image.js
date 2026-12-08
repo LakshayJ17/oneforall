@@ -293,7 +293,7 @@ async function editor(file, api, formats) {
         paint(c, 1, src, false);
         const blob = await encode(c, st.format, 0.93);
         return [{ name: outName(file, st.format, '-annotated'), blob, note: `${W}×${H} · ${objs.length} item${objs.length === 1 ? '' : 's'}` }];
-      }, 'Rendering full resolution…'), { iconName: 'Download', class: 'btn btn-primary btn-lg' })),
+      }, 'Rendering full resolution...'), { iconName: 'Download', class: 'btn btn-primary btn-lg' })),
   ], { wide: true });
   render();
 }

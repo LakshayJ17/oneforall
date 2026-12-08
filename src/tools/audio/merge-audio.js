@@ -28,7 +28,7 @@ export async function mount(root) {
       const files = state.files;
       const probes = [];
       for (const f of files) {
-        status.busy(`Reading ${f.name}…`);
+        status.busy(`Reading ${f.name}...`);
         const p = await ffProbe(f, (x) => status.busy(x));
         if (!p.hasAudio) throw new Error(`"${f.name}" has no audio track.`);
         probes.push(p);

@@ -89,15 +89,15 @@ export async function mount(root) {
     },
     async run(state, status) {
       const o = state.opts;
-      status.busy('Loading frames…');
+      status.busy('Loading frames...');
       const decs = [];
       for (const f of state.files) decs.push(await getDec(f));
       const [W, H] = dims(decs, o);
       const frames = order(decs, o).map((d) => ({ canvas: frameCanvas(d, W, H, o), delay: o.delay }));
-      status.busy('Encoding GIF…', 0);
+      status.busy('Encoding GIF...', 0);
       // NETSCAPE loop count: 0 = forever; n = play n+1 times in most viewers → use n-1 for "repeat N".
       const loop = o.loop === 'n' ? Math.max(0, (o.loopCount || 1) - 1) || -1 : o.loop;
-      const blob = await encodeGIF(frames, { loop, onProgress: (p) => status.progress(p, `Encoding frame ${Math.round(p * frames.length)}/${frames.length}…`) });
+      const blob = await encodeGIF(frames, { loop, onProgress: (p) => status.progress(p, `Encoding frame ${Math.round(p * frames.length)}/${frames.length}...`) });
       return [{ name: 'animation.gif', blob, note: `${W}×${H} · ${frames.length} frames` }];
     },
   });

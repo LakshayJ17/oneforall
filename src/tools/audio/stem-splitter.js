@@ -9,7 +9,7 @@ const STEMS = [
   ['vocals', 'Vocals', 'Mic'],
   ['drums', 'Drums', 'Drum'],
   ['bass', 'Bass', 'Guitar'],
-  ['other', 'Other (guitars, keys, synths…)', 'Piano'],
+  ['other', 'Other (guitars, keys, synths...)', 'Piano'],
   ['instrumental', 'Instrumental (everything except vocals)', 'Music'],
 ];
 const FORMATS = [['wav', 'WAV (lossless)'], ['flac', 'FLAC (lossless, smaller)'], ['mp3', 'MP3 320 kbps'], ['mp3-192', 'MP3 192 kbps']];
@@ -33,11 +33,11 @@ export async function mount(root) {
     h('div', { class: 'field' }, h('span', { class: 'field-label' }, 'Process'),
       segmented([['all', 'Whole track'], ['30', 'First 30 seconds (quick test)']], s.range, (v) => { s.range = v; })),
     note(`Uses Meta's HTDemucs AI model (MIT license). The model (~${MODEL_MB} MB) downloads from the Hugging Face hub the first time and is then kept in your browser. Your audio never leaves your device.`),
-    note('Separation runs on your CPU and takes roughly 1–2× the length of the song (e.g. a 3-minute song ≈ 3–6 minutes). Keep this tab open.', 'warn'),
+    note('Separation runs on your CPU and takes roughly 1-2× the length of the song (e.g. a 3-minute song ≈ 3-6 minutes). Keep this tab open.', 'warn'),
     h('div', { class: 'run-row' }, runBtn, cancelBtn),
     status.el);
 
-  const dz = dropzone({ accept: MEDIA_ACCEPT, label: 'Choose a song', hint: 'MP3, WAV, FLAC, M4A, OGG — or a video file. Stereo music works best.', onFiles: ([f]) => pick(f) });
+  const dz = dropzone({ accept: MEDIA_ACCEPT, label: 'Choose a song', hint: 'MP3, WAV, FLAC, M4A, OGG, or a video file. Stereo music works best.', onFiles: ([f]) => pick(f) });
   left.append(dz);
   root.append(h('div', { class: 'work-grid' }, left, opts), out);
 
@@ -68,7 +68,7 @@ export async function mount(root) {
     runBtn.disabled = true;
     out.replaceChildren();
     try {
-      status.busy('Decoding audio…');
+      status.busy('Decoding audio...');
       let ab = await decodeAudio(file, (x) => status.busy(x));
       if (s.range === '30' && ab.duration > 30) {
         const off = new OfflineAudioContext(ab.numberOfChannels, Math.ceil(30 * ab.sampleRate), ab.sampleRate);
@@ -76,7 +76,7 @@ export async function mount(root) {
         ab = await off.startRendering();
       }
       if (ab.sampleRate !== 44100 || ab.numberOfChannels !== 2) {
-        status.busy('Preparing audio (44.1 kHz stereo)…');
+        status.busy('Preparing audio (44.1 kHz stereo)...');
         ab = await resample(ab, 44100, 2);
       }
       const L = new Float32Array(ab.getChannelData(0));
@@ -87,18 +87,18 @@ export async function mount(root) {
       cancelBtn.hidden = false;
       const stems = await new Promise((resolve, reject) => {
         worker.onmessage = ({ data: m }) => {
-          if (m.type === 'download') status.busy(`Downloading AI model… ${formatBytes(m.loaded)} of ${formatBytes(m.total)}`, m.total ? m.loaded / m.total : null);
+          if (m.type === 'download') status.busy(`Downloading AI model... ${formatBytes(m.loaded)} of ${formatBytes(m.total)}`, m.total ? m.loaded / m.total : null);
           else if (m.type === 'status') status.busy(m.text);
           else if (m.type === 'progress') {
             const per = m.elapsed / m.done;
             const left = Math.max(0, per * (m.total - m.done));
-            status.busy(`Separating… part ${m.done} of ${m.total}${m.done < m.total ? ` · about ${formatTime(left).replace(/\.\d$/, '')} left` : ''}`, m.done / m.total);
+            status.busy(`Separating... part ${m.done} of ${m.total}${m.done < m.total ? ` · about ${formatTime(left).replace(/\.\d$/, '')} left` : ''}`, m.done / m.total);
           } else if (m.type === 'result') resolve(m.stems);
           else if (m.type === 'error') reject(new Error(m.message));
           else if (m.type === 'cancelled') reject(new Error('Cancelled.'));
         };
         worker.onerror = (e) => reject(new Error(e.message || 'The AI engine failed to start.'));
-        status.busy('Loading the AI model…');
+        status.busy('Loading the AI model...');
         worker.postMessage({ type: 'run', L, R }, [L.buffer, R.buffer]);
       });
       worker.terminate(); worker = null;
@@ -113,7 +113,7 @@ export async function mount(root) {
       const items = [];
       for (let i = 0; i < wanted.length; i++) {
         const k = wanted[i];
-        status.busy(`Saving ${k}…`, i / wanted.length);
+        status.busy(`Saving ${k}...`, i / wanted.length);
         const wav = encodeWav(stems[k], 44100);
         const fmt = s.format.startsWith('mp3') ? 'mp3' : s.format;
         const bitrate = s.format === 'mp3-192' ? 192 : 320;
@@ -129,7 +129,7 @@ export async function mount(root) {
       if (worker) { worker.terminate(); worker = null; }
       const m = errorMessage(e);
       if (m === 'Cancelled.') status.clear();
-      else status.error(/fetch|network|Failed to load|HTTP/i.test(m) ? `Could not download the AI model — check your internet connection and try again. (${m})` : /memory|allocation|Aborted/i.test(m) ? `Your device ran out of memory. Try "First 30 seconds" or a shorter file. (${m})` : m);
+      else status.error(/fetch|network|Failed to load|HTTP/i.test(m) ? `Could not download the AI model. Check your internet connection and try again. (${m})` : /memory|allocation|Aborted/i.test(m) ? `Your device ran out of memory. Try "First 30 seconds" or a shorter file. (${m})` : m);
     } finally {
       runBtn.disabled = !file;
     }

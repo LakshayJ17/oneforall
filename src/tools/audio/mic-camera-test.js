@@ -71,7 +71,7 @@ export async function mount(root) {
         g.beginPath();
         for (let x = 0; x < 600; x++) { const v = data[Math.floor((x / 600) * data.length)]; const y = 45 - v * 42; if (x === 0) g.moveTo(x, y); else g.lineTo(x, y); }
         g.stroke();
-        micInfo.textContent = `${track.label || 'Microphone'} · level ${db > -99 ? db.toFixed(0) : '−∞'} dB${pk > 0.98 ? ' · too loud (clipping)' : rms < 0.003 ? ' · very quiet — check that it is not muted' : ' · working'}${st.sampleRate ? ` · ${st.sampleRate / 1000} kHz` : ''}`;
+        micInfo.textContent = `${track.label || 'Microphone'} · level ${db > -99 ? db.toFixed(0) : '−∞'} dB${pk > 0.98 ? ' · too loud (clipping)' : rms < 0.003 ? ' · very quiet (check that it is not muted)' : ' · working'}${st.sampleRate ? ` · ${st.sampleRate / 1000} kHz` : ''}`;
         mic.raf = requestAnimationFrame(draw);
       };
       draw();
@@ -107,8 +107,8 @@ export async function mount(root) {
     r.start();
     recBtn.disabled = true;
     let left = 5;
-    recBtn.replaceChildren(icon('CircleDot', 18), `Recording… ${left}`);
-    const iv = setInterval(() => { left--; if (left <= 0 || r.state === 'inactive') { clearInterval(iv); if (r.state !== 'inactive') r.stop(); } else recBtn.replaceChildren(icon('CircleDot', 18), `Recording… ${left}`); }, 1000);
+    recBtn.replaceChildren(icon('CircleDot', 18), `Recording... ${left}`);
+    const iv = setInterval(() => { left--; if (left <= 0 || r.state === 'inactive') { clearInterval(iv); if (r.state !== 'inactive') r.stop(); } else recBtn.replaceChildren(icon('CircleDot', 18), `Recording... ${left}`); }, 1000);
   }
 
   /* ---------------- Camera ---------------- */
@@ -145,7 +145,7 @@ export async function mount(root) {
       let frames = 0, t0 = performance.now(), fps = 0;
       const upd = () => {
         const st = track.getSettings ? track.getSettings() : {};
-        camInfo.replaceChildren(kv([['Camera', track.label || 'Camera'], ['Resolution', video.videoWidth ? `${video.videoWidth} × ${video.videoHeight}` : '…'], ['Frame rate', fps ? `${fps.toFixed(1)} fps measured${st.frameRate ? ` (camera reports ${Math.round(st.frameRate)})` : ''}` : 'measuring…'], ['Aspect ratio', video.videoWidth ? (video.videoWidth / video.videoHeight).toFixed(2) : ''], ['Facing', st.facingMode || '']]));
+        camInfo.replaceChildren(kv([['Camera', track.label || 'Camera'], ['Resolution', video.videoWidth ? `${video.videoWidth} × ${video.videoHeight}` : '...'], ['Frame rate', fps ? `${fps.toFixed(1)} fps measured${st.frameRate ? ` (camera reports ${Math.round(st.frameRate)})` : ''}` : 'measuring...'], ['Aspect ratio', video.videoWidth ? (video.videoWidth / video.videoHeight).toFixed(2) : ''], ['Facing', st.facingMode || '']]));
         camInfo.dataset.res = `${video.videoWidth}x${video.videoHeight}`;
         camInfo.dataset.fps = fps.toFixed(1);
       };
@@ -185,7 +185,7 @@ export async function mount(root) {
     if (side !== 'both' && c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = side === 'left' ? -1 : 1; node = node.connect(p); }
     node.connect(c.destination);
     o.start(t); o.stop(t + 1.05);
-    spkMsg.textContent = `Playing on ${side === 'both' ? 'both speakers' : `the ${side} speaker`}…`;
+    spkMsg.textContent = `Playing on ${side === 'both' ? 'both speakers' : `the ${side} speaker`}...`;
     spkMsg.dataset.spk = side;
     setTimeout(() => { if (spkMsg.dataset.spk === side) spkMsg.textContent = 'Did you hear it? If not, check the volume and the output device chosen in your system settings.'; }, 1100);
   }

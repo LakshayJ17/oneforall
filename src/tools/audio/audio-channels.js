@@ -28,7 +28,7 @@ export async function mount(root) {
       const s = state.opts;
       const f = state.files[0];
       const desc = h('p', { class: 'field-hint' });
-      const chInfo = h('div', { class: 'note' }, 'Detecting channels…');
+      const chInfo = h('div', { class: 'note' }, 'Detecting channels...');
       const upd = () => { desc.textContent = MODES.find((m) => m[0] === s.mode)[2]; };
       upd();
       ffProbe(f).then((i) => {
@@ -44,7 +44,7 @@ export async function mount(root) {
       const s = state.opts;
       const info = await ffProbe(f, (x) => status.busy(x));
       if (!info.hasAudio) throw new Error('This file has no audio track.');
-      if (NEEDS_STEREO.has(s.mode) && info.channels === 1) throw new Error('This file is mono — it only has one channel. Choose "Mono → Stereo" instead.');
+      if (NEEDS_STEREO.has(s.mode) && info.channels === 1) throw new Error('This file is mono: it only has one channel. Choose "Mono → Stereo" instead.');
       if (s.mode === 'stereo' && info.channels >= 2) throw new Error('This file is already stereo.');
       const fmt = resolveFormat(s.fmt, f);
       const name = inName(f);

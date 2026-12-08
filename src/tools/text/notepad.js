@@ -34,7 +34,7 @@ export async function mount(root) {
   let cur = null; let filter = ''; let mono = false; let dirty = false;
   const list = h('div', { class: 'tx-note-list' });
   const title = input({ placeholder: 'Title (optional)', class: 'input tx-note-title', 'aria-label': 'Note title' });
-  const ta = h('textarea', { class: 'textarea prose tx-ta', style: { minHeight: '380px' }, placeholder: 'Start writing… your note saves itself as you type.', 'aria-label': 'Note text' });
+  const ta = h('textarea', { class: 'textarea prose tx-ta', style: { minHeight: '380px' }, placeholder: 'Start writing... your note saves itself as you type.', 'aria-label': 'Note text' });
   const status = h('div', { class: 'tx-stats', role: 'status' });
   const msg = h('div', { class: 'tx-msg', role: 'status' });
 
@@ -47,7 +47,7 @@ export async function mount(root) {
     notes.sort((a, b) => b.updated - a.updated); renderList();
   }
   const saveSoon = debounce(save, 500);
-  const edited = () => { dirty = true; setStatus('Saving…'); saveSoon(); };
+  const edited = () => { dirty = true; setStatus('Saving...'); saveSoon(); };
   title.addEventListener('input', edited); ta.addEventListener('input', edited);
 
   function renderList() {
@@ -60,18 +60,18 @@ export async function mount(root) {
   function create(text = '', t = '') { const n = { id: newId(), title: t, text, updated: Date.now() }; notes.unshift(n); open(n); ta.focus(); return store.put({ ...n }).catch(() => {}); }
   async function remove() {
     if (!cur) return;
-    if ((cur.text.trim() || cur.title) && !confirm(`Delete “${titleOf(cur)}”? This cannot be undone.`)) return;
+    if ((cur.text.trim() || cur.title) && !confirm(`Delete "${titleOf(cur)}"? This cannot be undone.`)) return;
     const id = cur.id; dirty = false; await store.del(id).catch(() => {}); notes = notes.filter((n) => n.id !== id); cur = null;
     if (notes.length) open(notes[0]); else await create();
   }
 
   // Find in note
-  const findIn = input({ type: 'search', placeholder: 'Find in note…', 'aria-label': 'Find in note', style: { maxWidth: '200px' } });
+  const findIn = input({ type: 'search', placeholder: 'Find in note...', 'aria-label': 'Find in note', style: { maxWidth: '200px' } });
   const findNext = () => {
     const q = findIn.value; if (!q) return;
     const hay = ta.value.toLowerCase(); const from = ta.selectionEnd || 0;
     let i = hay.indexOf(q.toLowerCase(), from); if (i < 0) i = hay.indexOf(q.toLowerCase());
-    if (i < 0) { msg.textContent = `“${q}” not found.`; msg.className = 'tx-msg'; return; }
+    if (i < 0) { msg.textContent = `"${q}" not found.`; msg.className = 'tx-msg'; return; }
     const count = hay.split(q.toLowerCase()).length - 1; msg.textContent = `${fmt(count)} match${count === 1 ? '' : 'es'}.`; msg.className = 'tx-msg';
     ta.focus(); ta.setSelectionRange(i, i + q.length);
     // Scroll the match into view.
@@ -95,23 +95,23 @@ export async function mount(root) {
         else {
           const pdf = await import('../docs/_docs-htmlpdf.js');
           if (kind === 'print') { pdf.printHtml(html, { title: titleOf(cur) }); return; }
-          msg.textContent = 'Creating PDF…';
+          msg.textContent = 'Creating PDF...';
           const r = await pdf.htmlToPdf(html, { title: titleOf(cur) });
           download(r.blob, `${name}.pdf`);
-          msg.textContent = r.unsupported ? `${r.unsupported} character(s) such as “${[...r.samples].slice(0, 6).join(' ')}” are not in the standard PDF fonts and became “?”. For other alphabets and emoji use Print → Save as PDF instead.` : `PDF created (${r.pages} page${r.pages === 1 ? '' : 's'}).`;
+          msg.textContent = r.unsupported ? `${r.unsupported} character(s) such as "${[...r.samples].slice(0, 6).join(' ')}" are not in the standard PDF fonts and became "?". For other alphabets and emoji use Print → Save as PDF instead.` : `PDF created (${r.pages} page${r.pages === 1 ? '' : 's'}).`;
           if (r.unsupported) msg.className = 'tx-msg err';
         }
       }
     } catch (e) { msg.textContent = `Export failed: ${e.message}`; msg.className = 'tx-msg err'; }
   }
-  const exportSel = select([['', 'Export…'], ['txt', 'Text file (.txt)'], ['md', 'Markdown (.md)'], ['pdf', 'PDF'], ['docx', 'Word (.docx)']], '', (v) => { exportSel.value = ''; if (v) exportAs(v); });
+  const exportSel = select([['', 'Export...'], ['txt', 'Text file (.txt)'], ['md', 'Markdown (.md)'], ['pdf', 'PDF'], ['docx', 'Word (.docx)']], '', (v) => { exportSel.value = ''; if (v) exportAs(v); });
   exportSel.setAttribute('aria-label', 'Export note'); exportSel.style.maxWidth = '150px';
 
   root.append(h('div', { class: 'tx' },
     noteBox(`Notes are stored only in this browser on this device (${store.kind}). They are not uploaded or synced, and clearing your browser data deletes them. Export anything you want to keep.`),
     h('div', { class: 'tx-notes' },
       card(h('div', { class: 'tx-row' }, button('New note', () => create(), { iconName: 'Plus' }), h('span', {}, button('Import', () => fileIn.click(), { variant: 'ghost', iconName: 'FolderOpen' }), fileIn)),
-        input({ type: 'search', placeholder: 'Search notes…', 'aria-label': 'Search notes', oninput: (e) => { filter = e.target.value.trim(); renderList(); } }), list),
+        input({ type: 'search', placeholder: 'Search notes...', 'aria-label': 'Search notes', oninput: (e) => { filter = e.target.value.trim(); renderList(); } }), list),
       card(title,
         h('div', { class: 'tx-row' }, findIn, button('Find', findNext, { variant: 'ghost', iconName: 'Search' }), checkbox('Monospace', mono, (v) => { mono = v; ta.classList.toggle('prose', !v); }),
           h('span', { class: 'tx-grow' }), exportSel, button('Print', () => exportAs('print'), { variant: 'ghost', iconName: 'Printer' }),

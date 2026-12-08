@@ -65,8 +65,8 @@ export async function mount(root) {
     }
     const hasRows = root.querySelector('.ut-hash-row');
     verdict.replaceChildren(!st.expected || !hasRows ? '' : any
-      ? h('span', { class: 'ut-badge ok' }, '✓ Match — the hash matches the highlighted value')
-      : h('span', { class: 'ut-badge warn' }, '✗ No match — none of the hashes equal the expected value'));
+      ? h('span', { class: 'ut-badge ok' }, '✓ Match: the hash matches the highlighted value')
+      : h('span', { class: 'ut-badge warn' }, '✗ No match: none of the hashes equal the expected value'));
   }
 
   function hashRows(hashes) {
@@ -87,9 +87,9 @@ export async function mount(root) {
         h('div', { class: 'panel-head', style: { margin: 0 } }, h('h3', { style: { wordBreak: 'break-all' } }, f.name), h('span', { class: 'pill' }, formatBytes(f.size))),
         status.el);
       cards.prepend(card);
-      status.busy('Hashing…', 0);
+      status.busy('Hashing...', 0);
       try {
-        const hashes = await hashBlob(f, (p) => status.progress(p, `Hashing… ${Math.round(p * 100)}%`));
+        const hashes = await hashBlob(f, (p) => status.progress(p, `Hashing... ${Math.round(p * 100)}%`));
         status.clear();
         let rows = hashRows(hashes);
         card.append(rows);
@@ -104,7 +104,7 @@ export async function mount(root) {
     }
   }
 
-  const textInput = textarea({ class: 'textarea', placeholder: 'Type or paste text to hash (UTF-8)…', 'aria-label': 'Text to hash', style: { minHeight: '140px' } });
+  const textInput = textarea({ class: 'textarea', placeholder: 'Type or paste text to hash (UTF-8)...', 'aria-label': 'Text to hash', style: { minHeight: '140px' } });
   let textTimer;
   textInput.addEventListener('input', () => { clearTimeout(textTimer); textTimer = setTimeout(hashText, 150); });
   async function hashText() {

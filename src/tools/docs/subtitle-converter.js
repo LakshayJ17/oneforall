@@ -107,7 +107,7 @@ export async function mount(root) {
       const items = [];
       let i = 0;
       for (const f of state.files) {
-        status.progress(i++ / state.files.length, `Converting ${f.name}…`);
+        status.progress(i++ / state.files.length, `Converting ${f.name}...`);
         const res = await parseFile(f, o.subFps);
         const cues = transformCues(res.cues, tr);
         if (!cues.length) throw new Error(`No subtitles left in "${f.name}" after these changes.`);

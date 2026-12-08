@@ -61,7 +61,7 @@ async function fetchPack(name) {
 
 async function loadG2P(accent) {
   if (g2ps.has(accent)) return g2ps.get(accent);
-  self.postMessage({ type: 'status', text: 'Loading pronunciation dictionary…' });
+  self.postMessage({ type: 'status', text: 'Loading pronunciation dictionary...' });
   const text = (b) => new TextDecoder().decode(b);
   const [c, p] = await Promise.all([common || fetchPack('en-common'), fetchPack(`en-${accent}`)]);
   common = c;
@@ -154,7 +154,7 @@ self.onmessage = async ({ data: msg }) => {
   try {
     const { chunks, voice, speed, pause } = msg;
     const g2p = await loadG2P(voice[0] === 'b' ? 'gb' : 'us');
-    self.postMessage({ type: 'status', text: 'Loading the voice model…' });
+    self.postMessage({ type: 'status', text: 'Loading the voice model...' });
     const [model, style] = await Promise.all([loadModel(msg.dtype), loadVoice(voice)]);
     const gap = Math.round((pause || 0) * SAMPLE_RATE);
     for (let i = 0; i < chunks.length; i++) {

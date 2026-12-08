@@ -154,7 +154,7 @@ export async function decodeCsr(der) {
   const sigOid = csr.signatureAlgorithm.algorithmId;
   const key = publicKeyInfo(csr.subjectPublicKeyInfo);
   const warnings = [];
-  if (signatureValid === false) warnings.push('The request’s own signature does not verify: it was changed or is corrupt.');
+  if (signatureValid === false) warnings.push('The request\'s own signature does not verify: it was changed or is corrupt.');
   if (key.weak) warnings.push(key.weak);
   return { kind: 'csr', subject: dn(csr.subject), subjectParts: dnParts(csr.subject), signatureAlgorithm: SIG[sigOid] || sigOid, key, ...ext, signatureValid, warnings,
     sha256: await digest('SHA-256', der), size: der.length };
@@ -179,7 +179,7 @@ export async function decodeAny(input) {
   const out = [];
   for (const b of blocks) {
     if (/PRIVATE KEY/.test(b.label)) { out.push({ kind: 'error', message: 'This block is a private key, not a certificate. It was not decoded; never share private keys.' }); continue; }
-    if (/^(PUBLIC KEY|PKCS7|CMS|X509 CRL)$/.test(b.label)) { out.push({ kind: 'error', message: `“${b.label}” blocks are not certificates or CSRs.` }); continue; }
+    if (/^(PUBLIC KEY|PKCS7|CMS|X509 CRL)$/.test(b.label)) { out.push({ kind: 'error', message: `"${b.label}" blocks are not certificates or CSRs.` }); continue; }
     try {
       if (/REQUEST/.test(b.label)) out.push(await decodeCsr(b.der));
       else if (b.label) out.push(await decodeCertificate(b.der));
@@ -200,7 +200,7 @@ function buildName(target, subject) {
     const value = k === 'C' ? new asn1js.PrintableString({ value: v.toUpperCase() }) : k === 'emailAddress' ? new asn1js.IA5String({ value: v }) : new asn1js.Utf8String({ value: v });
     target.typesAndValues.push(new pkijs.AttributeTypeAndValue({ type: DN_OID[k], value }));
   }
-  // pkijs would put every attribute into ONE multi-valued RDN ("C=IN + O=… + CN=…"). Encode the usual form instead:
+  // pkijs would put every attribute into ONE multi-valued RDN ("C=IN + O=... + CN=..."). Encode the usual form instead:
   // one single-attribute RDN (SET) per attribute.
   if (target.typesAndValues.length) {
     target.valueBeforeDecode = new asn1js.Sequence({ value: target.typesAndValues.map((tv) => new asn1js.Set({ value: [tv.toSchema()] })) }).toBER(false);
@@ -229,7 +229,7 @@ export function parseSans(text) {
     else if (/^[^@\s]+@[^@\s]+$/.test(s)) names.push(new pkijs.GeneralName({ type: 1, value: s }));
     else if (/^[a-z][a-z0-9+.-]*:\/\//i.test(s)) names.push(new pkijs.GeneralName({ type: 6, value: s }));
     else if (/^(\*\.)?([a-z0-9_]([a-z0-9_-]*[a-z0-9])?\.)*[a-z0-9]([a-z0-9-]*[a-z0-9])?\.?$/i.test(s)) names.push(new pkijs.GeneralName({ type: 2, value: s.toLowerCase() }));
-    else throw new Error(`“${raw}” is not a valid host name, IP address, email or URL.`);
+    else throw new Error(`"${raw}" is not a valid host name, IP address, email or URL.`);
   }
   return names;
 }

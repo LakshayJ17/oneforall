@@ -1,7 +1,7 @@
 import { simpleTool, h, field, slider, select, colorInput, checkbox, segmented, numberInput } from '../../ui.js';
 import { IMAGE_ACCEPT, decode, encode, describeDims, availableFormats } from './_image-lib.js';
 
-const MAX_SIDE = 16000; // browsers cap canvas dimensions around 16–32k px
+const MAX_SIDE = 16000; // browsers cap canvas dimensions around 16-32k px
 
 /** Compute layout and draw. decs: decoded images. previewMax: fit the result in this many px (previews). */
 function compose(decs, o, previewMax = 0) {
@@ -116,10 +116,10 @@ export async function mount(root) {
         field('Output format', select(formats, o.format, (v) => { o.format = v; })));
     },
     async run(state, status) {
-      status.busy('Loading images…');
+      status.busy('Loading images...');
       const decs = [];
       for (const f of state.files) decs.push(await getDec(f));
-      status.busy('Combining…');
+      status.busy('Combining...');
       const c = compose(decs, state.opts);
       const fmt = state.opts.transparent && state.opts.format === 'jpg' ? 'png' : state.opts.format;
       const blob = await encode(c, fmt, state.opts.quality / 100, { background: state.opts.bg });

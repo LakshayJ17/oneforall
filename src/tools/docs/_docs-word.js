@@ -11,7 +11,7 @@ export function getMammoth() {
 export async function assertDocx(file) {
   const head = new Uint8Array(await file.slice(0, 8).arrayBuffer());
   if (head[0] === 0xd0 && head[1] === 0xcf && head[2] === 0x11 && head[3] === 0xe0) {
-    throw new Error(`"${file.name}" is an old Word 97–2003 (.doc) file. Open it in Word, LibreOffice or Google Docs and save it as .docx first.`);
+    throw new Error(`"${file.name}" is an old Word 97-2003 (.doc) file. Open it in Word, LibreOffice or Google Docs and save it as .docx first.`);
   }
   if (!(head[0] === 0x50 && head[1] === 0x4b)) throw new Error(`"${file.name}" is not a valid .docx file.`);
 }

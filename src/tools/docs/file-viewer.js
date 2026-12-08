@@ -102,7 +102,7 @@ const metaList = (pairs) => h('dl', { class: 'd2-meta' }, pairs.filter(([, v]) =
 function simpleTable(columns, rows) {
   return h('div', { class: 'table-wrap' }, h('table', { class: 'data' },
     h('thead', {}, h('tr', {}, columns.map((c) => h('th', {}, c)))),
-    h('tbody', {}, rows.map((r) => h('tr', {}, r.map((v) => h('td', {}, v == null ? '' : String(v).length > 200 ? `${String(v).slice(0, 200)}…` : String(v))))))));
+    h('tbody', {}, rows.map((r) => h('tr', {}, r.map((v) => h('td', {}, v == null ? '' : String(v).length > 200 ? `${String(v).slice(0, 200)}...` : String(v))))))));
 }
 
 /* ------------------------------------------------------------------ */
@@ -121,7 +121,7 @@ const VIEW = {
       more.replaceChildren();
       const end = Math.min(doc.numPages, next + BATCH - 1);
       for (; next <= end && !stopped; next++) {
-        ctx.status.busy(`Rendering page ${next} of ${doc.numPages}…`, next / doc.numPages);
+        ctx.status.busy(`Rendering page ${next} of ${doc.numPages}...`, next / doc.numPages);
         const page = await doc.getPage(next);
         const c = await renderPage(page, 1.5);
         c.setAttribute('aria-label', `Page ${next}`);
@@ -130,7 +130,7 @@ const VIEW = {
         page.cleanup();
       }
       ctx.status.clear();
-      if (next <= doc.numPages && !stopped) more.append(button(`Show more pages (${next}–${Math.min(doc.numPages, next + BATCH - 1)} of ${doc.numPages})`, renderMore, { variant: 'secondary', iconName: 'ChevronDown' }));
+      if (next <= doc.numPages && !stopped) more.append(button(`Show more pages (${next}-${Math.min(doc.numPages, next + BATCH - 1)} of ${doc.numPages})`, renderMore, { variant: 'secondary', iconName: 'ChevronDown' }));
     };
     let info = {};
     try { info = (await doc.getMetadata()).info || {}; } catch { /* none */ }
@@ -159,12 +159,12 @@ const VIEW = {
   },
   async epub(file, ctx) {
     const { parseEpub } = await import('./_docs2-epub.js');
-    const d = await parseEpub(file, { onProgress: (p, m) => ctx.status.progress(p, m || 'Reading e-book…') });
+    const d = await parseEpub(file, { onProgress: (p, m) => ctx.status.progress(p, m || 'Reading e-book...') });
     ctx.status.clear();
     return { node: h('div', { class: 'stack' }, d.meta ? metaList(d.meta) : null, paper(d.html)) };
   },
   legacy(file) {
-    return { node: h('div', { class: 'stack' }, h('p', { class: 'note warn' }, `“${file.name}” is an old Microsoft Office 97–2003 file (.doc, .ppt or similar). These can’t be previewed in the browser; open and re-save it as .docx/.pptx, or use Excel files (.xls) which are supported.`), hexView(file)) };
+    return { node: h('div', { class: 'stack' }, h('p', { class: 'note warn' }, `"${file.name}" is an old Microsoft Office 97-2003 file (.doc, .ppt or similar). These can't be previewed in the browser; open and re-save it as .docx/.pptx, or use Excel files (.xls) which are supported.`), hexView(file)) };
   },
 
   async sheet(file) {
@@ -190,7 +190,7 @@ const VIEW = {
       more.replaceChildren();
       const end = Math.min(deck.slides.length, next + 10);
       for (; next < end && !stopped; next++) {
-        ctx.status.busy(`Rendering slide ${next + 1} of ${deck.slides.length}…`, (next + 1) / deck.slides.length);
+        ctx.status.busy(`Rendering slide ${next + 1} of ${deck.slides.length}...`, (next + 1) / deck.slides.length);
         try {
           const { canvas: c } = await renderSlide(deck, next, { widthPx: 1200 });
           c.setAttribute('aria-label', `Slide ${next + 1}`);
@@ -209,7 +209,7 @@ const VIEW = {
     const img = h('img', { src: url, alt: file.name });
     const dims = h('p', { class: 'muted small' });
     img.onload = () => { dims.textContent = `${img.naturalWidth} × ${img.naturalHeight} px`; };
-    img.onerror = () => { dims.textContent = 'Your browser can’t display this image format.'; };
+    img.onerror = () => { dims.textContent = 'Your browser can\'t display this image format.'; };
     return { node: h('div', { class: 'stack' }, dims, h('div', { class: 'd2-imgview' }, img)), cleanup: () => URL.revokeObjectURL(url) };
   },
   async tiff(file) {
@@ -239,7 +239,7 @@ const VIEW = {
   },
   async archive(file, ctx) {
     const { openArchive, closeArchive } = await import('./_docs2-archive.js');
-    const o = await openArchive(file, { onProgress: (p) => ctx.status.progress(p, 'Decompressing…') });
+    const o = await openArchive(file, { onProgress: (p) => ctx.status.progress(p, 'Decompressing...') });
     ctx.status.clear();
     await closeArchive(o);
     return { node: h('div', { class: 'stack' }, h('p', { class: 'muted small' }, o.kind), o.note ? h('p', { class: 'note warn' }, o.note) : null, listing(o.entries.map((e) => [e.path, e.size, e.lastModified ? new Date(e.lastModified).toLocaleString() : '', '']), ['Path', 'Size', 'Modified', ''])) };
@@ -278,7 +278,7 @@ const VIEW = {
         const cnt = db.exec(`SELECT COUNT(*) FROM ${q(n)}`)[0].values[0][0];
         const r = db.exec(`SELECT * FROM ${q(n)} LIMIT 200`)[0];
         const cell = (v) => (v instanceof Uint8Array ? `[BLOB ${formatBytes(v.length)}]` : v);
-        body.replaceChildren(h('p', { class: 'muted small' }, `${Number(cnt).toLocaleString()} rows${cnt > 200 ? ' (first 200 shown — use the SQLite Viewer tool to browse, search and query)' : ''}`),
+        body.replaceChildren(h('p', { class: 'muted small' }, `${Number(cnt).toLocaleString()} rows${cnt > 200 ? ' (first 200 shown; use the SQLite Viewer tool to browse, search and query)' : ''}`),
           r ? simpleTable(r.columns, r.values.map((row) => row.map(cell))) : h('p', { class: 'muted' }, 'No rows.'));
       } catch (e) { body.replaceChildren(h('p', { class: 'dz-error' }, errorMessage(e))); }
     };
@@ -335,7 +335,7 @@ function hexView(file) {
     pre.textContent = hexDump(bytes, off);
     nav.replaceChildren(
       button('Previous', () => { off = Math.max(0, off - PAGE); show(); }, { variant: 'ghost', iconName: 'ChevronLeft', disabled: off === 0 }),
-      h('span', { class: 'muted small' }, `Bytes ${off.toLocaleString()}–${Math.min(file.size, off + PAGE).toLocaleString()} of ${file.size.toLocaleString()}`),
+      h('span', { class: 'muted small' }, `Bytes ${off.toLocaleString()}-${Math.min(file.size, off + PAGE).toLocaleString()} of ${file.size.toLocaleString()}`),
       button('Next', () => { off += PAGE; show(); }, { variant: 'ghost', iconName: 'ChevronRight', disabled: off + PAGE >= file.size }));
   };
   show();
@@ -351,7 +351,7 @@ function media(file, kind) {
     const t = Number.isFinite(d) ? `${Math.floor(d / 60)}:${String(Math.floor(d % 60)).padStart(2, '0')}` : '';
     info.textContent = [t && `Duration ${t}`, kind === 'video' && el.videoWidth ? `${el.videoWidth} × ${el.videoHeight}` : ''].filter(Boolean).join(' · ');
   });
-  el.addEventListener('error', () => { info.replaceChildren(h('span', { class: 'note warn' }, `Your browser can’t play this ${kind} format. Convert it to ${kind === 'video' ? 'MP4 (H.264) or WebM' : 'MP3, M4A or WAV'} with the converter tools.`)); });
+  el.addEventListener('error', () => { info.replaceChildren(h('span', { class: 'note warn' }, `Your browser can't play this ${kind} format. Convert it to ${kind === 'video' ? 'MP4 (H.264) or WebM' : 'MP3, M4A or WAV'} with the converter tools.`)); });
   return { node: h('div', { class: 'stack' }, info, el), cleanup: () => { el.pause(); el.removeAttribute('src'); el.load(); URL.revokeObjectURL(url); } };
 }
 
@@ -368,7 +368,7 @@ export async function mount(root) {
   const status = createStatus();
   const wrap = h('div', { class: 'dx-wrap' });
   root.append(wrap);
-  const drop = dropzone({ label: 'Open any file', hint: 'PDF, Word, Excel, PowerPoint, OpenDocument, RTF, EPUB, images (incl. TIFF, PSD, HEIC), audio, video, code and text, Markdown, JSON, HTML, ZIP/RAR/7Z, fonts, SQLite… Anything else opens as hex. Nothing is uploaded.', onFiles: ([f]) => show(f) });
+  const drop = dropzone({ label: 'Open any file', hint: 'PDF, Word, Excel, PowerPoint, OpenDocument, RTF, EPUB, images (incl. TIFF, PSD, HEIC), audio, video, code and text, Markdown, JSON, HTML, ZIP/RAR/7Z, fonts, SQLite... Anything else opens as hex. Nothing is uploaded.', onFiles: ([f]) => show(f) });
   wrap.append(drop, status.el);
   let cleanup = null;
   let token = 0;
@@ -378,7 +378,7 @@ export async function mount(root) {
   async function show(file) {
     dispose();
     const my = ++token;
-    status.busy(`Opening ${file.name}…`);
+    status.busy(`Opening ${file.name}...`);
     let kind = 'hex';
     let type = null;
     try {

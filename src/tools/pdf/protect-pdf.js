@@ -53,7 +53,7 @@ export async function mount(root) {
       if (o.pw !== o.pw2) throw new Error('The passwords do not match.');
       if (o.owner && o.owner === o.pw) throw new Error('The owner password must be different from the open password, or left empty.');
       const f = state.files[0];
-      status.busy('Encrypting…');
+      status.busy('Encrypting...');
       const doc = await loadPdfLib(f);
       doc.encrypt({
         userPassword: o.pw,

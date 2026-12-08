@@ -58,7 +58,7 @@ export function parseUrlList(text, { base = '' } = {}) {
       if (FREQS.includes(c.toLowerCase())) e.changefreq = c.toLowerCase();
       else if (/^[01](\.\d+)?$/.test(c) && +c <= 1) e.priority = c;
       else if (validLastmod(c)) e.lastmod = c;
-      else errors.push({ line: i + 1, text: c.slice(0, 40), msg: 'unrecognised value (expected a date, a change frequency or a priority 0–1)' });
+      else errors.push({ line: i + 1, text: c.slice(0, 40), msg: 'unrecognised value (expected a date, a change frequency or a priority 0-1)' });
     }
     entries.push(e);
   });

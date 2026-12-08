@@ -37,7 +37,7 @@ export async function mount(root) {
         const d = state.opts.dpi;
         const win = i.w / d, hin = i.h / d;
         sizeBox.replaceChildren(h('strong', {}, `Print size at ${d} dpi: `), `${win.toFixed(2)} × ${hin.toFixed(2)} in (${(win * 2.54).toFixed(1)} × ${(hin * 2.54).toFixed(1)} cm)`,
-          state.files.length > 1 ? h('span', { class: 'i2-hint' }, ` — for ${f.name}`) : null);
+          state.files.length > 1 ? h('span', { class: 'i2-hint' }, ` (for ${f.name})`) : null);
       };
       upd();
       const hasOther = state.files.some((f) => dimsCache.get(f) && dimsCache.get(f).kind === 'other');
@@ -53,7 +53,7 @@ export async function mount(root) {
       const items = [];
       for (let i = 0; i < state.files.length; i++) {
         const f = state.files[i];
-        status.busy(`Updating ${f.name}…`, i / state.files.length);
+        status.busy(`Updating ${f.name}...`, i / state.files.length);
         let u8 = new Uint8Array(await f.arrayBuffer());
         let kind = isJpeg(u8) ? 'jpg' : isPng(u8) ? 'png' : null;
         let note = 'lossless (pixels unchanged)';

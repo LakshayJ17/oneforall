@@ -22,7 +22,7 @@ const SUPPORTED = [
   '\\section to \\subparagraph, \\maketitle, abstract, \\tableofcontents',
   'itemize, enumerate, description, quote, center, flushleft/right, multicols',
   'Bold, italic, small caps, sizes, \\textcolor, \\colorbox, \\underline, \\url, \\href',
-  'Math with $…$, \\[…\\], equation, align, gather, multline (numbered, with \\eqref)',
+  'Math with $...$, \\[...\\], equation, align, gather, multline (numbered, with \\eqref)',
   'tabular with l/c/r/p{} columns, | rules, \\hline, \\cline, booktabs rules, \\multicolumn, \\multirow',
   'table and figure floats with \\caption, \\label and \\ref',
   '\\footnote, verbatim, \\verb, lstlisting',
@@ -46,7 +46,7 @@ export async function mount(root) {
   /* ---------------- DOM ---------------- */
   const fileInput = h('input', { type: 'file', accept: ACCEPT, hidden: true, onchange: (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) openFile(f); } });
   const nameEl = h('span', { class: 'lx-docname' });
-  const tplSelect = select([['', 'New from template…'], ...TEMPLATES.map(([k, l]) => [k, l])], '', (v) => {
+  const tplSelect = select([['', 'New from template...'], ...TEMPLATES.map(([k, l]) => [k, l])], '', (v) => {
     const t = TEMPLATES.find((x) => x[0] === v);
     tplSelect.value = '';
     if (!t) return;
@@ -71,7 +71,7 @@ export async function mount(root) {
     h('div', { class: 'lx-bar-group' },
       button('Save .tex', () => saveTex(), { variant: 'secondary', iconName: 'Save', class: 'btn btn-secondary btn-sm', title: 'Download the LaTeX source' }),
       button('HTML', (e) => exportHtml(e.currentTarget), { variant: 'secondary', iconName: 'FileCode', class: 'btn btn-secondary btn-sm', title: 'Download a standalone HTML page that works offline' }),
-      button('PDF', (e) => exportPdf(e.currentTarget), { iconName: 'Printer', class: 'btn btn-primary btn-sm', title: 'Open the print dialog and choose “Save as PDF”' })),
+      button('PDF', (e) => exportPdf(e.currentTarget), { iconName: 'Printer', class: 'btn btn-primary btn-sm', title: 'Open the print dialog and choose "Save as PDF"' })),
     fileInput);
 
   const errorBox = h('div', { class: 'lx-error', hidden: true, role: 'alert' });
@@ -133,7 +133,7 @@ export async function mount(root) {
     try { localStorage.setItem(STORE, JSON.stringify({ text: getText(), name: fileName, page: pageChoice })); savedEl.textContent = 'Saved in this browser'; }
     catch { savedEl.textContent = 'Not saved (browser storage unavailable or full)'; }
   }
-  function schedulePersist() { savedEl.textContent = 'Saving…'; clearTimeout(persistTimer); persistTimer = setTimeout(persist, 500); }
+  function schedulePersist() { savedEl.textContent = 'Saving...'; clearTimeout(persistTimer); persistTimer = setTimeout(persist, 500); }
 
   /* ---------------- preview ---------------- */
   let renderTimer = 0, seq = 0, frameKey = '', lastGood = null, destroyed = false;
@@ -145,7 +145,7 @@ export async function mount(root) {
   async function render() {
     const my = ++seq;
     const src = getText();
-    prevState.textContent = 'Rendering…';
+    prevState.textContent = 'Rendering...';
     const t0 = performance.now();
     let res;
     try { res = await renderLatex(src); } catch (e) { console.error(e); res = { ok: false, error: { message: errorMessage(e) }, notices: [] }; }
@@ -275,7 +275,7 @@ export async function mount(root) {
   async function exportHtml(btn) {
     btn.disabled = true;
     try {
-      status.busy('Creating HTML…');
+      status.busy('Creating HTML...');
       const res = await freshRender();
       if (!lastGood || frameKey === '') await paint(res);
       const keys = await usedFontKeys(frame.contentDocument);
@@ -289,11 +289,11 @@ export async function mount(root) {
   async function exportPdf(btn) {
     btn.disabled = true;
     try {
-      status.busy('Preparing to print…');
+      status.busy('Preparing to print...');
       const res = await freshRender();
       const html = await documentHtml(res, { mode: 'print', page: pageChoice, title: base() });
       await printHtml(html, base());
-      status.info('In the print dialog choose “Save as PDF” as the destination. Turn off “Headers and footers” for clean pages. The text in the PDF stays selectable.');
+      status.info('In the print dialog choose "Save as PDF" as the destination. Turn off "Headers and footers" for clean pages. The text in the PDF stays selectable.');
     } catch (e) { console.error(e); status.error(errorMessage(e)); } finally { btn.disabled = false; }
   }
 

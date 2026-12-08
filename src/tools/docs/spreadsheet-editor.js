@@ -87,7 +87,7 @@ export async function mount(root) {
   const undoBtn = ib('Undo2', 'Undo (Ctrl+Z)', () => undo());
   const redoBtn = ib('Redo2', 'Redo (Ctrl+Y)', () => redo());
   const freezeBox = h('input', { type: 'checkbox', onchange: (e) => { frozen = e.target.checked; band.hidden = !frozen; render(); } });
-  const findInput = h('input', { class: 'input', type: 'search', placeholder: 'Find…', 'aria-label': 'Find' });
+  const findInput = h('input', { class: 'input', type: 'search', placeholder: 'Find...', 'aria-label': 'Find' });
   const findCount = h('span', { class: 'ed-count' });
   const saveBtns = [
     button('XLSX', () => save('xlsx'), { iconName: 'Download', title: 'Save as Excel workbook (Ctrl+S)' }),
@@ -138,7 +138,7 @@ export async function mount(root) {
   });
   const startView = h('div', { class: 'ed-start' }, dz,
     h('div', { class: 'ed-start-actions' }, button('Start with a blank sheet', () => start(blankBook(), 'spreadsheet', []), { variant: 'secondary', iconName: 'FilePlus' }),
-      h('span', {}, 'Formulas like =SUM(A1:A10), =VLOOKUP(…) and =Sheet2!B3 recalculate as you type.')));
+      h('span', {}, 'Formulas like =SUM(A1:A10), =VLOOKUP(...) and =Sheet2!B3 recalculate as you type.')));
 
   root.append(h('div', { class: 'ed-wrap' }, startView, status.el, editorView));
 
@@ -874,9 +874,9 @@ export async function mount(root) {
 
   async function openFile(f) {
     try {
-      status.busy(`Opening ${f.name}…`);
+      status.busy(`Opening ${f.name}...`);
       const { book: b, warnings } = await openBook(f);
-      status.busy('Calculating formulas…');
+      status.busy('Calculating formulas...');
       await new Promise((r) => setTimeout(r, 0));
       start(b, baseName(f.name), warnings);
     } catch (e) {
@@ -917,7 +917,7 @@ export async function mount(root) {
     if (editing) finishEdit(true, 0, 0, false);
     if (document.activeElement === fx) fx.blur();
     try {
-      status.busy('Saving…');
+      status.busy('Saving...');
       if (type === 'csv') {
         const blob = sheetCsv(sheet, (r, c) => dispText(r, c));
         download(blob, `${fileBase}${book.sheets.length > 1 ? `-${sheet.name.replace(/[\\/:*?"<>|]+/g, '_')}` : ''}.csv`);

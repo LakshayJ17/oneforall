@@ -88,7 +88,7 @@ export async function mount(root) {
     resultsCard.hidden = !results.length && !skipped.length;
     const c = counts(results);
     const cl = clean().length;
-    status.textContent = results.length ? `${fmt(results.length)} address${results.length === 1 ? '' : 'es'} found, ${fmt(cl)} in the clean list.${skipped.length ? ` ${fmt(skipped.length)} piece${skipped.length === 1 ? '' : 's'} of text without an address skipped (${skipped.slice(0, 3).map((s) => `"${s.length > 30 ? `${s.slice(0, 30)}…` : s}"`).join(', ')}${skipped.length > 3 ? ', …' : ''}).` : ''}` : 'No addresses found yet.';
+    status.textContent = results.length ? `${fmt(results.length)} address${results.length === 1 ? '' : 'es'} found, ${fmt(cl)} in the clean list.${skipped.length ? ` ${fmt(skipped.length)} piece${skipped.length === 1 ? '' : 's'} of text without an address skipped (${skipped.slice(0, 3).map((s) => `"${s.length > 30 ? `${s.slice(0, 30)}...` : s}"`).join(', ')}${skipped.length > 3 ? ', ...' : ''}).` : ''}` : 'No addresses found yet.';
     summary.replaceChildren(...[['Total', results.length], ['Clean list', cl], ...STATUSES.map((s) => [STATUS_LABEL[s], c[s]])].map(([l, v]) => h('div', { class: 'em-stat' }, h('div', { class: 'em-stat-v' }, fmt(v)), h('div', { class: 'em-stat-l' }, l))));
     if (filter !== 'all' && !c[filter]) filter = 'all';
     chips.replaceChildren(...[['all', 'All', results.length], ...STATUSES.map((s) => [s, STATUS_LABEL[s], c[s]])].filter(([k, , n]) => k === 'all' || n).map(([k, l, n]) =>
@@ -121,7 +121,7 @@ export async function mount(root) {
       checkbox('Lowercase the part before the @', o.lowerLocal, (v) => { o.lowerLocal = v; run(); }),
       checkbox('Treat Gmail dots and +tags as the same address', o.gmail, (v) => { o.gmail = v; run(); })),
     h('div', { class: 'dv-opts' }, h('span', { class: 'em-sub' }, 'Clean list includes:'),
-      checkbox('Role accounts (info@, sales@…)', o.includeRole, (v) => { o.includeRole = v; run(); }),
+      checkbox('Role accounts (info@, sales@...)', o.includeRole, (v) => { o.includeRole = v; run(); }),
       checkbox('Disposable addresses', o.includeDisposable, (v) => { o.includeDisposable = v; run(); })),
     note('Duplicates are compared ignoring upper and lower case. Domains are always lowercased. This tool checks the format and known patterns only: whether a mailbox really exists cannot be checked without contacting mail servers, which this tool never does.')),
     resultsCard));

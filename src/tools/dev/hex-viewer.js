@@ -125,10 +125,10 @@ export async function mount(root) {
     try { needle = findMode === 'hex' ? parseHex(findIn.value) : new TextEncoder().encode(findIn.value); } catch (e) { err.show(e.message); return; }
     if (!needle.length) return;
     err.clear(); if (controller) controller.abort(); controller = new AbortController();
-    findInfo.textContent = 'Searching…';
+    findInfo.textContent = 'Searching...';
     try {
       const from = found.at >= 0 ? found.at + dir : (sel.a >= 0 ? lo() : 0);
-      const at = await doc.find(needle, Math.max(0, from), { signal: controller.signal, caseless: findMode === 'text' && caseless, onProgress: (p) => { findInfo.textContent = `Searching… ${Math.round(p * 100)}%`; } });
+      const at = await doc.find(needle, Math.max(0, from), { signal: controller.signal, caseless: findMode === 'text' && caseless, onProgress: (p) => { findInfo.textContent = `Searching... ${Math.round(p * 100)}%`; } });
       if (at < 0) { findInfo.textContent = 'Not found'; found = { at: -1, len: 0 }; render(); return; }
       found = { at, len: needle.length }; findInfo.textContent = `Found at 0x${at.toString(16).toUpperCase()} (${at.toLocaleString()})`;
       virt.scrollTop = topForRow(Math.floor(at / perRow) - 3); sel = { a: at, b: at + needle.length - 1 }; render(); updateSide();

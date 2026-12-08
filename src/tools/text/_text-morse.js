@@ -1,4 +1,4 @@
-// Morse code (ITU-R M.1677-1) — pure logic: translate both ways, build a timing schedule, synthesise a WAV.
+// Morse code (ITU-R M.1677-1) - pure logic: translate both ways, build a timing schedule, synthesise a WAV.
 
 export const MORSE = {
   A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.', G: '--.', H: '....', I: '..', J: '.---', K: '-.-', L: '.-..', M: '--',
@@ -45,7 +45,7 @@ export function encodeMorse(text) {
   return { morse: lines.join('\n'), unknown: [...unknown] };
 }
 
-/** Morse → text. Accepts . · • * for dots, - – — _ for dashes, spaces between letters, "/" or "|" or 3+ spaces between words. */
+/** Morse → text. Accepts . · • * for dots, - - - _ for dashes, spaces between letters, "/" or "|" or 3+ spaces between words. */
 export function decodeMorse(morse) {
   const unknown = [];
   const text = String(morse).replace(/\r\n?/g, '\n').split('\n').map((line) => {

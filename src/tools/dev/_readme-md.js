@@ -222,7 +222,7 @@ export const headingText = (md) => tokText(Lexer.lexInline(md)).trim();
 export function slugify(text) {
   return String(text).toLowerCase().replace(/[^\p{L}\p{M}\p{N}\p{Pc}\- ]/gu, '').replace(/ /g, '-');
 }
-/** Slugger with GitHub's de-duplication (-1, -2, …). */
+/** Slugger with GitHub's de-duplication (-1, -2, ...). */
 export function slugger() {
   const seen = new Map();
   return (text) => {

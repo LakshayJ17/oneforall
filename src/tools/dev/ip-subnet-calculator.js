@@ -22,8 +22,8 @@ export async function mount(root) {
       const f = (n) => ip.fmt(d.v, n);
       const rows = d.v === 4 ? [
         ['Network (CIDR)', d.cidr], ['Address type', `${d.type} · Class ${d.cls}`], ['Subnet mask', `${ip.fmtV4(d.mask)}  (/${d.prefix})`], ['Wildcard mask', ip.fmtV4(d.wildcard)],
-        ['Network address', f(d.network)], ['Broadcast address', d.prefix >= 31 ? '— (none for /31 and /32)' : f(d.broadcast)],
-        ['Usable host range', `${f(d.firstHost)} – ${f(d.lastHost)}`], ['Usable hosts', ip.fmtCount(d.hosts)], ['Total addresses', ip.fmtCount(d.size)],
+        ['Network address', f(d.network)], ['Broadcast address', d.prefix >= 31 ? '- (none for /31 and /32)' : f(d.broadcast)],
+        ['Usable host range', `${f(d.firstHost)} - ${f(d.lastHost)}`], ['Usable hosts', ip.fmtCount(d.hosts)], ['Total addresses', ip.fmtCount(d.size)],
         ['Binary address', d.binary], ['Binary mask', d.maskBinary], ['Integer', d.decimal], ['Hex', d.hex], ['Reverse DNS (PTR)', d.ptr], ['IPv4-mapped IPv6', d.mapped],
       ] : [
         ['Network (CIDR)', d.cidr], ['Address type', d.type], ['Prefix length', `/${d.prefix}`], ['Compressed address', f(d.addr)], ['Expanded address', d.full],
@@ -47,9 +47,9 @@ export async function mount(root) {
       const np = Number(splitPrefix.value);
       if (!Number.isInteger(np)) throw new Error('Enter the new prefix length.');
       const { count, list } = ip.split(base, np, 2048);
-      const rows = list.map((b) => { const d = ip.describe(b); return [d.cidr, b.v === 4 ? `${ip.fmt(4, d.firstHost)} – ${ip.fmt(4, d.lastHost)}` : `${ip.fmt(6, d.network)} – ${ip.fmt(6, d.last)}`, b.v === 4 ? (np >= 31 ? '—' : ip.fmt(4, d.broadcast)) : '', ip.fmtCount(d.hosts)]; });
+      const rows = list.map((b) => { const d = ip.describe(b); return [d.cidr, b.v === 4 ? `${ip.fmt(4, d.firstHost)} - ${ip.fmt(4, d.lastHost)}` : `${ip.fmt(6, d.network)} - ${ip.fmt(6, d.last)}`, b.v === 4 ? (np >= 31 ? '-' : ip.fmt(4, d.broadcast)) : '', ip.fmtCount(d.hosts)]; });
       splitText = ['Subnet,Range,Broadcast,Hosts', ...rows.map((r) => r.join(','))].join('\n');
-      splitOut.replaceChildren(muted(`${ip.fmtCount(count)} subnets of /${np}${count > BigInt(list.length) ? ` — showing the first ${list.length}` : ''}.`),
+      splitOut.replaceChildren(muted(`${ip.fmtCount(count)} subnets of /${np}${count > BigInt(list.length) ? `, showing the first ${list.length}` : ''}.`),
         h('div', { class: 'd2-grid-wrap' }, h('table', { class: 'dv-table d2-grid' }, h('thead', {}, h('tr', {}, ['Subnet', base.v === 4 ? 'Usable range' : 'Range', base.v === 4 ? 'Broadcast' : null, 'Hosts'].filter(Boolean).map((c) => h('th', {}, c)))),
           h('tbody', {}, rows.map((r) => h('tr', {}, r.filter((x, i) => base.v === 4 || i !== 2).map((c) => h('td', {}, c))))))));
     } catch (e) { const el = errEl(); el.textContent = e.message; splitOut.replaceChildren(el); }
@@ -120,7 +120,7 @@ export async function mount(root) {
   const panels = {
     info: () => [card(field('IP address or CIDR block', infoIn, 'IPv4 or IPv6. A mask like 255.255.255.0 works too.'),
       h('div', { class: 'd2-chips' }, ['192.168.1.130/26', '10.0.0.0/8', '172.16.5.4/20', '2001:db8:abcd::1/48', 'fe80::1/64'].map((x) => h('button', { type: 'button', class: 'd2-chip', onclick: () => { infoIn.value = x; renderInfo(); } }, h('code', {}, x))))), infoOut],
-    split: () => [card(h('div', { class: 'd2-fields' }, field('Network', splitIn), field('New prefix length', splitPrefix), field('…or hosts per subnet', splitHosts)),
+    split: () => [card(h('div', { class: 'd2-fields' }, field('Network', splitIn), field('New prefix length', splitPrefix), field('...or hosts per subnet', splitHosts)),
       h('div', { class: 'd2-row' }, downloadButton(() => splitText, 'subnets.csv', 'text/csv', 'Download CSV'))), splitOut],
     range: () => [card(h('div', { class: 'd2-fields' }, field('First address', rA), field('Last address', rB))), rOut],
     agg: () => [card(field('Networks (one per line)', aggIn)), aggOut],

@@ -33,7 +33,7 @@ export async function mount(root) {
 
   async function load(file) {
     dispose();
-    out.replaceChildren(); status.busy('Reading video…');
+    out.replaceChildren(); status.busy('Reading video...');
     try {
       const e = await elementInfo(file);
       let info = { duration: e.duration, width: e.width, height: e.height, playable: !!e.width };
@@ -71,7 +71,7 @@ export async function mount(root) {
 
   function show(items, title, t0) {
     const el = results(items, { zipName: `${baseName(cur.file.name)}-frames.zip`, title });
-    el.append(h('p', { class: 'res-time' }, `Done in ${((performance.now() - t0) / 1000).toFixed(1)}s — processed entirely on your device.`));
+    el.append(h('p', { class: 'res-time' }, `Done in ${((performance.now() - t0) / 1000).toFixed(1)}s. Processed entirely on your device.`));
     out.replaceChildren(el);
     el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
@@ -95,7 +95,7 @@ export async function mount(root) {
       const t0 = performance.now();
       const t = parseTime(timeIn.value);
       if (!Number.isFinite(t) || t > cur.duration) throw new Error(`Enter a time between 0:00 and ${timeStr(cur.duration)}.`);
-      status.busy('Grabbing the frame…');
+      status.busy('Grabbing the frame...');
       let c;
       // When the player is paused on this moment, save exactly the picture on screen.
       if (cur.playable && player.readyState >= 2 && Math.abs(player.currentTime - t) < 0.011) { c = makeCanvas(player.videoWidth, player.videoHeight); c.getContext('2d').drawImage(player, 0, 0); } else c = await frameAt(t);
@@ -108,7 +108,7 @@ export async function mount(root) {
       const items = [];
       const times = evenTimes(cur.duration, n);
       for (let i = 0; i < n; i++) {
-        status.busy(`Grabbing frame ${i + 1} of ${n}…`, i / n);
+        status.busy(`Grabbing frame ${i + 1} of ${n}...`, i / n);
         const c = await frameAt(times[i]);
         items.push({ name: `${baseName(cur.file.name)}-${String(i + 1).padStart(String(n).length, '0')}-${stampName(times[i])}.${s.fmt}`, blob: await encode(c), note: `at ${timeStr(times[i])}`, preview: n <= 24 ? undefined : false });
       }
@@ -131,13 +131,13 @@ export async function mount(root) {
         g.fillStyle = fg; g.font = '600 18px system-ui, -apple-system, Segoe UI, sans-serif'; g.textBaseline = 'top';
         let title = cur.file.name;
         while (g.measureText(title).width > L.width - 40 && title.length > 8) title = `${title.slice(0, -2)}`;
-        g.fillText(title === cur.file.name ? title : `${title}…`, 20, 18);
+        g.fillText(title === cur.file.name ? title : `${title}...`, 20, 18);
         g.fillStyle = dim; g.font = '13px system-ui, -apple-system, Segoe UI, sans-serif';
         g.fillText(`${cur.width}×${cur.height}  ·  ${clock(cur.duration)}  ·  ${formatBytes(cur.file.size)}`, 20, 44);
       }
       const times = evenTimes(cur.duration, n);
       for (let i = 0; i < n; i++) {
-        status.busy(`Grabbing frame ${i + 1} of ${n}…`, i / n);
+        status.busy(`Grabbing frame ${i + 1} of ${n}...`, i / n);
         const c = await frameAt(times[i]);
         const { x, y } = L.cells[i];
         g.drawImage(c, x, y, s.thumbW, L.thumbH);

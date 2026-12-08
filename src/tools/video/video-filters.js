@@ -42,7 +42,7 @@ export async function mount(root) {
       const s = state.opts;
       const f = state.files[0];
       const img = h('img', { class: 'm3-video', alt: 'Preview of the filtered frame', 'data-preview': '1', hidden: true });
-      const msg = h('div', { class: 'field-hint' }, 'Loading preview…');
+      const msg = h('div', { class: 'field-hint' }, 'Loading preview...');
       let still = null;   // PNG bytes of the reference frame (≤ 640 px wide)
       let stillUrl = null, outUrl = null;
       let seq = 0;
@@ -71,14 +71,14 @@ export async function mount(root) {
           if (!still) { stillJob = stillJob || takeStill().finally(() => { stillJob = null; }); await stillJob; }
           if (my !== seq) return;
           const chain = buildChain(s);
-          if (chain) { msg.textContent = 'Updating preview…'; img.dataset.state = 'busy'; }
+          if (chain) { msg.textContent = 'Updating preview...'; img.dataset.state = 'busy'; }
           if (!chain) { img.src = stillUrl; img.hidden = false; img.dataset.state = 'ready'; msg.textContent = 'This is the original frame. Pick a look or move a slider.'; return; }
           const [res] = await runFFmpeg({ inputs: [{ name: 'pv_in.png', file: still.slice() }], args: ['-i', 'pv_in.png', '-vf', `format=yuv420p,${chain}`, '-frames:v', '1', 'pv_out.png'], output: 'pv_out.png' });
           if (my !== seq) return;
           if (outUrl) URL.revokeObjectURL(outUrl);
           outUrl = URL.createObjectURL(new Blob([res.data], { type: 'image/png' }));
           img.src = outUrl; img.hidden = false; img.dataset.state = 'ready';
-          msg.textContent = 'Preview of one frame, made with the same filters as the final video. Hold “Compare” to see the original.';
+          msg.textContent = 'Preview of one frame, made with the same filters as the final video. Hold "Compare" to see the original.';
         } catch (e) { if (my === seq) msg.textContent = `Preview unavailable: ${e.message || e}`; }
       }
       const queue = debounce(render, 220);

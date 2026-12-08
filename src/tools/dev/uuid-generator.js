@@ -24,7 +24,7 @@ export function uuidv7(now = Date.now()) {
     ms = v7last;
   } else {
     v7last = ms;
-    v7seq = (b[6] & 0x07) << 8; // random start in 0x000–0x700, leaving room to count up within the same ms
+    v7seq = (b[6] & 0x07) << 8; // random start in 0x000-0x700, leaving room to count up within the same ms
   }
   b[0] = (ms / 2 ** 40) & 0xff; b[1] = (ms / 2 ** 32) & 0xff; b[2] = (ms >>> 24) & 0xff;
   b[3] = (ms >>> 16) & 0xff; b[4] = (ms >>> 8) & 0xff; b[5] = ms & 0xff;

@@ -50,7 +50,7 @@ export async function mount(root) {
       f ? h('div', { class: 'calc-formula' }, f) : null,
       g.id === 'temperature' && convert(g.id, st.from, 'k', v).n < 0n ? note('This is below absolute zero (0 K), which is not physically possible.', true) : null);
     all.set(h('h3', { class: 'calc-h' }, `${pretty(v.toDecimal(30))} ${from.sym} in every ${g.name.toLowerCase()} unit`),
-      h('div', { class: 'calc-wrap-cells' }, table(['Unit', 'Value'], g.units.filter((u) => u.id !== st.from).map((u) => { const x = convert(g.id, st.from, u.id, v); return [`${u.name} (${u.sym})`, x ? pretty(x.toDecimal(sig)) : '—']; }), { numeric: [1], maxHeight: 480 })));
+      h('div', { class: 'calc-wrap-cells' }, table(['Unit', 'Value'], g.units.filter((u) => u.id !== st.from).map((u) => { const x = convert(g.id, st.from, u.id, v); return [`${u.name} (${u.sym})`, x ? pretty(x.toDecimal(sig)) : '-']; }), { numeric: [1], maxHeight: 480 })));
   }
 
   root.append(h('div', { class: 'calc' },

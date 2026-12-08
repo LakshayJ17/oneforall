@@ -4,7 +4,7 @@ import { parseCsv } from '../docs/_docs-sheet.js';
 import { PAGES, PX, loadFonts, ensureDocCss, stagedPdf, shrinkToFit, previewBox, pageEl } from './_create-doc.js';
 import { esc, draft, pick, toggle, section, grid, field, exportBar, pdfItem, debounce } from './_create-ui.js';
 
-const SAMPLE = 'Capital of Japan,Tokyo\nH₂O,Water\nनमस्ते,Hello (Hindi)\n7 × 8,56\nLargest planet,Jupiter\nAuthor of “Pride and Prejudice”,Jane Austen';
+const SAMPLE = 'Capital of Japan,Tokyo\nH₂O,Water\nनमस्ते,Hello (Hindi)\n7 × 8,56\nLargest planet,Jupiter\nAuthor of "Pride and Prejudice",Jane Austen';
 
 /** "question, answer" per line (comma, tab or semicolon separated; "|" and " - " also work; quotes allowed). */
 export function parseCards(text) {
@@ -85,16 +85,16 @@ export async function mount(root) {
     }
     const c = cards[study.deck[study.i]];
     const mark = (set) => { set.add(study.deck[study.i]); study.i++; study.flipped = false; drawStudy(); };
-    const cardBtn = h('button', { type: 'button', class: `card fc-card ${study.flipped ? 'back' : ''}`, 'aria-label': study.flipped ? 'Answer. Press to show the question' : 'Question. Press to show the answer', onclick: () => { study.flipped = !study.flipped; drawStudy(); cardBtnFocus(); } }, study.flipped ? c.back || '—' : c.front || '—');
+    const cardBtn = h('button', { type: 'button', class: `card fc-card ${study.flipped ? 'back' : ''}`, 'aria-label': study.flipped ? 'Answer. Press to show the question' : 'Question. Press to show the answer', onclick: () => { study.flipped = !study.flipped; drawStudy(); cardBtnFocus(); } }, study.flipped ? c.back || '-' : c.front || '-');
     studyEl.replaceChildren(
       h('div', { class: 'fc-side' }, `Card ${study.i + 1} of ${study.deck.length} · ${study.flipped ? 'answer' : 'question'}`), cardBtn,
       h('div', { class: 'cr-row' },
         h('button', { type: 'button', class: 'btn btn-secondary', disabled: study.i === 0, onclick: () => { study.i--; study.flipped = false; drawStudy(); } }, icon('ArrowLeft', 18), 'Back'),
         button('Flip', () => { study.flipped = !study.flipped; drawStudy(); }, { variant: 'secondary', iconName: 'RefreshCw' }),
-        button('Didn’t know', () => mark(study.unknown), { variant: 'secondary', iconName: 'X' }),
+        button('Didn\'t know', () => mark(study.unknown), { variant: 'secondary', iconName: 'X' }),
         button('Knew it', () => mark(study.known), { iconName: 'Check' }),
         button('Shuffle', shuffle, { variant: 'ghost', iconName: 'Shuffle' })),
-      h('p', { class: 'field-hint' }, 'Keyboard: Space flips, → knew it, ← didn’t know.'));
+      h('p', { class: 'field-hint' }, 'Keyboard: Space flips, → knew it, ← didn\'t know.'));
   }
   const cardBtnFocus = () => studyEl.querySelector('.fc-card')?.focus();
   const onKey = (e) => {
@@ -116,7 +116,7 @@ export async function mount(root) {
   };
   const change = debounce(() => { d.data = s; render(); }, 250);
   const ta = h('textarea', { class: 'textarea prose', rows: 9, spellcheck: false, 'aria-label': 'Cards', placeholder: 'question, answer\none card per line', oninput: (e) => { s.text = e.target.value; change(); } }, s.text);
-  const fileIn = h('input', { type: 'file', accept: '.csv,.tsv,.txt,text/csv,text/plain', hidden: true, onchange: async (e) => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { const t = await f.text(); if (!parseCards(t).length) throw new Error('No cards were found in that file. Use one “question, answer” pair per line.'); s.text = t.trim(); ta.value = s.text; err.hidden = true; change(); } catch (ex) { err.textContent = errorMessage(ex); err.hidden = false; } } });
+  const fileIn = h('input', { type: 'file', accept: '.csv,.tsv,.txt,text/csv,text/plain', hidden: true, onchange: async (e) => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { const t = await f.text(); if (!parseCards(t).length) throw new Error('No cards were found in that file. Use one "question, answer" pair per line.'); s.text = t.trim(); ta.value = s.text; err.hidden = true; change(); } catch (ex) { err.textContent = errorMessage(ex); err.hidden = false; } } });
 
   const bar = exportBar([
     { label: 'Print PDF', primary: true, icon: 'Printer', busy: 'Laying out cards', run: async () => {
@@ -134,7 +134,7 @@ export async function mount(root) {
   root.append(h('div', { class: 'cr-layout' },
     h('div', { class: 'cr-form' },
       section('Cards', [ta, h('div', { class: 'cr-row' }, button('Open CSV / text file', () => fileIn.click(), { variant: 'secondary', iconName: 'FileUp' }), fileIn, button('Example', () => { s.text = SAMPLE; ta.value = SAMPLE; change(); }, { variant: 'ghost', iconName: 'Sparkles' }), info), err,
-        h('p', { class: 'field-hint' }, 'One card per line: question, then answer. Separate with a comma, tab, “|” or “ - ”. Pasting two columns from a spreadsheet works too.')]),
+        h('p', { class: 'field-hint' }, 'One card per line: question, then answer. Separate with a comma, tab, "|" or " - ". Pasting two columns from a spreadsheet works too.')]),
       section('Study', studyEl)),
     h('div', { class: 'cr-side' },
       section('Print', [grid(field('Cards per page', pick(s, 'perPage', [['6', '6 (large)'], ['8', '8'], ['10', '10 (small)']], change)), field('Paper', pick(s, 'page', [['a4', 'A4'], ['letter', 'US Letter']], change))),

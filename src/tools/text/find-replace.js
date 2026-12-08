@@ -53,8 +53,8 @@ export async function mount(root) {
       const set = (k) => (v) => { r[k] = v; run(); };
       return h('div', { class: 'tx-rule' },
         h('input', { type: 'checkbox', checked: r.enabled !== false, title: 'Use this rule', 'aria-label': `Use rule ${i + 1}`, onchange: (e) => set('enabled')(e.target.checked) }),
-        input({ value: r.find, placeholder: 'Find…', 'aria-label': `Find (rule ${i + 1})`, spellcheck: 'false', oninput: (e) => set('find')(e.target.value) }),
-        input({ value: r.replace, class: 'input tx-rule-repl', placeholder: 'Replace with… (empty = delete)', 'aria-label': `Replace with (rule ${i + 1})`, spellcheck: 'false', oninput: (e) => set('replace')(e.target.value) }),
+        input({ value: r.find, placeholder: 'Find...', 'aria-label': `Find (rule ${i + 1})`, spellcheck: 'false', oninput: (e) => set('find')(e.target.value) }),
+        input({ value: r.replace, class: 'input tx-rule-repl', placeholder: 'Replace with... (empty = delete)', 'aria-label': `Replace with (rule ${i + 1})`, spellcheck: 'false', oninput: (e) => set('replace')(e.target.value) }),
         h('button', { type: 'button', class: 'icon-btn', title: 'Remove rule', 'aria-label': `Remove rule ${i + 1}`, disabled: rules.length === 1, onclick: () => { rules.splice(i, 1); renderRules(); run(); } }, icon('X', 16)),
         h('div', { class: 'tx-rule-opts' }, checkbox('Regular expression', r.regex, set('regex')), checkbox('Match case', r.matchCase, set('matchCase')), checkbox('Whole words', r.wholeWord, set('wholeWord')), checkbox('. matches line breaks', r.dotAll, set('dotAll')), count));
     }));
@@ -62,7 +62,7 @@ export async function mount(root) {
 
   // Saved rule sets
   const savedSel = h('select', { class: 'input', 'aria-label': 'Saved rule sets', style: { maxWidth: '220px' }, onchange: (e) => { const s = loadSaved()[e.target.value]; if (s) { rules = s.map((x) => newRule(x)); renderRules(); run(); } } });
-  const refreshSaved = () => { const s = loadSaved(); savedSel.replaceChildren(h('option', { value: '' }, Object.keys(s).length ? 'Load saved rules…' : 'No saved rules yet'), ...Object.keys(s).map((k) => h('option', { value: k }, k))); };
+  const refreshSaved = () => { const s = loadSaved(); savedSel.replaceChildren(h('option', { value: '' }, Object.keys(s).length ? 'Load saved rules...' : 'No saved rules yet'), ...Object.keys(s).map((k) => h('option', { value: k }, k))); };
   const saveBtn = button('Save rules', () => {
     const name = prompt('Name for this set of rules:'); if (!name) return;
     const s = loadSaved(); s[name.slice(0, 60)] = rules; try { localStorage.setItem(STORE, JSON.stringify(s)); } catch { /* storage full or blocked */ } refreshSaved();
@@ -81,12 +81,12 @@ export async function mount(root) {
     single.hidden = true;
     const status = h('div', { class: 'tx-msg', role: 'status' });
     fileBox.replaceChildren(...kids(
-      h('div', { class: 'dv-muted' }, `${files.length} file${files.length === 1 ? '' : 's'} loaded (${formatBytes(files.reduce((s, f) => s + f.text.length, 0))}): ${files.slice(0, 6).map((f) => f.name).join(', ')}${files.length > 6 ? '…' : ''}`),
+      h('div', { class: 'dv-muted' }, `${files.length} file${files.length === 1 ? '' : 's'} loaded (${formatBytes(files.reduce((s, f) => s + f.text.length, 0))}): ${files.slice(0, 6).map((f) => f.name).join(', ')}${files.length > 6 ? '...' : ''}`),
       skipped ? note(`${skipped} file(s) skipped: not text, or larger than 20 MB.`, true) : null,
       h('div', { class: 'tx-row' },
         button('Replace in all files', async () => {
           const err = validate(); if (err) { status.textContent = err; status.className = 'tx-msg err'; return; }
-          status.className = 'tx-msg'; status.textContent = 'Working…';
+          status.className = 'tx-msg'; status.textContent = 'Working...';
           const r = await job('replaceFiles', [files, rules], { channel: 'frf', timeout: 60000 }, (e) => { status.textContent = e.message; status.className = 'tx-msg err'; });
           if (!r) return;
           const total = r.reduce((s, f) => s + f.total, 0); const changed = r.filter((f) => f.total).length;
@@ -104,7 +104,7 @@ export async function mount(root) {
     card(h('div', { class: 'dv-head' }, h('h3', {}, 'Rules (applied top to bottom)'), savedSel, saveBtn, delBtn),
       rulesBox,
       h('div', { class: 'tx-row' }, button('Add rule', () => { rules.push(newRule()); renderRules(); }, { variant: 'secondary', iconName: 'Plus' }),
-        h('span', {}, button('Replace in several files…', () => fileIn.click(), { variant: 'ghost', iconName: 'Files' }), fileIn)),
+        h('span', {}, button('Replace in several files...', () => fileIn.click(), { variant: 'ghost', iconName: 'Files' }), fileIn)),
       h('div', { class: 'dv-muted' }, 'In the replacement, \\n is a line break and \\t a tab. With "Regular expression" on, $1 inserts the first (group) and $& the whole match.')),
     fileBox, single));
 }

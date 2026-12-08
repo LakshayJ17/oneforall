@@ -74,7 +74,7 @@ async function editor(file, api, formats) {
       group('Split by', segmented([['grid', 'Rows × columns'], ['size', 'Tile size']], st.mode, (v) => { st.mode = v; gridBox.hidden = v !== 'grid'; sizeBox.hidden = v !== 'size'; presets.hidden = v !== 'grid'; render(); })),
       presets, gridBox, sizeBox,
       group('Numbering', segmented([['rows', 'Left→right'], ['cols', 'Top→bottom'], ['post', 'Instagram order']], st.order, (v) => { st.order = v; render(); })),
-      h('p', { class: 'i2-hint' }, 'Instagram order numbers tiles so posting 1, 2, 3… rebuilds the picture on your profile (last tile first).'),
+      h('p', { class: 'i2-hint' }, 'Instagram order numbers tiles so posting 1, 2, 3... rebuilds the picture on your profile (last tile first).'),
       field('Format', select(formats, st.format, (v) => { st.format = v; })),
       button('Split image', () => api.run(async () => {
         const t = tiles(W, H, st);
@@ -84,7 +84,7 @@ async function editor(file, api, formats) {
         const sorted = [...t.list].sort((a, b) => orderIndex(a, t) - orderIndex(b, t));
         for (let i = 0; i < sorted.length; i++) {
           const r = sorted[i];
-          api.status.progress(i / sorted.length, `Cutting tile ${i + 1} of ${sorted.length}…`);
+          api.status.progress(i / sorted.length, `Cutting tile ${i + 1} of ${sorted.length}...`);
           const c = makeCanvas(r.w, r.h);
           c.getContext('2d').drawImage(src, r.x, r.y, r.w, r.h, 0, 0, r.w, r.h);
           items.push({ name: `${baseName(file.name)}_${String(i + 1).padStart(pad, '0')}_r${r.r + 1}c${r.c + 1}.${st.format}`, blob: await encode(c, st.format, 0.92), note: `${r.w}×${r.h}`, preview: sorted.length <= 60 ? undefined : false });

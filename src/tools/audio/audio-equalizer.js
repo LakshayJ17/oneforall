@@ -104,7 +104,7 @@ export async function mount(root) {
         checkbox('Prevent clipping (auto headroom + limiter)', s.limit, (v) => { s.limit = v; applyLive(); }),
         note('Live preview runs in your browser; the export uses the same one-octave filters, so it sounds the same.'));
     },
-    validate(s) { if (s.gains.every((g) => g === 0)) throw new Error('All bands are at 0 dB — move a slider or pick a preset.'); },
+    validate(s) { if (s.gains.every((g) => g === 0)) throw new Error('All bands are at 0 dB. Move a slider or pick a preset.'); },
     filter: (s) => eqFilter(s.gains, s.limit),
   });
 }

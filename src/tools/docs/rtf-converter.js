@@ -37,12 +37,12 @@ async function parseAny(file) {
 export async function mount(root) {
   docConverter(root, {
     accept: '.rtf,application/rtf,text/rtf,.docx,.docm,.odt,.fodt,.md,.markdown,.html,.htm,.txt,.text',
-    dropLabel: 'Drop an RTF file — or a Word, ODT, Markdown, HTML or text file to turn into RTF',
+    dropLabel: 'Drop an RTF file, or a Word, ODT, Markdown, HTML or text file to turn into RTF',
     dropHint: 'RTF → Word, PDF, HTML, Markdown or text. Anything → RTF. Files never leave your device.',
     parse: (file) => parseAny(file),
     outputs: ['docx', 'pdf', 'html', 'txt', 'md'],
     extraOutputs: (doc, file, status) => button('Rich Text (.rtf)', async () => {
-      status.busy('Writing RTF…');
+      status.busy('Writing RTF...');
       try {
         const base = file.name.replace(/\.[^.]+$/, '') || 'document';
         const rtf = await htmlToRtf(doc.html, { title: doc.title || base });

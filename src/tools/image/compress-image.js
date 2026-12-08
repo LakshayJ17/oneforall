@@ -3,11 +3,11 @@ import { IMAGE_ACCEPT, decode, drawScaled, encode, outName, formatOf, fitWithin,
 import { encodeJpeg, encodePng } from './_compress-codecs.js';
 
 const PNG_MODES = [
-  ['256', 'Smart lossy — 256 colors (recommended, like TinyPNG)'],
-  ['128', 'Strong — 128 colors'],
-  ['64', 'Stronger — 64 colors'],
-  ['32', 'Maximum — 32 colors'],
-  ['0', 'Lossless — optimize only (no quality loss)'],
+  ['256', 'Smart lossy: 256 colors (recommended, like TinyPNG)'],
+  ['128', 'Strong: 128 colors'],
+  ['64', 'Stronger: 64 colors'],
+  ['32', 'Maximum: 32 colors'],
+  ['0', 'Lossless: optimize only (no quality loss)'],
 ];
 
 /** Encode a canvas in `fmt` at quality q (0..1). PNG uses palette size instead of q. */
@@ -65,7 +65,7 @@ export async function mount(root) {
     multiple: true,
     reorder: false,
     dropLabel: 'Choose images',
-    dropHint: 'JPG, PNG, WEBP, AVIF, GIF, BMP, HEIC — compress many at once. Animated GIFs keep only the first frame.',
+    dropHint: 'JPG, PNG, WEBP, AVIF, GIF, BMP, HEIC. Compress many at once. Animated GIFs keep only the first frame.',
     describe: describeDims,
     actionLabel: 'Compress images',
     showOriginalSize: true,
@@ -76,14 +76,14 @@ export async function mount(root) {
       maxField.disabled = !o.limit;
       const qualityBox = h('div', { class: 'stack' },
         field('Quality', slider(o.quality, { min: 5, max: 100, onChange: (v) => { o.quality = v; }, format: (v) => `${v}%` }),
-          'Applies to JPG, WEBP and AVIF. 70–80% is usually indistinguishable from the original.'));
+          'Applies to JPG, WEBP and AVIF. 70-80% is usually indistinguishable from the original.'));
       const targetBox = h('div', { class: 'stack' },
         h('div', { class: 'row' },
           field('Maximum file size', numberInput(o.target, { min: 1, step: 'any', onChange: (v) => { o.target = v; } })),
           field('Unit', select([['KB', 'KB'], ['MB', 'MB']], o.unit, (v) => { o.unit = v; }))),
         h('p', { class: 'field-hint' }, 'Each image is made as high-quality as possible while staying under this size. If needed, it is also scaled down.'));
       const pngBox = field('PNG compression', select(PNG_MODES, o.pngColors, (v) => { o.pngColors = v; }),
-        'Smart lossy reduces colors with dithering-free quantization — typically 50–80% smaller and visually the same.');
+        'Smart lossy reduces colors with dithering-free quantization, typically 50-80% smaller and visually the same.');
       const sync = () => { qualityBox.hidden = o.mode !== 'quality'; targetBox.hidden = o.mode !== 'target'; pngBox.hidden = o.mode !== 'quality'; };
       sync();
       return h('div', {},
@@ -104,7 +104,7 @@ export async function mount(root) {
       for (let i = 0; i < state.files.length; i++) {
         const f = state.files[i];
         const label = `Compressing ${f.name} (${i + 1}/${state.files.length})`;
-        status.busy(`${label}…`, i / state.files.length);
+        status.busy(`${label}...`, i / state.files.length);
         const dec = await decode(f);
         try {
           const [w, hh] = o.limit && o.maxDim ? fitWithin(dec.width, dec.height, o.maxDim, o.maxDim) : [dec.width, dec.height];
@@ -119,10 +119,10 @@ export async function mount(root) {
           if (o.mode === 'target') {
             if (f.size <= target && fmt === inFmt && !resized) {
               blob = f.slice(0, f.size, f.type);
-              note = `already under ${formatBytes(target)} — original kept`;
+              note = `already under ${formatBytes(target)}, original kept`;
               kept++;
             } else {
-              const r = await fitToTarget(dec, w, hh, fmt, target, (s) => status.busy(`${label}: ${s}…`, i / state.files.length));
+              const r = await fitToTarget(dec, w, hh, fmt, target, (s) => status.busy(`${label}: ${s}...`, i / state.files.length));
               blob = r.blob; outW = r.w; outH = r.h;
               note = `${outW}×${outH} · ${r.desc}`;
               if (r.missed) { missed++; note += ` · could not get under ${formatBytes(target)}; this is the smallest possible`; }
@@ -134,10 +134,10 @@ export async function mount(root) {
             // Never hand back a bigger file in the same format & size: keep the original instead.
             if (blob.size >= f.size && fmt === inFmt && !resized) {
               blob = f.slice(0, f.size, f.type);
-              note = 'already optimal — original kept';
+              note = 'already optimal, original kept';
               kept++;
             } else if (blob.size >= f.size) {
-              note += ' · larger than the original — try a lower quality or another format';
+              note += ' · larger than the original (try a lower quality or another format)';
             }
           }
           const ext = fmt === inFmt && /\.(jpe?g)$/i.test(f.name) ? f.name.split('.').pop() : fmt;

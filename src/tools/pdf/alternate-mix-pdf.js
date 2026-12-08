@@ -40,7 +40,7 @@ export async function mount(root) {
       const preview = h('p', { class: 'note' });
       const upd = () => {
         const parts = state.files.map((f, i) => `${i + 1}${o.reverse.get(f) ? '↓' : ''}`);
-        preview.textContent = `Order: page 1 of file ${parts[0]}, then ${o.take > 1 ? `${o.take} pages` : 'page 1'} of file ${parts[1]}${state.files.length > 2 ? ', …' : ''}, then the next pages of each, and so on.`;
+        preview.textContent = `Order: page 1 of file ${parts[0]}, then ${o.take > 1 ? `${o.take} pages` : 'page 1'} of file ${parts[1]}${state.files.length > 2 ? ', ...' : ''}, then the next pages of each, and so on.`;
       };
       upd();
       return h('div', {},
@@ -56,7 +56,7 @@ export async function mount(root) {
       const o = state.opts;
       const docs = [];
       for (let i = 0; i < state.files.length; i++) {
-        status.busy(`Reading ${state.files[i].name}…`, i / state.files.length);
+        status.busy(`Reading ${state.files[i].name}...`, i / state.files.length);
         try { docs.push(await loadPdfLib(state.files[i])); } catch (e) { throw new Error(`${state.files[i].name}: ${e.message}`); }
       }
       const lists = docs.map((d, i) => {
@@ -80,7 +80,7 @@ export async function mount(root) {
         used.add(p);
         out.addPage(p);
       }
-      status.busy('Saving…', 1);
+      status.busy('Saving...', 1);
       const bytes = await out.save({ useObjectStreams: true });
       const dropped = docs.reduce((s, d) => s + d.getPageCount(), 0) - order.length;
       return [{ name: `${baseName(state.files[0].name)}-mixed.pdf`, blob: pdfBlob(bytes), note: `${order.length} pages${dropped > 0 ? ` (${dropped} left out)` : ''}` }];

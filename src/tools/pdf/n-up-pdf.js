@@ -15,7 +15,7 @@ export function cellOf(k, cols, rows, order) {
 
 /**
  * Saddle-stitch imposition. n = page count. Returns sides: [{ left, right }] in print order
- * (front of sheet 1, back of sheet 1, front of sheet 2, …). Indices >= n are blanks (null).
+ * (front of sheet 1, back of sheet 1, front of sheet 2, ...). Indices >= n are blanks (null).
  */
 export function bookletOrder(n, rtl = false) {
   const total = Math.max(4, Math.ceil(n / 4) * 4);
@@ -87,7 +87,7 @@ export async function mount(root) {
         group('Page order', segmented([['Z', 'Across, then down (Z)'], ['N', 'Down, then across (N)']], o.order, (v) => { o.order = v; redraw(); })),
         group('Sheet orientation', segmented([['auto', 'Best fit'], ['portrait', 'Portrait'], ['landscape', 'Landscape']], o.orient, (v) => { o.orient = v; redraw(); })));
       const bookBox = h('div', { class: 'stack', hidden: o.mode !== 'booklet' },
-        group('Binding', segmented([[false, 'Left (most languages)'], [true, 'Right (Arabic, Hebrew, Japanese…)']], o.rtl, (v) => { o.rtl = v; redraw(); })),
+        group('Binding', segmented([[false, 'Left (most languages)'], [true, 'Right (Arabic, Hebrew, Japanese...)']], o.rtl, (v) => { o.rtl = v; redraw(); })),
         h('p', { class: 'note' }, 'Print double-sided, flipping on the short edge, then fold the stack in half. Pages are padded with blanks to a multiple of 4.'));
       const info = h('p', { class: 'field-hint' });
       const updInfo = () => {
@@ -112,12 +112,12 @@ export async function mount(root) {
       const { PDFDocument, degrees, rgb } = lib;
       const o = state.opts;
       const f = state.files[0];
-      status.busy('Reading PDF…');
+      status.busy('Reading PDF...');
       const src = await loadPdfLib(f);
       const pages = src.getPages();
       const n = pages.length;
       const out = await PDFDocument.create();
-      status.busy('Embedding pages…');
+      status.busy('Embedding pages...');
       const embs = await out.embedPages(pages, pages.map((p) => bboxOf(p.getCropBox())));
       const vis = pages.map(visualBox);
       const m = o.margin * MM, g = o.gutter * MM;
@@ -138,7 +138,7 @@ export async function mount(root) {
         const cw = (W - 2 * m - g) / 2, ch = H - 2 * m;
         if (cw <= 10 || ch <= 10) throw new Error('The margins are too large for this sheet size.');
         sides.forEach((side, i) => {
-          status.progress(i / sides.length, `Sheet side ${i + 1} of ${sides.length}…`);
+          status.progress(i / sides.length, `Sheet side ${i + 1} of ${sides.length}...`);
           const sheet = out.addPage([W, H]);
           place(sheet, side.left, m, m, cw, ch);
           place(sheet, side.right, m + cw + g, m, cw, ch);
@@ -159,7 +159,7 @@ export async function mount(root) {
         if (L.cw <= 5 || L.ch <= 5) throw new Error('The margins and gaps are too large for this sheet size.');
         const sheets = Math.ceil(n / o.per);
         for (let s = 0; s < sheets; s++) {
-          status.progress(s / sheets, `Sheet ${s + 1} of ${sheets}…`);
+          status.progress(s / sheets, `Sheet ${s + 1} of ${sheets}...`);
           const sheet = out.addPage([L.W, L.H]);
           for (let k = 0; k < o.per; k++) {
             const idx = s * o.per + k;
@@ -172,7 +172,7 @@ export async function mount(root) {
         }
       }
       copyInfo(src, out);
-      status.busy('Saving…', 1);
+      status.busy('Saving...', 1);
       const bytes = await out.save({ useObjectStreams: true });
       const suffix = o.mode === 'booklet' ? 'booklet' : `${o.per}-up`;
       return [{ name: `${baseName(f.name)}-${suffix}.pdf`, blob: pdfBlob(bytes), note: `${out.getPageCount()} sheet side${out.getPageCount() > 1 ? 's' : ''}` }];

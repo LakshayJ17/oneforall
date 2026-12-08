@@ -57,7 +57,7 @@ export function allZones() {
   let z = [];
   try { z = Intl.supportedValuesOf('timeZone'); } catch { /* old browser */ }
   if (!z.length) z = ['UTC', 'America/New_York', 'America/Chicago', 'America/Denver', 'America/Los_Angeles', 'Europe/London', 'Europe/Paris', 'Europe/Berlin', 'Asia/Dubai', 'Asia/Kolkata', 'Asia/Singapore', 'Asia/Tokyo', 'Australia/Sydney'];
-  // Browsers list some zones under legacy names (Asia/Calcutta, Europe/Kiev…): show the current names instead.
+  // Browsers list some zones under legacy names (Asia/Calcutta, Europe/Kiev...): show the current names instead.
   z = z.map((name) => { const modern = RENAMES[name]; return modern && isValidZone(modern) ? modern : name; });
   if (!z.includes('UTC')) z = ['UTC', ...z];
   return [...new Set(z)];

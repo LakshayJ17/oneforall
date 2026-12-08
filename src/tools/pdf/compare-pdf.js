@@ -42,13 +42,13 @@ export async function mount(root) {
     docs.forEach((d) => d.destroy());
     docs = [];
     try {
-      status.busy('Reading both PDFs…');
+      status.busy('Reading both PDFs...');
       const A = await openPdfjs(files.a).catch((e) => { throw new Error(`Original: ${e.message}`); });
       docs.push(A);
       const B = await openPdfjs(files.b).catch((e) => { throw new Error(`Changed: ${e.message}`); });
       docs.push(B);
-      const ta = await extractText(A, (f) => status.progress(f * 0.3, 'Extracting text from the original…'));
-      const tb = await extractText(B, (f) => status.progress(0.3 + f * 0.3, 'Extracting text from the changed file…'));
+      const ta = await extractText(A, (f) => status.progress(f * 0.3, 'Extracting text from the original...'));
+      const tb = await extractText(B, (f) => status.progress(0.3 + f * 0.3, 'Extracting text from the changed file...'));
       const n = Math.max(A.numPages, B.numPages);
       const pages = [];
       for (let i = 0; i < n; i++) {
@@ -67,7 +67,7 @@ export async function mount(root) {
       }
       // Low-res visual check of every page pair.
       for (let i = 0; i < n; i++) {
-        status.progress(0.6 + (0.4 * i) / n, `Comparing page ${i + 1} of ${n} visually…`);
+        status.progress(0.6 + (0.4 * i) / n, `Comparing page ${i + 1} of ${n} visually...`);
         const pg = pages[i];
         if (i < A.numPages && i < B.numPages) {
           const v = await visualDiff(A, B, i + 1, 0.5);
@@ -115,7 +115,7 @@ export async function mount(root) {
 
     async function drawPage() {
       const p = pages[cur];
-      body.replaceChildren(h('div', { class: 'loading' }, h('span', { class: 'spinner' }), 'Rendering…'));
+      body.replaceChildren(h('div', { class: 'loading' }, h('span', { class: 'spinner' }), 'Rendering...'));
       if (view === 'text') {
         body.replaceChildren(...nn(
           h('div', { class: 'p3-legend' }, h('span', {}, h('i', { style: { background: 'color-mix(in srgb, var(--err) 35%, transparent)' } }), 'Removed'), h('span', {}, h('i', { style: { background: 'color-mix(in srgb, var(--ok) 35%, transparent)' } }), 'Added')),
@@ -158,7 +158,7 @@ const stat = (label, val) => h('div', { class: 'stat' }, h('div', { class: 'stat
 
 function textView(p) {
   if (p.a == null || p.b == null) return h('div', { class: 'p3-diff' }, p.a == null ? h('ins', {}, p.b) : h('del', {}, p.a));
-  if (p.textSame) return h('div', { class: 'p3-diff' }, p.a || h('span', { class: 'muted' }, '(no text on this page)'), '\n\n', h('span', { class: 'muted' }, '— The text of this page is identical —'));
+  if (p.textSame) return h('div', { class: 'p3-diff' }, p.a || h('span', { class: 'muted' }, '(no text on this page)'), '\n\n', h('span', { class: 'muted' }, '(The text of this page is identical)'));
   if (!p.ops) return h('div', { class: 'p3-stack' }, h('p', { class: 'note warn' }, 'This page changed too much for a word-by-word view.'), h('div', { class: 'p3-diff' }, h('del', {}, p.a), '\n', h('ins', {}, p.b)));
   const out = h('div', { class: 'p3-diff' });
   let buf = { t: null, s: '' };
@@ -225,7 +225,7 @@ function report(pages) {
     else if (p.textSame) inner = `<span class="same">Text identical${p.pixelFrac > 0.0005 ? ` (visual differences: ${(p.pixelFrac * 100).toFixed(2)}% of pixels)` : ''}.</span>`;
     else if (!p.ops) inner = `<del>${esc(p.a)}</del>\n<ins>${esc(p.b)}</ins>`;
     else inner = p.ops.map((o) => (o.t === 'del' ? `<del>${esc(p.tA[o.a])}</del>` : o.t === 'add' ? `<ins>${esc(p.tB[o.b])}</ins>` : esc(p.tA[o.a]))).join('').replace(/<\/del><del>/g, '').replace(/<\/ins><ins>/g, '');
-    return `<section><h2>Page ${p.i + 1}${isChanged(p) ? ' — changed' : ''}</h2><div class="t">${inner}</div></section>`;
+    return `<section><h2>Page ${p.i + 1}${isChanged(p) ? ' (changed)' : ''}</h2><div class="t">${inner}</div></section>`;
   }).join('\n');
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>PDF comparison</title><style>
 body{font:15px/1.6 system-ui,sans-serif;max-width:900px;margin:32px auto;padding:0 20px;color:#111}

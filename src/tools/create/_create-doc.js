@@ -1,6 +1,6 @@
 // Document engine for the "Create & Design" tools.
 //
-// Documents (invoices, resumes, certificates, calendars, labels…) are designed as plain HTML/CSS using the
+// Documents (invoices, resumes, certificates, calendars, labels...) are designed as plain HTML/CSS using the
 // self-hosted fonts in ./_create-fonts. The browser lays them out; we then read that layout (word boxes via
 // Range rects, backgrounds, borders, images) and redraw it with pdf-lib using the SAME font files, embedded.
 // Result: real selectable text, full Unicode (accents, ₹ € £, Devanagari), vector rules and exact positions.

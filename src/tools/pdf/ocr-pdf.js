@@ -26,7 +26,7 @@ export async function mount(root) {
       field('Recognition quality', select([[200, '200 DPI (faster)'], [300, '300 DPI (recommended)'], [400, '400 DPI (small print)']], state.opts.dpi, (v) => { state.opts.dpi = +v; })),
       checkbox('Skip pages that already have text', state.opts.skipText, (v) => { state.opts.skipText = v; }),
       checkbox('Also download the recognized text (.txt)', state.opts.txt, (v) => { state.opts.txt = v; }),
-      h('p', { class: 'note' }, 'Your pages stay exactly as they are; invisible text is placed over the words so you can search, select and copy. The language model (2–15 MB) downloads from the jsDelivr CDN the first time and is then cached. Your files are never uploaded.')),
+      h('p', { class: 'note' }, 'Your pages stay exactly as they are; invisible text is placed over the words so you can search, select and copy. The language model (2-15 MB) downloads from the jsDelivr CDN the first time and is then cached. Your files are never uploaded.')),
     async run(state, status) {
       const o = state.opts;
       const langs = [o.lang, o.lang2].filter((x, i, a) => x && a.indexOf(x) === i);
@@ -35,7 +35,7 @@ export async function mount(root) {
       if (!worker || workerLangs !== langStr) {
         if (worker) await worker.terminate().catch(() => {});
         worker = null;
-        status.busy('Loading OCR engine and language data…');
+        status.busy('Loading OCR engine and language data...');
         try { worker = await createOcrWorker(langStr, (m) => logger(m)); } catch (e) {
           throw new Error(`Could not load the OCR engine or language data. Check your internet connection (language models download from the CDN). ${e && e.message ? e.message : e}`);
         }
@@ -61,8 +61,8 @@ export async function mount(root) {
               const existing = tc.items.map((it) => it.str || '').join('').replace(/\s+/g, '');
               if (existing.length > 25) { skipped++; texts.push(tc.items.map((it) => (it.str || '') + (it.hasEOL ? '\n' : '')).join('').trim()); continue; }
             }
-            status.busy(`Reading ${label}…`, (fi + (i - 1) / doc.numPages) / state.files.length);
-            logger = (m) => { if (m.status === 'recognizing text') status.progress((fi + (i - 1 + m.progress) / doc.numPages) / state.files.length, `Reading ${label} — ${Math.round(m.progress * 100)}%`); };
+            status.busy(`Reading ${label}...`, (fi + (i - 1) / doc.numPages) / state.files.length);
+            logger = (m) => { if (m.status === 'recognizing text') status.progress((fi + (i - 1 + m.progress) / doc.numPages) / state.files.length, `Reading ${label}: ${Math.round(m.progress * 100)}%`); };
             const canvas = await renderPdfjsPage(p, o.dpi / 72);
             const s = canvas.width / p.getViewport({ scale: 1 }).width; // px per pt (exact)
             await worker.setParameters({ user_defined_dpi: String(Math.round(s * 72)) });
@@ -92,7 +92,7 @@ export async function mount(root) {
         } finally {
           doc.destroy();
         }
-        status.busy('Saving…', (fi + 1) / state.files.length);
+        status.busy('Saving...', (fi + 1) / state.files.length);
         const bytes = await pdf.save();
         const note = [`${ocred} page${ocred === 1 ? '' : 's'} recognized`, skipped ? `${skipped} already had text` : null, replaced ? `${replaced} rebuilt for non-Latin text` : null].filter(Boolean).join(', ');
         items.push({ name: `${baseName(file.name)}-searchable.pdf`, blob: pdfBlob(bytes), note });

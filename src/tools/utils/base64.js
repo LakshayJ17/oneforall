@@ -26,7 +26,7 @@ export function base64ToBytes(input) {
   s = s.replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
   if (/[^A-Za-z0-9+/=]/.test(s)) {
     const bad = s.match(/[^A-Za-z0-9+/=]/)[0];
-    throw new Error(`Invalid Base64: unexpected character “${bad}”.`);
+    throw new Error(`Invalid Base64: unexpected character "${bad}".`);
   }
   s = s.replace(/=+$/, '');
   if (s.length % 4 === 1) throw new Error('Invalid Base64: the input length is not valid (it may be truncated).');
@@ -45,8 +45,8 @@ export async function mount(root) {
   const body = h('div', { class: 'stack' });
 
   /* ---------------- Text mode ---------------- */
-  const plain = textarea({ class: 'textarea ut-textarea-tall', placeholder: 'Plain text (UTF-8)…', 'aria-label': 'Plain text' });
-  const encoded = textarea({ class: 'textarea ut-textarea-tall', placeholder: 'Base64…', 'aria-label': 'Base64' });
+  const plain = textarea({ class: 'textarea ut-textarea-tall', placeholder: 'Plain text (UTF-8)...', 'aria-label': 'Plain text' });
+  const encoded = textarea({ class: 'textarea ut-textarea-tall', placeholder: 'Base64...', 'aria-label': 'Base64' });
   const textMsg = h('div', {});
   const encode = () => {
     textMsg.replaceChildren();
@@ -65,7 +65,7 @@ export async function mount(root) {
       } catch {
         plain.value = '';
         const t = sniffBytes(bytes);
-        textMsg.replaceChildren(h('div', { class: 'note warn' }, `This Base64 decodes to binary data (${formatBytes(bytes.length)}${t ? `, looks like ${t.name}` : ''}), not text. Use “Base64 → File” to download it.`));
+        textMsg.replaceChildren(h('div', { class: 'note warn' }, `This Base64 decodes to binary data (${formatBytes(bytes.length)}${t ? `, looks like ${t.name}` : ''}), not text. Use "Base64 → File" to download it.`));
       }
     } catch (e) {
       textMsg.replaceChildren(h('div', { class: 'ut-err' }, errorMessage(e)));
@@ -81,7 +81,7 @@ export async function mount(root) {
     h('div', { class: 'ut-split' },
       h('div', { class: 'ut-col' }, toolbar(h('span', { class: 'field-label' }, 'Text'), h('span', { class: 'ut-spacer' }), copyButton(() => plain.value, { class: 'btn btn-ghost btn-sm' })), plain),
       h('div', { class: 'ut-col' }, toolbar(h('span', { class: 'field-label' }, 'Base64'), h('span', { class: 'ut-spacer' }), copyButton(() => encoded.value, { class: 'btn btn-ghost btn-sm' })), encoded)),
-    h('p', { class: 'muted small' }, 'Type in either box — the other updates automatically.'));
+    h('p', { class: 'muted small' }, 'Type in either box. The other updates automatically.'));
 
   /* ---------------- File → Base64 ---------------- */
   const fileOut = h('div', { class: 'stack' });
@@ -113,7 +113,7 @@ export async function mount(root) {
     fileOut);
 
   /* ---------------- Base64 → File ---------------- */
-  const b64In = textarea({ class: 'textarea ut-textarea-tall', placeholder: 'Paste Base64 or a data: URI…', 'aria-label': 'Base64 to decode' });
+  const b64In = textarea({ class: 'textarea ut-textarea-tall', placeholder: 'Paste Base64 or a data: URI...', 'aria-label': 'Base64 to decode' });
   const nameIn = h('input', { class: 'input', placeholder: 'File name (optional)', 'aria-label': 'File name' });
   const decOut = h('div', {});
   const decodeFile = () => {

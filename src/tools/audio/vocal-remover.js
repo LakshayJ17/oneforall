@@ -18,19 +18,19 @@ export async function mount(root) {
     audioOnly: true,
     preload: false,
     dropLabel: 'Choose a song',
-    dropHint: 'A stereo MP3, WAV, M4A, FLAC… Works best on studio recordings with the vocal in the center.',
+    dropHint: 'A stereo MP3, WAV, M4A, FLAC... Works best on studio recordings with the vocal in the center.',
     defaults: { mode: 'remove', width: 0.3, keepBass: true, fmt: 'mp3', bitrate: 192 },
     actionLabel: 'Separate',
     options(state, ctx) {
       const s = state.opts;
       const f = state.files[0];
-      const check = h('div', { class: 'note' }, 'Analyzing channels…');
+      const check = h('div', { class: 'note' }, 'Analyzing channels...');
       decode(f).then((ab) => {
         if (ab.numberOfChannels < 2) { check.className = 'note warn'; check.textContent = 'This file is mono. Vocal removal needs a stereo recording (the vocal is found by comparing left and right), so it can\'t work on this file.'; return; }
         const sim = channelSimilarity(ab.getChannelData(0), ab.getChannelData(1));
         if (sim.identical) { check.className = 'note warn'; check.textContent = 'Both channels are identical (mono saved as stereo), so there is nothing to separate.'; return; }
         check.className = 'note';
-        check.textContent = `Stereo, ${formatTime(ab.duration)}, ${ab.sampleRate / 1000} kHz. Channel correlation ${sim.correlation.toFixed(2)}${sim.correlation > 0.97 ? ' — very narrow stereo, results may be weak.' : '.'}`;
+        check.textContent = `Stereo, ${formatTime(ab.duration)}, ${ab.sampleRate / 1000} kHz. Channel correlation ${sim.correlation.toFixed(2)}${sim.correlation > 0.97 ? '. Very narrow stereo, results may be weak.' : '.'}`;
       }).catch((e) => { check.className = 'note warn'; check.textContent = e.message; });
 
       // Short preview rendered in the browser.
@@ -39,7 +39,7 @@ export async function mount(root) {
       let url = null;
       ctx.bag.push(() => { if (url) URL.revokeObjectURL(url); });
       const prevBtn = button('Preview 15 s', async () => {
-        prevBtn.disabled = true; msg.textContent = 'Rendering preview…';
+        prevBtn.disabled = true; msg.textContent = 'Rendering preview...';
         try {
           const ab = await decode(f);
           if (ab.numberOfChannels < 2) throw new Error('Needs a stereo file.');
@@ -78,17 +78,17 @@ export async function mount(root) {
     async run(state, status) {
       const f = state.files[0];
       const s = state.opts;
-      status.busy('Decoding audio…');
+      status.busy('Decoding audio...');
       const ab = await decode(f, (x) => status.busy(x));
       if (ab.numberOfChannels < 2) throw new Error('This file is mono. Vocal removal needs a stereo recording.');
       const Lc = ab.getChannelData(0), Rc = ab.getChannelData(1);
       if (channelSimilarity(Lc, Rc).identical) throw new Error('Both channels are identical (mono saved as stereo), so vocals can\'t be separated.');
-      const [L, R] = await centerSeparate(Lc, Rc, { ...params(s, ab.sampleRate), onProgress: (p) => status.progress(p * 0.85, `Separating… ${Math.round(p * 100)}%`) });
+      const [L, R] = await centerSeparate(Lc, Rc, { ...params(s, ab.sampleRate), onProgress: (p) => status.progress(p * 0.85, `Separating... ${Math.round(p * 100)}%`) });
       // Avoid clipping in the WAV: normalise if peaks exceed full scale.
       let peak = 0;
       for (let i = 0; i < L.length; i++) { const a = Math.abs(L[i]), b = Math.abs(R[i]); if (a > peak) peak = a; if (b > peak) peak = b; }
       if (peak > 0.99) { const k = 0.99 / peak; for (let i = 0; i < L.length; i++) { L[i] *= k; R[i] *= k; } }
-      status.progress(0.9, 'Encoding…');
+      status.progress(0.9, 'Encoding...');
       const wav = encodeWav([L, R], ab.sampleRate);
       const { blob, ext } = await encodeFrom(wav, s.fmt, { bitrate: s.bitrate, status, duration: ab.duration, label: 'Encoding' });
       return [{ name: outName(f, s.mode === 'remove' ? '-instrumental' : '-vocals', ext), blob }];

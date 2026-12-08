@@ -4,7 +4,7 @@ export default {
     "heroTitleA": "Todas las herramientas de archivos que necesitas,",
     "heroTitleB": "en un solo lugar.",
     "lead": "{n} herramientas gratuitas para PDF, imágenes, video, audio, documentos de Office, archivos comprimidos y más. Tus archivos se procesan en tu propio dispositivo y nunca salen de tu computadora.",
-    "searchPlaceholder": "Buscar herramientas… p. ej. \"comprimir pdf\", \"mp4 a gif\", \"heic\"",
+    "searchPlaceholder": "Buscar herramientas... p. ej. \"comprimir pdf\", \"mp4 a gif\", \"heic\"",
     "searchLabel": "Buscar herramientas",
     "trustPrivate": "Privado: sin subidas",
     "trustFast": "Rápido, sin colas",
@@ -14,7 +14,7 @@ export default {
     "catTools": "Herramientas de {name}",
     "moreTools": "Más herramientas de {name}",
     "noMatch": "Ninguna herramienta coincide con tu búsqueda.",
-    "loadingTool": "Cargando herramienta…",
+    "loadingTool": "Cargando herramienta...",
     "notFound": "Página no encontrada",
     "backHome": "Volver a todas las herramientas",
     "toolUnavailable": "Esta herramienta aún no está disponible.",
@@ -39,12 +39,12 @@ export default {
     "phoneQrAlt": "Código QR para subir un archivo desde tu teléfono",
     "phoneQrTitle": "Subir desde tu teléfono",
     "phoneQrSub": "Escanéalo con la cámara del teléfono, elige una foto o archivo y se abrirá aquí.",
-    "phoneQrStarting": "Preparando el código…",
+    "phoneQrStarting": "Preparando el código...",
     "phoneQrWaiting": "Listo: escanea para conectar",
     "phoneQrLocal": "Tu teléfono no puede acceder a localhost. Abre este sitio con su dirección de red.",
     "phoneQrConnected": "Conectado a {device}: elige archivos en el teléfono",
     "phoneQrPhone": "tu teléfono",
-    "phoneQrReceiving": "Recibiendo {name}… {pct}%",
+    "phoneQrReceiving": "Recibiendo {name}... {pct}%",
     "phoneQrError": "No se pudo conectar. Revisa tu conexión a internet y recarga.",
     "continueWith": "Continuar con otra herramienta",
     "continueHint": "Enviar {name} a:",
@@ -286,7 +286,7 @@ export default {
     },
     "resize-pdf": {
       "name": "Cambiar tamaño de página",
-      "desc": "Cambia el tamaño de página (A4, Carta…) o escala el contenido.",
+      "desc": "Cambia el tamaño de página (A4, Carta...) o escala el contenido.",
       "kw": "tamaño página a4 carta escalar"
     },
     "alternate-mix-pdf": {
@@ -536,7 +536,7 @@ export default {
     },
     "crop-video": {
       "name": "Recortar encuadre de video",
-      "desc": "Recorta el encuadre de un video o a una proporción (9:16, 1:1…).",
+      "desc": "Recorta el encuadre de un video o a una proporción (9:16, 1:1...).",
       "kw": "recortar proporción vertical cuadrado reels"
     },
     "watermark-video": {

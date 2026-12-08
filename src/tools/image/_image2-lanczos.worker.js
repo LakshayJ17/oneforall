@@ -1,6 +1,6 @@
 // Lanczos-3 image resampler + unsharp mask, run off the main thread.
 // Message in:  { id, data: ArrayBuffer (RGBA8), w, h, dw, dh, sharpen (0..200), radius }
-// Message out: { id, progress } … then { id, data, w, h } or { id, error }
+// Message out: { id, progress } ... then { id, data, w, h } or { id, error }
 
 const LOBES = 3;
 function sinc(x) { if (x === 0) return 1; x *= Math.PI; return Math.sin(x) / x; }

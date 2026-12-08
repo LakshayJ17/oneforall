@@ -29,11 +29,11 @@ export async function mount(root) {
     const type = bot ? 'Bot / script' : r.device.type ? r.device.type[0].toUpperCase() + r.device.type.slice(1) : 'Desktop';
     parsedEl.replaceChildren(...kv([
       ['Browser', [r.browser.name, r.browser.version].filter(Boolean).join(' ') || 'Unknown'],
-      ['Engine', [r.engine.name, r.engine.version].filter(Boolean).join(' ') || '—'],
+      ['Engine', [r.engine.name, r.engine.version].filter(Boolean).join(' ') || '-'],
       ['Operating system', [r.os.name, r.os.version].filter(Boolean).join(' ') || 'Unknown'],
       ['Device type', type],
-      ['Device', [r.device.vendor, r.device.model].filter(Boolean).join(' ') || '—'],
-      ['CPU architecture', r.cpu.architecture || '—'],
+      ['Device', [r.device.vendor, r.device.model].filter(Boolean).join(' ') || '-'],
+      ['CPU architecture', r.cpu.architecture || '-'],
       ['Bot / crawler', bot ? `Yes (${bot[0].replace(/\/$/, '')})` : 'No'],
     ]));
     if (/Macintosh/.test(ua) && /Safari/.test(ua) && !/Chrome|Firefox/.test(ua)) parsedEl.append(h('dt', {}, 'Note'), h('dd', { style: { fontFamily: 'var(--font)' } }, 'iPads in desktop mode send a Mac user agent; the device can\'t be told apart from the string alone.'));
@@ -45,7 +45,7 @@ export async function mount(root) {
   const featEl = h('div', { class: 'dv-table-wrap' });
   async function device() {
     const n = navigator; const s = screen;
-    let gpu = '—';
+    let gpu = '-';
     try { const c = document.createElement('canvas'); const gl = c.getContext('webgl2') || c.getContext('webgl'); if (gl) { const ext = gl.getExtension('WEBGL_debug_renderer_info'); gpu = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); } } catch { /* blocked */ }
     let hints = null;
     try { if (n.userAgentData && n.userAgentData.getHighEntropyValues) hints = await n.userAgentData.getHighEntropyValues(['platformVersion', 'architecture', 'model', 'fullVersionList', 'bitness']); } catch { /* not allowed */ }
@@ -57,18 +57,18 @@ export async function mount(root) {
       ['Device pixel ratio', devicePixelRatio],
       ['Window / viewport', `${innerWidth} × ${innerHeight}`],
       ['Colour depth', `${s.colorDepth}-bit${mm('(color-gamut: p3)') ? ' · wide gamut (P3)' : ''}${mm('(dynamic-range: high)') ? ' · HDR' : ''}`],
-      ['Orientation', s.orientation ? s.orientation.type : '—'],
+      ['Orientation', s.orientation ? s.orientation.type : '-'],
       ['Languages', (n.languages || [n.language]).join(', ')],
       ['Time zone', `${Intl.DateTimeFormat().resolvedOptions().timeZone} (UTC${(() => { const o = -new Date().getTimezoneOffset(); return `${o >= 0 ? '+' : '−'}${String(Math.floor(Math.abs(o) / 60)).padStart(2, '0')}:${String(Math.abs(o) % 60).padStart(2, '0')}`; })()})`],
-      ['CPU cores', n.hardwareConcurrency || '—'],
+      ['CPU cores', n.hardwareConcurrency || '-'],
       ['Memory (approx.)', n.deviceMemory ? `${n.deviceMemory} GB or more` : 'Not reported by this browser'],
       ['Touch', n.maxTouchPoints > 0 ? `Yes (${n.maxTouchPoints} points)` : 'No'],
-      ['Pointer', mm('(pointer: fine)') ? 'Fine (mouse/trackpad)' : mm('(pointer: coarse)') ? 'Coarse (touch)' : '—'],
+      ['Pointer', mm('(pointer: fine)') ? 'Fine (mouse/trackpad)' : mm('(pointer: coarse)') ? 'Coarse (touch)' : '-'],
       ['GPU', gpu],
       ['Colour scheme', mm('(prefers-color-scheme: dark)') ? 'Dark' : 'Light'],
       ['Reduced motion', mm('(prefers-reduced-motion: reduce)') ? 'Yes' : 'No'],
       ['Network', conn.effectiveType ? `${conn.effectiveType}${conn.downlink ? `, ~${conn.downlink} Mbps` : ''}${conn.saveData ? ', data saver on' : ''}` : 'Not reported'],
-      ['Storage quota', storage && storage.quota ? `${(storage.usage / 1e6).toFixed(1)} MB used of ${(storage.quota / 1e9).toFixed(1)} GB` : '—'],
+      ['Storage quota', storage && storage.quota ? `${(storage.usage / 1e6).toFixed(1)} MB used of ${(storage.quota / 1e9).toFixed(1)} GB` : '-'],
       ['Cookies enabled', n.cookieEnabled ? 'Yes' : 'No'],
       ['Do Not Track', n.doNotTrack === '1' ? 'On' : 'Off'],
       hints ? ['Client hints', `${hints.platform || ''} ${hints.platformVersion || ''} · ${hints.architecture || ''} ${hints.bitness ? `${hints.bitness}-bit` : ''}${hints.model ? ` · ${hints.model}` : ''}`] : null,

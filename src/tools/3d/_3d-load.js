@@ -1,6 +1,6 @@
 // Shared 3D model loading + measurement for the 3D viewer and converter (three.js).
 // Loaders are imported lazily per format. Companion files (MTL, BIN, textures) dropped together
-// with a model are resolved through a LoadingManager URL modifier — nothing is fetched from the network.
+// with a model are resolved through a LoadingManager URL modifier - nothing is fetched from the network.
 import * as THREE from 'three';
 
 export const MODEL_EXTS = ['stl', 'obj', 'glb', 'gltf', 'ply', 'fbx', '3mf', 'dae', '3ds'];
@@ -303,7 +303,7 @@ export function disposeObject(object) {
 export const UNITS = { mm: { label: 'mm', toMm: 1 }, cm: { label: 'cm', toMm: 10 }, m: { label: 'm', toMm: 1000 }, in: { label: 'in', toMm: 25.4 } };
 
 export function fmtNum(n, digits = 2) {
-  if (!Number.isFinite(n)) return '—';
+  if (!Number.isFinite(n)) return '-';
   const abs = Math.abs(n);
   if (abs !== 0 && (abs >= 1e7 || abs < 1e-3)) return n.toExponential(3);
   return n.toLocaleString(undefined, { maximumFractionDigits: digits });

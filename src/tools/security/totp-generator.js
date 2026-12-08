@@ -1,4 +1,4 @@
-// 2FA / TOTP Code Generator — RFC 6238 (TOTP) and RFC 4226 (HOTP).
+// 2FA / TOTP Code Generator - RFC 6238 (TOTP) and RFC 4226 (HOTP).
 import { hmac } from '@noble/hashes/hmac.js';
 import { sha1 } from '@noble/hashes/legacy.js';
 import { sha256, sha512 } from '@noble/hashes/sha2.js';
@@ -15,7 +15,7 @@ export function base32Decode(s) {
   let bits = 0; let val = 0; const out = [];
   for (const ch of c) {
     const i = B32.indexOf(ch);
-    if (i < 0) throw new Error(`The secret key contains "${ch}", which is not a Base32 character (A–Z and 2–7).`);
+    if (i < 0) throw new Error(`The secret key contains "${ch}", which is not a Base32 character (A-Z and 2-7).`);
     val = (val << 5) | i; bits += 5;
     if (bits >= 8) { bits -= 8; out.push((val >>> bits) & 0xff); }
   }
@@ -42,7 +42,7 @@ export function hotp(key, counter, digits = 6, alg = 'SHA1') {
 }
 export const totp = (key, timeSec, { digits = 6, alg = 'SHA1', period = 30 } = {}) => hotp(key, Math.floor(timeSec / period), digits, alg);
 
-/** Parse otpauth://totp/Label?secret=…&issuer=…&algorithm=…&digits=…&period=… */
+/** Parse otpauth://totp/Label?secret=...&issuer=...&algorithm=...&digits=...&period=... */
 export function parseOtpauth(uri) {
   const u = new URL(uri.trim());
   if (u.protocol !== 'otpauth:') throw new Error('Not an otpauth:// link.');
@@ -65,7 +65,7 @@ export async function mount(root) {
 
   const secretIn = h('input', { class: 'input mono', type: 'text', placeholder: 'Secret key (Base32) or otpauth:// link', autocomplete: 'off', spellcheck: 'false', autocapitalize: 'off', 'aria-label': 'Secret key', value: st.secret });
   const errEl = h('div', { class: 'ut-err', hidden: true });
-  const codeEl = h('div', { class: 'sec-big', id: 'totp-code', 'aria-live': 'off' }, '––– –––');
+  const codeEl = h('div', { class: 'sec-big', id: 'totp-code', 'aria-live': 'off' }, '--- ---');
   const nextEl = h('div', { class: 'sec-muted' });
   const R = 24; const CIRC = 2 * Math.PI * R;
   const ringFg = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
@@ -110,7 +110,7 @@ export async function mount(root) {
   function fmt(code) { return code.length === 6 ? `${code.slice(0, 3)} ${code.slice(3)}` : `${code.slice(0, 4)} ${code.slice(4)}`; }
 
   function tick() {
-    if (!key) { codeEl.textContent = st.digits === 8 ? '–––– ––––' : '––– –––'; current = ''; nextEl.textContent = ''; leftEl.textContent = ''; ringFg.setAttribute('stroke-dashoffset', CIRC); return; }
+    if (!key) { codeEl.textContent = st.digits === 8 ? '---- ----' : '--- ---'; current = ''; nextEl.textContent = ''; leftEl.textContent = ''; ringFg.setAttribute('stroke-dashoffset', CIRC); return; }
     if (st.type === 'hotp') {
       current = hotp(key, st.counter, st.digits, st.alg);
       codeEl.textContent = fmt(current);
@@ -179,7 +179,7 @@ export async function mount(root) {
   root.append(h('div', { class: 'tool-work' },
     panel(null,
       h('label', { class: 'field' }, h('span', { class: 'field-label' }, 'Secret key'), secretIn,
-        h('span', { class: 'field-hint' }, 'The “setup key” a website shows when you turn on two-factor authentication.')),
+        h('span', { class: 'field-hint' }, 'The "setup key" a website shows when you turn on two-factor authentication.')),
       toolbar(button('Read from QR image', () => qrIn.click(), { variant: 'secondary', iconName: 'QrCode' }), qrIn,
         checkbox('Remember on this device', st.remember, (v) => { st.remember = v; persist(); })),
       errEl, optsBox),
@@ -187,7 +187,7 @@ export async function mount(root) {
       toolbar(copyButton(() => current, { label: 'Copy code' }))),
     panel('Create a new secret', h('p', { class: 'sec-muted' }, 'For testing or for your own app: a random 160-bit secret with a QR code that authenticator apps can scan.'),
       toolbar(button('Generate secret', makeNew, { variant: 'secondary', iconName: 'Dices' })), newOut),
-    h('p', { class: 'sec-muted' }, 'Codes are computed on your device from the secret and the current time (RFC 6238). Unless you tick “Remember”, the secret is forgotten when you leave the page. The clock on this device must be correct.')));
+    h('p', { class: 'sec-muted' }, 'Codes are computed on your device from the secret and the current time (RFC 6238). Unless you tick "Remember", the secret is forgotten when you leave the page. The clock on this device must be correct.')));
   applySecret(st.secret);
   const iv = setInterval(tick, 250);
   return () => clearInterval(iv);

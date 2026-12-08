@@ -34,7 +34,7 @@ export async function mount(root) {
         custom.hidden = s.preset !== 'custom';
         pct.hidden = s.preset !== 'percent';
         const t = target();
-        info.textContent = t && src ? `${src.width}×${src.height} → ${t[0]}×${t[1]}` : 'Reading video size…';
+        info.textContent = t && src ? `${src.width}×${src.height} → ${t[0]}×${t[1]}` : 'Reading video size...';
         hField.hidden = s.keep;
         fitField.hidden = s.keep;
       };

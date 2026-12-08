@@ -24,7 +24,7 @@ export async function mount(root) {
       const items = [];
       for (let i = 0; i < state.files.length; i++) {
         const f = state.files[i];
-        status.busy(`Decoding ${f.name} (${i + 1}/${state.files.length})…`, i / state.files.length);
+        status.busy(`Decoding ${f.name} (${i + 1}/${state.files.length})...`, i / state.files.length);
         // heic2any outputs lossless PNG; we then encode once to the target format (avoids double JPEG loss).
         let blob;
         if (o.format === 'jpg') {

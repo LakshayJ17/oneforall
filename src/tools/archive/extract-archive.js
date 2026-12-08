@@ -40,9 +40,9 @@ export async function mount(root) {
   async function open(file, password = '') {
     await closeArchive(current && current.opened);
     current = null;
-    status.busy(`Reading ${file.name}…`);
+    status.busy(`Reading ${file.name}...`);
     try {
-      const opened = await openArchive(file, { password, onProgress: (p) => status.progress(p, `Decompressing ${file.name}…`) });
+      const opened = await openArchive(file, { password, onProgress: (p) => status.progress(p, `Decompressing ${file.name}...`) });
       current = { file, opened, cache: new Map(), password };
       status.clear();
       show();
@@ -83,9 +83,9 @@ export async function mount(root) {
       return f;
     } catch (err) {
       const m = errorMessage(err);
-      if (current.opened.noDecrypt) throw new Error(`“${e.safe}” is encrypted. ${current.opened.note || ''}`);
-      if (current.opened.encrypted) throw new Error(`Could not decrypt “${e.safe}”${current.password ? ': the password may be wrong' : ': it is password-protected. Enter the password above'} (${m}).`);
-      throw new Error(`Could not extract “${e.safe}”: ${m}`);
+      if (current.opened.noDecrypt) throw new Error(`"${e.safe}" is encrypted. ${current.opened.note || ''}`);
+      if (current.opened.encrypted) throw new Error(`Could not decrypt "${e.safe}"${current.password ? ': the password may be wrong' : ': it is password-protected. Enter the password above'} (${m}).`);
+      throw new Error(`Could not extract "${e.safe}": ${m}`);
     }
   }
 
@@ -93,7 +93,7 @@ export async function mount(root) {
   async function getMany(list, label) {
     const missing = list.filter((e) => !current.cache.has(e.path));
     if (missing.length > 25 && current.opened.archive) {
-      status.busy(`${label}: unpacking the archive…`);
+      status.busy(`${label}: unpacking the archive...`);
       let all;
       try {
         all = await extractAll(current.opened);
@@ -143,8 +143,8 @@ export async function mount(root) {
         const { default: JSZip } = await import('jszip');
         const z = new JSZip();
         for (const { e, file: f } of got) z.file(e.safe, f, { date: zipDate(e.lastModified || f.lastModified || Date.now()) });
-        status.busy('Zipping…', 0);
-        const blob = await z.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 6 } }, (m) => status.progress(m.percent / 100, 'Zipping…'));
+        status.busy('Zipping...', 0);
+        const blob = await z.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 6 } }, (m) => status.progress(m.percent / 100, 'Zipping...'));
         download(new Blob([blob], { type: 'application/zip' }), `${name}.zip`);
         status.success(`Saved ${got.length} file${got.length === 1 ? '' : 's'} as ${name}.zip.`);
       } catch (err) { status.error(errorMessage(err)); }
@@ -168,7 +168,7 @@ export async function mount(root) {
           await f.stream().pipeTo(w);
           i++;
         }
-        status.success(`Extracted ${i} file${i === 1 ? '' : 's'} into “${dir.name}”.`);
+        status.success(`Extracted ${i} file${i === 1 ? '' : 's'} into "${dir.name}".`);
       } catch (err) { status.error(errorMessage(err)); }
     }
 
@@ -188,7 +188,7 @@ export async function mount(root) {
         built = true;
         const items = [...[...node.children.values()].sort(byName).map((d) => dirNode(d, depth + 1, collapse)), ...[...node.files].sort(byName).map(fileRow)];
         sub.append(...items.slice(0, MAX_RENDER_CHILDREN));
-        if (items.length > MAX_RENDER_CHILDREN) sub.append(h('li', { class: 'dx-row muted small' }, `…and ${items.length - MAX_RENDER_CHILDREN} more items (use “Download all” to get them).`));
+        if (items.length > MAX_RENDER_CHILDREN) sub.append(h('li', { class: 'dx-row muted small' }, `...and ${items.length - MAX_RENDER_CHILDREN} more items (use "Download all" to get them).`));
       };
       const row = h('div', { class: 'dx-row dx-dir', role: 'button', tabindex: 0, 'aria-expanded': String(!closed),
         onclick: (ev) => { if (ev.target.closest('button')) return; build(); li.classList.toggle('dx-collapsed'); row.setAttribute('aria-expanded', String(!li.classList.contains('dx-collapsed'))); },
@@ -197,7 +197,7 @@ export async function mount(root) {
       h('span', { class: 'dx-ico' }, icon('Folder', 16)),
       h('span', { class: 'dx-name' }, node.name),
       h('span', { class: 'dx-size' }, `${node.count} file${node.count === 1 ? '' : 's'} · ${formatBytes(node.size)}`),
-      h('button', { type: 'button', class: 'icon-btn', title: `Download folder “${node.name}” as ZIP`, 'aria-label': `Download folder ${node.name} as ZIP`, onclick: () => zipList(filesUnder(node), node.name) }, icon('FileArchive', 16)));
+      h('button', { type: 'button', class: 'icon-btn', title: `Download folder "${node.name}" as ZIP`, 'aria-label': `Download folder ${node.name} as ZIP`, onclick: () => zipList(filesUnder(node), node.name) }, icon('FileArchive', 16)));
       li.append(row, sub);
       if (!closed) build();
       return li;
@@ -230,8 +230,8 @@ export async function mount(root) {
       pw.addEventListener('keydown', (e) => { if (e.key === 'Enter') apply(); });
       notes.push(h('div', { class: 'note warn' }, h('p', {}, 'Some files in this archive are password-protected. Enter the password to extract them.'), h('div', { class: 'dx-bar-left' }, pw, button('Use password', apply, { variant: 'secondary', iconName: 'KeyRound' }))));
     }
-    if (renamed) notes.push(h('p', { class: 'note' }, `${renamed} entr${renamed === 1 ? 'y has' : 'ies have'} unsafe or duplicate paths (like “../” or absolute paths) and ${renamed === 1 ? 'was' : 'were'} renamed so ${renamed === 1 ? 'it stays' : 'they stay'} inside the extraction folder.`));
-    if (opened.single) notes.push(h('p', { class: 'note' }, `This is a single compressed file, not an archive of several files. It contains “${opened.entries[0].name}”.`));
+    if (renamed) notes.push(h('p', { class: 'note' }, `${renamed} entr${renamed === 1 ? 'y has' : 'ies have'} unsafe or duplicate paths (like "../" or absolute paths) and ${renamed === 1 ? 'was' : 'were'} renamed so ${renamed === 1 ? 'it stays' : 'they stay'} inside the extraction folder.`));
+    if (opened.single) notes.push(h('p', { class: 'note' }, `This is a single compressed file, not an archive of several files. It contains "${opened.entries[0].name}".`));
 
     const canFolder = typeof window.showDirectoryPicker === 'function';
     const archiveName = baseName(file.name).replace(/\.tar$/i, '');
@@ -243,7 +243,7 @@ export async function mount(root) {
       h('div', { class: 'dx-bar' }, h('div', { class: 'dx-bar-left' },
         opened.single
           ? button(`Download ${opened.entries[0].name}`, () => saveOne(opened.entries[0]), { iconName: 'Download' })
-          : [canFolder ? button('Extract all to a folder…', toFolder, { iconName: 'FolderDown' }) : null,
+          : [canFolder ? button('Extract all to a folder...', toFolder, { iconName: 'FolderDown' }) : null,
             button('Download all as ZIP', () => zipList(visible(), archiveName), { variant: canFolder ? 'secondary' : 'primary', iconName: 'FileArchive' })]),
       junk.length ? checkbox(`Skip ${junk.length} system file${junk.length === 1 ? '' : 's'} (__MACOSX, ._*, .DS_Store, Thumbs.db)`, skipJunk, (v) => { skipJunk = v; renderTree(); }) : null),
       status.el,

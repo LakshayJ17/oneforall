@@ -121,7 +121,7 @@ export async function mount(root) {
   async function inspect(file) {
     current = file;
     out.replaceChildren();
-    status.busy(`Reading ${file.name}…`);
+    status.busy(`Reading ${file.name}...`);
     const lines = [];
     const name = inName(file);
     try {

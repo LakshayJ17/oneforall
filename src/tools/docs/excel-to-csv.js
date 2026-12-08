@@ -63,7 +63,7 @@ export async function mount(root) {
       const base = baseName(state.files[0].name);
       const items = [];
       for (const n of names) {
-        status.busy(`Exporting “${n}”…`);
+        status.busy(`Exporting "${n}"...`);
         const ws = wb.Sheets[n];
         const safe = n.replace(/[\\/:*?"<>|]+/g, '_');
         const fname = names.length > 1 || wb.SheetNames.length > 1 ? `${base} - ${safe}` : base;

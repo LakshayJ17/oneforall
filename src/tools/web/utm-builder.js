@@ -37,7 +37,7 @@ export async function mount(root) {
   const single = () => h('div', { class: 'wb-two' },
     card('Link',
       field('Page URL', input({ type: 'url', value: st.url, placeholder: 'https://example.com/landing-page', oninput: (e) => { st.url = e.target.value; update(); } })),
-      field('Channel preset', select([['', 'Choose…'], ...Object.keys(CHANNEL_PRESETS).map((k) => [k, k])], '', (k) => { if (!k) return; Object.assign(st.p, CHANNEL_PRESETS[k]); for (const [f, v] of Object.entries(CHANNEL_PRESETS[k])) fields[f].value = v; update(); })),
+      field('Channel preset', select([['', 'Choose...'], ...Object.keys(CHANNEL_PRESETS).map((k) => [k, k])], '', (k) => { if (!k) return; Object.assign(st.p, CHANNEL_PRESETS[k]); for (const [f, v] of Object.entries(CHANNEL_PRESETS[k])) fields[f].value = v; update(); })),
       h('div', { class: 'wb-grid' }, UTM_KEYS.map((k) => { fields[k] = input({ value: st.p[k] || '', placeholder: LABELS[k][1], oninput: (e) => { st.p[k] = e.target.value; update(); } }); return field(h('span', {}, LABELS[k][0], k === 'utm_source' ? h('span', { class: 'wb-req' }, ' *') : null, h('span', { class: 'field-hint' }, `  ${k}`)), fields[k]); })),
       h('div', { class: 'wb-row' }, checkbox('Lowercase values', st.lowercase, (v) => { st.lowercase = v; update(); }),
         h('label', { class: 'check' }, h('span', {}, 'Spaces become'), select([['underscore', '_ underscore'], ['dash', '- dash'], ['plus', '+ plus'], ['encode', '%20']], st.spaces, (v) => { st.spaces = v; update(); })))),
@@ -67,13 +67,13 @@ export async function mount(root) {
     bOut.replaceChildren(
       h('div', { class: 'wb-row' }, h('strong', { 'data-bulk': res.length - bad }, `${fmt(res.length - bad)} link${res.length - bad === 1 ? '' : 's'} built${bad ? `, ${bad} failed` : ''}`),
         button('Download CSV', () => download(new Blob([bCsv], { type: 'text/csv' }), 'utm-links.csv'), { variant: 'primary', iconName: 'Download' }), copyButton(() => res.filter((r) => r.out).map((r) => r.out).join('\n'), { label: 'Copy links' })),
-      h('div', { class: 'wb-scroll', style: { maxHeight: '360px', overflowY: 'auto' } }, h('table', { class: 'dv-table' }, h('tbody', {}, res.slice(0, 300).map((r) => h('tr', {}, h('td', { class: 'dv-mono' }, r.out || h('span', { class: 'dv-err' }, `${r.url || '(empty)'} — ${r.err}`))))))));
+      h('div', { class: 'wb-scroll', style: { maxHeight: '360px', overflowY: 'auto' } }, h('table', { class: 'dv-table' }, h('tbody', {}, res.slice(0, 300).map((r) => h('tr', {}, h('td', { class: 'dv-mono' }, r.out || h('span', { class: 'dv-err' }, `${r.url || '(empty)'}: ${r.err}`))))))));
   };
   bTa.addEventListener('input', debounce(runBulk, 250));
   const bOpen = h('input', { type: 'file', accept: '.csv,.tsv,.txt,text/csv', hidden: true, onchange: async (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) { bTa.value = await f.text(); runBulk(); } } });
 
   // ---------- parse
-  const pIn = h('textarea', { class: 'textarea', rows: 3, style: { minHeight: '84px' }, placeholder: 'Paste a link with tracking parameters…', 'aria-label': 'URL to parse' });
+  const pIn = h('textarea', { class: 'textarea', rows: 3, style: { minHeight: '84px' }, placeholder: 'Paste a link with tracking parameters...', 'aria-label': 'URL to parse' });
   const pOut = h('div', { class: 'wb-stack' });
   const runParse = () => {
     const v = pIn.value.trim();

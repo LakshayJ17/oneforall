@@ -56,7 +56,7 @@ export async function mount(root) {
   }, 150);
 
   const bind = (k, attrs = {}) => input({ value: s[k], 'data-field': k, ...attrs, oninput: (e) => { s[k] = e.target.value; update(); } });
-  const bodyTa = h('textarea', { class: 'textarea', rows: 6, 'data-field': 'body', placeholder: 'Hello,\n\nI would like to know more about…', oninput: (e) => { s.body = e.target.value; update(); } });
+  const bodyTa = h('textarea', { class: 'textarea', rows: 6, 'data-field': 'body', placeholder: 'Hello,\n\nI would like to know more about...', oninput: (e) => { s.body = e.target.value; update(); } });
   bodyTa.value = s.body;
 
   root.append(h('div', { class: 'em' },

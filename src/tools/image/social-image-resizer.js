@@ -83,7 +83,7 @@ async function editor(files, api) {
   });
 
   async function ensureFaces() {
-    api.status.busy('Looking for faces…');
+    api.status.busy('Looking for faces...');
     try {
       const { detectFaces } = await import('./_image2-ai.js');
       for (let i = 0; i < imgs.length; i++) {
@@ -121,7 +121,7 @@ async function editor(files, api) {
     const total = list.length * imgs.length;
     for (let i = 0; i < imgs.length; i++) {
       for (const p of list) {
-        api.status.busy(`Creating image ${items.length + 1} of ${total}…`, items.length / total);
+        api.status.busy(`Creating image ${items.length + 1} of ${total}...`, items.length / total);
         await tick();
         const c = renderSize(imgs[i].canvas, p.w, p.h, optsFor(i));
         items.push({ name: `${stem(imgs[i].file)}-${p.id}-${p.w}x${p.h}.${extOf(st.format)}`, blob: await encodeOut(c, st.format, st.quality, st.color), note: `${p.platform} · ${p.label} · ${p.w}×${p.h}` });

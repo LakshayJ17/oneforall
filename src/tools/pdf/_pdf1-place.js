@@ -75,7 +75,7 @@ export const FONTS = [
   ['CourierBold', 'Courier Bold'],
 ];
 
-/** Like field(), but a <div> — for button groups, which a <label> would hijack (clicking the label clicks the first button). */
+/** Like field(), but a <div> - for button groups, which a <label> would hijack (clicking the label clicks the first button). */
 export function group(label, control, hint) {
   return h('div', { class: 'field' },
     h('span', { class: 'field-label' }, label),

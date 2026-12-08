@@ -65,7 +65,7 @@ export async function mount(root) {
   const extOf = (lang) => ({ js: 'js', css: 'css', html: 'html', json: 'json', svg: 'svg' }[lang] || 'txt');
   let lastLang = 'js';
   const out = codeOutput({ label: 'Minified', getName: () => { const base = (fileName || `code.${extOf(lastLang)}`).replace(/\.([^.]+)$/, ''); return lastLang === 'json' || lastLang === 'svg' ? `${base}.min.${extOf(lastLang)}` : `${base}.min.${extOf(lastLang)}`; } });
-  const inp = codeInput({ label: 'Code', accept: '.js,.mjs,.cjs,.css,.html,.htm,.json,.svg,.txt,text/*,application/json,image/svg+xml', placeholder: 'Paste JavaScript, CSS, HTML, JSON or SVG…',
+  const inp = codeInput({ label: 'Code', accept: '.js,.mjs,.cjs,.css,.html,.htm,.json,.svg,.txt,text/*,application/json,image/svg+xml', placeholder: 'Paste JavaScript, CSS, HTML, JSON or SVG...',
     onInput: run, onFile: (f) => { fileName = f.name; const e = EXT[(f.name.split('.').pop() || '').toLowerCase()]; if (e) { st.lang = e; langSel.value = e; renderOpts(); } } });
   const langSel = select([['auto', 'Detect automatically'], ['js', 'JavaScript'], ['css', 'CSS'], ['html', 'HTML'], ['json', 'JSON'], ['svg', 'SVG']], st.lang, (v) => { st.lang = v; renderOpts(); run(); });
   const optBox = h('div', { class: 'd2-row' });
@@ -77,7 +77,7 @@ export async function mount(root) {
     if (lang === 'js') o.push(cb('ES module (import/export)', 'module'));
     if (lang === 'css' || lang === 'html') o.push(cb('Merge and restructure rules', 'restructure'));
     if (lang === 'html') o.push(cb('Minify inline <script> and <style>', 'inline'));
-    if (lang === 'js' || lang === 'css') o.push(cb('Keep licence comments (/*! … */)', 'keepLicense'));
+    if (lang === 'js' || lang === 'css') o.push(cb('Keep licence comments (/*! ... */)', 'keepLicense'));
     if (lang === 'svg') o.push(cb('Shorten ids', 'cleanIds'), cb('Remove width/height (keep viewBox)', 'removeDimensions'));
     optBox.replaceChildren(...o);
   }

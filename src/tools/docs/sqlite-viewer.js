@@ -23,7 +23,7 @@ function cellNode(v) {
   if (v === null || v === undefined) return h('span', { class: 'd2-null' }, 'NULL');
   if (v instanceof Uint8Array) return h('span', { class: 'd2-null' }, `BLOB (${v.length.toLocaleString()} bytes)`);
   const s = String(v);
-  return s.length > 200 ? `${s.slice(0, 200)}…` : s;
+  return s.length > 200 ? `${s.slice(0, 200)}...` : s;
 }
 const csvVal = (v) => {
   if (v == null) return '';
@@ -62,13 +62,13 @@ export async function mount(root) {
     if (db) { db.close(); db = null; }
     status.clear();
     wrap.replaceChildren(
-      dropzone({ accept: '.db,.sqlite,.sqlite3,.db3,.s3db,.sl3,.gpkg,.mbtiles,application/vnd.sqlite3,application/x-sqlite3', label: 'Drop a SQLite database', hint: '.db, .sqlite, .sqlite3, .db3 — also GeoPackage and MBTiles. Opened entirely in your browser.', onFiles: ([f]) => open(f) }),
+      dropzone({ accept: '.db,.sqlite,.sqlite3,.db3,.s3db,.sl3,.gpkg,.mbtiles,application/vnd.sqlite3,application/x-sqlite3', label: 'Drop a SQLite database', hint: '.db, .sqlite, .sqlite3, .db3, also GeoPackage and MBTiles. Opened entirely in your browser.', onFiles: ([f]) => open(f) }),
       h('div', { class: 'run-row' }, button('Start with an empty database', () => open(null), { variant: 'ghost', iconName: 'Plus' })),
       status.el);
   };
 
   async function open(file) {
-    wrap.replaceChildren(h('div', { class: 'loading' }, h('span', { class: 'spinner' }), file ? `Opening ${file.name}…` : 'Starting SQLite…'), status.el);
+    wrap.replaceChildren(h('div', { class: 'loading' }, h('span', { class: 'spinner' }), file ? `Opening ${file.name}...` : 'Starting SQLite...'), status.el);
     try {
       const SQL = await getSql();
       if (file) {
@@ -110,7 +110,7 @@ export async function mount(root) {
       download(new Blob([data], { type: 'application/vnd.sqlite3' }), name);
     }, { variant: 'secondary', iconName: 'Download' });
     const modNote = h('span', { class: 'muted small' });
-    const markModified = () => { modified = true; modNote.textContent = 'Changed — download to keep your edits.'; };
+    const markModified = () => { modified = true; modNote.textContent = 'Changed. Download to keep your edits.'; };
 
     const countOf = (o) => { if (o.type !== 'table') return 'view'; try { return `${db.exec(`SELECT count(*) FROM ${q(o.name)}`)[0].values[0][0].toLocaleString()} rows`; } catch { return '?'; } };
     const listHead = h('h3', {});
@@ -137,7 +137,7 @@ export async function mount(root) {
       names = stmt.getColumnNames();
       stmt.free();
       const pages = Math.max(1, Math.ceil(total / PAGE));
-      const search = input({ value: filter, placeholder: 'Filter rows (any column contains…)', 'aria-label': 'Filter rows', onkeydown: (e) => { if (e.key === 'Enter') { filter = e.target.value.trim(); page = 0; renderMain(); } } });
+      const search = input({ value: filter, placeholder: 'Filter rows (any column contains...)', 'aria-label': 'Filter rows', onkeydown: (e) => { if (e.key === 'Enter') { filter = e.target.value.trim(); page = 0; renderMain(); } } });
       main.append(
         h('div', { class: 'd2-pager' },
           h('strong', {}, current),
@@ -173,12 +173,12 @@ export async function mount(root) {
         const cols = type === 'table' ? columnsOf(name) : [];
         main.append(h('div', { class: 'stack' },
           h('div', { class: 'd2-pager' }, h('strong', {}, name), h('span', { class: 'd2-kind' }, type === 'index' ? `index on ${tbl}` : type)),
-          cols.length ? resultTable(['Column', 'Type', 'Not null', 'Default', 'Primary key'], cols.map((c) => [c.name, c.type || '—', c.notnull ? 'yes' : '', c.dflt, c.pk ? `#${c.pk}` : ''])) : null,
+          cols.length ? resultTable(['Column', 'Type', 'Not null', 'Default', 'Primary key'], cols.map((c) => [c.name, c.type || '-', c.notnull ? 'yes' : '', c.dflt, c.pk ? `#${c.pk}` : ''])) : null,
           h('pre', { class: 'd2-schema' }, `${sql};`)));
       }
     };
 
-    const editor = h('textarea', { class: 'textarea d2-editor', spellcheck: 'false', 'aria-label': 'SQL', placeholder: 'SELECT * FROM …', value: current ? `SELECT * FROM ${q(current)} LIMIT 50;` : 'CREATE TABLE notes (id INTEGER PRIMARY KEY, title TEXT, created TEXT DEFAULT CURRENT_TIMESTAMP);\nINSERT INTO notes (title) VALUES (\'Hello\'), (\'World\');\nSELECT * FROM notes;' });
+    const editor = h('textarea', { class: 'textarea d2-editor', spellcheck: 'false', 'aria-label': 'SQL', placeholder: 'SELECT * FROM ...', value: current ? `SELECT * FROM ${q(current)} LIMIT 50;` : 'CREATE TABLE notes (id INTEGER PRIMARY KEY, title TEXT, created TEXT DEFAULT CURRENT_TIMESTAMP);\nINSERT INTO notes (title) VALUES (\'Hello\'), (\'World\');\nSELECT * FROM notes;' });
     const sqlOut = h('div', { class: 'stack' });
     const runSql = () => {
       sqlOut.replaceChildren();

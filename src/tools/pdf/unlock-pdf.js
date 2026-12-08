@@ -65,7 +65,7 @@ export async function mount(root) {
     async run(state, status) {
       const f = state.files[0];
       const { PDFDocument } = await getPdfLib();
-      status.busy('Decrypting…');
+      status.busy('Decrypting...');
       let src;
       if (state.enc === 'none') src = await loadPdfLib(f);
       else if (state.enc === 'owner-only') src = await loadPdfLib(f, { password: '' });
@@ -81,7 +81,7 @@ export async function mount(root) {
       // pdf-lib cannot read the Info dictionary of some encrypted files (when it sits in an object stream),
       // so fill any gaps from pdf.js, which decrypts it reliably.
       await fillMetadataFromPdfjs(f, state.enc === 'password' ? state.opts.pw : state.enc === 'owner-only' ? '' : undefined, out);
-      status.busy('Saving…');
+      status.busy('Saving...');
       const bytes = await out.save();
       return [{ name: `${baseName(f.name)}-unlocked.pdf`, blob: pdfBlob(bytes), note: `${out.getPageCount()} pages, no password` }];
     },

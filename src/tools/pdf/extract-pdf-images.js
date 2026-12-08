@@ -89,7 +89,7 @@ export async function mount(root) {
       const o = state.opts;
       const f = state.files[0];
       const { OPS } = await getPdfjs();
-      status.busy('Opening PDF…');
+      status.busy('Opening PDF...');
       const doc = await openPdfjs(f);
       const items = [];
       try {
@@ -100,7 +100,7 @@ export async function mount(root) {
         let skippedSmall = 0, skippedDup = 0, n = 0;
         for (let k = 0; k < idx.length; k++) {
           const pno = idx[k] + 1;
-          status.progress(k / idx.length, `Scanning page ${pno} (${k + 1} of ${idx.length})… ${items.length} image${items.length === 1 ? '' : 's'} found`);
+          status.progress(k / idx.length, `Scanning page ${pno} (${k + 1} of ${idx.length})... ${items.length} image${items.length === 1 ? '' : 's'} found`);
           const page = await doc.getPage(pno);
           const ops = await page.getOperatorList();
           let onPage = 0;
@@ -147,7 +147,7 @@ export async function mount(root) {
         }
         if (!items.length) {
           const why = skippedSmall ? ` (${skippedSmall} smaller than ${o.min}px were skipped)` : '';
-          throw new Error(`No images found in ${o.pages.trim() ? 'those pages' : 'this PDF'}${why}. Text and vector drawings are not images — use PDF to JPG to capture whole pages.`);
+          throw new Error(`No images found in ${o.pages.trim() ? 'those pages' : 'this PDF'}${why}. Text and vector drawings are not images. Use PDF to JPG to capture whole pages.`);
         }
         const extra = [skippedDup ? `${skippedDup} duplicate${skippedDup > 1 ? 's' : ''} skipped` : '', skippedSmall ? `${skippedSmall} tiny image${skippedSmall > 1 ? 's' : ''} skipped` : ''].filter(Boolean).join(', ');
         return { items, zipName: `${baseName(f.name)}-images.zip`, title: `${items.length} image${items.length > 1 ? 's' : ''} extracted${extra ? ` (${extra})` : ''}` };

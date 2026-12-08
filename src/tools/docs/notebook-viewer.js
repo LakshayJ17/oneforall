@@ -4,7 +4,7 @@ import { h, field, select, checkbox, button, dropzone, results, createStatus, er
 import { baseOf, safeName, presetTo, statGrid, yieldUI, put } from './_files-common.js';
 import { parseNotebook, ensureLibs, renderNotebook, notebookHtml, notebookScript, notebookMarkdown, stripOutputs } from './_files-nb.js';
 
-const FORMATS = [['html', 'HTML page'], ['pdf', 'PDF'], ['md', 'Markdown'], ['py', 'Script (.py / .r / …)'], ['ipynb', 'Notebook without outputs (.ipynb)']];
+const FORMATS = [['html', 'HTML page'], ['pdf', 'PDF'], ['md', 'Markdown'], ['py', 'Script (.py / .r / ...)'], ['ipynb', 'Notebook without outputs (.ipynb)']];
 
 export async function mount(root) {
   const status = createStatus();
@@ -13,7 +13,7 @@ export async function mount(root) {
   let books = []; let cur = 0; let allowRemote = false;
 
   const add = async (files) => {
-    status.busy('Opening…');
+    status.busy('Opening...');
     const bad = [];
     try { await ensureLibs(); } catch (e) { status.error(errorMessage(e)); return; }
     for (const file of files) {
@@ -29,7 +29,7 @@ export async function mount(root) {
       const uniq = uniqueNamer(); const items = [];
       for (const [i, b] of list.entries()) {
         const base = safeName(baseOf(b.file.name), 'notebook'); const nb = b.nb;
-        if (list.length > 1) status.progress(i / list.length, `Converting ${i + 1} of ${list.length}…`); else status.busy('Converting…');
+        if (list.length > 1) status.progress(i / list.length, `Converting ${i + 1} of ${list.length}...`); else status.busy('Converting...');
         if (o.to === 'html') items.push({ name: uniq(`${base}.html`), blob: new Blob([notebookHtml(nb, base, o)], { type: 'text/html;charset=utf-8' }) });
         else if (o.to === 'md') items.push({ name: uniq(`${base}.md`), blob: new Blob([await notebookMarkdown(nb, o)], { type: 'text/markdown;charset=utf-8' }) });
         else if (o.to === 'py') items.push({ name: uniq(`${base}${nb.ext}`), blob: new Blob([notebookScript(nb)], { type: 'text/plain;charset=utf-8' }), note: `${nb.cells.filter((c) => c.type === 'code').length} code cells` });
@@ -38,7 +38,7 @@ export async function mount(root) {
           const { bestPdf } = await import('./_files-pdf.js');
           const html = renderNotebook(nb, { ...o, mode: 'screen', stats: { allowRemote: false } });
           const hasMath = nb.cells.some((c) => /\$|\\\(|\\\[|\\begin\{/.test(c.source) || c.outputs.some((x) => x.data && x.data['text/latex']));
-          const r = await bestPdf(html, { title: base, force: hasMath, css: NB_PDF_CSS, fontSizePt: 10, marginMm: 14, onProgress: list.length > 1 ? null : (f) => status.progress(f, 'Building PDF…') });
+          const r = await bestPdf(html, { title: base, force: hasMath, css: NB_PDF_CSS, fontSizePt: 10, marginMm: 14, onProgress: list.length > 1 ? null : (f) => status.progress(f, 'Building PDF...') });
           items.push({ name: uniq(`${base}.pdf`), blob: r.blob, note: `${r.pages} page${r.pages === 1 ? '' : 's'}${r.raster ? ' · pages saved as images so math and every character show exactly' : ''}` });
         }
         await yieldUI();
@@ -67,7 +67,7 @@ export async function mount(root) {
         h('div', { class: 'grid2' },
           field('Convert to', select(FORMATS, o.to, (v) => { o.to = v; render(); })),
           h('div', { class: 'stack' },
-            o.to === 'py' || o.to === 'ipynb' ? h('p', { class: 'small muted' }, o.to === 'py' ? 'Cells are separated with “# %%” markers, which VS Code, Spyder, PyCharm and Jupytext understand. Markdown becomes comments; IPython magics are commented out.' : 'Outputs and execution counts are removed; code, markdown and metadata are kept. Handy before committing to Git or sharing.')
+            o.to === 'py' || o.to === 'ipynb' ? h('p', { class: 'small muted' }, o.to === 'py' ? 'Cells are separated with "# %%" markers, which VS Code, Spyder, PyCharm and Jupytext understand. Markdown becomes comments; IPython magics are commented out.' : 'Outputs and execution counts are removed; code, markdown and metadata are kept. Handy before committing to Git or sharing.')
               : h('div', { class: 'stack' }, checkbox('Include code', o.code, (v) => { o.code = v; render(); }), checkbox('Include outputs', o.outputs, (v) => { o.outputs = v; render(); })))),
         h('div', { class: 'fx-row', style: { marginTop: '12px' } },
           button(books.length > 1 ? 'Convert this notebook' : 'Convert', () => convert([b]), { variant: 'primary', iconName: 'Zap' }),

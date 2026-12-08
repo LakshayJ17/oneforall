@@ -19,9 +19,9 @@ export async function mount(root) {
     card(h('div', { class: 'dv-opts' },
       field('Separator', select([['-', 'Hyphen (my-title)'], ['_', 'Underscore (my_title)'], ['.', 'Dot (my.title)'], ['', 'None (mytitle)']], o.separator, set('separator'))),
       field('Maximum length', numberInput(0, { min: 0, max: 500, onChange: (v) => set('maxLength')(Number.isFinite(v) ? v : 0) }), '0 = no limit. Cuts at a word.'),
-      field('Other scripts (中文, العربية, हिन्दी…)', select([['strip', 'Remove'], ['keep', 'Keep as they are']], o.other, set('other')), 'Latin accents, Cyrillic and Greek are converted to a–z.')),
-    h('div', { class: 'dv-opts' }, checkbox('Lowercase', o.lowercase, set('lowercase')), checkbox('Remove filler words (a, the, of…)', o.stopWords, set('stopWords')), checkbox('Write & as "and", % as "percent"', o.symbols, set('symbols')),
-      checkbox('German style (ä → ae, ö → oe, ü → ue)', o.german, set('german')), checkbox('Keep dots (v2.0)', o.keepDots, set('keepDots')), checkbox('Make repeated slugs unique (-2, -3…)', o.unique, set('unique')))),
+      field('Other scripts (中文, العربية, हिन्दी...)', select([['strip', 'Remove'], ['keep', 'Keep as they are']], o.other, set('other')), 'Latin accents, Cyrillic and Greek are converted to a-z.')),
+    h('div', { class: 'dv-opts' }, checkbox('Lowercase', o.lowercase, set('lowercase')), checkbox('Remove filler words (a, the, of...)', o.stopWords, set('stopWords')), checkbox('Write & as "and", % as "percent"', o.symbols, set('symbols')),
+      checkbox('German style (ä → ae, ö → oe, ü → ue)', o.german, set('german')), checkbox('Keep dots (v2.0)', o.keepDots, set('keepDots')), checkbox('Make repeated slugs unique (-2, -3...)', o.unique, set('unique')))),
     split(inp.el, out.el)));
   run();
 }

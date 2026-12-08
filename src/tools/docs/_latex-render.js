@@ -89,7 +89,7 @@ function cssLength(v, textMm) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Custom macros implementing the preprocessor's \lx… commands         */
+/* Custom macros implementing the preprocessor's \lx... commands         */
 /* ------------------------------------------------------------------ */
 
 function el(tag, cls, ...kids) {
@@ -340,8 +340,8 @@ export async function renderLatex(src) {
       const t = (n.getAttribute('title') || n.textContent || '').trim();
       if (t) mathErrors.add(t.slice(0, 80));
     }
-    if (mathErrors.size) notices.push({ kind: 'warn', text: `Math the renderer couldn’t understand (shown in red): ${[...mathErrors].slice(0, 6).join(', ')}.` });
-    if (st.images.size) notices.push({ kind: 'info', text: `Images are shown as placeholders (${[...st.images].slice(0, 4).join(', ')}${st.images.size > 4 ? '…' : ''}).` });
+    if (mathErrors.size) notices.push({ kind: 'warn', text: `Math the renderer couldn't understand (shown in red): ${[...mathErrors].slice(0, 6).join(', ')}.` });
+    if (st.images.size) notices.push({ kind: 'info', text: `Images are shown as placeholders (${[...st.images].slice(0, 4).join(', ')}${st.images.size > 4 ? '...' : ''}).` });
     if (st.badColors.size) notices.push({ kind: 'warn', text: `Unknown colours were ignored: ${[...st.badColors].slice(0, 5).join(', ')}.` });
     if (ctx.missingCites) notices.push({ kind: 'warn', text: 'Some \\cite keys have no matching \\bibitem and show as [?].' });
     const lenHost = document.createElement('div');

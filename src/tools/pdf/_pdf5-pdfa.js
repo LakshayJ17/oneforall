@@ -73,7 +73,7 @@ function allObjects(ctx) {
 }
 
 /**
- * Every dictionary in the file — indirect objects and the direct dicts nested inside them
+ * Every dictionary in the file - indirect objects and the direct dicts nested inside them
  * (pdf-lib, for example, writes ExtGState and action dicts inline). yields [dict, ref|null, obj|null].
  */
 function* allDicts(lib, ctx) {
@@ -556,7 +556,7 @@ export async function convertToPdfA(bytes, { part = 2, password, rasterize = tru
   const done = [];
   const warnings = [];
   const warn = (m) => { if (!warnings.includes(m)) warnings.push(m); };
-  onStatus('Reading PDF…');
+  onStatus('Reading PDF...');
   const loadOpts = { updateMetadata: false, ...(password != null ? { password } : {}) };
   const doc = await PDFDocument.load(bytes.slice().buffer, loadOpts);
   if (password != null) done.push('Removed password protection / encryption');
@@ -590,18 +590,18 @@ export async function convertToPdfA(bytes, { part = 2, password, rasterize = tru
   const raster = new Set(rasterize ? analysis.unfixableFontPages : []);
   if (part === 1 && rasterize) for (const t of analysis.transparency) raster.add(t.page);
   if (!rasterize) {
-    if (analysis.unfixableFontPages.length) warn(`${analysis.fonts.filter((f) => !f.fixable).length} font(s) are not embedded and have no substitute — the result will not be valid PDF/A. Enable “Rasterize” to fix this.`);
-    if (part === 1 && analysis.transparency.length) warn(`${analysis.transparency.length} page(s) use transparency, which PDF/A-1 forbids — the result will not be valid PDF/A-1. Choose PDF/A-2b or enable “Rasterize”.`);
+    if (analysis.unfixableFontPages.length) warn(`${analysis.fonts.filter((f) => !f.fixable).length} font(s) are not embedded and have no substitute, so the result will not be valid PDF/A. Enable "Rasterize" to fix this.`);
+    if (part === 1 && analysis.transparency.length) warn(`${analysis.transparency.length} page(s) use transparency, which PDF/A-1 forbids, so the result will not be valid PDF/A-1. Choose PDF/A-2b or enable "Rasterize".`);
   }
 
   const fe = new FontEmbedder(lib, doc, part, warn);
   if (raster.size) {
-    onStatus(`Rasterizing ${raster.size} page${raster.size > 1 ? 's' : ''}…`);
+    onStatus(`Rasterizing ${raster.size} page${raster.size > 1 ? 's' : ''}...`);
     const pdf = await openPdfjs(bytes, password);
     let dropped = 0;
     try {
       for (const i of [...raster].sort((a, b) => a - b)) {
-        onStatus(`Rasterizing page ${i + 1}…`);
+        onStatus(`Rasterizing page ${i + 1}...`);
         const r = await rasterizePage(lib, doc, pdf, i, fe, { dpi });
         dropped += r.dropped;
       }
@@ -612,7 +612,7 @@ export async function convertToPdfA(bytes, { part = 2, password, rasterize = tru
   }
 
   // --- Fonts.
-  onStatus('Embedding fonts…');
+  onStatus('Embedding fonts...');
   const fontFix = [];
   for (const [, obj] of [...allObjects(ctx)]) {
     const d = K.dictOf(obj);
@@ -663,10 +663,10 @@ export async function convertToPdfA(bytes, { part = 2, password, rasterize = tru
     await fe.substitute(d, s);
     fontFix.push(`${base.replace(/^[A-Z]{6}\+/, '')} → ${K.nm(K.get(d, 'BaseFont'))}`);
   }
-  if (fontFix.length) done.push(`Embedded ${fontFix.length} font${fontFix.length > 1 ? 's' : ''} using metric-compatible substitutes (${[...new Set(fontFix)].slice(0, 6).join(', ')}${fontFix.length > 6 ? ', …' : ''})`);
+  if (fontFix.length) done.push(`Embedded ${fontFix.length} font${fontFix.length > 1 ? 's' : ''} using metric-compatible substitutes (${[...new Set(fontFix)].slice(0, 6).join(', ')}${fontFix.length > 6 ? ', ...' : ''})`);
 
   // --- Colour: output intent + DefaultCMYK.
-  onStatus('Adding colour profile…');
+  onStatus('Adding colour profile...');
   const icc = srgbIcc();
   const iccRef = ctx.register(ctx.flateStream(icc, { N: 3 }));
   const oi = ctx.obj({ Type: 'OutputIntent', S: 'GTS_PDFA1', OutputConditionIdentifier: lib.PDFString.of('sRGB IEC61966-2.1'), Info: lib.PDFString.of('sRGB IEC61966-2.1'), RegistryName: lib.PDFString.of('http://www.color.org'), DestOutputProfile: iccRef });
@@ -680,7 +680,7 @@ export async function convertToPdfA(bytes, { part = 2, password, rasterize = tru
   const cmykCS = cmykRef ? ctx.register(ctx.obj([N('ICCBased'), cmykRef])) : null;
 
   // --- Walk every object and fix what PDF/A forbids.
-  onStatus('Removing forbidden content…');
+  onStatus('Removing forbidden content...');
   const counts = { js: 0, actions: 0, aa: 0, annotsRemoved: 0, annotsFixed: 0, ap: 0, interp: 0, ext: 0, lzw: 0, gs: 0, meta: 0, ps: 0, oc: 0 };
   const fixAction = (holder, key) => {
     const a = K.dictOf(K.get(holder, key));
@@ -741,7 +741,7 @@ export async function convertToPdfA(bytes, { part = 2, password, rasterize = tru
       if (bm && (!bmName || !BLEND_STD.has(bmName))) { d.set(N('BM'), N('Normal')); changed = 1; }
       if (changed) counts.gs++;
     }
-    // Metadata on objects other than the catalog: may contain non-PDF/A XMP — drop it.
+    // Metadata on objects other than the catalog: may contain non-PDF/A XMP - drop it.
     if (d !== cat && K.has(d, 'Metadata') && type !== 'Catalog') { d.delete(N('Metadata')); counts.meta++; }
     // Transparency groups using device CMYK need a calibrated space (PDF/A-2).
     const grp = K.dictOf(K.get(d, 'Group'));
@@ -844,7 +844,7 @@ export async function convertToPdfA(bytes, { part = 2, password, rasterize = tru
   }
   const ocp = K.dictOf(K.get(cat, 'OCProperties'));
   if (ocp) {
-    if (part === 1) { cat.delete(N('OCProperties')); done.push('Removed optional content (layers) — all layers are now always visible'); }
+    if (part === 1) { cat.delete(N('OCProperties')); done.push('Removed optional content (layers): all layers are now always visible'); }
     else {
       const ocgs = K.arr(K.get(ocp, 'OCGs'));
       const fixCfg = (cfg, name) => {
@@ -868,7 +868,7 @@ export async function convertToPdfA(bytes, { part = 2, password, rasterize = tru
 
   const tally = [
     counts.js && `${counts.js} JavaScript action${counts.js > 1 ? 's' : ''}`,
-    counts.actions && `${counts.actions} forbidden action${counts.actions > 1 ? 's' : ''} (launch, sound, movie, reset…)`,
+    counts.actions && `${counts.actions} forbidden action${counts.actions > 1 ? 's' : ''} (launch, sound, movie, reset...)`,
     counts.aa && `${counts.aa} automatic trigger${counts.aa > 1 ? 's' : ''} (AA)`,
     counts.annotsRemoved && `${counts.annotsRemoved} hidden or unsupported annotation${counts.annotsRemoved > 1 ? 's' : ''}`,
     counts.ps && `${counts.ps} PostScript object${counts.ps > 1 ? 's' : ''}`,
@@ -880,10 +880,10 @@ export async function convertToPdfA(bytes, { part = 2, password, rasterize = tru
   if (counts.lzw) done.push(`Re-compressed ${counts.lzw} LZW stream${counts.lzw > 1 ? 's' : ''} with Flate`);
   if (counts.interp) done.push(`Turned off image interpolation on ${counts.interp} image${counts.interp > 1 ? 's' : ''}`);
   if (counts.gs) done.push(`Cleaned ${counts.gs} graphics state${counts.gs > 1 ? 's' : ''} (transfer functions, blend modes)`);
-  if (sigCount) warn(`This PDF had ${sigCount} digital signature${sigCount > 1 ? 's' : ''}. Converting rewrites the file, so ${sigCount > 1 ? 'they are' : 'it is'} no longer valid — sign the PDF/A file again if needed.`);
+  if (sigCount) warn(`This PDF had ${sigCount} digital signature${sigCount > 1 ? 's' : ''}. Converting rewrites the file, so ${sigCount > 1 ? 'they are' : 'it is'} no longer valid. Sign the PDF/A file again if needed.`);
 
   // --- Info + XMP.
-  onStatus('Writing metadata…');
+  onStatus('Writing metadata...');
   const now = new Date();
   const created = meta.created instanceof Date && !isNaN(meta.created) ? meta.created : now;
   const cs = dateStrings(created);
@@ -914,7 +914,7 @@ export async function convertToPdfA(bytes, { part = 2, password, rasterize = tru
   ctx.header = PDFHeader.forVersion(1, part === 1 ? 4 : 7);
   prune(lib, ctx);
 
-  onStatus('Saving…');
+  onStatus('Saving...');
   const out = await doc.save({ useObjectStreams: false, addDefaultPage: false, updateFieldAppearances: false });
   return { bytes: out, report: { done, warnings, rasterized: [...raster].sort((a, b) => a - b) } };
 }

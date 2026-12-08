@@ -56,7 +56,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Everything else (manifest, icons…): stale-while-revalidate from the shell cache.
+  // Everything else (manifest, icons...): stale-while-revalidate from the shell cache.
   event.respondWith((async () => {
     const cache = await caches.open(SHELL);
     const hit = await cache.match(req);

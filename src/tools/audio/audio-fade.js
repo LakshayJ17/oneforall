@@ -93,7 +93,7 @@ export async function mount(root) {
     audioOnly: true,
     preview: false,
     dropLabel: 'Choose audio files',
-    dropHint: 'One file to fade in/out, or two or more to join them with crossfades. MP3, WAV, M4A, OGG, FLAC…',
+    dropHint: 'One file to fade in/out, or two or more to join them with crossfades. MP3, WAV, M4A, OGG, FLAC...',
     defaults: { fadeIn: 2, fadeOut: 3, curveIn: 'tri', curveOut: 'tri', cross: 3, crossCurve: 'qsin', edges: true, fmt: 'same', bitrate: 192 },
     actionLabel: 'Apply fade',
     options(state, ctx) {

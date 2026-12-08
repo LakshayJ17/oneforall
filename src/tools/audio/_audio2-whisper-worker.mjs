@@ -42,7 +42,7 @@ self.onmessage = async (e) => {
   const msg = e.data;
   if (msg.type !== 'run') return;
   try {
-    self.postMessage({ type: 'status', text: 'Loading the speech model…' });
+    self.postMessage({ type: 'status', text: 'Loading the speech model...' });
     const pipe = await load(msg.model, msg.device);
     const audio = msg.audio;
     const chunkS = 30, strideS = 5;

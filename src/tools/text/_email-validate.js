@@ -5,7 +5,7 @@ import { PROVIDERS, TLD_TYPOS, ROLE_ACCOUNTS, DISPOSABLE } from './_email-data.j
 const ROLE = new Set(ROLE_ACCOUNTS);
 const DISP = new Set(DISPOSABLE);
 const PROV = new Set(PROVIDERS);
-// Distance matching only against providers with a distinctive name: short ones (aol, att, cox, msn, qq…) collide with real domains.
+// Distance matching only against providers with a distinctive name: short ones (aol, att, cox, msn, qq...) collide with real domains.
 const PROV_FUZZY = PROVIDERS.filter((d) => d.split('.')[0].length >= 5);
 
 /* ------------------------------ parsing ------------------------------ */

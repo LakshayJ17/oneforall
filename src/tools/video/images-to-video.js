@@ -59,7 +59,7 @@ export async function mount(root) {
       const files = state.files;
       const n = files.length;
       let W; let H;
-      status.busy('Preparing images…', 0);
+      status.busy('Preparing images...', 0);
       const first = await loadImage(files[0]);
       if (s.size === 'first') { W = even(Math.min(3840, first.naturalWidth)); H = even(Math.round((first.naturalHeight / first.naturalWidth) * W)); }
       else [W, H] = s.size.split('x').map(Number);
@@ -68,7 +68,7 @@ export async function mount(root) {
       const inputs = [];
       const args = [];
       for (let i = 0; i < n; i++) {
-        status.progress(i / n * 0.3, `Preparing images… ${i + 1}/${n}`);
+        status.progress(i / n * 0.3, `Preparing images... ${i + 1}/${n}`);
         const img = i === 0 ? first : await loadImage(files[i]);
         const c = makeCanvas(W, H);
         const cx = c.getContext('2d');

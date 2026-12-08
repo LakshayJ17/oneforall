@@ -11,7 +11,7 @@ export async function mount(root) {
   async function start(file) {
     const status = createStatus();
     wrap.replaceChildren(status.el);
-    status.busy('Reading form…');
+    status.busy('Reading form...');
     try {
       const bytes = await readArrayBuffer(file);
       const lib = await getPdfLib();
@@ -55,7 +55,7 @@ export async function mount(root) {
     async function save() {
       saveBtn.disabled = true;
       out.replaceChildren();
-      status.busy('Filling form…');
+      status.busy('Filling form...');
       try {
         const lib = await getPdfLib();
         const pdf = await loadPdfLib(bytes);
@@ -182,7 +182,7 @@ function fieldRow(f, values) {
       break;
     case 'dropdown':
       control = h('select', { class: 'input', disabled: dis, onchange: (e) => set(e.target.value), 'aria-label': f.label },
-        h('option', { value: '' }, '— none —'), f.options.map((o) => h('option', { value: o, selected: o === v }, o)));
+        h('option', { value: '' }, '(none)'), f.options.map((o) => h('option', { value: o, selected: o === v }, o)));
       break;
     case 'list':
       control = h('select', { class: 'input', multiple: !!f.multi, size: Math.min(6, Math.max(2, f.options.length)), style: { height: 'auto' }, disabled: dis, 'aria-label': f.label,

@@ -46,7 +46,7 @@ export async function mount(root) {
     async run(state, status) {
       const o = state.opts;
       const f = state.files[0];
-      status.busy('Opening PDF…');
+      status.busy('Opening PDF...');
       const doc = await openPdfjs(f);
       try {
         const idx = o.pages.trim() ? parseRanges(o.pages, doc.numPages, { keepOrder: true }) : [...Array(doc.numPages).keys()];
@@ -55,7 +55,7 @@ export async function mount(root) {
         const items = [];
         for (let k = 0; k < idx.length; k++) {
           const i = idx[k];
-          status.progress(k / idx.length, `Rendering page ${i + 1} (${k + 1} of ${idx.length})…`);
+          status.progress(k / idx.length, `Rendering page ${i + 1} (${k + 1} of ${idx.length})...`);
           const page = await doc.getPage(i + 1);
           const canvas = await renderPage(page, o.dpi / 72, { maxPixels: 80_000_000 });
           page.cleanup();
@@ -72,7 +72,7 @@ export async function mount(root) {
           } else pages.push(pg);
         }
         if (!o.split) {
-          status.busy('Encoding TIFF…', 1);
+          status.busy('Encoding TIFF...', 1);
           const bytes = await encodeTiff(pages, o.comp);
           items.push({ name: `${baseName(f.name)}.tif`, blob: tiffBlob(bytes), note: `${pages.length} page${pages.length > 1 ? 's' : ''} · ${Math.round(o.dpi)} DPI`, preview: false });
         }

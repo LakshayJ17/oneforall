@@ -38,7 +38,7 @@ async function getOrt() {
 async function getU2Session(onStatus) {
   if (!sessP) {
     sessP = (async () => {
-      onStatus && onStatus('Loading AI model (4.5 MB, first time only)…');
+      onStatus && onStatus('Loading AI model (4.5 MB, first time only)...');
       const ort = await getOrt();
       const res = await fetch(MODEL('u2netp.onnx'));
       if (!res.ok) throw new Error(`Could not load the AI model (HTTP ${res.status}).`);
@@ -56,7 +56,7 @@ async function getU2Session(onStatus) {
  */
 export async function u2netMask(srcCanvas, onStatus) {
   const { ort, session } = await getU2Session(onStatus);
-  onStatus && onStatus('Detecting the subject…');
+  onStatus && onStatus('Detecting the subject...');
   const S = 320;
   const c = makeCanvas(S, S);
   const ctx = c.getContext('2d', { willReadFrequently: true });
@@ -97,7 +97,7 @@ let segP = null;
 export async function personMask(srcCanvas, onStatus) {
   if (!segP) {
     segP = (async () => {
-      onStatus && onStatus('Loading people model (16 MB, first time only)…');
+      onStatus && onStatus('Loading people model (16 MB, first time only)...');
       const { m, fileset } = await getVision();
       return m.ImageSegmenter.createFromOptions(fileset, {
         baseOptions: { modelAssetPath: MODEL('selfie_multiclass_256x256.tflite'), delegate: 'CPU' },
@@ -106,7 +106,7 @@ export async function personMask(srcCanvas, onStatus) {
     })().catch((e) => { segP = null; throw new Error(`Could not start the people model: ${e.message || e}`); });
   }
   const seg = await segP;
-  onStatus && onStatus('Finding people…');
+  onStatus && onStatus('Finding people...');
   // Run on a moderately sized copy for speed; the mask is upscaled later.
   const s = Math.min(1, 1024 / Math.max(srcCanvas.width, srcCanvas.height));
   const small = makeCanvas(srcCanvas.width * s, srcCanvas.height * s);
@@ -143,7 +143,7 @@ async function getFaceDetector(range, minConf) {
  * then merges with non-maximum suppression. Returns [{x,y,w,h,score}] in canvas pixels.
  */
 export async function detectFaces(canvas, { minConfidence = 0.5, onStatus } = {}) {
-  onStatus && onStatus('Loading face detector…');
+  onStatus && onStatus('Loading face detector...');
   const found = [];
   const run = async (det, x0, y0, w, h, minScore = 0) => {
     const tile = makeCanvas(w, h);
@@ -160,7 +160,7 @@ export async function detectFaces(canvas, { minConfidence = 0.5, onStatus } = {}
   let full = null;
   try { full = await getFaceDetector('full', minConfidence); } catch (e) { console.warn('full-range face model unavailable', e); }
   const short = await getFaceDetector('short', minConfidence);
-  onStatus && onStatus('Looking for faces…');
+  onStatus && onStatus('Looking for faces...');
   const W = canvas.width, H = canvas.height;
   await run(short, 0, 0, W, H);
   if (full) await run(full, 0, 0, W, H);

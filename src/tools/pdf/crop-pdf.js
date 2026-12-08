@@ -152,7 +152,7 @@ export async function mount(root) {
       }
 
       const autoBtn = button('Auto-detect margins', async () => {
-        status.busy('Detecting content area…');
+        status.busy('Detecting content area...');
         const m = await detectMargins(await pdf.getPage(cur + 1));
         if (!m) { status.info('This page looks blank, nothing to detect.'); return; }
         setFr(m);
@@ -191,7 +191,7 @@ export async function mount(root) {
           if (opts.apply === 'all') targets = [...Array(n).keys()];
           else if (opts.apply === 'current') targets = [cur];
           else targets = parseRanges(opts.range, n);
-              status.busy('Cropping…', 0);
+              status.busy('Cropping...', 0);
           const doc = await loadPdfLib(file);
           const pages = doc.getPages();
           let done = 0;
@@ -199,7 +199,7 @@ export async function mount(root) {
             const page = pages[idx];
             let auto = null;
             if (opts.mode === 'auto') {
-              status.progress(done / targets.length, `Analysing page ${idx + 1}…`);
+              status.progress(done / targets.length, `Analysing page ${idx + 1}...`);
               auto = await detectMargins(await pdf.getPage(idx + 1));
               await tick();
               if (!auto) { done++; continue; }
@@ -217,7 +217,7 @@ export async function mount(root) {
             page.setCropBox(x, y, w, hh);
             done++;
           }
-          status.busy('Saving…', 1);
+          status.busy('Saving...', 1);
           const bytes = await doc.save();
           status.clear();
           resultBox.replaceChildren(results([{ name: `${baseName(file.name)}-cropped.pdf`, blob: pdfBlob(bytes), note: `${targets.length} page${targets.length > 1 ? 's' : ''} cropped` }]));

@@ -2,33 +2,33 @@
 
 /** Crawlers used to train or power AI products (product tokens as published by their operators). */
 export const AI_BOTS = [
-  ['GPTBot', 'OpenAI — model training'],
-  ['ChatGPT-User', 'OpenAI — browsing on behalf of a ChatGPT user'],
-  ['OAI-SearchBot', 'OpenAI — ChatGPT search index'],
-  ['ClaudeBot', 'Anthropic — model training'],
-  ['Claude-User', 'Anthropic — fetches on behalf of a Claude user'],
-  ['Claude-SearchBot', 'Anthropic — search index'],
-  ['anthropic-ai', 'Anthropic — legacy token'],
-  ['Google-Extended', 'Google — Gemini training control (does not affect Search)'],
-  ['Applebot-Extended', 'Apple — AI training control (does not affect Siri/Spotlight search)'],
-  ['CCBot', 'Common Crawl — open dataset widely used for AI training'],
-  ['PerplexityBot', 'Perplexity — answer engine index'],
-  ['Perplexity-User', 'Perplexity — fetches on behalf of a user'],
-  ['Bytespider', 'ByteDance / TikTok — model training'],
-  ['Amazonbot', 'Amazon — Alexa and AI'],
-  ['meta-externalagent', 'Meta — AI training'],
-  ['FacebookBot', 'Meta — speech/AI models'],
+  ['GPTBot', 'OpenAI: model training'],
+  ['ChatGPT-User', 'OpenAI: browsing on behalf of a ChatGPT user'],
+  ['OAI-SearchBot', 'OpenAI: ChatGPT search index'],
+  ['ClaudeBot', 'Anthropic: model training'],
+  ['Claude-User', 'Anthropic: fetches on behalf of a Claude user'],
+  ['Claude-SearchBot', 'Anthropic: search index'],
+  ['anthropic-ai', 'Anthropic: legacy token'],
+  ['Google-Extended', 'Google: Gemini training control (does not affect Search)'],
+  ['Applebot-Extended', 'Apple: AI training control (does not affect Siri/Spotlight search)'],
+  ['CCBot', 'Common Crawl: open dataset widely used for AI training'],
+  ['PerplexityBot', 'Perplexity: answer engine index'],
+  ['Perplexity-User', 'Perplexity: fetches on behalf of a user'],
+  ['Bytespider', 'ByteDance / TikTok: model training'],
+  ['Amazonbot', 'Amazon: Alexa and AI'],
+  ['meta-externalagent', 'Meta: AI training'],
+  ['FacebookBot', 'Meta: speech/AI models'],
   ['cohere-ai', 'Cohere'],
-  ['cohere-training-data-crawler', 'Cohere — model training'],
-  ['Diffbot', 'Diffbot — knowledge graph / AI data'],
-  ['ImagesiftBot', 'Hive — image models'],
-  ['Omgilibot', 'Webz.io — data resold for AI training'],
+  ['cohere-training-data-crawler', 'Cohere: model training'],
+  ['Diffbot', 'Diffbot: knowledge graph / AI data'],
+  ['ImagesiftBot', 'Hive: image models'],
+  ['Omgilibot', 'Webz.io: data resold for AI training'],
   ['Timpibot', 'Timpi'],
   ['YouBot', 'You.com'],
   ['AI2Bot', 'Allen Institute for AI'],
-  ['DuckAssistBot', 'DuckDuckGo — AI answers'],
-  ['MistralAI-User', 'Mistral — fetches on behalf of a user'],
-  ['PetalBot', 'Huawei — search and AI'],
+  ['DuckAssistBot', 'DuckDuckGo: AI answers'],
+  ['MistralAI-User', 'Mistral: fetches on behalf of a user'],
+  ['PetalBot', 'Huawei: search and AI'],
 ];
 
 export const SEARCH_BOTS = ['Googlebot', 'Bingbot', 'DuckDuckBot', 'Slurp', 'YandexBot', 'Baiduspider', 'Applebot', 'Googlebot-Image', 'Googlebot-News', 'AdsBot-Google', 'Twitterbot', 'facebookexternalhit', 'LinkedInBot'];
@@ -109,7 +109,7 @@ export function parseRobots(text) {
     }
     if (key === 'sitemap') { // independent of groups; does not end a group
       sitemaps.push(val);
-      if (!/^https?:\/\//i.test(val)) warnings.push({ line: i + 1, msg: 'Sitemap must be a full URL (https://…).' });
+      if (!/^https?:\/\//i.test(val)) warnings.push({ line: i + 1, msg: 'Sitemap must be a full URL (https://...).' });
       return;
     }
     if (key === 'host') { host = val; return; }
@@ -167,7 +167,7 @@ export function patternMatches(pattern, path) {
   return anchored ? pos === target.length : true;
 }
 
-/** Product token of a crawler name or full UA string, e.g. "Mozilla/5.0 (compatible; Googlebot/2.1…)" → googlebot. */
+/** Product token of a crawler name or full UA string, e.g. "Mozilla/5.0 (compatible; Googlebot/2.1...)" → googlebot. */
 export function productToken(agent) {
   const s = String(agent).trim();
   const known = /(?:compatible;\s*)([A-Za-z][A-Za-z0-9_-]*)/.exec(s);

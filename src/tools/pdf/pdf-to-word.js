@@ -154,7 +154,7 @@ export async function mount(root) {
     async run(state, status) {
       const f = state.files[0];
       const o = state.opts;
-      status.busy('Loading Word engine…');
+      status.busy('Loading Word engine...');
       const docx = await import('docx');
       const { Document, Packer, Paragraph, TextRun, ImageRun, AlignmentType, HorizontalPositionRelativeFrom, VerticalPositionRelativeFrom, TextWrappingType } = docx;
       const { Util } = await getPdfjs();
@@ -174,7 +174,7 @@ export async function mount(root) {
         const first = (await src.getPage(1)).getViewport({ scale: 1 });
         const textChildren = [];
         for (let i = 1; i <= n; i++) {
-          status.busy(`Converting page ${i} of ${n}…`, (i - 1) / n);
+          status.busy(`Converting page ${i} of ${n}...`, (i - 1) / n);
           const page = await src.getPage(i);
           const vp = page.getViewport({ scale: 1 });
           const wantText = o.mode !== 'image';
@@ -231,7 +231,7 @@ export async function mount(root) {
         src.destroy();
       }
       if (o.mode === 'text' && textChars === 0) throw new Error('No text was found in this PDF (it may be scanned). Use "Exact layout" mode, or run OCR first.');
-      status.busy('Building DOCX…', 1);
+      status.busy('Building DOCX...', 1);
       const doc = new Document({
         creator: 'OneForAll',
         title: baseName(f.name),

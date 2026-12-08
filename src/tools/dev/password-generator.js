@@ -10,7 +10,7 @@ export const SETS = {
 };
 const AMBIGUOUS = /[Il1O0o|`'";:,.]/g;
 
-/** Unbiased Fisher–Yates shuffle. */
+/** Unbiased Fisher-Yates shuffle. */
 function shuffle(a) {
   for (let i = a.length - 1; i > 0; i--) { const j = randInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
@@ -112,10 +112,10 @@ export async function mount(root) {
       optsBox.replaceChildren(
         field('Length', slider(st.length, { min: 4, max: 128, onChange: (v) => { st.length = v; gen(); } })),
         h('div', { class: 'grid2' },
-          checkbox('Lowercase (a–z)', st.lower, (v) => { st.lower = v; gen(); }),
-          checkbox('Uppercase (A–Z)', st.upper, (v) => { st.upper = v; gen(); }),
-          checkbox('Digits (0–9)', st.digits, (v) => { st.digits = v; gen(); }),
-          checkbox('Symbols (!@#…)', st.symbols, (v) => { st.symbols = v; gen(); }),
+          checkbox('Lowercase (a-z)', st.lower, (v) => { st.lower = v; gen(); }),
+          checkbox('Uppercase (A-Z)', st.upper, (v) => { st.upper = v; gen(); }),
+          checkbox('Digits (0-9)', st.digits, (v) => { st.digits = v; gen(); }),
+          checkbox('Symbols (!@#...)', st.symbols, (v) => { st.symbols = v; gen(); }),
           checkbox('Avoid look-alikes (I l 1 O 0)', st.noAmbiguous, (v) => { st.noAmbiguous = v; gen(); }),
           checkbox('At least one of each type', st.requireEach, (v) => { st.requireEach = v; gen(); })),
         h('div', { class: 'grid2' },

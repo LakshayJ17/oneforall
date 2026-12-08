@@ -61,19 +61,19 @@ export async function mount(root) {
       field('Second language (optional)', select([['', 'None'], ...LANGS], state.opts.lang2, (v) => { state.opts.lang2 = v; }), 'For documents that mix two languages.'),
       state.files.some(isPdf) ? field('PDF render quality', select([[150, '150 DPI (faster)'], [200, '200 DPI (recommended)'], [300, '300 DPI (small text)']], state.opts.dpi, (v) => { state.opts.dpi = +v; })) : null,
       checkbox('Also create a searchable PDF', state.opts.pdf, (v) => { state.opts.pdf = v; }),
-      h('p', { class: 'note' }, 'The first time you use a language, its model (about 2–15 MB) is downloaded from the jsDelivr CDN and cached by your browser. Your files are never uploaded.')),
+      h('p', { class: 'note' }, 'The first time you use a language, its model (about 2-15 MB) is downloaded from the jsDelivr CDN and cached by your browser. Your files are never uploaded.')),
     async run(state, status) {
       textPanel.replaceChildren();
       const langs = [state.opts.lang, state.opts.lang2].filter((x, i, a) => x && a.indexOf(x) === i).join('+');
       let phase = '';
       const logger = (m) => {
-        if (m.status === 'recognizing text') status.progress(m.progress, `${phase} — ${Math.round(m.progress * 100)}%`);
-        else if (/loading|initializ/i.test(m.status)) status.busy(`${m.status[0].toUpperCase()}${m.status.slice(1)}…`, m.progress);
+        if (m.status === 'recognizing text') status.progress(m.progress, `${phase} (${Math.round(m.progress * 100)}%)`);
+        else if (/loading|initializ/i.test(m.status)) status.busy(`${m.status[0].toUpperCase()}${m.status.slice(1)}...`, m.progress);
       };
       if (!worker || workerLangs !== langs) {
         if (worker) await worker.terminate().catch(() => {});
         worker = null;
-        status.busy('Loading OCR engine and language data…');
+        status.busy('Loading OCR engine and language data...');
         try {
           worker = await createOcrWorker(langs, (m) => currentLogger(m));
         } catch (e) {
@@ -90,7 +90,7 @@ export async function mount(root) {
           const { openPdfjs, renderPage } = await import('../../lib/pdf.js');
           const doc = await openPdfjs(f).catch((e) => { throw new Error(`${f.name}: ${e.message}`); });
           for (let i = 1; i <= doc.numPages; i++) {
-            pages.push({ file: f, label: `${f.name} — page ${i}`, doc, last: i === doc.numPages, getCanvas: async () => {
+            pages.push({ file: f, label: `${f.name}, page ${i}`, doc, last: i === doc.numPages, getCanvas: async () => {
               const p = await doc.getPage(i);
               const c = await renderPage(p, state.opts.dpi / 72, { maxPixels: 30e6 });
               // Real DPI (renderPage may lower the scale for huge pages) so the searchable PDF keeps the original page size.
@@ -129,7 +129,7 @@ export async function mount(root) {
       const items = [{ name: `${name}.txt`, blob: new Blob([full], { type: 'text/plain;charset=utf-8' }), note: `${texts.length} page${multi ? 's' : ''}` }];
 
       if (pdfParts.length) {
-        status.busy('Building searchable PDF…', 1);
+        status.busy('Building searchable PDF...', 1);
         const { getPdfLib } = await import('../../lib/pdf.js');
         const { PDFDocument } = await getPdfLib();
         const out = await PDFDocument.create();
@@ -148,7 +148,7 @@ export async function mount(root) {
         toolbar(h('h3', {}, 'Recognized text'), h('span', { class: 'pill' }, `${full.split(/\s+/).filter(Boolean).length} words · ${Math.round(avg)}% confidence`), h('span', { class: 'ut-spacer' }),
           copyButton(() => ta.value),
           h('button', { type: 'button', class: 'btn btn-secondary', onclick: () => download(new Blob([ta.value], { type: 'text/plain;charset=utf-8' }), `${name}.txt`) }, 'Download edited text')),
-        !full.trim() ? h('div', { class: 'note warn' }, 'No text was recognized. Check the language setting, or try a sharper or higher-resolution image.') : avg < 60 ? h('div', { class: 'note warn' }, 'Low confidence — the result may contain errors. A sharper, straight, well-lit scan helps.') : null,
+        !full.trim() ? h('div', { class: 'note warn' }, 'No text was recognized. Check the language setting, or try a sharper or higher-resolution image.') : avg < 60 ? h('div', { class: 'note warn' }, 'Low confidence. The result may contain errors. A sharper, straight, well-lit scan helps.') : null,
         ta));
       return { items, title: 'Text recognized' };
     },

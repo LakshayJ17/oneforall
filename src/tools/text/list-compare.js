@@ -17,7 +17,7 @@ export async function mount(root) {
     summary.replaceChildren(stat('In both', fmt(c.both)), stat('Only in A', fmt(c.onlyA)), stat('Only in B', fmt(c.onlyB)), stat('A (unique)', fmt(c.aUnique)), stat('B (unique)', fmt(c.bUnique)), stat('All merged', fmt(c.union)));
     tabs.replaceChildren(...VIEWS.map(([id, label]) => h('button', { type: 'button', class: `seg${id === view ? ' active' : ''}`, role: 'tab', 'aria-selected': String(id === view), onclick: () => { view = id; show(); } }, `${label} (${fmt(c[id])})`)));
     const text = current();
-    outTa.value = text.length > 400000 ? `${text.slice(0, 400000)}\n… (first part shown; Copy and Download give everything)` : text;
+    outTa.value = text.length > 400000 ? `${text.slice(0, 400000)}\n... (first part shown; Copy and Download give everything)` : text;
     msg.textContent = kids(c.aDuplicates && `List A had ${fmt(c.aDuplicates)} repeated line${c.aDuplicates === 1 ? '' : 's'}`, c.bDuplicates && `List B had ${fmt(c.bDuplicates)} repeated line${c.bDuplicates === 1 ? '' : 's'}`).join(' · ');
   };
   const run = async () => {
@@ -26,8 +26,8 @@ export async function mount(root) {
     if (!r) return;
     res = r; show();
   };
-  const a = textInput({ label: 'List A', short: true, onChange: run, sample: 'apple\nbanana\ncherry\ndate\nApple', placeholder: 'One item per line…', ariaLabel: 'List A' });
-  const b = textInput({ label: 'List B', short: true, onChange: run, sample: 'banana\ncherry\nelderberry\nfig', placeholder: 'One item per line…', ariaLabel: 'List B' });
+  const a = textInput({ label: 'List A', short: true, onChange: run, sample: 'apple\nbanana\ncherry\ndate\nApple', placeholder: 'One item per line...', ariaLabel: 'List A' });
+  const b = textInput({ label: 'List B', short: true, onChange: run, sample: 'banana\ncherry\nelderberry\nfig', placeholder: 'One item per line...', ariaLabel: 'List B' });
   const set = (k) => (v) => { o[k] = v; run(); };
   root.append(h('div', { class: 'tx' },
     split(a.el, b.el),

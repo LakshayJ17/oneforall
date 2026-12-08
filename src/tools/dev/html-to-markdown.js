@@ -43,7 +43,7 @@ export async function mount(root) {
   const err = errorBox();
   const preview = h('div', { class: 'd2-preview d2-md', hidden: true });
   const out = codeOutput({ label: 'Markdown', getName: () => (st.dir === 'h2m' ? 'converted.md' : 'converted.html'), type: 'text/plain' });
-  const inp = codeInput({ label: 'HTML', accept: '.html,.htm,.md,.markdown,.txt,text/html,text/markdown,text/plain', onInput: run, placeholder: 'Paste HTML, or copy part of a web page and paste it here…',
+  const inp = codeInput({ label: 'HTML', accept: '.html,.htm,.md,.markdown,.txt,text/html,text/markdown,text/plain', onInput: run, placeholder: 'Paste HTML, or copy part of a web page and paste it here...',
     onFile: (f) => { const md = /\.(md|markdown)$/i.test(f.name); if (md !== (st.dir === 'm2h')) setDir(md ? 'm2h' : 'h2m'); } });
   // Pasting rich text (from a web page, Word, Google Docs) gives us its HTML.
   inp.ta.addEventListener('paste', (e) => {

@@ -79,7 +79,7 @@ export const MODES = [
   { id: 'regex', name: 'Regular expression', hint: 'Escapes characters that have a special meaning in a regex, so the text matches literally.',
     escape: (s) => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&').replace(/-/g, '\\x2d').replace(/\n/g, '\\n').replace(/\r/g, '\\r').replace(/\t/g, '\\t').replace(/[\u0000-\u001f\u007f]/g, (c) => `\\x${hex(c.charCodeAt(0), 2)}`),
     unescape: (s) => s.replace(/\\x([0-9a-fA-F]{2})|\\u([0-9a-fA-F]{4})|\\([\s\S])/g, (m, x, u, c) => (x || u ? String.fromCharCode(parseInt(x || u, 16)) : ({ n: '\n', r: '\r', t: '\t', f: '\f', v: '\v', 0: '\0' }[c] ?? c))) },
-  { id: 'bash', name: 'Shell (bash / sh)', hint: "Single-quoted for POSIX shells; text with control characters uses bash $'…' quoting.",
+  { id: 'bash', name: 'Shell (bash / sh)', hint: "Single-quoted for POSIX shells; text with control characters uses bash $'...' quoting.",
     escape: (s) => {
       if (s === '') return "''";
       if (/[\u0000-\u0008\u000b-\u001f\u007f]/.test(s)) return `$'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n').replace(/\r/g, '\\r').replace(/\t/g, '\\t').replace(/[\u0001-\u001f\u007f]/g, (c) => `\\x${hex(c.charCodeAt(0), 2)}`).replace(/\0/g, '')}'`;
@@ -105,7 +105,7 @@ export const MODES = [
       return o.wrap ? `"${r}"` : r;
     },
     unescape: (s, o) => decodeBackslashes(unwrap(s, ['"'], o).replace(/\\u+([0-9a-fA-F]{4})/g, '\\u$1'), { octal: true, x: false, braceU: false, simple: { s: ' ', $: '$' } }) },
-  { id: 'csharp', name: 'C#', hint: 'A regular C# string literal body ("…").',
+  { id: 'csharp', name: 'C#', hint: 'A regular C# string literal body ("...").',
     escape: (s, o) => {
       let r = s.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n').replace(/\r/g, '\\r').replace(/\t/g, '\\t').replace(/\0/g, '\\0').replace(/\u0007/g, '\\a').replace(/\u0008/g, '\\b').replace(/\f/g, '\\f').replace(/\v/g, '\\v')
         .replace(/[\u0001-\u001f\u007f\u0085\u2028\u2029]/g, (c) => `\\u${hex(c.charCodeAt(0), 4)}`);

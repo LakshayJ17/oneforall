@@ -135,19 +135,19 @@ export async function mount(root) {
         checkbox('Mark page breaks', o.breaks, (v) => { o.breaks = v; }),
         img,
         field('Pages', input({ value: o.pages, placeholder: 'All pages', oninput: (e) => { o.pages = e.target.value; } }), 'Leave empty for all pages, or e.g. 1-5.'),
-        h('p', { class: 'note' }, 'Text-based PDFs only. Tables become plain paragraphs — use PDF to Excel for tables, and OCR PDF for scans.'));
+        h('p', { class: 'note' }, 'Text-based PDFs only. Tables become plain paragraphs. Use PDF to Excel for tables, and OCR PDF for scans.'));
     },
     async run(state, status) {
       const o = state.opts;
       const f = state.files[0];
       const { Util } = await getPdfjs();
-      status.busy('Opening PDF…');
+      status.busy('Opening PDF...');
       const doc = await openPdfjsExtra(f);
       const pages = [];
       try {
         const idx = o.pages.trim() ? parseRanges(o.pages, doc.numPages) : [...Array(doc.numPages).keys()];
         for (let k = 0; k < idx.length; k++) {
-          status.progress(k / idx.length, `Reading page ${idx[k] + 1} (${k + 1} of ${idx.length})…`);
+          status.progress(k / idx.length, `Reading page ${idx[k] + 1} (${k + 1} of ${idx.length})...`);
           const page = await doc.getPage(idx[k] + 1);
           const paras = await pageParagraphs(page, Util);
           let image = null;

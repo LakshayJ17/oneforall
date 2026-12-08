@@ -19,14 +19,14 @@ export async function mount(root) {
     async run(state, status) {
       const f = state.files[0];
       const o = state.opts;
-      status.busy('Loading PowerPoint engine…');
+      status.busy('Loading PowerPoint engine...');
       const { default: PptxGenJS } = await import('pptxgenjs');
       const src = await openPdfjs(f);
       const numPages = src.numPages;
       const pptx = new PptxGenJS();
       try {
         const first = (await src.getPage(1)).getViewport({ scale: 1 });
-        // Slide dimensions in inches (1 pt = 1/72 in). PowerPoint allows 1–56 in; scale large pages down.
+        // Slide dimensions in inches (1 pt = 1/72 in). PowerPoint allows 1-56 in; scale large pages down.
         let sw = first.width / 72, sh = first.height / 72;
         const fit = Math.min(1, 56 / Math.max(sw, sh));
         const up = Math.max(1, 1 / Math.min(sw, sh)); // keep at least 1 inch
@@ -35,7 +35,7 @@ export async function mount(root) {
         pptx.layout = 'PDF';
         pptx.title = baseName(f.name);
         for (let i = 1; i <= src.numPages; i++) {
-          status.busy(`Rendering page ${i} of ${src.numPages}…`, (i - 1) / src.numPages);
+          status.busy(`Rendering page ${i} of ${src.numPages}...`, (i - 1) / src.numPages);
           const page = await src.getPage(i);
           const vp = page.getViewport({ scale: 1 });
           const canvas = await renderPage(page, o.dpi / 72);
@@ -54,7 +54,7 @@ export async function mount(root) {
       } finally {
         src.destroy();
       }
-      status.busy('Building PPTX…', 1);
+      status.busy('Building PPTX...', 1);
       const blob = await pptx.write({ outputType: 'blob', compression: true });
       const pptxBlob = new Blob([blob], { type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' });
       return [{ name: `${baseName(f.name)}.pptx`, blob: pptxBlob, note: `${numPages} slides` }];

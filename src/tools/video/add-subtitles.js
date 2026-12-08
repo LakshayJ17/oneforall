@@ -66,7 +66,7 @@ export async function mount(root) {
         s.subText = text;
         s.cues = parseSubs(text, s.subExt);
         if (!s.cues.length) { info.textContent = 'No subtitle lines were found in this file. Use an SRT, VTT, ASS or SSA file.'; s.cues = null; return; }
-        info.textContent = `${s.cues.length} subtitle lines · ${formatTime(s.cues[0].start)} – ${formatTime(s.cues[s.cues.length - 1].end)}`;
+        info.textContent = `${s.cues.length} subtitle lines · ${formatTime(s.cues[0].start)} - ${formatTime(s.cues[s.cues.length - 1].end)}`;
         list.replaceChildren(...s.cues.slice(0, 200).map((c) => h('div', { class: 'v2-cue' }, h('time', {}, `${formatTime(c.start)} → ${formatTime(c.end)}`), h('span', {}, c.text))));
         list.hidden = false;
         const isAss = s.subExt === 'ass' || s.subExt === 'ssa';
@@ -89,7 +89,7 @@ export async function mount(root) {
           checkbox('Outline', s.outline, (v) => { s.outline = v; }),
           checkbox('Dark box behind text', s.boxed, (v) => { s.boxed = v; })));
       const burnBox = h('div', { class: 'stack' }, assRow, styleBox,
-        field('Font file (optional, .ttf/.otf)', fontIn, 'The built-in font covers Latin, Greek and Cyrillic. For other scripts (Hindi, Arabic, Chinese…) upload a font that includes them.'));
+        field('Font file (optional, .ttf/.otf)', fontIn, 'The built-in font covers Latin, Greek and Cyrillic. For other scripts (Hindi, Arabic, Chinese...) upload a font that includes them.'));
       const softBox = h('div', { class: 'stack' },
         h('div', { class: 'grid2' },
           field('Language', select(LANGS, s.lang, (v) => { s.lang = v; })),
@@ -136,7 +136,7 @@ export async function mount(root) {
         }
       }
       // Burn-in via libass.
-      status.busy('Loading fonts…');
+      status.busy('Loading fonts...');
       const family = await ensureFonts(s.font);
       let subName;
       let subData;

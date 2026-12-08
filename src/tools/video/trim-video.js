@@ -15,7 +15,7 @@ export async function mount(root) {
       const s = state.opts;
       const f = state.files[0];
       if (s.forFile !== f) { s.forFile = f; s.start = 0; s.end = null; s.duration = null; }
-      const slot = h('div', { class: 'mt-range-slot' }, h('div', { class: 'loading' }, h('span', { class: 'spinner' }), 'Reading video…'));
+      const slot = h('div', { class: 'mt-range-slot' }, h('div', { class: 'loading' }, h('span', { class: 'spinner' }), 'Reading video...'));
       ctx.preview.ready.then((info) => {
         if (!Number.isFinite(info.duration) || info.duration <= 0) { slot.replaceChildren(h('div', { class: 'note warn' }, 'Could not read the video length.')); return; }
         s.duration = info.duration;

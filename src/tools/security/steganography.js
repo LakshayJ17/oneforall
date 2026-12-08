@@ -1,4 +1,4 @@
-// Steganography: Hide Text in Image — LSB embedding, PNG in/out via UPNG so pixel values survive exactly.
+// Steganography: Hide Text in Image - LSB embedding, PNG in/out via UPNG so pixel values survive exactly.
 import { h, button, segmented, field, checkbox, dropzone, createStatus, errorMessage, formatBytes, results, download } from '../../ui.js';
 import { textarea, copyButton, toolbar } from '../utils/_utils-common.js';
 import { enc, passwordField, panel } from './_security-common.js';
@@ -41,7 +41,7 @@ export async function mount(root) {
     const st = { cover: null, pixels: null, kind: 'text', secretFile: null, bpc: 1 };
     const status = createStatus();
     const out = h('div', {});
-    const msg = textarea({ class: 'textarea prose', placeholder: 'Secret message…', 'aria-label': 'Secret message' });
+    const msg = textarea({ class: 'textarea prose', placeholder: 'Secret message...', 'aria-label': 'Secret message' });
     const pw = passwordField({ placeholder: 'Optional password', meter: true, autocomplete: 'new-password' });
     const capBar = h('div', {}); const capWrap = h('div', { class: 'sec-cap' }, capBar); const capText = h('span', { class: 'sec-muted', id: 'stego-cap' });
     const coverInfo = h('p', { class: 'sec-muted' });
@@ -52,11 +52,11 @@ export async function mount(root) {
       const cap = capacity(st.pixels.data, st.bpc); const n = need();
       capWrap.hidden = false; capWrap.classList.toggle('over', n > cap);
       capBar.style.width = `${Math.min(100, cap ? (n / cap) * 100 : 100)}%`;
-      capText.textContent = `${formatBytes(n)} of ${formatBytes(cap)} used${n > cap ? ' — too large for this image' : ''}`;
+      capText.textContent = `${formatBytes(n)} of ${formatBytes(cap)} used${n > cap ? ' (too large for this image)' : ''}`;
     };
     const renderSecret = () => {
       if (st.kind === 'text') secretBox.replaceChildren(h('label', { class: 'field' }, h('span', { class: 'field-label' }, 'Secret message'), msg));
-      else secretBox.replaceChildren(dropzone({ compact: true, label: st.secretFile ? `${st.secretFile.name} · ${formatBytes(st.secretFile.size)} — choose another` : 'Choose the file to hide', hint: 'Small files only: it must fit in the image', onFiles: (f) => { st.secretFile = f[0]; renderSecret(); updateCap(); } }));
+      else secretBox.replaceChildren(dropzone({ compact: true, label: st.secretFile ? `${st.secretFile.name} · ${formatBytes(st.secretFile.size)} . Choose another` : 'Choose the file to hide', hint: 'Small files only: it must fit in the image', onFiles: (f) => { st.secretFile = f[0]; renderSecret(); updateCap(); } }));
     };
     msg.addEventListener('input', updateCap); pw.input.addEventListener('input', updateCap);
     renderSecret();
@@ -65,10 +65,10 @@ export async function mount(root) {
         if (!st.pixels) throw new Error('Choose a cover image first.');
         if (st.kind === 'text' && !msg.value) throw new Error('Type the message to hide.');
         if (st.kind === 'file' && !st.secretFile) throw new Error('Choose the file to hide.');
-        go.disabled = true; status.busy('Hiding…');
+        go.disabled = true; status.busy('Hiding...');
         await new Promise((r) => setTimeout(r, 30));
         const { body: payload, flags } = await buildPayload(st.kind === 'text' ? { text: msg.value, password: pw.value } : { file: { name: st.secretFile.name, bytes: new Uint8Array(await st.secretFile.arrayBuffer()) }, password: pw.value });
-        if (payload.length > capacity(st.pixels.data, st.bpc)) throw new Error(`The message needs ${formatBytes(payload.length)} but this image can hold ${formatBytes(capacity(st.pixels.data, st.bpc))}. Use a larger image${st.bpc === 1 ? ', or turn on “Double capacity”' : ''}.`);
+        if (payload.length > capacity(st.pixels.data, st.bpc)) throw new Error(`The message needs ${formatBytes(payload.length)} but this image can hold ${formatBytes(capacity(st.pixels.data, st.bpc))}. Use a larger image${st.bpc === 1 ? ', or turn on "Double capacity"' : ''}.`);
         const px = embed(st.pixels.data, payload, flags, st.bpc);
         const UPNG = await getUpng();
         const png = new Uint8Array(UPNG.encode([px.buffer], st.pixels.width, st.pixels.height, 0));
@@ -78,11 +78,11 @@ export async function mount(root) {
         status.clear();
         const name = `${st.cover.name.replace(/\.[^.]+$/, '')}-secret.png`;
         out.replaceChildren(results([{ name, blob: new Blob([png], { type: 'image/png' }), note: pw.value ? 'message hidden · password-protected' : 'message hidden' }], { title: 'Image with hidden message' }),
-          h('div', { class: 'note warn' }, 'Send this PNG as a file (email attachment, cloud link, “send as document”). Messaging apps and social networks re-compress photos, and converting to JPEG, resizing or editing destroys the hidden message.'));
+          h('div', { class: 'note warn' }, 'Send this PNG as a file (email attachment, cloud link, "send as document"). Messaging apps and social networks re-compress photos, and converting to JPEG, resizing or editing destroys the hidden message.'));
       } catch (e) { status.error(errorMessage(e)); } finally { go.disabled = false; }
     }, { iconName: 'EyeOff' });
     body.replaceChildren(panel('1. Cover image',
-      dropzone({ accept: 'image/*', compact: true, label: 'Choose the image to hide the message in', hint: 'PNG, JPG, WebP… the result is always a PNG', onFiles: async (f) => {
+      dropzone({ accept: 'image/*', compact: true, label: 'Choose the image to hide the message in', hint: 'PNG, JPG, WebP... the result is always a PNG', onFiles: async (f) => {
         try { status.clear(); st.pixels = await coverPixels(f[0]); st.cover = f[0]; coverInfo.textContent = `${f[0].name} · ${st.pixels.width} × ${st.pixels.height}`; updateCap(); } catch (e) { st.pixels = null; coverInfo.textContent = ''; updateCap(); status.error(errorMessage(e)); }
       } }), coverInfo),
     panel('2. What to hide',
@@ -106,7 +106,7 @@ export async function mount(root) {
       out.replaceChildren();
       if (!found) return;
       try {
-        status.busy('Reading…');
+        status.busy('Reading...');
         const r = await openPayload(found, pw.value);
         status.clear();
         if (r.text != null) out.replaceChildren(panel('Hidden message', h('textarea', { class: 'textarea prose', readOnly: true, id: 'stego-out', rows: Math.min(14, r.text.split('\n').length + 2), 'aria-label': 'Hidden message', value: r.text }), toolbar(copyButton(r.text))));

@@ -127,7 +127,7 @@ export async function cleanOoxml(data, kind, opts = {}) {
   // --- docProps/custom.xml
   const custom = await read('docProps/custom.xml');
   if (custom != null) {
-    for (const m of custom.matchAll(/<property\b[^>]*\bname="([^"]*)"[^>]*>([\s\S]*?)<\/property>/g)) add(`Custom property “${unesc(m[1])}”`, strip(m[2]));
+    for (const m of custom.matchAll(/<property\b[^>]*\bname="([^"]*)"[^>]*>([\s\S]*?)<\/property>/g)) add(`Custom property "${unesc(m[1])}"`, strip(m[2]));
     await dropPart('docProps/custom.xml');
     await dropRel('_rels/.rels', (r) => /custom-properties/.test(r));
   }
@@ -167,7 +167,7 @@ export async function cleanOoxml(data, kind, opts = {}) {
       }
     }
     if (comments) add('Comments', `${comments} comment${comments > 1 ? 's' : ''}`, o.comments);
-    if (comments && !o.comments) notes.push('Comments were kept, with their author names replaced by “Author”.');
+    if (comments && !o.comments) notes.push('Comments were kept, with their author names replaced by "Author".');
     if (authors.size) add('Author names on comments and tracked changes', [...authors].join(', '));
     if (tracked) { add('Tracked changes', `${tracked} change${tracked > 1 ? 's' : ''} (kept, author names and dates removed)`, false); notes.push('Tracked changes are still in the document, without names. To remove the changes themselves, accept or reject them in Word first.'); }
     if (rsids) add('Editing-session IDs (rsid)', `${rsids} markers`);
@@ -229,7 +229,7 @@ export async function cleanPdf(data, PDFLib) {
       const key = k.decodeText ? k.decodeText() : String(k).slice(1);
       let val = v instanceof PDFString || v instanceof PDFHexString ? v.decodeText() : String(v);
       if (/Date$/.test(key)) { const m = val.match(/D:(\d{4})(\d\d)?(\d\d)?(\d\d)?(\d\d)?/); if (m) val = `${m[1]}-${m[2] || '01'}-${m[3] || '01'}${m[4] ? ` ${m[4]}:${m[5] || '00'}` : ''}`; }
-      found.push({ label: PDF_LABEL[key] || `Custom field “${key}”`, value: val.slice(0, 300), removed: true });
+      found.push({ label: PDF_LABEL[key] || `Custom field "${key}"`, value: val.slice(0, 300), removed: true });
     }
     for (const k of [...info.keys()]) info.delete(k);
   }

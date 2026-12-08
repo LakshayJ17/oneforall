@@ -6,7 +6,7 @@ export const NAMED = Object.fromEntries(NAMED_SRC.split(' ').map((p) => p.split(
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const round = (x, d = 0) => { const f = 10 ** d; return Math.round(x * f) / f; };
 
-/** Parse a CSS-ish color string → {r,g,b,a} with r,g,b in 0–255 (floats) and a in 0–1. Throws on failure. */
+/** Parse a CSS-ish color string → {r,g,b,a} with r,g,b in 0-255 (floats) and a in 0-1. Throws on failure. */
 export function parseColor(input) {
   const s = String(input).trim().toLowerCase();
   if (!s) throw new Error('Enter a color.');
@@ -34,7 +34,7 @@ export function parseColor(input) {
     else if (fn === 'hsl' || fn === 'hsla') rgb = hslToRgb(hue(args[0]), num(args[1], 100), num(args[2], 100));
     else if (fn === 'hsv' || fn === 'hsb') rgb = hsvToRgb(hue(args[0]), num(args[1], 100), num(args[2], 100));
     else if (fn === 'hwb') rgb = hwbToRgb(hue(args[0]), num(args[1], 100), num(args[2], 100));
-    else if (fn === 'cmyk' || fn === 'device-cmyk') rgb = cmykToRgb(...args.slice(0, 4).map((v) => clamp(num(v, 1)))); // 0–1 numbers or percentages
+    else if (fn === 'cmyk' || fn === 'device-cmyk') rgb = cmykToRgb(...args.slice(0, 4).map((v) => clamp(num(v, 1)))); // 0-1 numbers or percentages
     else if (fn === 'oklch') rgb = oklchToRgb(num(args[0], 1), num(args[1], 0.4), hue(args[2]));
     else if (fn === 'oklab') rgb = oklabToRgb(num(args[0], 1), num(args[1], 0.4), num(args[2], 0.4));
     else throw new Error(`Unsupported color function "${fn}()".`);
@@ -44,7 +44,7 @@ export function parseColor(input) {
   throw new Error('Unrecognized color. Try #ff8800, rgb(255 136 0), hsl(32 100% 50%), oklch(0.75 0.18 55) or a CSS name.');
 }
 
-// HSL with s,l in 0–100
+// HSL with s,l in 0-100
 export function hslToRgb(h, s, l) {
   s = clamp(s / 100); l = clamp(l / 100); h = ((h % 360) + 360) % 360;
   const k = (n) => (n + h / 30) % 12;

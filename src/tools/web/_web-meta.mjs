@@ -43,7 +43,7 @@ export function buildMeta(m0) {
   if (m.image) { prop('og:image:alt', m.imageAlt); prop('og:image:width', m.imageW); prop('og:image:height', m.imageH); }
   prop('og:locale', m.locale);
   if (m.ogType === 'article') { prop('article:author', m.articleAuthor); prop('article:published_time', m.published); prop('article:modified_time', m.modified); }
-  if (L.length > before) { L.splice(before, 0, '', '<!-- Open Graph (Facebook, LinkedIn, WhatsApp, iMessage, Slack…) -->'); }
+  if (L.length > before) { L.splice(before, 0, '', '<!-- Open Graph (Facebook, LinkedIn, WhatsApp, iMessage, Slack...) -->'); }
   void og;
   const b2 = L.length;
   meta('twitter:card', m.twCard);
@@ -74,16 +74,16 @@ export function audit(x) {
   else {
     if (x.titles.length > 1) E(`${x.titles.length} <title> tags found. Keep exactly one.`);
     const n = [...x.titles[0].trim()].length;
-    if (n < LIMITS.titleChars[0]) W(`Title is short (${n} characters). Aim for ${LIMITS.titleChars[0]}–${LIMITS.titleChars[1]}.`);
-    else if (n > LIMITS.titleChars[1]) W(`Title is long (${n} characters) and will probably be cut off. Aim for ${LIMITS.titleChars[0]}–${LIMITS.titleChars[1]}.`);
+    if (n < LIMITS.titleChars[0]) W(`Title is short (${n} characters). Aim for ${LIMITS.titleChars[0]}-${LIMITS.titleChars[1]}.`);
+    else if (n > LIMITS.titleChars[1]) W(`Title is long (${n} characters) and will probably be cut off. Aim for ${LIMITS.titleChars[0]}-${LIMITS.titleChars[1]}.`);
     else OK(`Title length is good (${n} characters).`);
   }
   if (!x.descriptions.length || !x.descriptions[0].trim()) E('No meta description. Google will pick text from the page instead.');
   else {
     if (x.descriptions.length > 1) E(`${x.descriptions.length} meta descriptions found. Keep exactly one.`);
     const n = [...x.descriptions[0].trim()].length;
-    if (n < LIMITS.descChars[0]) W(`Description is short (${n} characters). Aim for ${LIMITS.descChars[0]}–${LIMITS.descChars[1]}.`);
-    else if (n > LIMITS.descChars[1]) W(`Description is long (${n} characters) and will be cut off. Aim for ${LIMITS.descChars[0]}–${LIMITS.descChars[1]}.`);
+    if (n < LIMITS.descChars[0]) W(`Description is short (${n} characters). Aim for ${LIMITS.descChars[0]}-${LIMITS.descChars[1]}.`);
+    else if (n > LIMITS.descChars[1]) W(`Description is long (${n} characters) and will be cut off. Aim for ${LIMITS.descChars[0]}-${LIMITS.descChars[1]}.`);
     else OK(`Description length is good (${n} characters).`);
   }
   if (!x.canonicals.length) W('No canonical link. Add one to avoid duplicate-content problems.');

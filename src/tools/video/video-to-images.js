@@ -70,7 +70,7 @@ export async function mount(root) {
       if (ext === 'jpg') {
         const conv = [];
         for (let i = 0; i < res.length; i++) {
-          status.progress(i / res.length, `Encoding JPG ${i + 1}/${res.length}…`);
+          status.progress(i / res.length, `Encoding JPG ${i + 1}/${res.length}...`);
           const img = await loadImage(new Blob([res[i].data], { type: 'image/png' }));
           const c = makeCanvas(img.naturalWidth, img.naturalHeight);
           c.getContext('2d').drawImage(img, 0, 0);

@@ -27,7 +27,7 @@ async function fetchModel() {
   if (cache) {
     const hit = await cache.match(MODEL_URL);
     if (hit) {
-      self.postMessage({ type: 'status', text: 'Loading the AI model from your browser cache…' });
+      self.postMessage({ type: 'status', text: 'Loading the AI model from your browser cache...' });
       return new Uint8Array(await hit.arrayBuffer());
     }
   }
@@ -60,7 +60,7 @@ function getSession() {
     sessionP = (async () => {
       const ort = await getOrt();
       const bytes = await fetchModel();
-      self.postMessage({ type: 'status', text: 'Starting the AI model…' });
+      self.postMessage({ type: 'status', text: 'Starting the AI model...' });
       const session = await ort.InferenceSession.create(bytes, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' });
       return { ort, session };
     })().catch((e) => { sessionP = null; throw e; });
@@ -75,7 +75,7 @@ self.onmessage = async (e) => {
   cancelled = false;
   try {
     const { ort, session } = await getSession();
-    self.postMessage({ type: 'status', text: 'Separating…' });
+    self.postMessage({ type: 'status', text: 'Separating...' });
     const t0 = performance.now();
     const run = async (mix, mag) => {
       const out = await session.run({

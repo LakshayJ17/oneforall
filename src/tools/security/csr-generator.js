@@ -1,4 +1,4 @@
-// CSR & Self-Signed Certificate Generator — new key (WebCrypto) + PKCS#10 request or X.509 certificate (pkijs).
+// CSR & Self-Signed Certificate Generator - new key (WebCrypto) + PKCS#10 request or X.509 certificate (pkijs).
 import { h, button, select, segmented, field, numberInput, checkbox, createStatus, errorMessage, download, zipFiles } from '../../ui.js';
 import { copyButton, toolbar } from '../utils/_utils-common.js';
 import { passwordField, panel, pem } from './_security-common.js';
@@ -31,7 +31,7 @@ export async function mount(root) {
       if (subject.C && !/^[A-Za-z]{2}$/.test(subject.C)) throw new Error('Country must be a two-letter code such as US, IN or DE.');
       if (st.mode === 'cert' && !(st.days >= 1 && st.days <= 9125)) throw new Error('Validity must be between 1 and 9125 days.');
       go.disabled = true;
-      status.busy('Generating key…');
+      status.busy('Generating key...');
       await new Promise((r) => setTimeout(r, 30));
       const x = await import('./_security-x509.js');
       // Include the common name as a SAN when it looks like a host: modern clients ignore CN.

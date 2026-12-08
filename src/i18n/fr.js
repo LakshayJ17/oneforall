@@ -4,7 +4,7 @@ export default {
     "heroTitleA": "Tous les outils de fichiers dont vous avez besoin,",
     "heroTitleB": "au même endroit.",
     "lead": "{n} outils gratuits pour PDF, images, vidéo, audio, documents Office, archives et plus encore. Vos fichiers sont traités sur votre appareil et ne quittent jamais votre ordinateur.",
-    "searchPlaceholder": "Rechercher un outil… ex. « compresser pdf », « mp4 en gif », « heic »",
+    "searchPlaceholder": "Rechercher un outil... ex. « compresser pdf », « mp4 en gif », « heic »",
     "searchLabel": "Rechercher des outils",
     "trustPrivate": "Confidentiel : aucun envoi",
     "trustFast": "Rapide, sans file d'attente",
@@ -14,7 +14,7 @@ export default {
     "catTools": "Outils {name}",
     "moreTools": "Plus d'outils {name}",
     "noMatch": "Aucun outil ne correspond à votre recherche.",
-    "loadingTool": "Chargement de l'outil…",
+    "loadingTool": "Chargement de l'outil...",
     "notFound": "Page introuvable",
     "backHome": "Retour à tous les outils",
     "toolUnavailable": "Cet outil n'est pas encore disponible.",
@@ -39,12 +39,12 @@ export default {
     "phoneQrAlt": "Code QR pour envoyer un fichier depuis votre téléphone",
     "phoneQrTitle": "Importer depuis votre téléphone",
     "phoneQrSub": "Scannez avec l'appareil photo du téléphone, choisissez une photo ou un fichier : il s'ouvre ici.",
-    "phoneQrStarting": "Préparation du code…",
+    "phoneQrStarting": "Préparation du code...",
     "phoneQrWaiting": "Prêt : scannez pour vous connecter",
     "phoneQrLocal": "Votre téléphone ne peut pas joindre localhost. Ouvrez ce site via son adresse réseau.",
     "phoneQrConnected": "Connecté à {device} : choisissez des fichiers sur le téléphone",
     "phoneQrPhone": "votre téléphone",
-    "phoneQrReceiving": "Réception de {name}… {pct} %",
+    "phoneQrReceiving": "Réception de {name}... {pct} %",
     "phoneQrError": "Connexion impossible. Vérifiez votre connexion internet et rechargez.",
     "continueWith": "Continuer avec un autre outil",
     "continueHint": "Envoyer {name} vers :",
@@ -286,7 +286,7 @@ export default {
     },
     "resize-pdf": {
       "name": "Redimensionner les pages PDF",
-      "desc": "Changez le format de page (A4, Lettre…) ou mettez le contenu à l'échelle.",
+      "desc": "Changez le format de page (A4, Lettre...) ou mettez le contenu à l'échelle.",
       "kw": "format page a4 lettre échelle"
     },
     "alternate-mix-pdf": {
@@ -536,7 +536,7 @@ export default {
     },
     "crop-video": {
       "name": "Recadrer une vidéo",
-      "desc": "Recadrez une vidéo visuellement ou à un format (9:16, 1:1…).",
+      "desc": "Recadrez une vidéo visuellement ou à un format (9:16, 1:1...).",
       "kw": "recadrer format vertical carré reels"
     },
     "watermark-video": {

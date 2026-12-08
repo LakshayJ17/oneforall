@@ -1,4 +1,4 @@
-// Digital signature (PAdES / PKCS#7) — cryptographically sign a PDF with a .p12/.pfx certificate or a new
+// Digital signature (PAdES / PKCS#7) - cryptographically sign a PDF with a .p12/.pfx certificate or a new
 // self-signed certificate. Signing is an incremental update, so earlier signatures stay valid.
 import { h, icon, button, field, segmented, checkbox, input, select, results, download, baseName, errorMessage } from '../../ui.js';
 import { openPdfjs, pdfBlob } from '../../lib/pdf.js';
@@ -10,7 +10,7 @@ import { signPdf, findSignatures, displayDate } from './_pdf5-sign.js';
 export async function mount(root) {
   return singleFileFlow(root, {
     dropLabel: 'Choose a PDF to sign',
-    dropHint: 'Signed in your browser with your certificate — the file and key never leave your device.',
+    dropHint: 'Signed in your browser with your certificate. The file and key never leave your device.',
     onFile: (file, area, { reset, status }) => signFlow(file, area, reset, status),
   });
 }
@@ -132,7 +132,7 @@ async function signFlow(file, area, reset, status) {
       if (!p12File) { status.error('Choose your .p12 or .pfx certificate file first.'); return; }
       const b = e.currentTarget; b.disabled = true;
       try {
-        status.busy('Opening certificate…');
+        status.busy('Opening certificate...');
         st.identity = await loadP12(new Uint8Array(await p12File.arrayBuffer()), p12Pw.value);
         status.clear();
         showIdentity();
@@ -147,7 +147,7 @@ async function signFlow(file, area, reset, status) {
   const cYears = select([['1', '1 year'], ['2', '2 years'], ['3', '3 years'], ['5', '5 years'], ['10', '10 years']], '3');
   const cPw = input({ type: 'password', placeholder: 'Protects the .p12 file', autocomplete: 'new-password' });
   const createPane = h('div', { class: 'p5-stack' },
-    h('p', { class: 'p5-note' }, 'Creates a personal certificate in your browser. PDF readers will show the signature as valid but the signer as “unknown/untrusted”, because no certificate authority vouches for it. Keep the downloaded .p12 to sign future documents with the same identity.'),
+    h('p', { class: 'p5-note' }, 'Creates a personal certificate in your browser. PDF readers will show the signature as valid but the signer as "unknown/untrusted", because no certificate authority vouches for it. Keep the downloaded .p12 to sign future documents with the same identity.'),
     field('Name', cName), field('Email', cEmail),
     h('div', { class: 'p5-grid2' }, field('Organization', cOrg), field('Country', cCountry)),
     h('div', { class: 'p5-grid2' }, field('Valid for', cYears), field('Password', cPw)),
@@ -157,7 +157,7 @@ async function signFlow(file, area, reset, status) {
       if (cCountry.value.trim() && !/^[A-Za-z]{2}$/.test(cCountry.value.trim())) { status.error('Country must be a two-letter code such as US, IN or DE.'); return; }
       const b = e.currentTarget; b.disabled = true;
       try {
-        status.busy('Generating a 2048-bit RSA key…');
+        status.busy('Generating a 2048-bit RSA key...');
         const { p12, identity } = await createSelfSigned({ name, email: cEmail.value.trim(), org: cOrg.value.trim(), country: cCountry.value.trim().toUpperCase(), years: +cYears.value, password: cPw.value });
         st.identity = identity;
         lastP12 = { p12, name };
@@ -219,7 +219,7 @@ async function signFlow(file, area, reset, status) {
 
   /* ---------------- Advanced + sign ---------------- */
   const advCard = card('4 · Format',
-    field('Signature format', select([['ETSI.CAdES.detached', 'PAdES baseline (ETSI.CAdES.detached) — recommended'], ['adbe.pkcs7.detached', 'Adobe PKCS#7 detached (legacy readers)']], st.subFilter, (v) => { st.subFilter = v; }),
+    field('Signature format', select([['ETSI.CAdES.detached', 'PAdES baseline (ETSI.CAdES.detached), recommended'], ['adbe.pkcs7.detached', 'Adobe PKCS#7 detached (legacy readers)']], st.subFilter, (v) => { st.subFilter = v; }),
       'Both use SHA-256 and are accepted by Adobe Acrobat, Foxit and poppler.'));
 
   const signBtn = button('Sign PDF', doSign, { iconName: 'PenTool' });
@@ -246,11 +246,11 @@ async function signFlow(file, area, reset, status) {
         imageType: st.image ? st.image.type : undefined,
         border: st.border,
       } : false;
-      if (visible && !visible.lines.length && !visible.image) { status.error('The visible signature is empty — tick at least one line or add an image, or choose “Invisible”.'); signBtn.disabled = false; return; }
+      if (visible && !visible.lines.length && !visible.image) { status.error('The visible signature is empty. Tick at least one line or add an image, or choose "Invisible".'); signBtn.disabled = false; return; }
       const out = await signPdf(bytes, { identity: st.identity, subFilter: st.subFilter, reason: st.reason.trim(), location: st.location.trim(), contact: st.contact.trim(), visible, date }, (m) => status.busy(m));
       status.success(`Signed by ${i.name || i.subject} on ${fmtDate(date)}.`);
       const res = results([{ blob: pdfBlob(out), name: `${baseName(file.name)}-signed.pdf`, note: 'digitally signed' }], { onReset: reset, title: 'Your signed PDF is ready' });
-      res.append(h('p', { class: 'p5-note' }, 'Tip: don’t edit the signed file — any change after signing will be reported as tampering. Open it in Adobe Acrobat or the Verify Signature tool to check it.'));
+      res.append(h('p', { class: 'p5-note' }, 'Tip: don\'t edit the signed file. Any change after signing will be reported as tampering. Open it in Adobe Acrobat or the Verify Signature tool to check it.'));
       area.replaceChildren(res);
     } catch (err) {
       console.error(err);

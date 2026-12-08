@@ -94,7 +94,7 @@ export function exportBar(actions, { note } = {}) {
     btns.forEach((b) => { b.disabled = true; });
     out.replaceChildren();
     status.clear();
-    status.busy(`${a.busy || 'Preparing'}…`);
+    status.busy(`${a.busy || 'Preparing'}...`);
     try {
       const r = await a.run(status);
       const o = Array.isArray(r) ? { items: r } : r;

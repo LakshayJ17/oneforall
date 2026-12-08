@@ -163,7 +163,7 @@ export async function mount(root) {
           args: ['-i', 'cam.webm', '-map', '0:v:0', '-map', '0:a?', '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', 'cam.mp4'],
           output: 'cam.mp4', duration: secs, label: 'Converting to MP4',
         });
-        conv.success('MP4 ready, downloading…');
+        conv.success('MP4 ready, downloading...');
         download(outBlob(res.data, 'video/mp4'), `${base}.mp4`);
       } catch (e) { conv.error(errorMessage(e)); } finally { convBtn.disabled = false; }
     }, { variant: 'secondary', iconName: 'Repeat' });

@@ -78,7 +78,7 @@ export const KINDS = {
   control: { label: 'Control character', why: 'Non-printing control code. Can break parsers and file formats.', severity: 'medium' },
   'invisible-format': { label: 'Invisible format character', why: 'Has no visible glyph.', severity: 'medium' },
   'soft-hyphen': { label: 'Soft hyphen', why: 'Invisible unless a line breaks at it. Breaks search and matching.', severity: 'medium' },
-  'special-space': { label: 'Non-standard space', why: 'Looks like a normal space but is a different character (no-break, narrow, thin…). Breaks search, splitting and code.', severity: 'medium' },
+  'special-space': { label: 'Non-standard space', why: 'Looks like a normal space but is a different character (no-break, narrow, thin...). Breaks search, splitting and code.', severity: 'medium' },
   filler: { label: 'Blank filler character', why: 'Renders as empty space although it counts as a letter.', severity: 'medium' },
   'line-separator': { label: 'Unicode line/paragraph separator', why: 'An unusual line break that many programs do not treat as one.', severity: 'medium' },
   bom: { label: 'Byte order mark', why: 'Invisible marker; harmless at the very start of a file, a stray character anywhere else.', severity: 'medium' },
@@ -133,7 +133,7 @@ export function scan(text, { withChars = true, maxIssues = 5000 } = {}) {
     else if (SPECIAL_SPACES.has(c)) kind = 'special-space';
     else if (ZERO_WIDTH.has(c)) kind = 'zero-width';
     else if (c === 0x200c || c === 0x200d) {
-      // Joiners are legitimate inside emoji sequences and in scripts that need them (Persian, Hindi…).
+      // Joiners are legitimate inside emoji sequences and in scripts that need them (Persian, Hindi...).
       const prev = prevVisible(i), next = cps[i + 1];
       const emoji = c === 0x200d && isPict(prev) && isPict(next);
       const script = prev != null && JOINER_SCRIPTS.has(scriptOf(prev));
@@ -235,7 +235,7 @@ export function clean(text, o = {}) {
 /** UTF-8 and UTF-16 code units for one code point, as hex strings. */
 export function encodings(cp) {
   let u8;
-  if (cp >= 0xd800 && cp <= 0xdfff) u8 = '—';
+  if (cp >= 0xd800 && cp <= 0xdfff) u8 = '-';
   else u8 = Array.from(new TextEncoder().encode(String.fromCodePoint(cp)), (b) => b.toString(16).toUpperCase().padStart(2, '0')).join(' ');
   const s = cp > 0xffff ? String.fromCodePoint(cp) : String.fromCharCode(cp);
   const u16 = Array.from({ length: s.length }, (_, i) => s.charCodeAt(i).toString(16).toUpperCase().padStart(4, '0')).join(' ');

@@ -31,7 +31,7 @@ export async function mount(root) {
   let recent = [];
   let lastSeen = 0;
 
-  const noteOut = h('div', { class: 'm3-big', 'data-note': '' }, '–');
+  const noteOut = h('div', { class: 'm3-big', 'data-note': '' }, '-');
   const freqOut = h('div', { class: 'field-hint mono', 'data-freq': '' }, 'Start the tuner and play one string');
   const centsOut = h('div', { style: { fontWeight: '700', fontVariantNumeric: 'tabular-nums' }, 'data-cents': '' }, '');
   const pin = h('div', { class: 'pin' });
@@ -91,7 +91,7 @@ export async function mount(root) {
     pin.className = `pin ${inTune ? 'ok' : 'off'}`;
     needle.setAttribute('aria-valuenow', cents.toFixed(1));
     centsOut.dataset.cents = cents.toFixed(2);
-    centsOut.textContent = inTune ? 'In tune' : `${Math.abs(cents).toFixed(0)} cents ${cents < 0 ? 'flat — tune up' : 'sharp — tune down'}`;
+    centsOut.textContent = inTune ? 'In tune' : `${Math.abs(cents).toFixed(0)} cents ${cents < 0 ? 'flat, tune up' : 'sharp, tune down'}`;
   }
 
   function poll() {

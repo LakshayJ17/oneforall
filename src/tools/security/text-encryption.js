@@ -1,4 +1,4 @@
-// Encrypt / Decrypt Text — AES-256-GCM with a PBKDF2-derived key (see _security-common.js "OFAT" container).
+// Encrypt / Decrypt Text - AES-256-GCM with a PBKDF2-derived key (see _security-common.js "OFAT" container).
 import { h, button, segmented, createStatus, errorMessage, download } from '../../ui.js';
 import { textarea, copyButton, toolbar } from '../utils/_utils-common.js';
 import { enc, dec, b64, unb64, b64url, encryptMessage, decryptMessage, passwordField, panel, PBKDF2_ITERATIONS } from './_security-common.js';
@@ -8,7 +8,7 @@ const END = '-----END OFA ENCRYPTED MESSAGE-----';
 
 export const armor = (bytes) => `${BEGIN}\n${b64(bytes).match(/.{1,64}/g).join('\n')}\n${END}`;
 
-/** Accepts an armored block, bare Base64 / Base64url, or a share link containing #m=… */
+/** Accepts an armored block, bare Base64 / Base64url, or a share link containing #m=... */
 export function parseCipherText(text) {
   let t = text.trim();
   const link = t.match(/#m=([A-Za-z0-9_-]+)/);
@@ -32,14 +32,14 @@ export async function mount(root) {
     status.clear();
     const out = h('div', { class: 'stack' });
     if (mode === 'enc') {
-      const input = textarea({ class: 'textarea prose', placeholder: 'Type or paste the text to protect…', 'aria-label': 'Text to encrypt' });
+      const input = textarea({ class: 'textarea prose', placeholder: 'Type or paste the text to protect...', 'aria-label': 'Text to encrypt' });
       const pw = passwordField({ meter: true, generate: true, autocomplete: 'new-password' });
       const go = button('Encrypt text', async () => {
         try {
           if (!input.value) throw new Error('Enter some text to encrypt.');
           if (!pw.value) throw new Error('Enter a password.');
           go.disabled = true;
-          status.busy('Encrypting…');
+          status.busy('Encrypting...');
           const bytes = await encryptMessage(enc.encode(input.value), pw.value);
           status.clear();
           const armored = armor(bytes);
@@ -63,7 +63,7 @@ export async function mount(root) {
           h('p', { class: 'sec-muted' }, `AES-256-GCM with a key derived from your password (PBKDF2-HMAC-SHA256, ${PBKDF2_ITERATIONS.toLocaleString()} iterations, random salt). Nothing leaves your device.`)),
         out);
     } else {
-      const input = textarea({ placeholder: 'Paste the encrypted message or the share link…', 'aria-label': 'Encrypted message' });
+      const input = textarea({ placeholder: 'Paste the encrypted message or the share link...', 'aria-label': 'Encrypted message' });
       if (fromLink) input.value = fromLink;
       const pw = passwordField({ autocomplete: 'off' });
       const go = button('Decrypt text', async () => {
@@ -71,7 +71,7 @@ export async function mount(root) {
           const bytes = parseCipherText(input.value);
           if (!pw.value) throw new Error('Enter the password.');
           go.disabled = true;
-          status.busy('Decrypting…');
+          status.busy('Decrypting...');
           const plain = await decryptMessage(bytes, pw.value);
           let text;
           try { text = dec.decode(plain); } catch { throw new Error('The message decrypted, but it is not text.'); }

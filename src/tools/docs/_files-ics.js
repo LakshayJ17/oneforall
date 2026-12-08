@@ -385,13 +385,13 @@ export function rowsToEvents(rows, defaultTz = '') {
   const H = rows[0].map((x) => String(x ?? '').trim().toLowerCase());
   const col = (...names) => H.findIndex((x) => names.includes(x));
   const ix = { subject: col('subject', 'title', 'summary', 'event', 'name'), sd: col('start date', 'date', 'start'), st: col('start time', 'time'), ed: col('end date', 'end'), et: col('end time'), all: col('all day event', 'all day', 'allday'), desc: col('description', 'notes', 'details'), loc: col('location', 'place', 'where'), tz: col('time zone', 'timezone', 'tz'), rr: col('repeat', 'rrule', 'recurrence'), rem: col('reminder (minutes)', 'reminder', 'alarm'), org: col('organizer'), att: col('attendees', 'guests'), url: col('url', 'link'), cat: col('categories', 'category'), status: col('status'), uid: col('uid') };
-  if (ix.subject < 0 || ix.sd < 0) throw new Error('The table needs at least a “Subject” (or Title) column and a “Start Date” column.');
+  if (ix.subject < 0 || ix.sd < 0) throw new Error('The table needs at least a "Subject" (or Title) column and a "Start Date" column.');
   const events = []; const skipped = [];
   rows.slice(1).forEach((r, i) => {
     const g = (k) => (ix[k] >= 0 ? String(r[ix[k]] ?? '').trim() : '');
     if (!r.some((c) => String(c ?? '').trim())) return;
     const sd = parseDateCell(g('sd'));
-    if (!sd) { skipped.push({ row: i + 2, reason: `start date “${g('sd')}” is not a date` }); return; }
+    if (!sd) { skipped.push({ row: i + 2, reason: `start date "${g('sd')}" is not a date` }); return; }
     const st = parseTimeCell(g('st')) || (/[T ]\d{1,2}:\d{2}/.test(g('sd')) ? parseTimeCell(/(\d{1,2}:\d{2}(?::\d{2})?\s*[ap]?m?)/i.exec(g('sd'))[1]) : null);
     const allDay = /^(true|yes|1|y)$/i.test(g('all')) || !st;
     const ed = parseDateCell(g('ed')) || sd;

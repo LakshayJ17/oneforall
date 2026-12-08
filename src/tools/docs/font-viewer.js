@@ -16,7 +16,7 @@ export async function mount(root) {
   const ui = { tab: 'preview', text: SAMPLE, size: 48, axes: {}, feats: {}, page: 0, q: '', sel: null, preset: 'latin1', chars: PRESETS[1][2], keepFeat: true, freeze: false, fmts: { woff2: true, woff: false, sfnt: false, css: true }, rights: false };
 
   const open = async (file, ttcIndex = 0) => {
-    status.busy('Reading font…');
+    status.busy('Reading font...');
     try {
       const bytes = new Uint8Array(await file.arrayBuffer());
       const { sfnt, kind, source, ttcFonts } = await toSfnt(bytes, { ttcIndex });
@@ -123,13 +123,13 @@ export async function mount(root) {
     const blocked = !fl.canSubset || fl.restricted;
     const run = async () => {
       try {
-        if (blocked && !ui.rights) throw new Error('This font’s licence flags do not allow subsetting or embedding. Tick the box to confirm you have the rights.');
+        if (blocked && !ui.rights) throw new Error('This font\'s licence flags do not allow subsetting or embedding. Tick the box to confirm you have the rights.');
         const set = parseChars(ui.chars); if (!set.size) throw new Error('Choose some characters to keep.');
-        status.busy('Subsetting with HarfBuzz…');
+        status.busy('Subsetting with HarfBuzz...');
         const sub = await subsetFont(st.sfnt, set, { keepAllFeatures: ui.keepFeat, pin: ui.freeze && st.fvar ? { ...ui.axes } : null });
         const base = `${safeName(baseOf(st.file.name), 'font')}-subset`; const ext = st.kind === 'otf' ? 'otf' : 'ttf';
         const items = [];
-        if (ui.fmts.woff2) { status.busy('Compressing to WOFF2…'); items.push({ name: `${base}.woff2`, blob: new Blob([await sfntToWoff2(sub)], { type: 'font/woff2' }) }); }
+        if (ui.fmts.woff2) { status.busy('Compressing to WOFF2...'); items.push({ name: `${base}.woff2`, blob: new Blob([await sfntToWoff2(sub)], { type: 'font/woff2' }) }); }
         if (ui.fmts.woff) items.push({ name: `${base}.woff`, blob: new Blob([await sfntToWoff(sub)], { type: 'font/woff' }) });
         if (ui.fmts.sfnt || !items.length) items.push({ name: `${base}.${ext}`, blob: new Blob([sub], { type: `font/${ext}` }) });
         if (ui.fmts.css) items.push({ name: `${base}.css`, blob: new Blob([fontCss(st, base, items, set, ui.freeze && st.fvar ? ui.axes : null)], { type: 'text/css' }) });
@@ -144,7 +144,7 @@ export async function mount(root) {
       blocked ? h('div', { class: 'note warn' }, `Licence flags: ${fl.text}.`, h('div', { style: { marginTop: '6px' } }, checkbox('I have the rights to subset and embed this font', ui.rights, (v) => { ui.rights = v; }))) : null,
       field('Start from', select([...PRESETS.map((p) => [p[0], p[1]]), ['preview', 'The preview text'], ['all', 'Every character in the font']], ui.preset, (v) => { ui.preset = v; ui.chars = v === 'preview' ? ui.text : v === 'all' ? rangesOf(st.cps) : PRESETS.find((p) => p[0] === v)[2]; render(); })),
       field('Characters to keep (type them, or ranges like U+0041-005A)', ta), count,
-      checkbox('Keep all OpenType features (ligatures, small caps, alternates…)', ui.keepFeat, (v) => { ui.keepFeat = v; }),
+      checkbox('Keep all OpenType features (ligatures, small caps, alternates...)', ui.keepFeat, (v) => { ui.keepFeat = v; }),
       st.fvar ? checkbox(`Freeze the variable axes at the preview settings (${Object.entries(ui.axes).map(([t, v]) => `${t} ${Math.round(v * 10) / 10}`).join(', ')}) for a smaller static font`, ui.freeze, (v) => { ui.freeze = v; }) : null,
       h('div', { class: 'fx-row' }, h('span', {}, 'Save as:'), checkbox('WOFF2', ui.fmts.woff2, (v) => { ui.fmts.woff2 = v; }), checkbox('WOFF', ui.fmts.woff, (v) => { ui.fmts.woff = v; }), checkbox(st.kind === 'otf' ? 'OTF' : 'TTF', ui.fmts.sfnt, (v) => { ui.fmts.sfnt = v; }), checkbox('CSS @font-face', ui.fmts.css, (v) => { ui.fmts.css = v; })),
       h('div', {}, button('Make subset', run, { variant: 'primary', iconName: 'Scissors' })));

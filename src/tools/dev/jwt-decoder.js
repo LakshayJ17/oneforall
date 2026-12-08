@@ -75,7 +75,7 @@ const CLAIMS = { iss: 'Issuer', sub: 'Subject', aud: 'Audience', exp: 'Expires',
 
 export async function mount(root) {
   const st = { secretB64: false };
-  const tokTa = textarea({ class: 'textarea dv-ta-sm', placeholder: 'Paste a JWT (eyJhbGciOi…)', 'aria-label': 'JWT', style: { minHeight: '130px' } });
+  const tokTa = textarea({ class: 'textarea dv-ta-sm', placeholder: 'Paste a JWT (eyJhbGciOi...)', 'aria-label': 'JWT', style: { minHeight: '130px' } });
   const keyTa = textarea({ class: 'textarea', style: { minHeight: '90px' }, placeholder: 'Secret (HS256/384/512), or a PEM public key / JWK (RS, PS, ES)', 'aria-label': 'Secret or public key' });
   const out = h('div', { class: 'stack' });
   const verifyOut = h('div', {});

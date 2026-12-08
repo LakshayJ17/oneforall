@@ -112,7 +112,7 @@ export function drawScaled(dec, w, h, background) {
   return c;
 }
 
-/** Copy canvas onto a white (or given) background — for formats without alpha. */
+/** Copy canvas onto a white (or given) background - for formats without alpha. */
 export function flatten(canvas, color = '#ffffff') {
   const c = makeCanvas(canvas.width, canvas.height);
   const ctx = c.getContext('2d');
@@ -219,7 +219,7 @@ export function encodeBMP(canvas) {
 
 /**
  * Animated (or single-frame) GIF via gifenc.
- * frames: [{ canvas, delay(ms) }] — all frames must share the same size.
+ * frames: [{ canvas, delay(ms) }] - all frames must share the same size.
  * loop: 0 = forever, -1 = play once, n = repeat n times.
  */
 export async function encodeGIF(frames, { loop = 0, onProgress } = {}) {

@@ -47,15 +47,25 @@ export const PALETTE = [
 
 export const EXAMPLES = [
   ['Quadratic formula', 'x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}'],
-  ['Euler’s identity', 'e^{i\\pi} + 1 = 0'],
+  ['Euler\'s identity', 'e^{i\\pi} + 1 = 0'],
   ['Gaussian integral', '\\int_{-\\infty}^{\\infty} e^{-x^2}\\,dx = \\sqrt{\\pi}'],
   ['Taylor series', 'f(x) = \\sum_{n=0}^{\\infty} \\frac{f^{(n)}(a)}{n!}\\,(x-a)^n'],
-  ['Bayes’ theorem', 'P(A \\mid B) = \\frac{P(B \\mid A)\\,P(A)}{P(B)}'],
+  ['Bayes\' theorem', 'P(A \\mid B) = \\frac{P(B \\mid A)\\,P(A)}{P(B)}'],
   ['Matrix product', '\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} \\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\begin{pmatrix} ax + by \\\\ cx + dy \\end{pmatrix}'],
   ['Piecewise', '|x| = \\begin{cases} x & \\text{if } x \\ge 0 \\\\ -x & \\text{if } x < 0 \\end{cases}'],
   ['Derivative', 'f\'(x) = \\lim_{h \\to 0} \\frac{f(x+h) - f(x)}{h}'],
   ['Maxwell (Gauss)', '\\nabla \\cdot \\mathbf{E} = \\frac{\\rho}{\\varepsilon_0}'],
 ];
+
+/** LaTeX packages a formula needs when pasted into a real document (KaTeX has them built in). */
+const NEEDS = [
+  ['amsmath', /\\(?:text|dfrac|tfrac|cfrac|binom|dbinom|boxed|boldsymbol|implies|impliedby|iff|operatorname|overset|underset|xrightarrow|xleftarrow|iint|iiint|tag|eqref)\b|\\begin\{(?:[pbvBV]?matrix|cases|aligned|gathered|split|smallmatrix)\}/],
+  ['amssymb', /\\(?:mathbb|mathfrak|varnothing|leqslant|geqslant|therefore|because|nexists|complement|square|blacksquare|lesssim|gtrsim|nleq|ngeq|nsubseteq|subsetneq|supsetneq|lll|ggg|circlearrowleft|circlearrowright|curvearrowleft|curvearrowright|checkmark|varkappa|digamma|beth|gimel|daleth|eth|hslash|Box|Diamond|mho|nmid|triangleq|leadsto)\b/],
+  ['mathtools', /\\(?:coloneqq|eqqcolon|Coloneqq|coloneq|vcentcolon|dcases|mathclap|mathllap|mathrlap)\b|\\begin\{(?:dcases|rcases)\}/],
+  ['cancel', /\\(?:cancel|bcancel|xcancel|cancelto)\b/],
+  ['xcolor', /\\(?:color|textcolor|colorbox|fcolorbox)\b/],
+];
+export const packagesFor = (tex) => NEEDS.filter(([, re]) => re.test(tex)).map(([p]) => p);
 
 /** Preview TeX for a palette item. */
 export function previewOf([insert, preview]) {

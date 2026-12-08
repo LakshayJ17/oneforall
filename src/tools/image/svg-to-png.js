@@ -35,7 +35,7 @@ export async function mount(root) {
       const items = [];
       for (let i = 0; i < state.files.length; i++) {
         const f = state.files[i];
-        status.busy(`Rendering ${f.name} (${i + 1}/${state.files.length})…`, i / state.files.length);
+        status.busy(`Rendering ${f.name} (${i + 1}/${state.files.length})...`, i / state.files.length);
         const info = await prepareSvg(f);
         const width = o.mode === 'scale' ? info.width * o.scale : o.width;
         if (width * (info.height / info.width) > 16000 || width > 16000) throw new Error(`${f.name}: output would be larger than 16000 px. Choose a smaller size.`);

@@ -43,7 +43,7 @@ export async function mount(root) {
         hasCsv ? field('CSV delimiter', select(DELIMS, o.delim, (v) => { o.delim = v; })) : null,
         hasCsv ? checkbox('Convert numbers (keeps values like 007 as text)', o.numbers, (v) => { o.numbers = v; }) : null,
         field('Output', segmented([['xlsx', 'Excel (.xlsx)'], ['ods', 'OpenDocument (.ods)']], o.format, (v) => { o.format = v; })),
-        h('p', { class: 'note' }, 'Nested JSON objects become columns like “address.city”. Sheet names come from the file names (shortened to Excel’s 31-character limit).'));
+        h('p', { class: 'note' }, 'Nested JSON objects become columns like "address.city". Sheet names come from the file names (shortened to Excel\'s 31-character limit).'));
     },
     actionLabel: 'Create workbook',
     async run(state, status) {
@@ -54,7 +54,7 @@ export async function mount(root) {
       const notes = [];
       for (let i = 0; i < state.files.length; i++) {
         const f = state.files[i];
-        status.busy(`Reading ${f.name}…`, i / state.files.length);
+        status.busy(`Reading ${f.name}...`, i / state.files.length);
         const text = decodeText(new Uint8Array(await f.arrayBuffer()));
         let ws;
         if (extOf(f.name) === 'json' || (!/\.(csv|tsv|txt)$/i.test(f.name) && /^\s*[[{]/.test(text))) {
@@ -85,7 +85,7 @@ export async function mount(root) {
         }
         XLSX.utils.book_append_sheet(wb, ws, safeSheetName(baseName(f.name), used));
       }
-      status.busy('Writing workbook…', 1);
+      status.busy('Writing workbook...', 1);
       const ext = o.format;
       const out = XLSX.write(wb, { bookType: ext, type: 'array', compression: true });
       const name = state.files.length === 1 ? baseName(state.files[0].name) : 'workbook';

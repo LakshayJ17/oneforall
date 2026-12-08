@@ -6,14 +6,14 @@ import './_calc.css';
 export { copyText };
 
 /** Locale number formatting. */
-export const fmt = (x, max = 2, min = 0) => (Number.isFinite(x) ? new Intl.NumberFormat(undefined, { maximumFractionDigits: max, minimumFractionDigits: Math.min(min, max) }).format(x) : '—');
+export const fmt = (x, max = 2, min = 0) => (Number.isFinite(x) ? new Intl.NumberFormat(undefined, { maximumFractionDigits: max, minimumFractionDigits: Math.min(min, max) }).format(x) : '-');
 /** Money with an ISO currency code ('' = plain number with 2 decimals). */
 export function money(x, cur, dp = 2) {
-  if (!Number.isFinite(x)) return '—';
+  if (!Number.isFinite(x)) return '-';
   if (!cur) return fmt(x, dp, dp);
   try { return new Intl.NumberFormat(undefined, { style: 'currency', currency: cur, maximumFractionDigits: dp, minimumFractionDigits: dp }).format(x); } catch { return `${fmt(x, dp, dp)} ${cur}`; }
 }
-/** ASCII-only money for PDFs (standard PDF fonts cannot draw ₹, € …). */
+/** ASCII-only money for PDFs (standard PDF fonts cannot draw ₹, € ...). */
 export const moneyAscii = (x, cur) => `${cur ? cur + ' ' : ''}${Number.isFinite(x) ? x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '-'}`;
 
 export const CURRENCY_CODES = ['', 'USD', 'EUR', 'GBP', 'INR', 'JPY', 'AUD', 'CAD', 'CHF', 'CNY', 'AED', 'SAR', 'SGD', 'HKD', 'NZD', 'ZAR', 'BRL', 'MXN', 'KRW', 'IDR', 'PKR', 'BDT', 'LKR', 'NPR', 'PHP', 'THB', 'MYR', 'TRY', 'SEK', 'NOK', 'DKK', 'PLN'];

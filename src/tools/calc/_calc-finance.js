@@ -19,7 +19,7 @@ export const pct = {
 
 /* ------------------------------- Loans ------------------------------- */
 /**
- * Amortizing loan. rate = nominal annual % ; periodsPerYear 12 (monthly), 26, 52…
+ * Amortizing loan. rate = nominal annual % ; periodsPerYear 12 (monthly), 26, 52...
  * extra = extra payment every period; lumps = [{period, amount}] one-off prepayments (period is 1-based).
  * Money is rounded to cents each period, like a real statement; the final payment absorbs the remainder.
  */
@@ -54,7 +54,7 @@ export function loan({ principal, rate, years, months = 0, periodsPerYear = 12, 
 /* ---------------------------- Investments ---------------------------- */
 /**
  * Growth of a lump sum plus regular contributions.
- * rate: nominal annual %, compounded `compound` times a year. contribFreq: contributions per year (12, 4, 1…).
+ * rate: nominal annual %, compounded `compound` times a year. contribFreq: contributions per year (12, 4, 1...).
  * timing 'end' (ordinary annuity) or 'begin'. stepUp: yearly % increase of the contribution. inflation: % for real value.
  * Simulated month by month with the monthly-equivalent rate (1 + r/n)^(n/12) − 1.
  */

@@ -16,7 +16,7 @@ export async function mount(root) {
       q.hidden = o.format === 'png';
       return h('div', {},
         group('Image format', segmented([['jpg', 'JPG'], ['png', 'PNG'], ['webp', 'WEBP']], o.format, (v) => { o.format = v; q.hidden = v === 'png'; })),
-        field('Resolution', select([[72, '72 DPI — screen, small'], [150, '150 DPI — standard'], [200, '200 DPI — high'], [300, '300 DPI — print']], o.dpi, (v) => { o.dpi = +v; })),
+        field('Resolution', select([[72, '72 DPI (screen, small)'], [150, '150 DPI (standard)'], [200, '200 DPI (high)'], [300, '300 DPI (print)']], o.dpi, (v) => { o.dpi = +v; })),
         q,
         field('Pages', input({ value: o.pages, placeholder: 'All pages (or e.g. 1-3, 7)', oninput: (e) => { o.pages = e.target.value; } })));
     },
@@ -33,7 +33,7 @@ export async function mount(root) {
         const out = [];
         for (let k = 0; k < idx.length; k++) {
           const i = idx[k];
-          status.progress(k / idx.length, `Rendering page ${i + 1} (${k + 1} of ${idx.length})…`);
+          status.progress(k / idx.length, `Rendering page ${i + 1} (${k + 1} of ${idx.length})...`);
           await tick();
           const page = await doc.getPage(i + 1);
           const canvas = await renderPage(page, o.dpi / 72);

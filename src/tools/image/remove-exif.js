@@ -60,7 +60,7 @@ export async function mount(root) {
       const o = state.opts;
       const lossBox = h('div', { class: 'stack' },
         checkbox('Keep photo orientation (rotation flag only)', o.keepOrientation, (v) => { o.keepOrientation = v; }),
-        checkbox('Keep color profile (ICC) — not personal data', o.keepICC, (v) => { o.keepICC = v; }));
+        checkbox('Keep color profile (ICC), not personal data', o.keepICC, (v) => { o.keepICC = v; }));
       const reBox = field('Quality (JPG/WEBP)', slider(o.quality, { min: 50, max: 100, onChange: (v) => { o.quality = v; }, format: (v) => `${v}%` }));
       const sync = () => { lossBox.hidden = o.mode !== 'lossless'; reBox.hidden = o.mode !== 'reencode'; };
       sync();
@@ -71,14 +71,14 @@ export async function mount(root) {
         lossBox, reBox,
         h('h4', { style: { fontSize: '14px' } }, 'Metadata found'),
         ...shown.map((f) => metaCard(f, (state.meta && state.meta.get(f)) || { format: 'unknown', segments: [], orientation: 1 })),
-        state.files.length > shown.length ? h('p', { class: 'muted small' }, `…and ${state.files.length - shown.length} more.`) : null);
+        state.files.length > shown.length ? h('p', { class: 'muted small' }, `...and ${state.files.length - shown.length} more.`) : null);
     },
     async run(state, status) {
       const o = state.opts;
       const items = [];
       for (let i = 0; i < state.files.length; i++) {
         const f = state.files[i];
-        status.busy(`Cleaning ${f.name} (${i + 1}/${state.files.length})…`, i / state.files.length);
+        status.busy(`Cleaning ${f.name} (${i + 1}/${state.files.length})...`, i / state.files.length);
         const u8 = new Uint8Array(await f.arrayBuffer());
         let out = o.mode === 'lossless' ? strip(u8, { keepOrientation: o.keepOrientation, keepICC: o.keepICC }) : null;
         if (out) {

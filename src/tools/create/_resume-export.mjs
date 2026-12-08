@@ -1,7 +1,7 @@
 // Resume Builder exports that need no DOM: LaTeX (.tex) and JSON Resume (jsonresume.org, schema v1.0.0).
 
 const bulletsOf = (s) => String(s || '').split('\n').map((x) => x.replace(/^\s*[-•*]\s*/, '').trim()).filter(Boolean);
-const range = (a, b) => [a, b].filter(Boolean).join(' – ');
+const range = (a, b) => [a, b].filter(Boolean).join(' - ');
 export const SECTION_LABELS = { summary: 'Profile', experience: 'Experience', education: 'Education', skills: 'Skills', projects: 'Projects', custom: 'Additional' };
 
 /* ------------------------------------------------------------------ */
@@ -291,7 +291,7 @@ export function fromJsonResume(j, blank) {
   }
   const line = { certificates: (x) => [x.name, x.issuer, x.date].filter(Boolean).join(' · '), awards: (x) => [x.title, x.awarder, x.date].filter(Boolean).join(' · '),
     publications: (x) => [x.name, x.publisher, x.releaseDate].filter(Boolean).join(' · '), interests: (x) => [x.name, ...(x.keywords || [])].filter(Boolean).join(': '),
-    languages: (x) => [x.language, x.fluency].filter(Boolean).join(' — '), references: (x) => [x.name, x.reference].filter(Boolean).join(': ') };
+    languages: (x) => [x.language, x.fluency].filter(Boolean).join(': '), references: (x) => [x.name, x.reference].filter(Boolean).join(': ') };
   for (const m of CUSTOM_MAP) {
     const arr = Array.isArray(j[m.key]) ? j[m.key] : [];
     // Exported by this tool: each entry has only the one field, so the line round-trips exactly.

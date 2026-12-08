@@ -16,7 +16,7 @@ export function resync(cues, ia, ta, ib, tb) {
   const a = cues[ia].start; const b = cues[ib].start;
   if (a === b) throw new Error('The two sync lines start at the same time.');
   const k = (tb - ta) / (b - a);
-  if (!(k > 0.5 && k < 2)) throw new Error('These sync points would stretch the timing by more than 2× — check the times.');
+  if (!(k > 0.5 && k < 2)) throw new Error('These sync points would stretch the timing by more than 2×. Check the times.');
   return clone(cues).map((c) => ({ ...c, start: Math.max(0, Math.round(ta + (c.start - a) * k)), end: Math.max(0, Math.round(ta + (c.end - a) * k)) })).filter((c) => c.end > 0);
 }
 export function convertFps(cues, from, to) { const k = from / to; return clone(cues).map((c) => ({ ...c, start: Math.round(c.start * k), end: Math.round(c.end * k) })); }

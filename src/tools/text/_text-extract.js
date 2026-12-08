@@ -1,4 +1,4 @@
-// Pull structured items (emails, links, phone numbers…) out of free text (pure; phone parsing lazily loads libphonenumber-js).
+// Pull structured items (emails, links, phone numbers...) out of free text (pure; phone parsing lazily loads libphonenumber-js).
 
 const TLD = '(?:[a-z]{2,24}|xn--[a-z0-9-]{2,59})';
 const HOST = `(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+${TLD}`;
@@ -69,7 +69,7 @@ export const EXTRACTORS = {
 export async function findPhones(text, country = 'US', format = 'international') {
   try {
     const lib = await import('libphonenumber-js/min');
-    // In running text a comma or semicolon separates items; the library would otherwise read "…2671, 020" as an extension.
+    // In running text a comma or semicolon separates items; the library would otherwise read "...2671, 020" as an extension.
     const scan = text.replace(/[,;]/g, '\n');
     return lib.findPhoneNumbersInText(scan, country || undefined).map((m) => {
       const n = m.number;

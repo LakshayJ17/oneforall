@@ -21,7 +21,7 @@ function below1000(n, and) {
 
 /**
  * Integer (BigInt | string | number) → English words.
- * system: 'intl' (thousand, million, billion…) or 'indian' (thousand, lakh, crore). and: British "one hundred and five".
+ * system: 'intl' (thousand, million, billion...) or 'indian' (thousand, lakh, crore). and: British "one hundred and five".
  */
 export function intToWords(value, { system = 'intl', and = false } = {}) {
   let n = typeof value === 'bigint' ? value : BigInt(value);
@@ -144,13 +144,13 @@ const ROMAN = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [9
 const OVER = '̅'; // combining overline = ×1000 (vinculum)
 const basic = (n) => { let s = ''; for (const [v, r] of ROMAN) while (n >= v) { s += r; n -= v; } return s; };
 
-/** 1 … 3,999,999. Values of 4000 and up use an overline (×1000) on the thousands part. */
+/** 1 ... 3,999,999. Values of 4000 and up use an overline (×1000) on the thousands part. */
 export function toRoman(value) {
   const n = Number(value);
   if (!Number.isInteger(n) || n < 1 || n > 3999999) return null;
   if (n <= 3999) return basic(n);
   const th = Math.floor(n / 1000), rest = n % 1000;
-  // Keep up to MMM plain when the thousands part would otherwise need an overlined I…III
+  // Keep up to MMM plain when the thousands part would otherwise need an overlined I...III
   return [...basic(th)].map((ch) => ch + OVER).join('') + basic(rest);
 }
 

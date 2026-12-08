@@ -6,7 +6,7 @@ import { decodeText } from './_docs-sheet.js';
 export async function mount(root) {
   const o = { font: 'helvetica', size: 11, lh: 1.4, margin: 20, page: 'a4', orient: 'portrait', numbers: true, name: 'document' };
   const status = createStatus();
-  const area = h('textarea', { class: 'textarea prose', style: { minHeight: '360px' }, placeholder: 'Paste or type your text here, or open a .txt file…', 'aria-label': 'Text', spellcheck: 'true' });
+  const area = h('textarea', { class: 'textarea prose', style: { minHeight: '360px' }, placeholder: 'Paste or type your text here, or open a .txt file...', 'aria-label': 'Text', spellcheck: 'true' });
   const stats = h('span', { class: 'small muted' }, '0 characters');
   area.addEventListener('input', () => { stats.textContent = `${area.value.length.toLocaleString()} characters · ${(area.value.match(/\S+/g) || []).length.toLocaleString()} words`; });
   const nameInput = input({ value: o.name, oninput: (e) => { o.name = e.target.value; }, 'aria-label': 'File name' });
@@ -47,7 +47,7 @@ export async function mount(root) {
     const text = area.value.replace(/\r\n?/g, '\n');
     if (!text.trim()) { status.error('Enter or open some text first.'); return; }
     runBtn.disabled = true;
-    status.busy('Creating PDF…');
+    status.busy('Creating PDF...');
     try {
       const { jsPDF } = await import('jspdf');
       const size = PAGE_SIZES[o.page];
@@ -97,7 +97,7 @@ export async function mount(root) {
       const blob = new Blob([doc.output('blob')], { type: 'application/pdf' });
       const name = (o.name || 'document').replace(/[\\/:*?"<>|]+/g, '').trim() || 'document';
       status.clear();
-      if (st.unsupported) status.info(`${st.unsupported} character(s) like “${[...st.samples].join(' ')}” are not available in the standard PDF fonts and were replaced with “?”.`);
+      if (st.unsupported) status.info(`${st.unsupported} character(s) like "${[...st.samples].join(' ')}" are not available in the standard PDF fonts and were replaced with "?".`);
       out.replaceChildren(results([{ name: `${name}.pdf`, blob, note: `${pages} page${pages > 1 ? 's' : ''}` }], {}));
       out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     } catch (e) {

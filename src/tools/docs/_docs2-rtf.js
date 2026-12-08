@@ -35,7 +35,7 @@ function hexToBytes(hex) {
 
 /** Parse RTF text into { html, title, meta, notes }. */
 export function parseRtf(src) {
-  if (!/^\s*\{\\rtf/.test(src)) throw new Error('This file is not RTF (it should start with “{\\rtf”).');
+  if (!/^\s*\{\\rtf/.test(src)) throw new Error('This file is not RTF (it should start with "{\\rtf").');
   const fonts = {};
   const colors = [];
   const styles = {};

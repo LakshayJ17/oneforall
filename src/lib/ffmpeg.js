@@ -15,7 +15,7 @@ export async function getFFmpeg(onStatus) {
   if (!loading) {
     loading = (async () => {
       const ff = new FFmpeg();
-      onStatus && onStatus('Loading video engine (first time only, ~30 MB)…');
+      onStatus && onStatus('Loading video engine (first time only, ~30 MB)...');
       await ff.load({ coreURL: new URL(coreURL, location.href).href, wasmURL: new URL(wasmURL, location.href).href });
       instance = ff;
       return ff;
@@ -65,13 +65,13 @@ async function doRun({ inputs = [], args, output, duration, onProgress, onStatus
   ff.on('progress', progHandler);
   const written = [];
   try {
-    onStatus && onStatus('Reading files…');
+    onStatus && onStatus('Reading files...');
     for (const inp of inputs) {
       const data = inp.file instanceof Uint8Array ? inp.file : await fetchFile(inp.file);
       await ff.writeFile(inp.name, data);
       written.push(inp.name);
     }
-    onStatus && onStatus('Processing…');
+    onStatus && onStatus('Processing...');
     let code;
     try {
       code = await ff.exec(args);

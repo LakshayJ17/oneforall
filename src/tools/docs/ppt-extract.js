@@ -61,7 +61,7 @@ function paragraphs(doc, { skipPlaceholders = [] } = {}) {
 /** Extract { slides: [{ index, title, paras, notes }], media: [{ name, blob }] } from a PPTX. */
 async function extractPptx(file) {
   const head = new Uint8Array(await file.slice(0, 4).arrayBuffer());
-  if (head[0] === 0xd0 && head[1] === 0xcf) throw new Error(`"${file.name}" is an old PowerPoint 97–2003 (.ppt) file. Save it as .pptx first.`);
+  if (head[0] === 0xd0 && head[1] === 0xcf) throw new Error(`"${file.name}" is an old PowerPoint 97-2003 (.ppt) file. Save it as .pptx first.`);
   const { default: JSZip } = await import('jszip');
   let zip;
   try { zip = await JSZip.loadAsync(file); } catch { throw new Error(`"${file.name}" is not a valid .pptx file.`); }
@@ -147,7 +147,7 @@ export async function mount(root) {
       const o = state.opts;
       if (!o.text && !o.images) throw new Error('Choose text, images, or both.');
       const f = state.files[0];
-      status.busy('Reading slides…');
+      status.busy('Reading slides...');
       const { slides, media } = await extractPptx(f);
       const name = baseName(f.name);
       const items = [];
@@ -159,7 +159,7 @@ export async function mount(root) {
         if (!media.length) {
           if (!items.length) throw new Error('This presentation has no images or media.');
         } else {
-          status.busy(`Zipping ${media.length} media files…`);
+          status.busy(`Zipping ${media.length} media files...`);
           items.push({ name: `${name}-media.zip`, blob: await zipFiles(media), note: `${media.length} file${media.length > 1 ? 's' : ''}` });
         }
       }

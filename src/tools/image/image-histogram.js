@@ -17,7 +17,7 @@ export function drawHistogram(a, { show = { l: true, r: true, g: true, b: true }
   for (let i = 0; i <= 4; i++) { const x = Math.round(padL + (pw * i) / 4) + 0.5; ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + ph); ctx.stroke(); }
   ctx.strokeRect(padL + 0.5, padT + 0.5, pw, ph);
   const keys = Object.keys(CH).filter((k) => show[k]);
-  // Scale to the 99.5th percentile bin so one huge spike (pure white background…) does not flatten the rest.
+  // Scale to the 99.5th percentile bin so one huge spike (pure white background...) does not flatten the rest.
   const all = keys.flatMap((k) => [...a[k]]).filter((v) => v > 0).sort((x, y) => x - y);
   let max = all.length ? all[Math.min(all.length - 1, Math.floor(all.length * 0.995))] : 1;
   if (log) max = Math.log1p(all.length ? all[all.length - 1] : 1);

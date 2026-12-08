@@ -86,7 +86,7 @@ function sshParts(pair) {
     priv: (comment) => concat(sshStr('ssh-ed25519'), sshStr(pub), sshStr(concat(u(j.d), pub)), sshStr(comment)) };
 }
 
-/** "ssh-ed25519 AAAA… comment" */
+/** "ssh-ed25519 AAAA... comment" */
 export function sshPublicKey(pair, comment = '') {
   const p = sshParts(pair);
   return `${p.name} ${b64(p.pub)}${comment ? ` ${comment.replace(/\s+/g, '-')}` : ''}`;
@@ -103,7 +103,7 @@ export function sshPrivateKey(pair, comment = '') {
   return `-----BEGIN OPENSSH PRIVATE KEY-----\n${b64(blob).match(/.{1,70}/g).join('\n')}\n-----END OPENSSH PRIVATE KEY-----\n`;
 }
 
-/** SHA256:… fingerprint as shown by ssh-keygen -l */
+/** SHA256:... fingerprint as shown by ssh-keygen -l */
 export async function sshFingerprint(pair) {
   const d = new Uint8Array(await needSubtle().digest('SHA-256', sshParts(pair).pub));
   return `SHA256:${b64(d).replace(/=+$/, '')}`;

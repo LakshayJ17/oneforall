@@ -49,7 +49,7 @@ async function readPart(zip, p) {
 /** Open a PPTX file. Returns a deck object used by the other functions. */
 export async function loadPptx(file) {
   const head = new Uint8Array(await file.slice(0, 8).arrayBuffer());
-  if (head[0] === 0xd0 && head[1] === 0xcf) throw new Error(`"${file.name}" is an old PowerPoint 97–2003 (.ppt) file. Open it in PowerPoint, Keynote, LibreOffice or Google Slides and save it as .pptx first.`);
+  if (head[0] === 0xd0 && head[1] === 0xcf) throw new Error(`"${file.name}" is an old PowerPoint 97-2003 (.ppt) file. Open it in PowerPoint, Keynote, LibreOffice or Google Slides and save it as .pptx first.`);
   const zip = await openZip(file, file.name);
   const presPath = 'ppt/presentation.xml';
   const pres = await readPart(zip, presPath);
@@ -186,7 +186,7 @@ function applyMods(c, el) {
   return { r: Math.round(Math.max(0, Math.min(255, r))), g: Math.round(Math.max(0, Math.min(255, g))), b: Math.round(Math.max(0, Math.min(255, b))), a: clamp01(a) };
 }
 
-/** Parse a colour choice element (srgbClr, schemeClr, …). ctx: { scheme(name) → rgb, ph → rgb } */
+/** Parse a colour choice element (srgbClr, schemeClr, ...). ctx: { scheme(name) → rgb, ph → rgb } */
 function colorOf(el, ctx) {
   if (!el) return null;
   let base = null;

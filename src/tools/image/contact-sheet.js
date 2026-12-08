@@ -13,11 +13,11 @@ export function fitText(ctx, text, maxW) {
   let lo = 2, hi = text.length;
   while (lo < hi) {
     const mid = Math.ceil((lo + hi) / 2), a = Math.ceil(mid * 0.6), b = mid - a;
-    const t = `${text.slice(0, a)}…${b > 0 ? text.slice(-b) : ''}`;
+    const t = `${text.slice(0, a)}...${b > 0 ? text.slice(-b) : ''}`;
     if (ctx.measureText(t).width <= maxW) lo = mid; else hi = mid - 1;
   }
   const a = Math.ceil(lo * 0.6), b = lo - a;
-  return `${text.slice(0, a)}…${b > 0 ? text.slice(-b) : ''}`;
+  return `${text.slice(0, a)}...${b > 0 ? text.slice(-b) : ''}`;
 }
 
 /** Geometry of one page in pixels. */
@@ -120,7 +120,7 @@ export async function mount(root) {
         const slice = state.files.slice(p * L.perPage, (p + 1) * L.perPage);
         for (let i = 0; i < slice.length; i++) {
           const f = slice[i], n = p * L.perPage + i;
-          status.progress(n / state.files.length, `Reading photo ${n + 1} of ${state.files.length}…`);
+          status.progress(n / state.files.length, `Reading photo ${n + 1} of ${state.files.length}...`);
           await tick();
           try {
             const full = await fileToCanvas(f, 64e6);

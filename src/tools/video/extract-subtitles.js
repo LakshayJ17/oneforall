@@ -23,13 +23,13 @@ export async function mount(root) {
   const status = createStatus();
   const work = h('div', {});
   const out = h('div', {});
-  const dz = dropzone({ accept: `${VIDEO_ACCEPT},.mka,.m4a`, label: 'Choose a video', hint: 'MKV, MP4, MOV, WEBM, TS… The subtitles must be inside the file as a track (not burned into the picture).', onFiles: ([f]) => load(f) });
+  const dz = dropzone({ accept: `${VIDEO_ACCEPT},.mka,.m4a`, label: 'Choose a video', hint: 'MKV, MP4, MOV, WEBM, TS... The subtitles must be inside the file as a track (not burned into the picture).', onFiles: ([f]) => load(f) });
   root.append(h('div', { class: 'tool-work' }, dz, work, status.el, out));
   setTimeout(() => { getFFmpeg().catch(() => {}); }, 1200);
 
   async function load(file) {
     out.replaceChildren(); work.replaceChildren();
-    status.busy(`Looking for subtitle tracks in ${file.name}…`);
+    status.busy(`Looking for subtitle tracks in ${file.name}...`);
     try {
       const info = await probeReport(file, (x) => status.busy(x));
       status.clear();
@@ -51,7 +51,7 @@ export async function mount(root) {
     const rows = tracks.map((t) => h('tr', { 'data-track': t.n, 'data-image': String(t.image) },
       h('td', {}, t.image ? null : h('input', { type: 'checkbox', checked: true, 'aria-label': `Extract track ${t.n + 1}`, onchange: (e) => { if (e.target.checked) picked.add(t.n); else picked.delete(t.n); btn.disabled = !picked.size; } })),
       h('td', {}, `#${t.n + 1}`),
-      h('td', {}, LANG[t.lang] || t.lang || '—', t.title && t.title !== 'SubtitleHandler' && t.title !== (LANG[t.lang] || t.lang) ? h('div', { class: 'field-hint' }, t.title) : null),
+      h('td', {}, LANG[t.lang] || t.lang || '-', t.title && t.title !== 'SubtitleHandler' && t.title !== (LANG[t.lang] || t.lang) ? h('div', { class: 'field-hint' }, t.title) : null),
       h('td', {}, t.label, t.flags.length ? h('div', { class: 'field-hint' }, t.flags.join(', ')) : null,
         t.image ? h('div', { class: 'field-hint' }, 'Picture-based: stored as images, so it cannot be turned into text.') : null)));
     const btn = button(`Extract subtitles`, run, { iconName: 'Zap', class: 'btn btn-primary btn-lg', disabled: !text.length });
@@ -84,7 +84,7 @@ export async function mount(root) {
         if (!items.length) throw new Error('The selected tracks are empty.');
         status.clear();
         const el = results(items, { zipName: `${baseName(file.name)}-subtitles.zip`, title: items.length > 1 ? `${items.length} subtitle files ready` : 'Your subtitle file is ready' });
-        el.append(h('p', { class: 'res-time' }, `Done in ${((performance.now() - t0) / 1000).toFixed(1)}s — processed entirely on your device.`));
+        el.append(h('p', { class: 'res-time' }, `Done in ${((performance.now() - t0) / 1000).toFixed(1)}s. Processed entirely on your device.`));
         out.replaceChildren(el);
       } catch (e) { console.warn(e); status.error(errorMessage(e)); } finally { btn.disabled = !picked.size; }
     }

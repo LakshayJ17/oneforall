@@ -32,7 +32,7 @@ function reader(comic, { rtl: rtl0 = false } = {}) {
     if (my !== token) return;
     view.className = `fx-comic fit-${st.fit}${st.double && idx.length === 2 ? ' double' : ''}${st.rtl ? ' rtl' : ''}`;
     put(view, srcs.map((s, k) => h('img', { src: s, alt: `Page ${idx[k] + 1}`, draggable: 'false' })));
-    label.textContent = `Page ${idx.map((x) => x + 1).join('–')} of ${n}`;
+    label.textContent = `Page ${idx.map((x) => x + 1).join('-')} of ${n}`;
     range.value = String(idx[0] + 1);
     view.scrollTop = 0;
     // keep a small window of decoded pages, prefetch the next ones
@@ -78,7 +78,7 @@ export async function mount(root) {
   const add = async (files) => {
     const bad = [];
     for (const [i, f] of files.entries()) {
-      status.busy(`Opening ${f.name}${files.length > 1 ? ` (${i + 1} of ${files.length})` : ''}…`);
+      status.busy(`Opening ${f.name}${files.length > 1 ? ` (${i + 1} of ${files.length})` : ''}...`);
       try { comics.push({ file: f, comic: await openComic(f) }); } catch (e) { bad.push(errorMessage(e)); }
       await yieldUI();
     }
@@ -94,15 +94,15 @@ export async function mount(root) {
       for (const [k, it] of list.entries()) {
         const c = it.comic; const base = safeName(baseOf(it.file.name), 'comic');
         const pre = list.length > 1 ? `${k + 1}/${list.length}: ` : '';
-        const pages = await collectPages(c, opts, { onProgress: (f) => status.progress(f * 0.8, `${pre}Preparing pages… ${Math.round(f * 100)}%`) });
+        const pages = await collectPages(c, opts, { onProgress: (f) => status.progress(f * 0.8, `${pre}Preparing pages... ${Math.round(f * 100)}%`) });
         const meta = list.length === 1 || it === comics[cur] ? cleanInfo(info) : c.info;
-        status.busy(`${pre}Writing ${o.to.toUpperCase()}…`);
+        status.busy(`${pre}Writing ${o.to.toUpperCase()}...`);
         let blob;
         if (o.to === 'cbz') blob = await writeCbz(pages, meta);
         else if (o.to === 'cbt') blob = await writeCbt(pages, meta);
         else if (o.to === 'cb7') blob = await writeCb7(pages, meta);
         else if (o.to === 'zip') blob = await writeCbz(pages, null, { folder: `${base}/` });
-        else blob = await writePdf(pages, meta, { pageSize: o.pageSize, onProgress: (f) => status.progress(0.8 + f * 0.2, `${pre}Writing PDF…`) });
+        else blob = await writePdf(pages, meta, { pageSize: o.pageSize, onProgress: (f) => status.progress(0.8 + f * 0.2, `${pre}Writing PDF...`) });
         const inSize = it.file.size;
         items.push({ name: uniq(`${base}.${o.to}`), blob, note: `${pages.length} pages · ${blob.size < inSize ? `${Math.round((1 - blob.size / inSize) * 100)}% smaller` : `${formatBytes(inSize)} before`}` });
         await yieldUI();
@@ -132,9 +132,9 @@ export async function mount(root) {
       o.to === 'pdf' ? field('PDF page size', select([['image', 'Same as each image'], ['a4', 'A4'], ['letter', 'US Letter']], o.pageSize, (v) => { o.pageSize = v; })) : null,
       c.kind === 'PDF' ? field('Resolution for rendered pages', select([['150', '150 dpi'], ['200', '200 dpi'], ['300', '300 dpi']], String(o.renderDpi), (v) => { o.renderDpi = +v; })) : null,
       o.to === 'cb7' ? h('p', { class: 'small muted' }, 'CB7 pages are stored without extra compression (images are already compressed).') : null,
-      o.to === 'zip' ? h('p', { class: 'small muted' }, 'Pages are numbered 001, 002… in a folder, in reading order.') : null);
+      o.to === 'zip' ? h('p', { class: 'small muted' }, 'Pages are numbered 001, 002... in a folder, in reading order.') : null);
     paintOpts();
-    const meta = h('details', { class: 'fx-panel' }, h('summary', {}, `Comic details (ComicInfo.xml)${c.info ? '' : ' — none in this file'}`),
+    const meta = h('details', { class: 'fx-panel' }, h('summary', {}, `Comic details (ComicInfo.xml)${c.info ? '' : ': none in this file'}`),
       h('div', { class: 'grid2', style: { marginTop: '10px' } }, ['Title', 'Series', 'Number', 'Volume', 'Writer', 'Publisher', 'Year', 'LanguageISO'].map((k) => field(k === 'LanguageISO' ? 'Language (ISO code)' : k, input({ value: info[k] || '', oninput: (e) => { info[k] = e.target.value; } })))),
       field('Summary', h('textarea', { class: 'input', rows: 3, oninput: (e) => { info.Summary = e.target.value; } }, info.Summary || '')),
       checkbox('Manga: read right to left', isRtl(info), (v) => { info.Manga = v ? 'YesAndRightToLeft' : 'No'; }),

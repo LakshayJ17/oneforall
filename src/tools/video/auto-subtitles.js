@@ -7,7 +7,7 @@ import { cleanChunks } from '../audio/transcribe-audio.js';
 import '../audio/_media3-common.js';
 import { reflowCues, cuesToSrt, cuesToVtt, toAss, speechRegions, snapToSpeech } from '../audio/_media3-dsp.mjs';
 
-const MODELS = [['onnx-community/whisper-tiny', 'Tiny — fastest (41 MB)'], ['onnx-community/whisper-base', 'Base — recommended (77 MB)'], ['onnx-community/whisper-small', 'Small — most accurate, slow (249 MB)']];
+const MODELS = [['onnx-community/whisper-tiny', 'Tiny: fastest (41 MB)'], ['onnx-community/whisper-base', 'Base: recommended (77 MB)'], ['onnx-community/whisper-small', 'Small: most accurate, slow (249 MB)']];
 const LANGS = [['auto', 'Detect automatically'], ['english', 'English'], ['spanish', 'Spanish'], ['french', 'French'], ['german', 'German'], ['italian', 'Italian'], ['portuguese', 'Portuguese'], ['dutch', 'Dutch'], ['russian', 'Russian'], ['ukrainian', 'Ukrainian'], ['polish', 'Polish'], ['turkish', 'Turkish'], ['arabic', 'Arabic'], ['hindi', 'Hindi'], ['bengali', 'Bengali'], ['urdu', 'Urdu'], ['chinese', 'Chinese'], ['japanese', 'Japanese'], ['korean', 'Korean'], ['vietnamese', 'Vietnamese'], ['indonesian', 'Indonesian'], ['thai', 'Thai'], ['swedish', 'Swedish'], ['greek', 'Greek'], ['hebrew', 'Hebrew']];
 
 export async function mount(root) {
@@ -36,7 +36,7 @@ export async function mount(root) {
       field('Lines per caption', select([[1, '1 line'], [2, '2 lines'], [3, '3 lines']], s.maxLines, (v) => { s.maxLines = +v; }))),
     h('div', { class: 'run-row' }, runBtn, cancelBtn),
     status.el);
-  const dz = dropzone({ accept: MEDIA_ACCEPT, label: 'Choose a video or audio file', hint: 'MP4, MOV, MKV, WEBM, MP3, WAV… Speech in about 99 languages.', onFiles: ([f]) => pick(f) });
+  const dz = dropzone({ accept: MEDIA_ACCEPT, label: 'Choose a video or audio file', hint: 'MP4, MOV, MKV, WEBM, MP3, WAV... Speech in about 99 languages.', onFiles: ([f]) => pick(f) });
   left.append(dz);
   root.append(h('div', { class: 'tool-work' }, h('div', { class: 'work-grid' }, left, opts), editor, out));
 
@@ -61,7 +61,7 @@ export async function mount(root) {
     runBtn.disabled = true;
     out.replaceChildren();
     try {
-      status.busy('Reading the sound…');
+      status.busy('Reading the sound...');
       const ab = await decodeAudio(file, (x) => status.busy(x));
       duration = ab.duration;
       const audio = new Float32Array(monoMix(await resample(ab, 16000, 1)));
@@ -71,9 +71,9 @@ export async function mount(root) {
       cancelBtn.hidden = false;
       const res = await new Promise((resolve, reject) => {
         worker.onmessage = ({ data: m }) => {
-          if (m.type === 'download') status.busy(`Downloading the speech model… ${formatBytes(m.loaded)}${m.total ? ` of ${formatBytes(m.total)}` : ''}`, m.total ? m.loaded / m.total : null);
+          if (m.type === 'download') status.busy(`Downloading the speech model... ${formatBytes(m.loaded)}${m.total ? ` of ${formatBytes(m.total)}` : ''}`, m.total ? m.loaded / m.total : null);
           else if (m.type === 'status') status.busy(m.text);
-          else if (m.type === 'progress') status.busy(`Listening… part ${Math.min(m.done + 1, m.total)} of ${m.total} (${formatTime(duration)} of audio)`, m.total ? m.done / m.total : null);
+          else if (m.type === 'progress') status.busy(`Listening... part ${Math.min(m.done + 1, m.total)} of ${m.total} (${formatTime(duration)} of audio)`, m.total ? m.done / m.total : null);
           else if (m.type === 'result') resolve(m);
           else if (m.type === 'error') reject(new Error(m.message));
         };
@@ -91,7 +91,7 @@ export async function mount(root) {
       console.warn(e);
       cancelBtn.hidden = true;
       const m = errorMessage(e);
-      status.error(/fetch|network|Failed to load|404/i.test(m) ? `Could not download the speech model — check your internet connection and try again. (${m})` : m);
+      status.error(/fetch|network|Failed to load|404/i.test(m) ? `Could not download the speech model. Check your internet connection and try again. (${m})` : m);
     } finally { runBtn.disabled = !file; }
   }
 
@@ -132,7 +132,7 @@ export async function mount(root) {
     editor.replaceChildren(h('div', { class: 'card stack' },
       h('div', { class: 'panel-head' }, h('h3', {}, 'Edit subtitles'), count),
       h('p', { class: 'field-hint' }, 'Fix any words the model misheard, and adjust times as mm:ss.cc. The preview above updates as you edit.'),
-      missed.length ? h('p', { class: 'note warn', 'data-missed': missed.length }, `Speech at ${missed.slice(0, 4).map((r) => `${timeStr(r.start)}–${timeStr(r.end)}`).join(', ')}${missed.length > 4 ? '…' : ''} has no caption: the model skipped it. Add a caption for it, or try a larger speech model.`) : '',
+      missed.length ? h('p', { class: 'note warn', 'data-missed': missed.length }, `Speech at ${missed.slice(0, 4).map((r) => `${timeStr(r.start)}-${timeStr(r.end)}`).join(', ')}${missed.length > 4 ? '...' : ''} has no caption: the model skipped it. Add a caption for it, or try a larger speech model.`) : '',
       h('div', { class: 'm3-scroll' }, h('table', { class: 'm3-table m3-captions' }, h('thead', {}, h('tr', {}, h('th', {}, ''), h('th', {}, 'Start'), h('th', {}, 'End'), h('th', {}, 'Text'), h('th', {}, ''))), body)),
       h('div', { class: 'm3-row' },
         button('Add caption', () => { const last = cues[cues.length - 1]; const st = media && !media.hidden ? media.currentTime : last ? last.end : 0; cues.push({ start: st, end: st + 2, text: '' }); cues.sort((x, y) => x.start - y.start); draw(); }, { variant: 'secondary', iconName: 'Plus' }),
@@ -172,7 +172,7 @@ export async function mount(root) {
     try {
       const list = sorted();
       if (!list.length) throw new Error('There are no captions to burn in.');
-      status.busy('Loading fonts…');
+      status.busy('Loading fonts...');
       const family = await ensureFonts(s.burn.font);
       const ass = toAss(list, { ...s.burn, font: family, size: Math.round((s.burn.size / 100) * 288) });
       const name = inName(file);
@@ -182,7 +182,7 @@ export async function mount(root) {
       const [res] = await runJob(status, { inputs: [{ name, file }, { name: 'subs.ass', file: new TextEncoder().encode(ass) }], args, output: o, duration, label: 'Burning subtitles' });
       status.clear();
       const el = results([{ name: outName(file, '-subtitled', ext), blob: outBlob(res.data, MIME[ext]), note: `${list.length} captions burned in` }], {});
-      el.append(h('p', { class: 'res-time' }, `Done in ${((performance.now() - t0) / 1000).toFixed(1)}s — processed entirely on your device.`));
+      el.append(h('p', { class: 'res-time' }, `Done in ${((performance.now() - t0) / 1000).toFixed(1)}s. Processed entirely on your device.`));
       out.replaceChildren(el);
       el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     } catch (e) { console.warn(e); status.error(errorMessage(e)); } finally { btn.disabled = false; }

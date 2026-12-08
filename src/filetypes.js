@@ -1,4 +1,4 @@
-// Which file types each tool accepts — powers "drop any file" suggestions and "Continue with another tool".
+// Which file types each tool accepts - powers "drop any file" suggestions and "Continue with another tool".
 // '*' = works with any file. Tools that take no input file (generators, recorders) are omitted.
 
 const IMG = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'bmp', 'avif', 'heic', 'heif', 'tif', 'tiff', 'svg', 'ico'];

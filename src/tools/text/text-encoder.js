@@ -29,7 +29,7 @@ export async function mount(root) {
   const prefixField = field('Prefix', select([['', 'None'], ['0x', '0x'], ['\\x', '\\x'], ['0b', '0b'], ['%', '%']], '', (v) => { o.prefix = v; run(); }));
   const upperBox = checkbox('Uppercase / hex form', o.upper, (v) => { o.upper = v; run(); });
   const allBox = checkbox('Encode every character', o.all, (v) => { o.all = v; run(); });
-  const es6Box = checkbox('Use \\u{…} for emoji', o.es6, (v) => { o.es6 = v; run(); });
+  const es6Box = checkbox('Use \\u{...} for emoji', o.es6, (v) => { o.es6 = v; run(); });
   const autoBox = checkbox('Detect the format automatically', auto, (v) => { auto = v; run(); });
   function syncOpts() {
     const enc = dir === 'encode';

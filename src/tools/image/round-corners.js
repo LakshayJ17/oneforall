@@ -96,7 +96,7 @@ async function editor(files, api) {
       button(imgs.length > 1 ? `Round ${imgs.length} images` : 'Download image', () => api.run(async () => {
         const items = [];
         for (let i = 0; i < imgs.length; i++) {
-          api.status.busy(`Processing ${i + 1} of ${imgs.length}…`, i / imgs.length);
+          api.status.busy(`Processing ${i + 1} of ${imgs.length}...`, i / imgs.length);
           await tick();
           const c = roundImage(imgs[i].canvas, opts());
           items.push({ name: `${stem(imgs[i].file)}-${st.shape === 'circle' ? 'circle' : 'rounded'}.${extOf(st.format)}`, blob: await encodeOut(c, st.format, st.quality, st.bgColor), note: `${c.width}×${c.height}` });

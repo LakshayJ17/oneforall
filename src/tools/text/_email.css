@@ -1,4 +1,4 @@
-/* Email tools — every selector is prefixed with .em- ; colours come from the shared CSS variables
+/* Email tools - every selector is prefixed with .em- ; colours come from the shared CSS variables
    (inbox previews use fixed light colours on purpose, like the search previews in the Web tools). */
 .em { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .em-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -34,7 +34,7 @@
 /* Email Writer */
 .em-writer { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 16px; align-items: start; }
 @media (max-width: 900px) { .em-writer { grid-template-columns: minmax(0, 1fr); } }
-.em-lib { position: sticky; top: 72px; display: flex; flex-direction: column; gap: 8px; max-height: calc(100vh - 96px); }
+.em-lib { position: sticky; top: calc(var(--head-h, 98px) + 12px); display: flex; flex-direction: column; gap: 8px; max-height: calc(100vh - var(--head-h, 98px) - 24px); }
 @media (max-width: 900px) { .em-lib { position: static; max-height: none; } }
 .em-lib > .input { flex: none; }
 .em-lib-list { overflow: auto; display: flex; flex-direction: column; gap: 2px; padding-right: 2px; min-height: 0; }

@@ -47,8 +47,8 @@ function inline(a, b) {
 
 export async function mount(root) {
   const st = { mode: 'line', view: 'split', ignoreWs: false, ignoreCase: false };
-  const left = textarea({ class: 'textarea ut-textarea-tall', placeholder: 'Original text…', 'aria-label': 'Original text' });
-  const right = textarea({ class: 'textarea ut-textarea-tall', placeholder: 'Changed text…', 'aria-label': 'Changed text' });
+  const left = textarea({ class: 'textarea ut-textarea-tall', placeholder: 'Original text...', 'aria-label': 'Original text' });
+  const right = textarea({ class: 'textarea ut-textarea-tall', placeholder: 'Changed text...', 'aria-label': 'Changed text' });
   const statsEl = h('div', { class: 'stat-grid' });
   const out = h('div', {});
   const viewCtl = segmented([['split', 'Side by side'], ['unified', 'Unified']], st.view, (v) => { st.view = v; run(); });

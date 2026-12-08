@@ -41,21 +41,21 @@ export async function mount(root) {
         const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
         if (blob.size) load(new File([blob], 'recording.webm', { type: blob.type }));
       };
-      rec = { recorder, stream, timer: setInterval(() => { recInfo.textContent = `Recording… ${formatTime((performance.now() - t0) / 1000)}`; }, 250) };
+      rec = { recorder, stream, timer: setInterval(() => { recInfo.textContent = `Recording... ${formatTime((performance.now() - t0) / 1000)}`; }, 250) };
       recorder.start();
       recBtn.replaceChildren(icon('Square', 18), 'Stop recording');
-      recInfo.textContent = 'Recording… 0:00';
+      recInfo.textContent = 'Recording... 0:00';
     } catch (e) {
       status.error(e && e.name === 'NotAllowedError' ? 'Microphone access was blocked. Allow it for this site in the address bar and try again.' : errorMessage(e));
     }
   }
 
   async function load(file) {
-    status.busy('Reading audio…');
+    status.busy('Reading audio...');
     out.replaceChildren();
     try {
       const buffer = await decodeAudio(file, (x) => status.busy(x));
-      if (buffer.duration > MAX_SECONDS) throw new Error(`This recording is ${formatTime(buffer.duration)} long. The voice changer handles up to 20 minutes — trim it first with Trim Audio.`);
+      if (buffer.duration > MAX_SECONDS) throw new Error(`This recording is ${formatTime(buffer.duration)} long. The voice changer handles up to 20 minutes. Trim it first with Trim Audio.`);
       if (source) URL.revokeObjectURL(source.url);
       source = { buffer, name: file.name, url: URL.createObjectURL(file) };
       status.clear();
@@ -96,7 +96,7 @@ export async function mount(root) {
     const prevAudio = h('audio', { controls: true, hidden: true, class: 'mt-audio', 'data-preview': '1' });
     const prevBtn = button(`Preview ${PREVIEW_SECONDS} seconds`, async () => {
       prevBtn.disabled = true;
-      status.busy('Rendering preview…');
+      status.busy('Rendering preview...');
       try {
         const r = await process(PREVIEW_SECONDS);
         if (previewUrl) URL.revokeObjectURL(previewUrl);
@@ -111,14 +111,14 @@ export async function mount(root) {
       out.replaceChildren();
       const t0 = performance.now();
       try {
-        status.busy('Changing the voice…', 0);
-        const r = await process(0, (p) => status.progress(p, `Changing the voice… ${Math.round(p * 100)}%`));
+        status.busy('Changing the voice...', 0);
+        const r = await process(0, (p) => status.progress(p, `Changing the voice... ${Math.round(p * 100)}%`));
         const wav = encodeWav(r.channels, r.sampleRate);
         const enc = await encodeFrom(wav, s.fmt, { bitrate: 192, status, duration: r.channels[0].length / r.sampleRate });
         status.clear();
         const label = (VOICE_PRESETS.find((p) => p[0] === s.preset) || [0, 'voice'])[1].toLowerCase().replace(/[^a-z]+/g, '-');
         const el = results([{ name: `${baseName(source.name)}-${s.preset === 'none' ? 'voice' : label}.${enc.ext}`, blob: enc.blob, note: `${formatTime(r.channels[0].length / r.sampleRate)} · pitch ${s.semitones > 0 ? '+' : ''}${s.semitones}` }], { onReset: reset });
-        el.append(h('p', { class: 'res-time' }, `Done in ${((performance.now() - t0) / 1000).toFixed(1)}s — processed entirely on your device.`));
+        el.append(h('p', { class: 'res-time' }, `Done in ${((performance.now() - t0) / 1000).toFixed(1)}s. Processed entirely on your device.`));
         out.replaceChildren(el);
       } catch (e) { console.warn(e); status.error(errorMessage(e)); } finally { runBtn.disabled = false; }
     }, { iconName: 'Zap', class: 'btn btn-primary btn-lg' });

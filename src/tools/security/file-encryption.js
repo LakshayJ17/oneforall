@@ -1,6 +1,6 @@
-// Encrypt / Decrypt File — AES-256-GCM, key from password via PBKDF2-HMAC-SHA256, streamed in 1 MiB chunks.
+// Encrypt / Decrypt File - AES-256-GCM, key from password via PBKDF2-HMAC-SHA256, streamed in 1 MiB chunks.
 //
-// File format "OFAENC" v1 (all integers big-endian) — see FORMAT_SPEC below, shown to the user so files are not locked to this site.
+// File format "OFAENC" v1 (all integers big-endian) - see FORMAT_SPEC below, shown to the user so files are not locked to this site.
 import { h, simpleTool, formatBytes } from '../../ui.js';
 import { enc, dec, concat, randomBytes, deriveAesKey, needSubtle, passwordField, PBKDF2_ITERATIONS } from './_security-common.js';
 
@@ -194,8 +194,8 @@ export async function mount(root) {
       let done = 0;
       for (const f of state.files) {
         const isDec = kinds.get(f) === 'dec';
-        const prog = (frac) => status.progress((done + frac * f.size) / total, `${isDec ? 'Decrypting' : 'Encrypting'} ${f.name}…`);
-        status.busy(`${isDec ? 'Decrypting' : 'Encrypting'} ${f.name}…`);
+        const prog = (frac) => status.progress((done + frac * f.size) / total, `${isDec ? 'Decrypting' : 'Encrypting'} ${f.name}...`);
+        status.busy(`${isDec ? 'Decrypting' : 'Encrypting'} ${f.name}...`);
         if (isDec) {
           const r = await decryptFile(f, password, prog);
           items.push({ name: r.name, blob: r.blob, note: 'decrypted' });

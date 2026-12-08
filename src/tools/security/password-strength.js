@@ -1,4 +1,4 @@
-// Password Strength Checker — zxcvbn (pattern-based estimate), entirely on the device.
+// Password Strength Checker - zxcvbn (pattern-based estimate), entirely on the device.
 import { h } from '../../ui.js';
 import { copyButton, toolbar, debounce } from '../utils/_utils-common.js';
 import { passwordField, strength, SCORE_LABEL, generatePassword, panel, kv } from './_security-common.js';
@@ -31,7 +31,7 @@ export async function mount(root) {
     const tips = [...new Set([r.feedback.warning, ...r.feedback.suggestions].filter(Boolean))];
     if (c.length < 12) tips.push('Use at least 12 characters; length helps more than symbols.');
     if (r.score >= 3 && !tips.length) tips.push('Good. Use it for one account only and keep it in a password manager.');
-    const patterns = r.sequence.map((m) => `${PATTERN_NAME[m.pattern] || m.pattern}: “${m.token}”${m.dictionaryName ? ` (${m.dictionaryName.replace(/([A-Z])/g, ' $1').toLowerCase()})` : ''}`);
+    const patterns = r.sequence.map((m) => `${PATTERN_NAME[m.pattern] || m.pattern}: "${m.token}"${m.dictionaryName ? ` (${m.dictionaryName.replace(/([A-Z])/g, ' $1').toLowerCase()})` : ''}`);
     out.replaceChildren(
       h('div', { class: 'sec-meter', 'data-score': String(r.score) },
         h('div', { class: 'sec-meter-track' }, h('div', { class: 'sec-meter-bar', style: { width: `${(r.score + 1) * 20}%` } })),

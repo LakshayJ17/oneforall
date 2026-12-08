@@ -112,7 +112,7 @@ export function inspect(u8) {
 /**
  * Remove privacy metadata without re-encoding pixels.
  * keepOrientation: re-insert a minimal EXIF with only the orientation tag (JPEG), so photos don't turn sideways.
- * keepICC: keep color profiles (recommended — they are not personal data).
+ * keepICC: keep color profiles (recommended - they are not personal data).
  * Returns Uint8Array, or null if format unsupported.
  */
 export function strip(u8, { keepOrientation = true, keepICC = true } = {}) {

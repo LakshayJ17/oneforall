@@ -1,4 +1,4 @@
-// Pure SVG chart renderer (no DOM) — bar, stacked bar, horizontal bar, line, area, pie, donut, scatter.
+// Pure SVG chart renderer (no DOM) - bar, stacked bar, horizontal bar, line, area, pie, donut, scatter.
 // renderChart(data, opts) → SVG string. data = { labels: string[], series: [{ name, values: (number|null)[] }] }
 // For scatter: data.x = number[] (taken from the first column) and series hold y values.
 
@@ -182,7 +182,7 @@ export function renderChart(data, o = {}) {
       const slot = plotH / Math.max(1, n); const groupH = slot * 0.72; const bh = groupH / series.length;
       labels.forEach((l, i) => {
         const cy = y0 + slot * i + slot / 2;
-        let lab = l; while (tw(lab, fs) > W * 0.3 && lab.length > 3) lab = `${lab.slice(0, -2)}…`;
+        let lab = l; while (tw(lab, fs) > W * 0.3 && lab.length > 3) lab = `${lab.replace(/\.\.\.$/, '').slice(0, -1)}...`;
         T(left - 8, cy + fs * 0.35, lab, { anchor: 'end', fill: ink });
         series.forEach((s, si) => { const v = s.values[i]; if (v === null) return; const xa = sxv(Math.max(ys.min, Math.min(0, ys.max))); const xb = sxv(v); const yb = cy - groupH / 2 + bh * si;
           out.push(`<rect x="${f2(Math.min(xa, xb))}" y="${f2(yb)}" width="${f2(Math.abs(xb - xa))}" height="${f2(Math.max(1, bh - 1))}" fill="${colors[si % colors.length]}"/>`); valueLabel(xb + (v >= 0 ? 5 : -5), yb + bh / 2 + fs * 0.3, v, v >= 0 ? 'start' : 'end'); });
@@ -190,7 +190,7 @@ export function renderChart(data, o = {}) {
     } else {
       const slot = plotW / Math.max(1, n);
       const cx = (i) => left + slot * i + slot / 2;
-      labels.forEach((l, i) => { if (rotate) { let lab = l; while (tw(lab, fs) > 165 && lab.length > 3) lab = `${lab.slice(0, -2)}…`; T(cx(i) + fs * 0.3, y1 + fs * 1.1, lab, { anchor: 'end', rot: -40, fill: ink }); } else T(cx(i), y1 + fs * 1.4, l, { anchor: 'middle', fill: ink }); });
+      labels.forEach((l, i) => { if (rotate) { let lab = l; while (tw(lab, fs) > 165 && lab.length > 3) lab = `${lab.replace(/\.\.\.$/, '').slice(0, -1)}...`; T(cx(i) + fs * 0.3, y1 + fs * 1.1, lab, { anchor: 'end', rot: -40, fill: ink }); } else T(cx(i), y1 + fs * 1.4, l, { anchor: 'middle', fill: ink }); });
       const base = sy(Math.max(ys.min, Math.min(0, ys.max)));
       if (type === 'bar') {
         const groupW = slot * 0.72; const bw = groupW / series.length;

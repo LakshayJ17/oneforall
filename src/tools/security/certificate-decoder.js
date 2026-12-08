@@ -1,4 +1,4 @@
-// SSL Certificate & CSR Decoder — parses X.509 certificates, chains and PKCS#10 requests locally (pkijs).
+// SSL Certificate & CSR Decoder - parses X.509 certificates, chains and PKCS#10 requests locally (pkijs).
 import { h, button, dropzone, createStatus, errorMessage } from '../../ui.js';
 import { textarea, copyButton, toolbar } from '../utils/_utils-common.js';
 import { panel, kv } from './_security-common.js';
@@ -42,7 +42,7 @@ function card(d, i, total) {
 export async function mount(root) {
   const status = createStatus();
   const out = h('div', { class: 'stack' });
-  const input = textarea({ placeholder: '-----BEGIN CERTIFICATE-----\n…\n-----END CERTIFICATE-----', 'aria-label': 'Certificate or CSR (PEM)', rows: 8 });
+  const input = textarea({ placeholder: '-----BEGIN CERTIFICATE-----\n...\n-----END CERTIFICATE-----', 'aria-label': 'Certificate or CSR (PEM)', rows: 8 });
   async function decode(src) {
     status.clear();
     try {

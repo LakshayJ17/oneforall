@@ -4,7 +4,7 @@ export default {
     "heroTitleA": "Todas as ferramentas de arquivos que você precisa,",
     "heroTitleB": "em um só lugar.",
     "lead": "{n} ferramentas gratuitas para PDF, imagens, vídeo, áudio, documentos do Office, arquivos compactados e muito mais. Seus arquivos são processados no seu próprio dispositivo e nunca saem do seu computador.",
-    "searchPlaceholder": "Buscar ferramentas… ex.: \"comprimir pdf\", \"mp4 para gif\", \"heic\"",
+    "searchPlaceholder": "Buscar ferramentas... ex.: \"comprimir pdf\", \"mp4 para gif\", \"heic\"",
     "searchLabel": "Buscar ferramentas",
     "trustPrivate": "Privado: sem uploads",
     "trustFast": "Rápido, sem filas",
@@ -14,7 +14,7 @@ export default {
     "catTools": "Ferramentas de {name}",
     "moreTools": "Mais ferramentas de {name}",
     "noMatch": "Nenhuma ferramenta corresponde à sua busca.",
-    "loadingTool": "Carregando ferramenta…",
+    "loadingTool": "Carregando ferramenta...",
     "notFound": "Página não encontrada",
     "backHome": "Voltar para todas as ferramentas",
     "toolUnavailable": "Esta ferramenta ainda não está disponível.",
@@ -39,12 +39,12 @@ export default {
     "phoneQrAlt": "Código QR para enviar um arquivo do celular",
     "phoneQrTitle": "Enviar do celular",
     "phoneQrSub": "Escaneie com a câmera do celular, escolha uma foto ou arquivo e ele abre aqui.",
-    "phoneQrStarting": "Preparando o código…",
+    "phoneQrStarting": "Preparando o código...",
     "phoneQrWaiting": "Pronto: escaneie para conectar",
     "phoneQrLocal": "O celular não acessa localhost. Abra este site pelo endereço de rede.",
     "phoneQrConnected": "Conectado a {device}: escolha arquivos no celular",
     "phoneQrPhone": "seu celular",
-    "phoneQrReceiving": "Recebendo {name}… {pct}%",
+    "phoneQrReceiving": "Recebendo {name}... {pct}%",
     "phoneQrError": "Não foi possível conectar. Verifique a internet e recarregue.",
     "continueWith": "Continuar com outra ferramenta",
     "continueHint": "Enviar {name} para:",
@@ -286,7 +286,7 @@ export default {
     },
     "resize-pdf": {
       "name": "Redimensionar páginas do PDF",
-      "desc": "Altere o tamanho da página (A4, Carta…) ou ajuste a escala do conteúdo.",
+      "desc": "Altere o tamanho da página (A4, Carta...) ou ajuste a escala do conteúdo.",
       "kw": "tamanho página a4 carta escala"
     },
     "alternate-mix-pdf": {
@@ -536,7 +536,7 @@ export default {
     },
     "crop-video": {
       "name": "Recortar vídeo",
-      "desc": "Recorte o enquadramento do vídeo visualmente ou por proporção (9:16, 1:1…).",
+      "desc": "Recorte o enquadramento do vídeo visualmente ou por proporção (9:16, 1:1...).",
       "kw": "recortar proporção vertical quadrado reels"
     },
     "watermark-video": {
@@ -861,7 +861,7 @@ export default {
     },
     "qr-file-transfer": {
       "name": "Transferência de arquivos por QR",
-      "desc": "Escaneie um código QR para enviar arquivos e fotos entre o celular e este computador — direto, de dispositivo para dispositivo.",
+      "desc": "Escaneie um código QR para enviar arquivos e fotos entre o celular e este computador, direto de dispositivo para dispositivo.",
       "kw": "celular telefone enviar compartilhar transferir"
     },
     "hash-generator": {

@@ -9,7 +9,7 @@ export async function mount(root) {
   const formats = await availableFormats(['png', 'webp', 'jpg']);
   const { cleanup } = shell(root, {
     label: 'Choose an image',
-    hint: 'JPG, PNG, WEBP, HEIC… The AI runs on your device; nothing is uploaded.',
+    hint: 'JPG, PNG, WEBP, HEIC... The AI runs on your device; nothing is uploaded.',
     onFiles: ([file], api) => editor(file, api, formats),
   });
   return cleanup;
@@ -69,7 +69,7 @@ async function editor(file, api, formats) {
   async function compute() {
     if (busy) return;
     busy = true;
-    api.status.busy('Working…');
+    api.status.busy('Working...');
     try {
       if (st.mode === 'color') base = chromaMask(src, parseHex(st.color), st.tol, st.soft, st.contiguous);
       else {
@@ -199,7 +199,7 @@ async function editor(file, api, formats) {
       bgColorEl, bgImgDrop,
       field('Format', formatSel),
       checkbox('Also download the mask', st.withMask, (v) => { st.withMask = v; }),
-      button('Download image', () => api.run(exportAll, 'Rendering full resolution…'), { iconName: 'Download', class: 'btn btn-primary btn-lg' })),
+      button('Download image', () => api.run(exportAll, 'Rendering full resolution...'), { iconName: 'Download', class: 'btn btn-primary btn-lg' })),
   ], { wide: true });
 
   async function exportAll() {

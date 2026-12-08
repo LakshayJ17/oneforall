@@ -1,4 +1,4 @@
-/* Developer tools — every selector is prefixed with .dv- */
+/* Developer tools - every selector is prefixed with .dv- */
 .dv-split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
 @media (max-width: 900px) { .dv-split { grid-template-columns: 1fr; } }
 .dv-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }

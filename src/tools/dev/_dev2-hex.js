@@ -68,7 +68,7 @@ export class HexDoc {
 export function parseHex(text) {
   const t = text.replace(/0x/gi, '').replace(/[\s,:;-]/g, '');
   if (!t) return new Uint8Array();
-  if (!/^[0-9a-fA-F]+$/.test(t) || t.length % 2) throw new Error('Hex must be pairs of 0–9 / A–F, like "DE AD BE EF".');
+  if (!/^[0-9a-fA-F]+$/.test(t) || t.length % 2) throw new Error('Hex must be pairs of 0-9 / A-F, like "DE AD BE EF".');
   const out = new Uint8Array(t.length / 2);
   for (let i = 0; i < out.length; i++) out[i] = parseInt(t.slice(i * 2, i * 2 + 2), 16);
   return out;
@@ -83,10 +83,10 @@ export function inspect(bytes, little = true) {
   if (has(2)) r.push(['UInt16', String(dv.getUint16(0, little))], ['Int16', String(dv.getInt16(0, little))]);
   if (has(4)) r.push(['UInt32', String(dv.getUint32(0, little))], ['Int32', String(dv.getInt32(0, little))], ['Float32', String(dv.getFloat32(0, little))]);
   if (has(8)) r.push(['UInt64', dv.getBigUint64(0, little).toString()], ['Int64', dv.getBigInt64(0, little).toString()], ['Float64', String(dv.getFloat64(0, little))]);
-  if (has(4)) { const t = dv.getUint32(0, little); r.push(['Unix time (32-bit)', t > 0 && t < 4102444800 ? new Date(t * 1000).toISOString() : '—']); }
+  if (has(4)) { const t = dv.getUint32(0, little); r.push(['Unix time (32-bit)', t > 0 && t < 4102444800 ? new Date(t * 1000).toISOString() : '-']); }
   if (has(1)) {
-    let s = ''; try { s = new TextDecoder('utf-8', { fatal: true }).decode(bytes.subarray(0, Math.min(4, bytes.length)).subarray(0, utf8Len(bytes[0]))); } catch { s = '—'; }
-    r.push(['UTF-8 character', s && s !== '—' ? `${JSON.stringify(s)} (U+${s.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')})` : '—']);
+    let s = ''; try { s = new TextDecoder('utf-8', { fatal: true }).decode(bytes.subarray(0, Math.min(4, bytes.length)).subarray(0, utf8Len(bytes[0]))); } catch { s = ''; }
+    r.push(['UTF-8 character', s ? `${JSON.stringify(s)} (U+${s.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')})` : '-']);
   }
   return r;
 }

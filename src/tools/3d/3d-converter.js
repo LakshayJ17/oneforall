@@ -44,7 +44,7 @@ export async function mount(root) {
       const items = [];
       for (let i = 0; i < models.length; i++) {
         const f = models[i];
-        status.busy(`Converting ${f.name} (${i + 1}/${models.length})…`, i / models.length);
+        status.busy(`Converting ${f.name} (${i + 1}/${models.length})...`, i / models.length);
         let loaded;
         try {
           loaded = await loadModel(f, aux);

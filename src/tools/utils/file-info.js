@@ -61,7 +61,7 @@ async function details(file, type, zipEntries) {
       const text = await file.slice(0, 5 * 1024 * 1024).text();
       const lines = text.split(/\r\n|\r|\n/).length;
       rows.push([file.size > 5 * 1024 * 1024 ? 'Lines (first 5 MB)' : 'Lines', lines.toLocaleString()],
-        ['Line endings', /\r\n/.test(text) ? 'Windows (CRLF)' : /\r/.test(text) ? 'Classic Mac (CR)' : /\n/.test(text) ? 'Unix (LF)' : '—'],
+        ['Line endings', /\r\n/.test(text) ? 'Windows (CRLF)' : /\r/.test(text) ? 'Classic Mac (CR)' : /\n/.test(text) ? 'Unix (LF)' : '-'],
         ['Byte order mark', text.charCodeAt(0) === 0xfeff ? 'Yes (UTF-8 BOM)' : 'No']);
     }
   } catch (e) {
@@ -78,16 +78,16 @@ async function details(file, type, zipEntries) {
 async function inspect(file, out) {
   const status = createStatus();
   out.replaceChildren(status.el);
-  status.busy('Inspecting…');
+  status.busy('Inspecting...');
   try {
     const { type, zipEntries } = await sniffBlob(file);
     const ext = extOf(file.name);
     const head = new Uint8Array(await file.slice(0, 512).arrayBuffer());
     let verdict;
     if (!type) verdict = h('span', { class: 'ut-badge warn' }, 'Unknown binary format');
-    else if (!ext) verdict = h('span', { class: 'ut-badge ' + (type.exts.includes('') ? 'ok' : 'warn') }, type.exts.includes('') ? `No extension (normal for ${type.name})` : `No extension — looks like .${type.ext}`);
-    else if (type.exts.includes(ext)) verdict = h('span', { class: 'ut-badge ok' }, `✓ Extension “.${ext}” matches the content`);
-    else verdict = h('span', { class: 'ut-badge warn' }, `⚠ Extension “.${ext}” does not match — content looks like .${type.ext}`);
+    else if (!ext) verdict = h('span', { class: 'ut-badge ' + (type.exts.includes('') ? 'ok' : 'warn') }, type.exts.includes('') ? `No extension (normal for ${type.name})` : `No extension. Looks like .${type.ext}`);
+    else if (type.exts.includes(ext)) verdict = h('span', { class: 'ut-badge ok' }, `✓ Extension ".${ext}" matches the content`);
+    else verdict = h('span', { class: 'ut-badge warn' }, `⚠ Extension ".${ext}" does not match. Content looks like .${type.ext}`);
     const extra = await details(file, type || { kind: 'other', ext: '' }, zipEntries);
 
     const hashBox = h('div', {});
@@ -95,7 +95,7 @@ async function inspect(file, out) {
       hashBtn.disabled = true;
       const st = createStatus();
       hashBox.replaceChildren(st.el);
-      st.busy('Hashing…', 0);
+      st.busy('Hashing...', 0);
       try {
         const res = await hashBlob(file, (p) => st.progress(p));
         hashBox.replaceChildren(kv(Object.entries(res).map(([k, v]) => [k, h('code', { class: 'mono' }, v)])));
@@ -115,7 +115,7 @@ async function inspect(file, out) {
         h('div', { class: 'panel-head', style: { margin: 0 } }, h('h3', { style: { wordBreak: 'break-all' } }, file.name), verdict),
         kv([
           ['Detected type', type ? type.name : 'Unknown'],
-          ['Detected MIME', type ? h('code', { class: 'mono' }, type.mime) : '—'],
+          ['Detected MIME', type ? h('code', { class: 'mono' }, type.mime) : '-'],
           ['Browser-reported MIME', file.type ? h('code', { class: 'mono' }, file.type) : '(none)'],
           ['Extension', ext ? `.${ext}` : '(none)'],
           ['Size', `${formatBytes(file.size)} (${file.size.toLocaleString()} bytes)`],

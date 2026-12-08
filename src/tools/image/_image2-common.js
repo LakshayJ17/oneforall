@@ -32,7 +32,7 @@ export function shell(root, cfg) {
       resBox.replaceChildren(results(items, { onReset: start, ...opts }));
       resBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     },
-    async run(fn, busyText = 'Working…') {
+    async run(fn, busyText = 'Working...') {
       status.busy(busyText);
       try {
         const out = await fn();
@@ -58,7 +58,7 @@ export function shell(root, cfg) {
       accept: cfg.accept || IMAGE_ACCEPT, multiple: !!cfg.multiple, label: cfg.label, hint: cfg.hint,
       onFiles: async (files) => {
         runCleanups();
-        wrap.replaceChildren(h('div', { class: 'loading' }, h('span', { class: 'spinner' }), 'Loading…'));
+        wrap.replaceChildren(h('div', { class: 'loading' }, h('span', { class: 'spinner' }), 'Loading...'));
         try { await cfg.onFiles(files, api); } catch (e) {
           console.warn(e);
           start();
@@ -208,7 +208,7 @@ export function parseHex(hex) {
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 
-/** A labeled group (div, not label — avoids label click forwarding to buttons). */
+/** A labeled group (div, not label - avoids label click forwarding to buttons). */
 export function group(label, ...children) {
   return h('div', { class: 'field' }, h('span', { class: 'field-label' }, label), ...children);
 }

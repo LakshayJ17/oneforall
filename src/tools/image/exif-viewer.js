@@ -19,7 +19,7 @@ export async function mount(root) {
   }
 
   async function show(file) {
-    status.busy('Reading metadata…');
+    status.busy('Reading metadata...');
     let m;
     try { m = await readMetadata(file); } catch (e) { status.error(errorMessage(e)); return; }
     status.clear();
@@ -28,9 +28,9 @@ export async function mount(root) {
     const date = findRow(m, ['Date Time Original'])[0] || findRow(m, ['Date Time'])[0];
     const summary = h('div', { class: 'stat-grid' },
       stat(m.format, 'Format'),
-      stat(m.width ? `${m.width}×${m.height}` : '—', 'Dimensions'),
-      stat(camera || '—', 'Camera'),
-      stat(date || '—', 'Taken'),
+      stat(m.width ? `${m.width}×${m.height}` : '-', 'Dimensions'),
+      stat(camera || '-', 'Camera'),
+      stat(date || '-', 'Taken'),
       stat(m.gps ? 'Yes' : 'No', 'GPS location'));
 
     const gpsBox = m.gps ? h('div', { class: 'i2-mapbox' },

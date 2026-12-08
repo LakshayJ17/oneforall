@@ -36,7 +36,7 @@ export async function mount(root) {
   const err = errorBox();
   const sizes = muted('');
   const out = codeOutput({ label: 'Result', getName: () => (st.mode === 'minify' ? 'query.min.sql' : 'query.sql'), type: 'application/sql' });
-  const inp = codeInput({ label: 'SQL', accept: '.sql,.txt,text/plain', sample: SAMPLE, onInput: run, placeholder: 'Paste SQL here…' });
+  const inp = codeInput({ label: 'SQL', accept: '.sql,.txt,text/plain', sample: SAMPLE, onInput: run, placeholder: 'Paste SQL here...' });
   function run() {
     const src = inp.get();
     err.clear();

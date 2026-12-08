@@ -84,7 +84,7 @@ export async function mount(root) {
       const items = [];
       for (let i = 0; i < state.files.length; i++) {
         const f = state.files[i];
-        status.busy(`Processing ${f.name} (${i + 1}/${state.files.length})…`, i / state.files.length);
+        status.busy(`Processing ${f.name} (${i + 1}/${state.files.length})...`, i / state.files.length);
         const dec = await decode(f);
         try {
           let fmt = o.format === 'same' ? (formatOf(f) || 'png') : o.format;

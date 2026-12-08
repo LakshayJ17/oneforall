@@ -21,13 +21,13 @@ export async function mount(root) {
     }))]));
     if (!groups.size) grid.replaceChildren(h('div', { class: 'dv-muted' }, 'No style matches that search.'));
   };
-  const inp = textInput({ label: 'Your text', prose: true, short: true, value: 'Hello World 123', onChange: debounce(render, 60), stats: false, placeholder: 'Type something…' });
+  const inp = textInput({ label: 'Your text', prose: true, short: true, value: 'Hello World 123', onChange: debounce(render, 60), stats: false, placeholder: 'Type something...' });
   root.append(h('div', { class: 'tx' },
     inp.el,
     card(h('div', { class: 'dv-opts' },
-      h('label', { class: 'field' }, h('span', { class: 'field-label' }, 'Search styles'), input({ type: 'search', placeholder: 'bold, script, bubbles…', oninput: (e) => { filter = e.target.value.trim().toLowerCase(); render(); } })),
+      h('label', { class: 'field' }, h('span', { class: 'field-label' }, 'Search styles'), input({ type: 'search', placeholder: 'bold, script, bubbles...', oninput: (e) => { filter = e.target.value.trim().toLowerCase(); render(); } })),
       h('div', { class: 'field' }, h('span', { class: 'field-label' }, 'Glitch intensity'), slider(intensity, { min: 1, max: 10, onChange: (v) => { intensity = v; render(); } })))),
-    note('These are look-alike Unicode symbols, not real fonts. They work in bios, posts and chats, but screen readers may skip them or read them letter by letter, and search will not find the words. Avoid them for anything important. Styles only exist for A–Z and 0–9; other letters stay as they are.'),
+    note('These are look-alike Unicode symbols, not real fonts. They work in bios, posts and chats, but screen readers may skip them or read them letter by letter, and search will not find the words. Avoid them for anything important. Styles only exist for A-Z and 0-9; other letters stay as they are.'),
     grid));
   render();
 }

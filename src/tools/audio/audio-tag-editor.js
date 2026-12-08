@@ -110,7 +110,7 @@ export async function mount(root) {
   async function add(files) {
     const errs = [];
     for (let i = 0; i < files.length; i++) {
-      status.busy(`Reading tags… ${i + 1}/${files.length}`, i / files.length);
+      status.busy(`Reading tags... ${i + 1}/${files.length}`, i / files.length);
       try { const t = await readTrack(files[i], (x) => status.busy(x)); tracks.push(t); if (selected.size === 0) selected.add(t); } catch (e) { errs.push(errorMessage(e)); }
     }
     if (errs.length) status.error(errs.join(' ')); else status.clear();
@@ -141,7 +141,7 @@ export async function mount(root) {
       const mk = (f, label) => {
         const v = common(f);
         const limited = list.some((t) => t.caps.limited && !t.caps.limited.includes(f));
-        const attrs = { value: v === MIXED ? '' : v, placeholder: v === MIXED ? '‹different values — type to replace all›' : '', disabled: limited, 'data-field': f,
+        const attrs = { value: v === MIXED ? '' : v, placeholder: v === MIXED ? '‹different values: type to replace all›' : '', disabled: limited, 'data-field': f,
           oninput: (e) => { for (const t of list) t.tags[f] = e.target.value; drawRows(); } };
         const ctl = f === 'lyrics' || f === 'comment' ? h('textarea', { class: 'input textarea prose', rows: f === 'lyrics' ? 5 : 2, style: { minHeight: '0' }, ...attrs }, attrs.value) : input(attrs);
         return field(label, ctl, limited ? 'WAV files cannot store this field.' : null);
@@ -188,7 +188,7 @@ export async function mount(root) {
           toolMsg.textContent = hit ? `Filled tags for ${hit} of ${sel().length} file${sel().length > 1 ? 's' : ''}.` : 'No file name matched this pattern.';
           drawRows(); drawForm();
         }, { variant: 'secondary' })), `Placeholders: ${PATTERN_HELP}`),
-        field('Number tracks', h('div', { class: 'm3-row' }, button('1, 2, 3… in list order', () => { const l = sel().length > 1 ? sel() : tracks; l.forEach((t, i) => { t.tags.track = `${i + 1}/${l.length}`; }); toolMsg.textContent = `Numbered ${l.length} tracks.`; drawRows(); drawForm(); }, { variant: 'secondary', iconName: 'ListOrdered' }))),
+        field('Number tracks', h('div', { class: 'm3-row' }, button('1, 2, 3... in list order', () => { const l = sel().length > 1 ? sel() : tracks; l.forEach((t, i) => { t.tags.track = `${i + 1}/${l.length}`; }); toolMsg.textContent = `Numbered ${l.length} tracks.`; drawRows(); drawForm(); }, { variant: 'secondary', iconName: 'ListOrdered' }))),
         h('label', { class: 'check' }, renameChk, h('span', {}, 'Rename the files from their tags')),
         toIn, preview, toolMsg,
         h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: s.id3v24, onchange: (e) => { s.id3v24 = e.target.checked; } }), h('span', {}, 'Write ID3v2.4 for MP3 (default is v2.3, which every player and car stereo reads)'))));
@@ -234,7 +234,7 @@ export async function mount(root) {
         }
         status.clear();
         const el = results(items, { zipName: 'tagged-audio.zip', title: items.length > 1 ? `${items.length} files tagged` : 'Your file is tagged' });
-        el.append(h('p', { class: 'res-time' }, `Done in ${((performance.now() - t0) / 1000).toFixed(1)}s — processed entirely on your device.`));
+        el.append(h('p', { class: 'res-time' }, `Done in ${((performance.now() - t0) / 1000).toFixed(1)}s. Processed entirely on your device.`));
         out.replaceChildren(el);
         el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       } catch (e) { console.warn(e); status.error(errorMessage(e)); } finally { saveBtn.disabled = false; }

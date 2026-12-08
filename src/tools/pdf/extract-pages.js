@@ -20,7 +20,7 @@ export async function mount(root) {
       if (ctx.opts.split === 'each') {
         const out = [];
         for (let i = 0; i < sel.length; i++) {
-          status.progress(i / sel.length, `Extracting page ${sel[i].page + 1}…`);
+          status.progress(i / sel.length, `Extracting page ${sel[i].page + 1}...`);
           const bytes = await buildFromItems(ctx, [sel[i]], null);
           out.push({ name: `${base}_page-${sel[i].page + 1}.pdf`, blob: pdfBlob(bytes), note: '1 page' });
         }

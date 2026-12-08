@@ -39,7 +39,7 @@ export async function mount(root) {
       const out = await PDFDocument.create();
       try {
         for (let i = 1; i <= src.numPages; i++) {
-          status.busy(`Converting page ${i} of ${src.numPages}…`, (i - 1) / src.numPages);
+          status.busy(`Converting page ${i} of ${src.numPages}...`, (i - 1) / src.numPages);
           const page = await src.getPage(i);
           const vp = page.getViewport({ scale: 1 }); // size in points, rotation applied
           const canvas = await renderPage(page, o.dpi / 72);
@@ -55,7 +55,7 @@ export async function mount(root) {
       } finally {
         src.destroy();
       }
-      status.busy('Saving…', 1);
+      status.busy('Saving...', 1);
       const bytes = await out.save();
       return { items: [{ name: `${baseName(f.name)}-grayscale.pdf`, blob: pdfBlob(bytes), note: `${out.getPageCount()} pages` }], originalSize: f.size };
     },

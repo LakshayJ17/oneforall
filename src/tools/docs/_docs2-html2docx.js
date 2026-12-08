@@ -52,7 +52,7 @@ async function imageData(src, maxWpx) {
 
 /**
  * Convert sanitized HTML into a DOCX Blob.
- * opts: { page: 'a4'|'letter'|…, landscape, marginMm, font, sizePt, title, author }
+ * opts: { page: 'a4'|'letter'|..., landscape, marginMm, font, sizePt, title, author }
  */
 export async function htmlToDocx(html, { page = 'a4', landscape = false, marginMm = 25, font = 'Calibri', sizePt = 11, title = 'Document', author = '' } = {}) {
   const docx = await import('docx');

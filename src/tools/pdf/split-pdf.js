@@ -25,7 +25,7 @@ export async function mount(root) {
       const update = () => {
         try {
           const groups = makeGroups(o, total);
-          preview.textContent = `${groups.length} PDF${groups.length > 1 ? 's' : ''} will be created: ${groups.slice(0, 6).map((g) => `pages ${label(g)}`).join(', ')}${groups.length > 6 ? ', …' : ''}`;
+          preview.textContent = `${groups.length} PDF${groups.length > 1 ? 's' : ''} will be created: ${groups.slice(0, 6).map((g) => `pages ${label(g)}`).join(', ')}${groups.length > 6 ? ', ...' : ''}`;
           preview.classList.remove('warn');
         } catch (e) { preview.textContent = e.message; preview.classList.add('warn'); }
       };
@@ -58,7 +58,7 @@ export async function mount(root) {
       const base = baseName(f.name);
       const out = [];
       for (let i = 0; i < groups.length; i++) {
-        status.progress(i / groups.length, `Creating file ${i + 1} of ${groups.length}…`);
+        status.progress(i / groups.length, `Creating file ${i + 1} of ${groups.length}...`);
         const doc = await PDFDocument.create();
         const pages = await doc.copyPages(src, groups[i]);
         pages.forEach((p) => doc.addPage(p));

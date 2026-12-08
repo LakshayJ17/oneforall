@@ -51,7 +51,7 @@ export async function mount(root) {
       let pagesBefore = 0;
       for (let si = 0; si < names.length; si++) {
         const n = names[si];
-        status.busy(`Laying out “${n}”…`, si / names.length);
+        status.busy(`Laying out "${n}"...`, si / names.length);
         await new Promise((r) => setTimeout(r, 0));
         const rows = sheetToRows(XLSX, wb.Sheets[n]).map((r) => r.map((c) => winAnsi(c, stats)));
         if (!rows.length) continue;
@@ -120,7 +120,7 @@ export async function mount(root) {
       }
       if (!doc) throw new Error('The selected sheets are empty.');
       if (stats.unsupported) {
-        const msg = `${stats.unsupported} character(s) such as “${[...stats.samples].join(' ')}” can’t be drawn with standard PDF fonts and were replaced with “?”.`;
+        const msg = `${stats.unsupported} character(s) such as "${[...stats.samples].join(' ')}" can't be drawn with standard PDF fonts and were replaced with "?".`;
         setTimeout(() => tool.status.info(msg), 0);
       }
       const blob = doc.output('blob');

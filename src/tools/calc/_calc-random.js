@@ -27,7 +27,7 @@ export function randomInt(min, max) {
 /** Uniform float in [0, 1) with 53 random bits. */
 export const randomFloat = () => Number(randomBelow(1n << 53n)) / 2 ** 53;
 
-/** Fisher–Yates shuffle (returns a new array). */
+/** Fisher-Yates shuffle (returns a new array). */
 export function shuffle(list) {
   const a = [...list];
   for (let i = a.length - 1; i > 0; i--) { const j = Number(randomBelow(i + 1)); [a[i], a[j]] = [a[j], a[i]]; }

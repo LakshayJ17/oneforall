@@ -9,7 +9,7 @@ export function card(title, ...children) {
   return h('section', { class: 'dv-card' }, title ? h('h3', { class: 'wb-card-title' }, title) : null, ...children.flat().filter((c) => c != null && c !== false));
 }
 
-/** Tab strip that swaps panes. tabsDef: [[id, label, buildFn]] — panes are built lazily, once. */
+/** Tab strip that swaps panes. tabsDef: [[id, label, buildFn]] - panes are built lazily, once. */
 export function tabs(tabsDef, initial, onChange) {
   const panes = new Map();
   const host = h('div', { class: 'wb-pane' });

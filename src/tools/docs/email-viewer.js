@@ -15,13 +15,13 @@ export async function mount(root) {
   let cur = 0; let stack = []; let batchTo = 'pdf';
 
   const add = async (files) => {
-    status.busy(`Reading ${files.length} file${files.length === 1 ? '' : 's'}…`);
+    status.busy(`Reading ${files.length} file${files.length === 1 ? '' : 's'}...`);
     const bad = [];
     for (const [i, file] of files.entries()) {
       try { items.push({ file, mail: await parseMailFile(file) }); } catch (e) { bad.push(`${file.name}: ${errorMessage(e)}`); }
-      if (i % 5 === 4) { status.progress((i + 1) / files.length, `Reading ${i + 1} of ${files.length}…`); await yieldUI(); }
+      if (i % 5 === 4) { status.progress((i + 1) / files.length, `Reading ${i + 1} of ${files.length}...`); await yieldUI(); }
     }
-    if (bad.length) status.error(bad.slice(0, 4).join(' ') + (bad.length > 4 ? ` …and ${bad.length - 4} more.` : '')); else status.clear();
+    if (bad.length) status.error(bad.slice(0, 4).join(' ') + (bad.length > 4 ? ` ...and ${bad.length - 4} more.` : '')); else status.clear();
     if (items.length) { if (items.length === files.length - bad.length) cur = 0; stack = []; render(); }
   };
   const reset = () => { items = []; cur = 0; stack = []; out.replaceChildren(); status.clear(); render(); };
@@ -29,8 +29,8 @@ export async function mount(root) {
 
   const exportOne = async (mail, name, kinds) => {
     try {
-      status.busy('Converting…');
-      const res = await mailExports(mail, safeName(baseOf(name), 'message'), kinds, { onProgress: (f) => status.progress(f, 'Building PDF…') });
+      status.busy('Converting...');
+      const res = await mailExports(mail, safeName(baseOf(name), 'message'), kinds, { onProgress: (f) => status.progress(f, 'Building PDF...') });
       status.clear();
       put(out, results(res, { title: 'Your file is ready' }));
       out.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -48,7 +48,7 @@ export async function mount(root) {
     try {
       const uniq = uniqueNamer(); const res = [];
       for (const [i, it] of items.entries()) {
-        status.progress(i / items.length, `Converting ${i + 1} of ${items.length}…`);
+        status.progress(i / items.length, `Converting ${i + 1} of ${items.length}...`);
         res.push(...(await mailExports(it.mail, uniq(safeName(baseOf(it.file.name), 'message')), [batchTo])));
         await yieldUI();
       }

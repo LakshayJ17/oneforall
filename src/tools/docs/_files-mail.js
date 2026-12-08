@@ -327,7 +327,7 @@ export function mailView(mail, { onOpen } = {}) {
     fr.addEventListener('load', () => { fit(); setTimeout(fit, 300); setTimeout(fit, 1500); });
     put(frameBox, fr);
     put(bar, 
-      b.blocked && !allowRemote ? h('div', { class: 'note fx-grow' }, `${b.blocked} remote image${b.blocked === 1 ? '' : 's'} or style${b.blocked === 1 ? '' : 's'} blocked to protect your privacy. `, h('button', { type: 'button', class: 'btn btn-ghost btn-sm', onclick: () => { allowRemote = true; paint(); } }, 'Load remote images')) : h('span', { class: 'fx-grow small muted' }, allowRemote ? 'Remote images are being loaded from the sender’s servers.' : mail.rtfBody ? 'This message has a rich-text (RTF) body, shown converted.' : ''),
+      b.blocked && !allowRemote ? h('div', { class: 'note fx-grow' }, `${b.blocked} remote image${b.blocked === 1 ? '' : 's'} or style${b.blocked === 1 ? '' : 's'} blocked to protect your privacy. `, h('button', { type: 'button', class: 'btn btn-ghost btn-sm', onclick: () => { allowRemote = true; paint(); } }, 'Load remote images')) : h('span', { class: 'fx-grow small muted' }, allowRemote ? 'Remote images are being loaded from the sender\'s servers.' : mail.rtfBody ? 'This message has a rich-text (RTF) body, shown converted.' : ''),
       mail.html ? h('button', { type: 'button', class: 'btn btn-ghost btn-sm', onclick: () => { mode = mode === 'html' ? 'text' : 'html'; paint(); } }, mode === 'html' ? 'Show plain text' : 'Show formatted') : null);
   };
   paint();

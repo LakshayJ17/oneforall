@@ -16,7 +16,7 @@ export async function mount(root) {
   let seq = 0; let T = null; let open = null; let visible = []; let hits = []; let hitIdx = -1; let selected = -1; let rootValue;
   const err = errorBox();
   const statsEl = muted('');
-  const inp = codeInput({ label: 'JSON', accept: '.json,.ndjson,.jsonl,.geojson,.txt,application/json', sample: SAMPLE, rows: 'dv-ta-sm', placeholder: 'Paste JSON, or open a file (large files are fine)…', onInput: (v) => parse({ text: v }) });
+  const inp = codeInput({ label: 'JSON', accept: '.json,.ndjson,.jsonl,.geojson,.txt,application/json', sample: SAMPLE, rows: 'dv-ta-sm', placeholder: 'Paste JSON, or open a file (large files are fine)...', onInput: (v) => parse({ text: v }) });
   // Big files: read in the worker straight from the File object (never into the textarea).
   const bigInput = h('input', { type: 'file', accept: '.json,.ndjson,.jsonl,.geojson,application/json', hidden: true, onchange: (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) { inp.ta.value = f.size < 2e6 ? '' : ''; parse({ file: f, name: f.name }); } } });
   const openBig = button('Open large file', () => bigInput.click(), { variant: 'secondary', iconName: 'FolderOpen' });
@@ -25,7 +25,7 @@ export async function mount(root) {
   const inner = h('div', { class: 'd2-virt-inner' });
   virt.append(inner);
   const pathEl = h('div', { class: 'dv-mono d2-grow', 'aria-live': 'polite' });
-  const searchIn = input({ placeholder: 'Search keys and values…', 'aria-label': 'Search', style: { maxWidth: '280px' } });
+  const searchIn = input({ placeholder: 'Search keys and values...', 'aria-label': 'Search', style: { maxWidth: '280px' } });
   const hitInfo = h('span', { class: 'dv-muted' });
   const qIn = input({ placeholder: '$.store.book[?(@.price < 10)].title', 'aria-label': 'JSONPath query', style: { fontFamily: 'var(--mono)' } });
   const qOut = h('pre', { class: 'dv-out' });
@@ -33,7 +33,7 @@ export async function mount(root) {
 
   function parse(src) {
     const mine = ++seq;
-    err.clear(); statsEl.textContent = src.file ? `Reading ${src.name} (${formatBytes(src.file.size)})…` : '';
+    err.clear(); statsEl.textContent = src.file ? `Reading ${src.name} (${formatBytes(src.file.size)})...` : '';
     if (!src.file && !src.text.trim()) { T = null; render(); return; }
     worker.onmessage = (e) => {
       if (e.data.id !== mine) return;
@@ -84,8 +84,8 @@ export async function mount(root) {
       const tw = kind >= 4 ? h('span', { class: 'd2-tw', 'data-tog': i }, open[i] ? '▾' : '▸') : h('span', { class: 'd2-tw' }, ' ');
       const keyEl = k === null ? null : h('span', { class: 'd2-k' }, typeof k === 'number' ? `${k}` : JSON.stringify(k));
       let val;
-      if (kind === 4) val = h('span', { class: 'd2-z' }, open[i] ? `[${T.counts[i]}]` : `[ … ${T.counts[i]} items ]`);
-      else if (kind === 5) val = h('span', { class: 'd2-z' }, open[i] ? `{${T.counts[i]}}` : `{ … ${T.counts[i]} keys }`);
+      if (kind === 4) val = h('span', { class: 'd2-z' }, open[i] ? `[${T.counts[i]}]` : `[ ... ${T.counts[i]} items ]`);
+      else if (kind === 5) val = h('span', { class: 'd2-z' }, open[i] ? `{${T.counts[i]}}` : `{ ... ${T.counts[i]} keys }`);
       else val = h('span', { class: ['d2-z', 'd2-b', 'd2-n', 'd2-s'][kind] }, kind === 3 ? JSON.stringify(T.vals[i]) : T.vals[i]);
       rows.push(h('div', { class: `d2-virt-row${i === selected ? ' sel' : ''}${hs.has(i) ? ' hit' : ''}`, style: { top: `${scaled ? top + (r - a) * ROW : r * ROW}px` }, 'data-i': i, role: 'treeitem', 'aria-expanded': kind >= 4 ? String(!!open[i]) : null },
         pad, tw, ...kids(keyEl, keyEl ? h('span', { class: 'd2-z' }, ': ') : null), val));

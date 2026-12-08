@@ -72,7 +72,7 @@ const tag = (s) => ((s.charCodeAt(0) << 24) | (s.charCodeAt(1) << 16) | (s.charC
 
 /**
  * Subset an sfnt font to the given code points. opts.keepAllFeatures keeps every OpenType feature (default: true);
- * opts.pin = { wght: 700, … } freezes variable axes at those values (a static instance).
+ * opts.pin = { wght: 700, ... } freezes variable axes at those values (a static instance).
  * Returns Uint8Array (sfnt).
  */
 export async function subsetFont(sfnt, codepoints, { keepAllFeatures = true, pin = null, keepNames = true } = {}) {

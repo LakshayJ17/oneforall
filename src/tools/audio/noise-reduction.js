@@ -36,7 +36,7 @@ export async function mount(root) {
     defaults: { level: 'medium', auto: true, nf: -40, method: 'fft', highpass: true, hum: 'off', voice: false, detected: null },
     controls(s, ctx, state) {
       const f = state.files[0];
-      const detected = h('div', { class: 'note' }, 'Measuring background noise…');
+      const detected = h('div', { class: 'note' }, 'Measuring background noise...');
       const nfField = field('Noise floor (manual)', slider(s.nf, { min: -80, max: -20, step: 1, format: (v) => `${v} dB`, onChange: (v) => { s.nf = v; } }),
         'Set it a bit above the hiss level. Too low = little effect; too high = muffled sound.');
       const sync = () => { nfField.hidden = s.auto; };
@@ -45,7 +45,7 @@ export async function mount(root) {
       noiseOf(f).then((db) => {
         s.detected = db;
         detected.textContent = db < -75 ? 'This recording is already very clean (background below −75 dBFS).' : `Detected background noise: about ${db.toFixed(0)} dBFS.`;
-      }).catch(() => { detected.textContent = 'Could not measure the noise level automatically — set the noise floor manually.'; s.auto = false; sync(); });
+      }).catch(() => { detected.textContent = 'Could not measure the noise level automatically. Set the noise floor manually.'; s.auto = false; sync(); });
       return h('div', { class: 'stack' },
         detected,
         field('Strength', segmented([['light', 'Light'], ['medium', 'Medium'], ['strong', 'Strong']], s.level, (v) => { s.level = v; })),
@@ -56,10 +56,10 @@ export async function mount(root) {
         field('Remove electrical hum', segmented([['off', 'Off'], ['50', '50 Hz (EU/Asia)'], ['60', '60 Hz (Americas)']], s.hum, (v) => { s.hum = v; })),
         checkbox('Cut low rumble (high-pass 80 Hz)', s.highpass, (v) => { s.highpass = v; }),
         checkbox('Voice focus (also cut above 12 kHz)', s.voice, (v) => { s.voice = v; }),
-        note('Use "Preview 10 s" on a noisy part to compare. Works best on steady noise (hiss, hum, fans, air conditioning) — not on background voices or music.'));
+        note('Use "Preview 10 s" on a noisy part to compare. Works best on steady noise (hiss, hum, fans, air conditioning), not on background voices or music.'));
     },
     validate(s) {
-      if (s.auto && s.detected == null) throw new Error('Still measuring the noise level — try again in a moment, or set it manually.');
+      if (s.auto && s.detected == null) throw new Error('Still measuring the noise level. Try again in a moment, or set it manually.');
     },
     filter(s) {
       const f = [];

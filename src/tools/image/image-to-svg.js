@@ -40,15 +40,15 @@ async function editor(file, api) {
   let svgText = '';
   let job = 0;
   const orig = h('div', { class: 'i2-stage' }, (() => { const s = Math.min(1, 600 / Math.max(full.width, full.height)); const c = makeCanvas(full.width * s, full.height * s); c.getContext('2d').drawImage(full, 0, 0, c.width, c.height); return c; })());
-  const out = h('div', { class: 'i2-stage' }, h('div', { class: 'loading' }, h('span', { class: 'spinner' }), 'Tracing…'));
-  const info = h('span', { class: 'i2-pill' }, '—');
+  const out = h('div', { class: 'i2-stage' }, h('div', { class: 'loading' }, h('span', { class: 'spinner' }), 'Tracing...'));
+  const info = h('span', { class: 'i2-pill' }, '-');
   const warn = h('p', { class: 'note warn', hidden: true });
   const dlBtn = button('Download SVG', () => api.show([{ name: `${baseName(file.name)}.svg`, blob: new Blob([svgText], { type: 'image/svg+xml' }), note: info.textContent }]), { iconName: 'Download', class: 'btn btn-primary btn-lg', disabled: true });
 
   async function trace() {
     const my = ++job;
     dlBtn.disabled = true;
-    out.replaceChildren(h('div', { class: 'loading' }, h('span', { class: 'spinner' }), 'Tracing…'));
+    out.replaceChildren(h('div', { class: 'loading' }, h('span', { class: 'spinner' }), 'Tracing...'));
     // Work at a capped size (tracing cost grows quickly with pixels); scale the SVG back up after.
     const s = Math.min(1, st.maxSide / Math.max(full.width, full.height));
     const c = makeCanvas(full.width * s, full.height * s);

@@ -38,7 +38,7 @@ async function prepare(file) {
   if ((isJpeg && (await jpegOrientation(file)) === 1) || isPngGif) {
     return { data: await readDataURL(file), w, h: hgt };
   }
-  // Re-encode other formats (WEBP, BMP, AVIF, SVG…) or rotated JPEGs via canvas (the browser applies EXIF orientation).
+  // Re-encode other formats (WEBP, BMP, AVIF, SVG...) or rotated JPEGs via canvas (the browser applies EXIF orientation).
   const scale = Math.min(1, 4096 / Math.max(w, hgt));
   const c = makeCanvas(w * scale, hgt * scale);
   const ctx = c.getContext('2d');
@@ -74,7 +74,7 @@ export async function mount(root) {
       const bg = o.bg.replace('#', '').toUpperCase();
       for (let i = 0; i < state.files.length; i++) {
         const f = state.files[i];
-        status.busy(`Adding ${f.name} (${i + 1}/${state.files.length})…`, i / state.files.length);
+        status.busy(`Adding ${f.name} (${i + 1}/${state.files.length})...`, i / state.files.length);
         let im;
         try { im = await prepare(f); } catch (e) { throw new Error(`${f.name}: ${e.message}`); }
         const slide = pres.addSlide();
@@ -97,7 +97,7 @@ export async function mount(root) {
           slide.addText(f.name.replace(/\.[^.]+$/, ''), { x: 0.2, y: SH - capH, w: SW - 0.4, h: capH, fontSize: 14, align: 'center', valign: 'middle', color: light ? '222222' : 'F2F2F2', fontFace: 'Arial' });
         }
       }
-      status.busy('Writing presentation…', 1);
+      status.busy('Writing presentation...', 1);
       const blob = await pres.write({ outputType: 'blob', compression: true });
       return [{ name: 'slideshow.pptx', blob: new Blob([blob], { type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' }), note: `${state.files.length} slide${state.files.length > 1 ? 's' : ''}` }];
     },

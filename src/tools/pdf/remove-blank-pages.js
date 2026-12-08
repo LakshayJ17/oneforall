@@ -57,9 +57,9 @@ export async function mount(root) {
           p.tag.classList.toggle('p4-blank', isBlank(p));
         }
         const n = pages.filter((p) => p.sel).length;
-        count.textContent = pages.length < doc.numPages ? `Analysing… ${pages.length} of ${doc.numPages}` : `${n} of ${doc.numPages} page${doc.numPages > 1 ? 's' : ''} selected for removal`;
+        count.textContent = pages.length < doc.numPages ? `Analysing... ${pages.length} of ${doc.numPages}` : `${n} of ${doc.numPages} page${doc.numPages > 1 ? 's' : ''} selected for removal`;
         runBtn.disabled = pages.length < doc.numPages || n === 0 || n === doc.numPages;
-        runBtn.title = n === doc.numPages ? 'You can’t remove every page.' : '';
+        runBtn.title = n === doc.numPages ? 'You can\'t remove every page.' : '';
       }
       function redetect() { for (const p of pages) p.sel = isBlank(p); sync(); }
 
@@ -81,9 +81,9 @@ export async function mount(root) {
           grid),
         h('div', { class: 'p1-side' }, side)), holder);
 
-      status.busy('Analysing pages…', 0);
+      status.busy('Analysing pages...', 0);
       for (let i = 1; i <= doc.numPages && !cancelled; i++) {
-        status.progress((i - 1) / doc.numPages, `Analysing page ${i} of ${doc.numPages}…`);
+        status.progress((i - 1) / doc.numPages, `Analysing page ${i} of ${doc.numPages}...`);
         const page = await doc.getPage(i);
         const vp = page.getViewport({ scale: 1 });
         const scale = SIDE / Math.max(vp.width, vp.height);
@@ -122,7 +122,7 @@ export async function mount(root) {
       async function run() {
         const remove = new Set(pages.map((p, i) => (p.sel ? i : -1)).filter((i) => i >= 0));
         runBtn.disabled = true;
-        status.busy('Removing pages…');
+        status.busy('Removing pages...');
         try {
           const { PDFDocument } = await getPdfLib();
           const src = await loadPdfLib(file);

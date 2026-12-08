@@ -47,7 +47,7 @@ async function validate(bytes) {
 /** Strategy A: let pdf-lib re-parse every object (it ignores the xref table) and rebuild a clean file. */
 async function rebuildStructure(bytes, status) {
   const { PDFDocument } = await getPdfLib();
-  status.busy('Rebuilding the file structure…');
+  status.busy('Rebuilding the file structure...');
   const src = await PDFDocument.load(bytes, { ignoreEncryption: true, throwOnInvalidObject: false, updateMetadata: false });
   if (src.isEncrypted) {
     const err = new Error('This PDF is password-protected. Unlock it first with the Unlock PDF tool, then repair it.');
@@ -72,7 +72,7 @@ async function rebuildFromRender(doc, dpi, keepText, status) {
   const charset = font ? new Set(font.getCharacterSet()) : null;
   const lost = [];
   for (let i = 1; i <= doc.numPages; i++) {
-    status.progress((i - 1) / doc.numPages, `Recovering page ${i} of ${doc.numPages}…`);
+    status.progress((i - 1) / doc.numPages, `Recovering page ${i} of ${doc.numPages}...`);
     let page;
     try {
       page = await doc.getPage(i);
@@ -158,7 +158,7 @@ export async function mount(root) {
       if (!outBytes) {
         if (!origDoc) {
           if (hdr < 0) throw new Error('This file does not look like a PDF, so it cannot be repaired.');
-          throw new Error('Sorry — this PDF is too badly damaged to recover any pages.');
+          throw new Error('Sorry, this PDF is too badly damaged to recover any pages.');
         }
         const { bytes: rb, lost } = await rebuildFromRender(origDoc, o.dpi, o.keepText, status);
         await validate(rb);

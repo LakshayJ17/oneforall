@@ -3,7 +3,7 @@ import { head, textarea, copyButton, kvRow, debounce } from './_dev-common.js';
 
 const DIGITS = '0123456789abcdefghijklmnopqrstuvwxyz';
 
-/** Parse a string in `base` (2–36) into a BigInt. Accepts sign, 0x/0b/0o prefixes (matching base), underscores and spaces. */
+/** Parse a string in `base` (2-36) into a BigInt. Accepts sign, 0x/0b/0o prefixes (matching base), underscores and spaces. */
 export function parseBig(str, base) {
   let s = String(str).trim().toLowerCase().replace(/[_\s]/g, '');
   if (!s) throw new Error('Enter a number.');
@@ -83,7 +83,7 @@ export async function mount(root) {
   valIn.addEventListener('input', debounce(run, 100));
 
   // Text ↔ codes
-  const tIn = textarea({ class: 'textarea dv-ta-sm', placeholder: 'Text or byte codes…', 'aria-label': 'Text input' });
+  const tIn = textarea({ class: 'textarea dv-ta-sm', placeholder: 'Text or byte codes...', 'aria-label': 'Text input' });
   const tOut = textarea({ class: 'textarea dv-ta-sm', readonly: true, 'aria-label': 'Text output' });
   const tErr = h('div', { class: 'dv-err' });
   const tst = { dir: 'enc', base: 16 };

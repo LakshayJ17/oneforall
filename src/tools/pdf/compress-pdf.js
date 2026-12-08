@@ -35,7 +35,7 @@ export async function mount(root) {
           desc.textContent = 'Lossless repacking plus re-compression of photos inside the PDF. Text and vector graphics stay sharp and selectable.';
           extra.replaceChildren(
             field('Image quality', slider(Math.round(o.imgQuality * 100), { min: 20, max: 95, onChange: (v) => { o.imgQuality = v / 100; }, format: (v) => `${v}%` })),
-            field('Max image size', select([[2400, '2400 px — high'], [1600, '1600 px — balanced'], [1200, '1200 px — small'], [800, '800 px — smallest']], o.maxPx, (v) => { o.maxPx = +v; })));
+            field('Max image size', select([[2400, '2400 px (high)'], [1600, '1600 px (balanced)'], [1200, '1200 px (small)'], [800, '800 px (smallest)']], o.maxPx, (v) => { o.maxPx = +v; })));
         } else if (o.mode === 'target') {
           desc.textContent = 'Tries the gentlest compression first and only goes further if needed to get under your size limit.';
           extra.replaceChildren(
@@ -46,7 +46,7 @@ export async function mount(root) {
         } else {
           desc.textContent = 'Turns every page into a compressed image. Gives the smallest files, but text is no longer selectable or searchable.';
           extra.replaceChildren(
-            field('Resolution', select([[72, '72 DPI — smallest'], [96, '96 DPI — small'], [110, '110 DPI — balanced'], [150, '150 DPI — readable print'], [200, '200 DPI — high']], o.dpi, (v) => { o.dpi = +v; })),
+            field('Resolution', select([[72, '72 DPI (smallest)'], [96, '96 DPI (small)'], [110, '110 DPI (balanced)'], [150, '150 DPI (readable print)'], [200, '200 DPI (high)']], o.dpi, (v) => { o.dpi = +v; })),
             field('Image quality', slider(Math.round(o.rasterQuality * 100), { min: 20, max: 95, onChange: (v) => { o.rasterQuality = v / 100; }, format: (v) => `${v}%` })));
         }
       };
@@ -78,18 +78,18 @@ export async function mount(root) {
           out.push({ name, blob: pdfBlob(bytes), note: `${formatBytes(f.size)} → ${formatBytes(bytes.length)} · ${extraNote}` });
         } else if (extraNote) {
           // Target mode, nothing smaller than the original: keep it and say why.
-          const why = /^already under/.test(extraNote) ? `${extraNote} — original kept` : `could not reach the target — the original (${formatBytes(f.size)}) is already the smallest version`;
+          const why = /^already under/.test(extraNote) ? `${extraNote}, original kept` : `could not reach the target: the original (${formatBytes(f.size)}) is already the smallest version`;
           out.push({ name, blob: new Blob([await f.arrayBuffer()], { type: 'application/pdf' }), note: why });
         } else if (bytes.length >= f.size) {
           // Never hand back a bigger file: keep the original bytes.
-          out.push({ name, blob: new Blob([await f.arrayBuffer()], { type: 'application/pdf' }), note: 'already optimized — original kept' });
+          out.push({ name, blob: new Blob([await f.arrayBuffer()], { type: 'application/pdf' }), note: 'already optimized, original kept' });
         } else {
           out.push({ name, blob: pdfBlob(bytes), note: `${formatBytes(f.size)} → ${formatBytes(bytes.length)} (−${pctStr(1 - bytes.length / f.size)})` });
         }
       }
       if (state.opts.mode === 'target') {
         const missed = out.filter((it) => /could not reach/.test(it.note)).length;
-        if (missed) return { items: out, zipName: 'compressed-pdfs.zip', title: `${out.length} file${out.length > 1 ? 's' : ''} ready — ${missed} could not reach the target (smallest possible shown)` };
+        if (missed) return { items: out, zipName: 'compressed-pdfs.zip', title: `${out.length} file${out.length > 1 ? 's' : ''} ready. ${missed} could not reach the target (smallest possible shown)` };
       }
       if (state.opts.mode === 'target' && out.every((it) => /^already under/.test(it.note))) return { items: out, zipName: 'compressed-pdfs.zip', title: 'Already under your target size' };
       const saved = out.reduce((s, it) => s + it.blob.size, 0);
@@ -106,7 +106,7 @@ const pctStr = (r) => (r * 100 < 1 ? `${(r * 100).toFixed(1)}%` : `${Math.round(
 async function optimize(file, o, report) {
   const lib = await getPdfLib();
   const { PDFName, PDFRawStream, PDFDict, PDFArray, PDFNumber } = lib;
-  report(0, 'Reading PDF…');
+  report(0, 'Reading PDF...');
   const doc = await loadPdfLib(file);
   const ctx = doc.context;
   const objs = ctx.enumerateIndirectObjects();
@@ -117,7 +117,7 @@ async function optimize(file, o, report) {
     const imgs = objs.filter(([, obj]) => obj instanceof PDFRawStream && isRecompressibleJpeg(obj.dict, ctx, lib));
     for (let k = 0; k < imgs.length; k++) {
       const [, stream] = imgs[k];
-      report(0.1 + 0.7 * (k / imgs.length), `Compressing image ${k + 1} of ${imgs.length}…`);
+      report(0.1 + 0.7 * (k / imgs.length), `Compressing image ${k + 1} of ${imgs.length}...`);
       await tick();
       try {
         const res = await recompressJpeg(stream.contents, o.maxPx, o.imgQuality);
@@ -135,7 +135,7 @@ async function optimize(file, o, report) {
   }
 
   // 2) Deflate streams that are stored without any compression.
-  report(0.85, 'Compressing data…');
+  report(0.85, 'Compressing data...');
   for (const [, obj] of objs) {
     if (!(obj instanceof PDFRawStream)) continue;
     const d = obj.dict;
@@ -150,7 +150,7 @@ async function optimize(file, o, report) {
     }
   }
   void PDFDict; void PDFArray;
-  report(0.95, 'Saving…');
+  report(0.95, 'Saving...');
   return doc.save({ useObjectStreams: true, addDefaultPage: false, updateFieldAppearances: false });
 }
 
@@ -195,7 +195,7 @@ async function recompressJpeg(bytes, maxPx, quality) {
 
 async function rasterize(file, o, report) {
   const { PDFDocument } = await getPdfLib();
-  report(0, 'Reading PDF…');
+  report(0, 'Reading PDF...');
   // Check encryption with pdf-lib first for a consistent error message.
   const src = await loadPdfLib(file);
   const doc = await openPdfjs(file);
@@ -203,7 +203,7 @@ async function rasterize(file, o, report) {
     const out = await PDFDocument.create();
     try { const t = src.getTitle(); if (t) out.setTitle(t); const a = src.getAuthor(); if (a) out.setAuthor(a); } catch { /* optional */ }
     for (let i = 1; i <= doc.numPages; i++) {
-      report((i - 1) / doc.numPages, `Compressing page ${i} of ${doc.numPages}…`);
+      report((i - 1) / doc.numPages, `Compressing page ${i} of ${doc.numPages}...`);
       await tick();
       const page = await doc.getPage(i);
       const vp = page.getViewport({ scale: 1 });
@@ -215,7 +215,7 @@ async function rasterize(file, o, report) {
       const p = out.addPage([vp.width, vp.height]);
       p.drawImage(img, { x: 0, y: 0, width: vp.width, height: vp.height });
     }
-    report(0.98, 'Saving…');
+    report(0.98, 'Saving...');
     return out.save({ useObjectStreams: true });
   } finally {
     doc.destroy();
@@ -243,7 +243,7 @@ async function toTarget(file, o, report) {
   for (const [q, px] of IMAGE_STEPS) {
     bytes = await optimize(file, { mode: 'images', imgQuality: q, maxPx: px }, sub(`Images ${Math.round(q * 100)}%`));
     k++;
-    if (consider(bytes, `images at ${Math.round(q * 100)}% quality, max ${px}px — text still selectable`)) return best;
+    if (consider(bytes, `images at ${Math.round(q * 100)}% quality, max ${px}px, text still selectable`)) return best;
     if (bytes.length > last * 0.97) break; // no meaningful gain: images aren't the bulk of this PDF
     last = bytes.length;
   }
@@ -252,7 +252,7 @@ async function toTarget(file, o, report) {
     for (const [dpi, q] of RASTER_STEPS) {
       bytes = await rasterize(file, { dpi, rasterQuality: q }, sub(`Pages at ${dpi} DPI`));
       k++;
-      if (consider(bytes, `pages converted to images at ${dpi} DPI — text not selectable`)) return best;
+      if (consider(bytes, `pages converted to images at ${dpi} DPI, text not selectable`)) return best;
     }
   }
   return { bytes: best.bytes, note: `could not reach ${formatBytes(target)}; smallest possible: ${best.note}${o.allowRaster ? '' : ' (allow converting pages to images for more)'}` };

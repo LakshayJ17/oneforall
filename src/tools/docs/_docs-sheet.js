@@ -135,7 +135,7 @@ export function previewTable(rows, { maxRows = 50, maxCols = 30, header = true }
   const shown = rows.slice(0, maxRows);
   const cols = Math.min(maxCols, Math.max(0, ...shown.map((r) => r.length)));
   if (!shown.length || !cols) return h('p', { class: 'muted small' }, 'This sheet is empty.');
-  const cell = (v) => { const s = v == null ? '' : String(v); return s.length > 80 ? s.slice(0, 80) + '…' : s; };
+  const cell = (v) => { const s = v == null ? '' : String(v); return s.length > 80 ? s.slice(0, 80) + '...' : s; };
   const head = header ? shown[0] : null;
   const body = header ? shown.slice(1) : shown;
   return h('div', {},

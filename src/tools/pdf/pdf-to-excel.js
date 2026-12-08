@@ -55,7 +55,7 @@ export async function mount(root) {
     async run(state, status) {
       const o = state.opts;
       const f = state.files[0];
-      status.busy('Loading spreadsheet engine…');
+      status.busy('Loading spreadsheet engine...');
       const XLSX = await import('xlsx');
       const { Util } = await getPdfjs();
       const doc = await openPdfjs(f);
@@ -64,7 +64,7 @@ export async function mount(root) {
         const idx = o.pages.trim() ? parseRanges(o.pages, doc.numPages) : [...Array(doc.numPages).keys()];
         pagesData = [];
         for (let k = 0; k < idx.length; k++) {
-          status.progress(k / idx.length, `Reading page ${idx[k] + 1} (${k + 1} of ${idx.length})…`);
+          status.progress(k / idx.length, `Reading page ${idx[k] + 1} (${k + 1} of ${idx.length})...`);
           const page = await doc.getPage(idx[k] + 1);
           const seg = await pageSegments(page, Util);
           page.cleanup();
@@ -73,7 +73,7 @@ export async function mount(root) {
       } finally { doc.destroy(); }
       if (!pagesData.some((p) => p.lines.length)) throw new Error('No text found in this PDF. If it is a scan, run OCR PDF first, then convert.');
 
-      status.busy('Detecting tables…');
+      status.busy('Detecting tables...');
       const sheets = [];
       if (o.layout === 'perPage') {
         for (const p of pagesData) {

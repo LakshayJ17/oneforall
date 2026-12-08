@@ -93,7 +93,7 @@ export function fileBar(file, onChange, extra = []) {
 }
 
 export function fmtSize(n) {
-  if (!Number.isFinite(n)) return '—';
+  if (!Number.isFinite(n)) return '-';
   if (n < 1024) return `${n} B`;
   const u = ['KB', 'MB', 'GB', 'TB'];
   let i = -1;
@@ -151,7 +151,7 @@ export function htmlToText(html) {
           buf += `${pad}${idx}. `;
         } else buf += `${pad}• `;
       }
-      if (t === 'HR') { out.push({ t: '———' }); continue; }
+      if (t === 'HR') { out.push({ t: '---' }); continue; }
       walk(c, inPre || t === 'PRE', depth + (t === 'UL' || t === 'OL' ? 1 : 0));
       if (isBlock) flush();
     }

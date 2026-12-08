@@ -15,7 +15,7 @@ export async function mount(root) {
   const inp = textInput({ label: 'Text', prose: true, sample: 'Hello, world! 👋', onChange: run });
   const repOpts = h('div', { class: 'dv-opts' },
     field('Repeat how many times', numberInput(times, { min: 1, max: 1000000, onChange: (v) => { times = v; run(); } })),
-    field('Put between copies', select([['\\n', 'New line'], [' ', 'Space'], ['', 'Nothing'], [', ', 'Comma'], ['custom', 'Custom…']], sep, (v) => { custom.hidden = v !== 'custom'; sep = v === 'custom' ? custom.querySelector('input').value : v; run(); })));
+    field('Put between copies', select([['\\n', 'New line'], [' ', 'Space'], ['', 'Nothing'], [', ', 'Comma'], ['custom', 'Custom...']], sep, (v) => { custom.hidden = v !== 'custom'; sep = v === 'custom' ? custom.querySelector('input').value : v; run(); })));
   const custom = field('Custom separator', input({ value: ' | ', oninput: (e) => { sep = e.target.value; run(); } }), 'Use \\n for a line break');
   custom.hidden = true; repOpts.append(custom);
   const revOpts = h('div', { class: 'dv-opts', hidden: true }, field('How', select(Object.entries(REVERSE_MODES).map(([id, d]) => [id, d.name]), rev, (v) => { rev = v; run(); })));

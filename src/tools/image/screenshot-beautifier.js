@@ -88,13 +88,13 @@ export function compose(img, o, scale = 1, k = 1) {
           ctx.fillStyle = textC; ctx.font = `${Math.round(13 * unit)}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
           let t = o.url || 'example.com';
           while (t.length > 3 && ctx.measureText(t).width > uw - 28 * unit) t = t.slice(0, -2);
-          if (t !== (o.url || 'example.com')) t += '…';
+          if (t !== (o.url || 'example.com')) t += '...';
           ctx.fillText(t, ux + 14 * unit, cy + unit * 0.5);
         }
       } else if (o.url) {
         ctx.fillStyle = textC; ctx.font = `600 ${Math.round(13 * unit)}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`; ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
         let t = o.url; const maxW = winW - 200 * unit;
-        if (maxW > 40 * unit) { while (t.length > 3 && ctx.measureText(t).width > maxW) t = t.slice(0, -2); if (t !== o.url) t += '…'; ctx.fillText(t, x + winW / 2, cy + unit * 0.5); }
+        if (maxW > 40 * unit) { while (t.length > 3 && ctx.measureText(t).width > maxW) t = t.slice(0, -2); if (t !== o.url) t += '...'; ctx.fillText(t, x + winW / 2, cy + unit * 0.5); }
       }
     }
     ctx.imageSmoothingQuality = 'high';

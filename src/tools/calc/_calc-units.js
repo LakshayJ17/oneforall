@@ -1,5 +1,5 @@
 // Unit conversion with exact rational arithmetic (BigInt), so 0.1 + 0.2-style float noise never shows up.
-// Pure logic: no DOM. Factors are exact by definition wherever a definition exists (inch = 0.0254 m, lb = 0.45359237 kg, …).
+// Pure logic: no DOM. Factors are exact by definition wherever a definition exists (inch = 0.0254 m, lb = 0.45359237 kg, ...).
 
 const gcd = (a, b) => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a; };
 

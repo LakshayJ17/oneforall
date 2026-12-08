@@ -10,7 +10,7 @@ export async function mount(root) {
     accept: MEDIA_ACCEPT,
     audioOnly: true,
     dropLabel: 'Choose a song',
-    dropHint: 'MP3, M4A, WAV, FLAC… or a video. Pick the best 30 seconds.',
+    dropHint: 'MP3, M4A, WAV, FLAC... or a video. Pick the best 30 seconds.',
     defaults: { target: 'iphone', fadeIn: 0.5, fadeOut: 1.5 },
     actionLabel: 'Make ringtone',
     options(state, ctx) {
@@ -22,9 +22,9 @@ export async function mount(root) {
         const len = (s.end ?? 0) - (s.start ?? 0);
         const tooLong = (s.target === 'iphone' || s.target === 'both') && len > IPHONE_MAX + 0.01;
         warn.hidden = !tooLong;
-        warn.textContent = `iPhone ringtones can be at most ${IPHONE_MAX} seconds — your selection is ${formatTime(len)}. Shorten it, or choose Android only.`;
+        warn.textContent = `iPhone ringtones can be at most ${IPHONE_MAX} seconds. Your selection is ${formatTime(len)}. Shorten it, or choose Android only.`;
       };
-      const slot = h('div', {}, h('div', { class: 'loading' }, h('span', { class: 'spinner' }), 'Reading audio…'));
+      const slot = h('div', {}, h('div', { class: 'loading' }, h('span', { class: 'spinner' }), 'Reading audio...'));
       ctx.preview.ready.then((info) => {
         if (!Number.isFinite(info.duration) || info.duration <= 0) { slot.replaceChildren(note('Could not read the audio length.', 'warn')); return; }
         s.duration = info.duration;

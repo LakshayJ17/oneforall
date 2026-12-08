@@ -35,7 +35,7 @@ const fmtDist = (mtr, imp) => (imp ? `${(mtr / 1609.344).toFixed(2)} mi` : mtr >
 const fmtEle = (mtr, imp) => (imp ? `${Math.round(mtr * 3.28084).toLocaleString()} ft` : `${Math.round(mtr).toLocaleString()} m`);
 const fmtDur = (s) => { s = Math.round(s); const hh = Math.floor(s / 3600); const mm = Math.floor((s % 3600) / 60); return hh ? `${hh} h ${String(mm).padStart(2, '0')} min` : `${mm} min ${String(s % 60).padStart(2, '0')} s`; };
 const fmtSpeed = (v, imp) => (imp ? `${(v * 2.236936).toFixed(1)} mph` : `${(v * 3.6).toFixed(1)} km/h`);
-const fmtPace = (v, imp) => { if (!v) return '—'; const sec = (imp ? 1609.344 : 1000) / v; return `${Math.floor(sec / 60)}:${String(Math.round(sec % 60)).padStart(2, '0')} /${imp ? 'mi' : 'km'}`; };
+const fmtPace = (v, imp) => { if (!v) return '-'; const sec = (imp ? 1609.344 : 1000) / v; return `${Math.floor(sec / 60)}:${String(Math.round(sec % 60)).padStart(2, '0')} /${imp ? 'mi' : 'km'}`; };
 
 function cssVar(el, name, fallback) { const v = getComputedStyle(el).getPropertyValue(name).trim(); return v || fallback; }
 
@@ -104,7 +104,7 @@ export async function mount(root) {
   const start = () => { files = []; source = null; status.clear(); put(wrap, drop, status.el); };
 
   async function add(fs) {
-    status.busy('Reading…');
+    status.busy('Reading...');
     const models = source ? [source] : []; const errs = [];
     for (const f of fs) { try { models.push(await readFile(f)); files.push(f); } catch (e) { errs.push(errorMessage(e)); } }
     if (!models.length) { put(wrap, drop, status.el); status.error(errs.join(' ')); return; }
@@ -126,13 +126,13 @@ export async function mount(root) {
         ['Distance', fmtDist(s.distance, imp)],
         s.duration ? ['Total time', fmtDur(s.duration)] : null, s.moving ? ['Moving time', fmtDur(s.moving)] : null,
         s.movingSpeed ? ['Avg moving speed', fmtSpeed(s.movingSpeed, imp)] : null, s.movingSpeed ? ['Avg pace', fmtPace(s.movingSpeed, imp)] : null, s.maxSpeed ? ['Max speed', fmtSpeed(s.maxSpeed, imp)] : null,
-        s.maxEle != null ? ['Ascent', fmtEle(s.up, imp)] : null, s.maxEle != null ? ['Descent', fmtEle(s.down, imp)] : null, s.maxEle != null ? ['Elevation range', `${fmtEle(s.minEle, imp)} – ${fmtEle(s.maxEle, imp)}`] : null,
+        s.maxEle != null ? ['Ascent', fmtEle(s.up, imp)] : null, s.maxEle != null ? ['Descent', fmtEle(s.down, imp)] : null, s.maxEle != null ? ['Elevation range', `${fmtEle(s.minEle, imp)} - ${fmtEle(s.maxEle, imp)}`] : null,
         s.avgHr ? ['Avg heart rate', `${Math.round(s.avgHr)} bpm`] : null,
         ['Points', s.points.toLocaleString()], ['Tracks / routes', `${m.tracks.length} / ${m.routes.length}`], s.waypoints ? ['Waypoints', s.waypoints.toLocaleString()] : null]));
-      infoLine.textContent = s.start !== undefined ? `Recorded ${new Date(s.start).toLocaleString()}${s.end ? ` – ${new Date(s.end).toLocaleTimeString()}` : ''}. Green dot = start, red dot = finish. The preview is drawn on your device without map tiles.` : 'Green dot = start, red dot = finish. The preview is drawn on your device without map tiles.';
+      infoLine.textContent = s.start !== undefined ? `Recorded ${new Date(s.start).toLocaleString()}${s.end ? ` - ${new Date(s.end).toLocaleTimeString()}` : ''}. Green dot = start, red dot = finish. The preview is drawn on your device without map tiles.` : 'Green dot = start, red dot = finish. The preview is drawn on your device without map tiles.';
     };
     const convert = async () => {
-      out.replaceChildren(); status.busy('Converting…');
+      out.replaceChildren(); status.busy('Converting...');
       try {
         const m = current();
         const parts = o.perTrack ? splitTracks(m) : [m];

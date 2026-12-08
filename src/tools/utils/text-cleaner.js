@@ -81,7 +81,7 @@ function stats(t) {
 
 export async function mount(root) {
   const ops = [];
-  const inTa = textarea({ class: 'textarea dv-ta', placeholder: 'Paste text here…', 'aria-label': 'Input text' });
+  const inTa = textarea({ class: 'textarea dv-ta', placeholder: 'Paste text here...', 'aria-label': 'Input text' });
   const outTa = textarea({ class: 'textarea dv-ta', readonly: true, 'aria-label': 'Result' });
   const inStats = h('div', { class: 'dv-muted' });
   const outStats = h('div', { class: 'dv-muted' });
@@ -104,7 +104,7 @@ export async function mount(root) {
     switch (op.type) {
       case 'sort': return [select(SORT_ORDERS, p.order, on('order')), checkbox('Ignore case', p.ignoreCase, on('ignoreCase'))];
       case 'dedupe': return [checkbox('Ignore case', p.ignoreCase, on('ignoreCase')), checkbox('Ignore surrounding spaces', p.trimCompare, on('trimCompare'))];
-      case 'filter': return [select([['remove', 'Remove'], ['keep', 'Keep only']], p.mode, on('mode')), txt('text', 'text…'), checkbox('Regex', p.regex, on('regex')), checkbox('Ignore case', p.ignoreCase, on('ignoreCase'))];
+      case 'filter': return [select([['remove', 'Remove'], ['keep', 'Keep only']], p.mode, on('mode')), txt('text', 'text...'), checkbox('Regex', p.regex, on('regex')), checkbox('Ignore case', p.ignoreCase, on('ignoreCase'))];
       case 'replace': return [txt('find', 'Find'), txt('repl', 'Replace with'), checkbox('Regex', p.regex, on('regex')), checkbox('Ignore case', p.ignoreCase, on('ignoreCase'))];
       case 'prefix': return [txt('pre', 'Prefix', '110px'), txt('suf', 'Suffix', '110px'), checkbox('Skip empty lines', p.skipEmpty, on('skipEmpty'))];
       case 'number': return [numberInput(p.start, { style: { width: '80px' }, onChange: on('start'), 'aria-label': 'Start at' }), txt('sep', 'Separator', '80px'), checkbox('Skip empty lines', p.skipEmpty, on('skipEmpty'))];

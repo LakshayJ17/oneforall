@@ -59,7 +59,7 @@ function fmtMinutes(m) {
 
 export async function mount(root) {
   const nf = new Intl.NumberFormat();
-  const ta = textarea({ class: 'textarea prose ut-textarea-tall', placeholder: 'Type or paste your text here…', 'aria-label': 'Text to count' });
+  const ta = textarea({ class: 'textarea prose ut-textarea-tall', placeholder: 'Type or paste your text here...', 'aria-label': 'Text to count' });
   const stats = h('div', { class: 'stat-grid' });
   const extra = h('div', { class: 'stack' });
 

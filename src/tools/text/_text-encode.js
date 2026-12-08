@@ -1,7 +1,7 @@
 // Text ⇄ bytes ⇄ binary / hex / octal / decimal / Base32 / Base58 / Ascii85 / code points (pure).
 
 export const ENCODINGS = [['utf-8', 'UTF-8'], ['utf-16le', 'UTF-16 LE'], ['utf-16be', 'UTF-16 BE'], ['utf-32le', 'UTF-32 LE'], ['utf-32be', 'UTF-32 BE'], ['latin1', 'Latin-1 (ISO-8859-1)'], ['ascii', 'ASCII (7-bit)']];
-export const FORMATS = [['binary', 'Binary'], ['hex', 'Hexadecimal'], ['octal', 'Octal'], ['decimal', 'Decimal bytes'], ['base32', 'Base32'], ['base58', 'Base58'], ['ascii85', 'Ascii85 / Base85'], ['codepoints', 'Unicode code points (U+…)'], ['codepoints-dec', 'Code points (decimal)'], ['entities', 'HTML entities (&#…;)'], ['js-escape', 'JS / JSON escapes (\\u…)'], ['percent', 'URL percent-encoding']];
+export const FORMATS = [['binary', 'Binary'], ['hex', 'Hexadecimal'], ['octal', 'Octal'], ['decimal', 'Decimal bytes'], ['base32', 'Base32'], ['base58', 'Base58'], ['ascii85', 'Ascii85 / Base85'], ['codepoints', 'Unicode code points (U+...)'], ['codepoints-dec', 'Code points (decimal)'], ['entities', 'HTML entities (&#...;)'], ['js-escape', 'JS / JSON escapes (\\u...)'], ['percent', 'URL percent-encoding']];
 
 class EncodeError extends Error {}
 
@@ -131,7 +131,7 @@ export function base32Decode(str) {
   const out = []; let bits = 0, val = 0;
   for (const ch of s) {
     const i = B32.indexOf(ch);
-    if (i < 0) throw new EncodeError(`"${ch}" is not a Base32 character (A–Z and 2–7).`);
+    if (i < 0) throw new EncodeError(`"${ch}" is not a Base32 character (A-Z and 2-7).`);
     val = (val << 5) | i; bits += 5;
     if (bits >= 8) { out.push((val >>> (bits - 8)) & 255); bits -= 8; val &= (1 << bits) - 1; }
   }
@@ -237,7 +237,7 @@ function fromCodePointList(str, radix) {
     out += c >= 0xd800 && c <= 0xdfff ? String.fromCharCode(c) : String.fromCodePoint(c);
   }
   // Join surrogate pairs written as two \uXXXX escapes; reject lone ones.
-  if (/[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/.test(out)) throw new EncodeError('The input contains an unpaired surrogate (U+D800–U+DFFF), which is not a valid character on its own.');
+  if (/[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/.test(out)) throw new EncodeError('The input contains an unpaired surrogate (U+D800-U+DFFF), which is not a valid character on its own.');
   return out;
 }
 const fromEntities = (s) => s.replace(/&#(x?)([0-9a-f]+);?/gi, (m, x, n) => { const c = parseInt(n, x ? 16 : 10); if (!(c <= 0x10ffff)) throw new EncodeError(`${m} is not a valid character reference.`); return String.fromCodePoint(c); })

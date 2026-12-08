@@ -4,7 +4,7 @@ const isUp = (c) => c >= 65 && c <= 90;
 const isLow = (c) => c >= 97 && c <= 122;
 const mod = (n, m) => ((n % m) + m) % m;
 
-/** Shift A–Z/a–z by n, leaving everything else unchanged. */
+/** Shift A-Z/a-z by n, leaving everything else unchanged. */
 export function caesar(text, shift) {
   const n = mod(Math.trunc(shift) || 0, 26);
   let out = '';
@@ -42,7 +42,7 @@ export function caesarBruteForce(text) {
 
 export function vigenere(text, key, decrypt = false) {
   const k = [...String(key)].filter((c) => /[a-z]/i.test(c)).map((c) => c.toUpperCase().charCodeAt(0) - 65);
-  if (!k.length) throw new Error('The key needs at least one letter (A–Z).');
+  if (!k.length) throw new Error('The key needs at least one letter (A-Z).');
   let j = 0, out = '';
   for (let i = 0; i < text.length; i++) {
     const c = text.charCodeAt(i);
@@ -75,7 +75,7 @@ export function a1z26Encode(text, { sep = '-' } = {}) {
   }).join(' ')).join('\n');
 }
 export function a1z26Decode(text) {
-  return text.split('\n').map((line) => line.split(/\s{1,}|\s*\/\s*/).filter(Boolean).map((w) => w.replace(/\d+/g, (n) => { const v = +n; if (v < 1 || v > 26) throw new Error(`${n} is not a letter number (1–26).`); return String.fromCharCode(64 + v); }).replace(/[-.,](?=[A-Z])|(?<=[A-Z])[-.,]/g, '')).join(' ')).join('\n');
+  return text.split('\n').map((line) => line.split(/\s{1,}|\s*\/\s*/).filter(Boolean).map((w) => w.replace(/\d+/g, (n) => { const v = +n; if (v < 1 || v > 26) throw new Error(`${n} is not a letter number (1-26).`); return String.fromCharCode(64 + v); }).replace(/[-.,](?=[A-Z])|(?<=[A-Z])[-.,]/g, '')).join(' ')).join('\n');
 }
 
 /** Rail fence. `offset` shifts the starting position on the zig-zag. Works on every character (spaces included). */
@@ -153,7 +153,7 @@ export function polybiusDecode(text, key = '') {
   const sq = playfairSquare(key);
   return text.split('\n').map((line) => line.trim().split(/\s{2,}|\s*\/\s*/).map((word) => {
     const digits = word.replace(/[^1-5]/g, '');
-    if (digits.length % 2) throw new Error('Polybius code needs digit pairs (each digit 1–5).');
+    if (digits.length % 2) throw new Error('Polybius code needs digit pairs (each digit 1-5).');
     let out = '';
     for (let i = 0; i < digits.length; i += 2) out += sq[(+digits[i] - 1) * 5 + (+digits[i + 1] - 1)];
     return out;
@@ -168,8 +168,8 @@ export const CIPHERS = [
   { id: 'rot47', name: 'ROT47', selfInverse: true, about: 'Shifts all printable ASCII characters by 47.', run: (t) => rot47(t) },
   { id: 'caesar', name: 'Caesar shift', params: [{ key: 'shift', label: 'Shift', type: 'number', def: 3, min: -25, max: 25 }], about: 'Shifts every letter by a fixed amount.', run: (t, p, dec) => caesar(t, dec ? -p.shift : p.shift) },
   { id: 'vigenere', name: 'Vigenère', params: [{ key: 'key', label: 'Key word', type: 'text', def: 'LEMON' }], about: 'A Caesar shift that changes with each letter of the key word.', run: (t, p, dec) => vigenere(t, p.key, dec) },
-  { id: 'atbash', name: 'Atbash', selfInverse: true, about: 'Reverses the alphabet: A↔Z, B↔Y…', run: (t) => atbash(t) },
-  { id: 'a1z26', name: 'A1Z26 (letter numbers)', about: 'A=1, B=2 … Z=26.', run: (t, p, dec) => (dec ? a1z26Decode(t) : a1z26Encode(t)) },
+  { id: 'atbash', name: 'Atbash', selfInverse: true, about: 'Reverses the alphabet: A↔Z, B↔Y...', run: (t) => atbash(t) },
+  { id: 'a1z26', name: 'A1Z26 (letter numbers)', about: 'A=1, B=2 ... Z=26.', run: (t, p, dec) => (dec ? a1z26Decode(t) : a1z26Encode(t)) },
   { id: 'affine', name: 'Affine', params: [{ key: 'a', label: 'a', type: 'number', def: 5, min: 1, max: 25 }, { key: 'b', label: 'b', type: 'number', def: 8, min: 0, max: 25 }], about: 'Each letter x becomes (a·x + b) mod 26.', run: (t, p, dec) => affine(t, p.a, p.b, dec) },
   { id: 'railfence', name: 'Rail fence (zig-zag)', params: [{ key: 'rails', label: 'Rails', type: 'number', def: 3, min: 2, max: 50 }, { key: 'offset', label: 'Offset', type: 'number', def: 0, min: 0, max: 100 }], about: 'Writes the text in a zig-zag over several rows, then reads row by row.', run: (t, p, dec) => t.split('\n').map((l) => railFence(l, p.rails, dec, p.offset)).join('\n') },
   { id: 'playfair', name: 'Playfair', params: [{ key: 'key', label: 'Key phrase', type: 'text', def: 'PLAYFAIR EXAMPLE' }], about: 'Encrypts letter pairs with a 5×5 key square (I and J share a cell; X fills doubles).', run: (t, p, dec) => playfair(t, p.key, dec) },

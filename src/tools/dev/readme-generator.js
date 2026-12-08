@@ -510,7 +510,7 @@ export async function mount(root) {
     ghAbort?.abort();
     ghAbort = new AbortController();
     ghBtn.disabled = true;
-    status.busy('Asking GitHub for the repository details…');
+    status.busy('Asking GitHub for the repository details...');
     try {
       const p = await fetchGithub(v, { signal: ghAbort.signal });
       applyPatch(p, 'GitHub');

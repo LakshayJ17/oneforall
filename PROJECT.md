@@ -128,7 +128,7 @@ Merge, split, compress, convert, sign and secure PDFs.
 | PDF to HTML / Markdown | `/pdf-to-html` | Convert PDF text into HTML or Markdown. |
 | Extract Images from PDF | `/extract-pdf-images` | Save every embedded image in a PDF. |
 | N-up / Booklet | `/n-up-pdf` | Put 2, 4, 6, 9 pages on one sheet, or make a printable booklet. |
-| Resize PDF Pages | `/resize-pdf` | Change the page size (A4, Letter…) or scale content. |
+| Resize PDF Pages | `/resize-pdf` | Change the page size (A4, Letter...) or scale content. |
 | Alternate & Mix | `/alternate-mix-pdf` | Interleave pages of two PDFs (e.g. front and back scans). |
 | Remove Blank Pages | `/remove-blank-pages` | Detect and delete empty pages automatically. |
 | Repair PDF | `/repair-pdf` | Try to recover a damaged or corrupted PDF. |
@@ -161,7 +161,7 @@ Compress, resize, crop, convert and edit images.
 | Image Color Picker | `/color-picker` | Pick colors and extract a palette from an image. |
 | Remove Background | `/remove-background` | Cut out the subject automatically with AI, or remove a solid color. |
 | Blur Faces & Areas | `/blur-face` | Auto-detect and blur or pixelate faces, or any area you choose. |
-| Upscale Image | `/upscale-image` | Enlarge images 2×–4× with high-quality resampling and sharpening. |
+| Upscale Image | `/upscale-image` | Enlarge images 2×-4× with high-quality resampling and sharpening. |
 | Meme Generator | `/meme-generator` | Add top and bottom captions to any image. |
 | Add Text & Draw on Image | `/add-text-image` | Annotate images with text, arrows, shapes and freehand drawing. |
 | Split Image | `/image-splitter` | Slice an image into a grid of tiles (e.g. for Instagram). |
@@ -204,7 +204,7 @@ Convert, compress, trim and transform videos.
 | Merge Videos | `/merge-videos` | Join several clips into one video. |
 | Video to Images | `/video-to-images` | Grab frames from a video as JPG or PNG. |
 | Screen Recorder | `/screen-recorder` | Record your screen, a window or a tab, with optional audio. |
-| Crop Video | `/crop-video` | Crop a video visually or to an aspect ratio (9:16, 1:1…). |
+| Crop Video | `/crop-video` | Crop a video visually or to an aspect ratio (9:16, 1:1...). |
 | Add Text / Logo to Video | `/watermark-video` | Overlay text or a logo image on a video. |
 | Add Audio to Video | `/add-audio-to-video` | Add background music or replace a video's soundtrack. |
 | Loop Video | `/loop-video` | Repeat a video several times. |
@@ -488,10 +488,10 @@ OCR, QR codes, file transfer, hashes, Base64 and file helpers.
 
 | Tool | URL | What it does |
 |---|---|---|
-| OCR — Image to Text | `/ocr` | Recognize text in images and scanned PDFs. |
+| OCR: Image to Text | `/ocr` | Recognize text in images and scanned PDFs. |
 | QR Code Generator | `/qr-generator` | Create QR codes for links, text, Wi-Fi and contacts. |
 | QR Code Scanner | `/qr-scanner` | Read QR codes from an image or your camera. |
-| QR File Transfer | `/qr-file-transfer` | Scan a QR code to send files and photos between your phone and this computer — directly, device to device. |
+| QR File Transfer | `/qr-file-transfer` | Scan a QR code to send files and photos between your phone and this computer, directly from device to device. |
 | File Hash / Checksum | `/hash-generator` | MD5, SHA-1, SHA-256, SHA-384 and SHA-512 for files or text. |
 | Base64 Encode / Decode | `/base64` | Encode or decode text and files as Base64. |
 | JSON Formatter | `/json-formatter` | Validate, format and minify JSON. |
@@ -629,8 +629,8 @@ Every tool was tested in a real browser (Playwright, headless Chromium) against 
 
 ## 9. Known limitations
 
-- **Speed of video and audio:** processing uses single-threaded WebAssembly. Expect it to be slower than desktop apps; files over about 1–2 GB may run out of browser memory.
-- **AI tools** (Stem Splitter, AI Voice, Transcribe) run on the processor, not the graphics card. Stem splitting takes about 1–2× the song's length; the first use downloads the model (up to about 175 MB).
+- **Speed of video and audio:** processing uses single-threaded WebAssembly. Expect it to be slower than desktop apps; files over about 1-2 GB may run out of browser memory.
+- **AI tools** (Stem Splitter, AI Voice, Transcribe) run on the processor, not the graphics card. Stem splitting takes about 1-2× the song's length; the first use downloads the model (up to about 175 MB).
 - **PDF/A:** checked by the tool's own validator and poppler, not by a certified validator such as veraPDF; the tool says so.
 - **Digital signatures:** RSA certificates only. Signature verification does not check trusted certificate authorities or revocation; the tool says so.
 - **Fonts in generated PDFs:** some tools use standard PDF fonts that cover Latin characters only and warn when text needs another script.

@@ -44,7 +44,7 @@ function resultView(text) {
       h('div', { class: 'muted small', style: { marginTop: '6px' } }, 'Check the address before opening links from QR codes.'));
   } else if (/^WIFI:/i.test(text)) {
     const w = parseWifi(text);
-    extra = h('dl', { class: 'ut-kv' }, h('dt', {}, 'Network'), h('dd', {}, w.S || '—'), h('dt', {}, 'Security'), h('dd', {}, w.T || 'nopass'),
+    extra = h('dl', { class: 'ut-kv' }, h('dt', {}, 'Network'), h('dd', {}, w.S || '-'), h('dt', {}, 'Security'), h('dd', {}, w.T || 'nopass'),
       h('dt', {}, 'Password'), h('dd', {}, w.P || '(none)'), w.H ? [h('dt', {}, 'Hidden'), h('dd', {}, w.H)] : null);
   } else if (/^mailto:/i.test(text)) {
     extra = h('a', { href: text, class: 'btn btn-secondary' }, 'Compose email');
@@ -66,7 +66,7 @@ export async function mount(root) {
   const out = h('div', {});
 
   async function scanFile(file) {
-    out.replaceChildren(h('div', { class: 'status' }, 'Scanning…'));
+    out.replaceChildren(h('div', { class: 'status' }, 'Scanning...'));
     try {
       const img = await loadImage(file);
       const r = decodeImage(img);
@@ -94,7 +94,7 @@ export async function mount(root) {
     out.replaceChildren();
     const video = h('video', { playsinline: true, muted: true, autoplay: true });
     const cam = h('div', { class: 'ut-cam' }, video, h('div', { class: 'ut-cam-frame' }));
-    const msg = h('div', { class: 'muted small' }, 'Starting camera…');
+    const msg = h('div', { class: 'muted small' }, 'Starting camera...');
     body.replaceChildren(cam, msg, h('div', { class: 'ut-toolbar' }, button('Stop camera', () => { stopCamera(); renderCameraIdle(); }, { variant: 'secondary', iconName: 'CameraOff' })));
     if (!navigator.mediaDevices?.getUserMedia) { msg.textContent = 'Camera access is not available in this browser (it requires HTTPS).'; return; }
     try {
@@ -132,7 +132,7 @@ export async function mount(root) {
 
   function renderCameraIdle(label = 'Start camera') {
     body.replaceChildren(h('div', { class: 'card stack', style: { alignItems: 'center', textAlign: 'center', padding: '32px' } },
-      h('p', { class: 'muted' }, 'Scan a QR code live with your device’s camera. The video stays on your device.'),
+      h('p', { class: 'muted' }, 'Scan a QR code live with your device\'s camera. The video stays on your device.'),
       button(label, startCamera, { iconName: 'Camera', class: 'btn btn-primary btn-lg' })));
   }
 

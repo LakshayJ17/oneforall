@@ -33,7 +33,7 @@ export async function mount(root) {
       const files = state.files;
       const probes = [];
       for (const f of files) {
-        status.busy(`Reading ${f.name}…`);
+        status.busy(`Reading ${f.name}...`);
         const p = await ffProbe(f, (x) => status.busy(x));
         if (!p.hasVideo) throw new Error(`"${f.name}" has no video stream.`);
         if (!Number.isFinite(p.duration)) throw new Error(`Could not read the length of "${f.name}".`);

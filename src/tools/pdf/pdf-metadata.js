@@ -65,7 +65,7 @@ export async function mount(root) {
       const f = state.files[0];
       const o = state.opts;
       const { PDFName } = await getPdfLib();
-      status.busy('Updating metadata…');
+      status.busy('Updating metadata...');
       const doc = await loadPdfLib(f);
       const info = doc.getInfoDict();
       const set = (key, val, setter) => {

@@ -52,7 +52,7 @@ export function cellData(cell) {
   return d;
 }
 
-/** Interpret typed text: "=…" formula, number, percent, TRUE/FALSE, 'text, plain text. Returns data or null (empty). */
+/** Interpret typed text: "=..." formula, number, percent, TRUE/FALSE, 'text, plain text. Returns data or null (empty). */
 export function parseInput(text, prevZ) {
   if (text == null) return null;
   const s = String(text);
@@ -235,7 +235,7 @@ export class Book {
     for (const [s, keys] of todo) for (const k of keys) { const cell = s.cells.get(k); if (cell.st !== 'ok') this._eval(s, k, cell); }
   }
 
-  /** Recalculate what depends on the given changed cells [[sheet, key], …]. */
+  /** Recalculate what depends on the given changed cells [[sheet, key], ...]. */
   _recalcFrom(changed) {
     if (changed.length > BIG_CHANGE) { this.recalcAll(); return; }
     const dirty = new Set();
@@ -274,7 +274,7 @@ export class Book {
 
   /* ---------------- edits ---------------- */
 
-  /** Set cells [[r, c, data|null], …] on a sheet. Returns undo changes [[key, before, after], …]. */
+  /** Set cells [[r, c, data|null], ...] on a sheet. Returns undo changes [[key, before, after], ...]. */
   setCells(sheet, list) {
     const changes = [];
     const changed = [];

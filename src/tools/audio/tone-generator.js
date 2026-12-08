@@ -124,7 +124,7 @@ export async function mount(root) {
   const live = () => { if (src) play(); };
 
   async function exportFile() {
-    status.busy('Generating…');
+    status.busy('Generating...');
     out.replaceChildren();
     try {
       if (!(s.duration > 0 && s.duration <= 600)) throw new Error('Duration must be between 0.1 and 600 seconds.');
@@ -144,7 +144,7 @@ export async function mount(root) {
       field('Type', segmented([['tone', 'Tone'], ['sweep', 'Sweep'], ['noise', 'Noise']], s.kind, (v) => { s.kind = v; sync(); live(); })),
       toneBox, sweepBox, noiseBox,
       field('Volume', volS),
-      note('Start quietly — high volumes and high frequencies can damage hearing and speakers.', 'warn')),
+      note('Start quietly. High volumes and high frequencies can damage hearing and speakers.', 'warn')),
     h('div', { class: 'stack' },
       h('div', { class: 'card stack' }, freqBig, noteOut, playBtn),
       h('div', { class: 'card stack' },

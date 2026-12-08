@@ -91,7 +91,7 @@ async function editor(files, api) {
         if (st.filter === 'none' && !st.vignette && !st.grain) throw new Error('Pick a filter first.');
         const items = [];
         for (let i = 0; i < imgs.length; i++) {
-          api.status.busy(`Applying filter ${i + 1} of ${imgs.length}…`, i / imgs.length);
+          api.status.busy(`Applying filter ${i + 1} of ${imgs.length}...`, i / imgs.length);
           await tick(); await new Promise((r) => requestAnimationFrame(r));
           const c = filterCanvas(imgs[i].canvas, st.filter, opts());
           items.push({ name: `${stem(imgs[i].file)}-${st.filter}.${extOf(st.format)}`, blob: await encodeOut(c, st.format, st.quality), note: `${c.width}×${c.height}` });

@@ -36,7 +36,7 @@ export async function mount(root) {
     err.clear();
     for (const f of files) {
       try {
-        status.textContent = `Reading ${f.name} (${formatBytes(f.size)})…`; await tick();
+        status.textContent = `Reading ${f.name} (${formatBytes(f.size)})...`; await tick();
         const raws = await readTables(f);
         for (const raw of raws) {
           const t = typeRows(raw.rows, { header: header.on });
@@ -47,7 +47,7 @@ export async function mount(root) {
           db.run('BEGIN');
           for (let i = 0; i < t.rows.length; i++) {
             stmt.run(t.rows[i]);
-            if (i % 25000 === 24999) { status.textContent = `Loading ${name}: ${(i + 1).toLocaleString()} / ${t.rows.length.toLocaleString()} rows…`; await tick(); }
+            if (i % 25000 === 24999) { status.textContent = `Loading ${name}: ${(i + 1).toLocaleString()} / ${t.rows.length.toLocaleString()} rows...`; await tick(); }
           }
           db.run('COMMIT'); stmt.free();
           tables.push({ name, columns: t.columns, count: t.rows.length, file: f.name });

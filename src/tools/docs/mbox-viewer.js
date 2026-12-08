@@ -7,7 +7,7 @@ const CHUNK = 8 * 1024 * 1024;
 const HEAD_MAX = 48 * 1024;
 const td = (enc) => { try { return new TextDecoder(enc); } catch { return new TextDecoder('windows-1252'); } };
 
-/** Decode RFC 2047 encoded words (=?charset?B/Q?…?=). */
+/** Decode RFC 2047 encoded words (=?charset?B/Q?...?=). */
 export function decodeWords(s) {
   return s.replace(/(=\?[^?\s]+\?[bBqQ]\?[^?\s]*\?=)(\s+(?==\?[^?\s]+\?[bBqQ]\?))?/g, (m, w) => {
     const p = w.split('?'); const cs = p[1].split('*')[0]; let bytes;
@@ -114,10 +114,10 @@ export async function mount(root) {
     put(main, h('div', { class: 'fx-panel fx-row' }, h('strong', { class: 'fx-grow' }, `${x.name} · ${formatBytes(x.size)}`), cancel));
     try {
       const t0 = performance.now();
-      idx = await indexMbox(x, { signal: ctl.signal, onProgress: (p, n) => status.progress(p * 0.7, `Scanning mailbox… ${fmtInt(n)} messages found`) });
-      if (!idx.length) idx = await indexMbox(x, { signal: ctl.signal, strict: false, onProgress: (p, n) => status.progress(p * 0.7, `Scanning mailbox… ${fmtInt(n)} messages found`) });
+      idx = await indexMbox(x, { signal: ctl.signal, onProgress: (p, n) => status.progress(p * 0.7, `Scanning mailbox... ${fmtInt(n)} messages found`) });
+      if (!idx.length) idx = await indexMbox(x, { signal: ctl.signal, strict: false, onProgress: (p, n) => status.progress(p * 0.7, `Scanning mailbox... ${fmtInt(n)} messages found`) });
       if (!idx.length) throw new Error('No messages were found. An MBOX file is a text file in which every message starts with a line beginning "From ". For a single saved e-mail use the Email Viewer.');
-      await readHeaders(x, idx, { signal: ctl.signal, onProgress: (p) => status.progress(0.7 + p * 0.3, `Reading headers… ${Math.round(p * 100)}%`) });
+      await readHeaders(x, idx, { signal: ctl.signal, onProgress: (p) => status.progress(0.7 + p * 0.3, `Reading headers... ${Math.round(p * 100)}%`) });
       idx.forEach((m, i) => { m.n = i; m.hay = `${m.subject}\n${m.from}\n${m.to}`.toLowerCase(); });
       status.success(`Indexed ${fmtInt(idx.length)} messages in ${((performance.now() - t0) / 1000).toFixed(1)} s.`);
       render();
@@ -142,7 +142,7 @@ export async function mount(root) {
         let hay = m.hay;
         if (!terms.every((t) => hay.includes(t))) { try { const mail = await parseEml(await messageBytes(file, m)); hay += `\n${(mail.text || '').toLowerCase()}\n${(mail.html || '').replace(/<[^>]+>/g, ' ').toLowerCase()}\n${mail.attachments.map((a) => a.name.toLowerCase()).join('\n')}`; } catch { /* unreadable message: headers only */ } }
         if (terms.every((t) => hay.includes(t))) hits.add(m.n);
-        if (i % 25 === 0) { status.progress(i / idx.length, `Searching message text… ${fmtInt(i)} of ${fmtInt(idx.length)} (${fmtInt(hits.size)} found)`); await yieldUI(); }
+        if (i % 25 === 0) { status.progress(i / idx.length, `Searching message text... ${fmtInt(i)} of ${fmtInt(idx.length)} (${fmtInt(hits.size)} found)`); await yieldUI(); }
       }
       bodyHits = hits; status.success(`${fmtInt(hits.size)} message${hits.size === 1 ? '' : 's'} contain "${f.q.trim()}"${ctl.signal.aborted ? ' (search stopped early)' : ''}.`);
     } finally { cancel.remove(); }
@@ -156,13 +156,13 @@ export async function mount(root) {
     const show = async (i) => {
       sel = i; list.refresh();
       const m = view[i]; if (!m) return;
-      put(pane, h('p', { class: 'muted' }, 'Opening…'));
+      put(pane, h('p', { class: 'muted' }, 'Opening...'));
       try {
         const mail = await parseEml(await messageBytes(file, m));
         const stack = [{ mail, name: m.subject || 'message' }];
         const paint = () => {
           const top = stack[stack.length - 1]; const base = safeName(top.mail.subject || `message-${m.n + 1}`, 'message').slice(0, 80);
-          const exp = async (kinds) => { try { status.busy('Converting…'); const r = await mailExports(top.mail, base, kinds); status.clear(); put(out, results(r, { title: 'Your file is ready' })); } catch (e) { status.error(errorMessage(e)); } };
+          const exp = async (kinds) => { try { status.busy('Converting...'); const r = await mailExports(top.mail, base, kinds); status.clear(); put(out, results(r, { title: 'Your file is ready' })); } catch (e) { status.error(errorMessage(e)); } };
           put(pane, 
             stack.length > 1 ? button('Back', () => { stack.pop(); paint(); }, { variant: 'ghost', iconName: 'ArrowLeft' }) : null,
             mailView(top.mail, { onOpen: (ml, name) => { stack.push({ mail: ml, name }); paint(); } }),
@@ -181,7 +181,7 @@ export async function mount(root) {
     applyFilter();
     list = virtualList({ count: view.length, rowHeight: 50, height: 520, renderRow: row });
     const refresh = () => { applyFilter(); sel = -1; list.refresh(view.length); list.scrollTo(0); count.textContent = `${fmtInt(view.length)} of ${fmtInt(idx.length)} messages`; expLabel.textContent = `Export ${fmtInt(view.length)} listed message${view.length === 1 ? '' : 's'} as`; };
-    let timer; const q = input({ type: 'search', placeholder: 'Search subject, sender, recipient…', value: f.q, oninput: (e) => { f.q = e.target.value; bodyHits = null; if (f.body) return; clearTimeout(timer); timer = setTimeout(refresh, 120); } });
+    let timer; const q = input({ type: 'search', placeholder: 'Search subject, sender, recipient...', value: f.q, oninput: (e) => { f.q = e.target.value; bodyHits = null; if (f.body) return; clearTimeout(timer); timer = setTimeout(refresh, 120); } });
     q.addEventListener('keydown', async (e) => { if (e.key === 'Enter' && f.body) { await searchBodies(); refresh(); } });
     const expLabel = h('span', {}); let expTo = 'eml';
     const dates = idx.filter((m) => m.date).map((m) => +m.date);
@@ -207,10 +207,10 @@ export async function mount(root) {
               if (expTo === 'att') { for (const a of mail.attachments) if (a.bytes && !(a.inline && a.cid)) { zip.file(uniq(`${nm}/${safeName(a.name, 'attachment')}`), a.bytes, { date: m.date || new Date() }); n++; } } else { const [r] = await mailExports(mail, nm, [expTo]); zip.file(uniq(r.name), r.blob, { date: m.date || new Date() }); n++; }
             } catch { skipped++; }
           }
-          if (i % 10 === 0) { status.progress((i / view.length) * 0.8, `Exporting ${fmtInt(i + 1)} of ${fmtInt(view.length)}…`); await yieldUI(); }
+          if (i % 10 === 0) { status.progress((i / view.length) * 0.8, `Exporting ${fmtInt(i + 1)} of ${fmtInt(view.length)}...`); await yieldUI(); }
         }
         if (!n) throw new Error(expTo === 'att' ? 'None of the listed messages has an attachment.' : 'Nothing could be exported.');
-        const blob = await zip.generateAsync({ type: 'blob', streamFiles: true, compression: expTo === 'eml' ? 'STORE' : 'DEFLATE' }, (p) => status.progress(0.8 + p.percent / 500, 'Packing ZIP…'));
+        const blob = await zip.generateAsync({ type: 'blob', streamFiles: true, compression: expTo === 'eml' ? 'STORE' : 'DEFLATE' }, (p) => status.progress(0.8 + p.percent / 500, 'Packing ZIP...'));
         status.clear();
         const zname = `${base}-${expTo === 'att' ? 'attachments' : expTo}.zip`;
         put(out, results([{ name: zname, blob, note: `${fmtInt(n)} ${expTo === 'att' ? 'attachments' : 'messages'}${skipped ? ` · ${skipped} unreadable skipped` : ''}` }], { title: 'Export ready' }));
@@ -219,14 +219,14 @@ export async function mount(root) {
     };
     put(main, 
       h('div', { class: 'fx-panel fx-row' }, h('strong', { class: 'fx-grow', style: { overflowWrap: 'anywhere' } }, `${file.name} · ${formatBytes(file.size)}`), button('Open another', reset, { variant: 'ghost', iconName: 'RotateCcw' })),
-      statGrid([['Messages', fmtInt(idx.length)], ['With attachments', fmtInt(idx.filter((m) => m.att).length)], ['Date range', dates.length ? `${shortDate(new Date(dates.reduce((a, b) => Math.min(a, b))))} – ${shortDate(new Date(dates.reduce((a, b) => Math.max(a, b))))}` : '—'], ...(labels.length ? [['Gmail labels', String(labels.length)]] : [])]),
+      statGrid([['Messages', fmtInt(idx.length)], ['With attachments', fmtInt(idx.filter((m) => m.att).length)], ['Date range', dates.length ? `${shortDate(new Date(dates.reduce((a, b) => Math.min(a, b))))} - ${shortDate(new Date(dates.reduce((a, b) => Math.max(a, b))))}` : '-'], ...(labels.length ? [['Gmail labels', String(labels.length)]] : [])]),
       h('div', { class: 'fx-panel' },
         h('div', { class: 'fx-row' }, h('div', { class: 'fx-grow', style: { minWidth: '180px' } }, q),
           labels.length ? select([['', 'All labels'], ...labels.map((l) => [l, l])], f.label, (v) => { f.label = v; refresh(); }) : null,
           select([['new', 'Newest first'], ['old', 'Oldest first'], ['big', 'Largest first'], ['file', 'Order in file']], f.sort, (v) => { f.sort = v; refresh(); })),
         h('div', { class: 'fx-row', style: { margin: '8px 0' } }, checkbox('Only with attachments', f.att, (v) => { f.att = v; refresh(); }), checkbox('Also search message text (press Enter to search)', f.body, (v) => { f.body = v; bodyHits = null; refresh(); }), h('span', { class: 'fx-grow' }), count),
         h('div', { class: 'fx-split' }, h('div', { class: 'fx-msglist' }, list.el), pane)),
-      h('div', { class: 'fx-panel fx-row' }, expLabel, select([['eml', 'EML files (ZIP)'], ['csv', 'CSV list (date, from, subject…)'], ['pdf', 'PDF files (ZIP)'], ['html', 'HTML files (ZIP)'], ['txt', 'Text files (ZIP)'], ['att', 'Attachments only (ZIP)']], expTo, (v) => { expTo = v; }), button('Export', doExport, { variant: 'primary', iconName: 'Download' })));
+      h('div', { class: 'fx-panel fx-row' }, expLabel, select([['eml', 'EML files (ZIP)'], ['csv', 'CSV list (date, from, subject...)'], ['pdf', 'PDF files (ZIP)'], ['html', 'HTML files (ZIP)'], ['txt', 'Text files (ZIP)'], ['att', 'Attachments only (ZIP)']], expTo, (v) => { expTo = v; }), button('Export', doExport, { variant: 'primary', iconName: 'Download' })));
     refresh();
   }
   main.append(dz);

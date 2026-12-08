@@ -310,7 +310,7 @@ const OTHER_HEADINGS = ['certifications', 'certificates', 'awards', 'honors', 'h
 const SECTION_NAMES = { summary: 'Summary', experience: 'Experience', education: 'Education', skills: 'Skills', projects: 'Projects' };
 
 const normHead = (t) => t.toLowerCase().replace(/&/g, ' and ').replace(/[^\p{L}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
-/** Is this unit a section heading? Returns the section kind ('experience', …, 'other') or ''. */
+/** Is this unit a section heading? Returns the section kind ('experience', ..., 'other') or ''. */
 export function headingKind(text) {
   const raw = text.trim();
   if (!raw || raw.length > 42) return '';
@@ -366,7 +366,7 @@ const WEAK_PHRASES = ['responsible for', 'responsibilities included', 'duties in
 
 const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
-const quote = (s, n = 70) => { const t = s.trim().replace(/\s+/g, ' '); return `“${t.length > n ? `${t.slice(0, n - 1)}…` : t}”`; };
+const quote = (s, n = 70) => { const t = s.trim().replace(/\s+/g, ' '); return `"${t.length > n ? `${t.slice(0, n - 3)}...` : t}"`; };
 
 /**
  * doc = {
@@ -389,9 +389,9 @@ export function analyze(doc) {
     if (p.scanned || p.textChars < 40 * p.pages) {
       add('pdf-text', 'File', 'fail', 'No readable text in this PDF',
         p.images ? 'The pages are images (a scan or a photo), so an ATS sees an empty document.' : 'Text could not be extracted; it may be drawn as shapes or outlines.',
-        'Export the resume from Word, Google Docs or this site’s Resume Builder as a text PDF. If you only have a scan, run it through OCR PDF first.');
+        'Export the resume from Word, Google Docs or this site\'s Resume Builder as a text PDF. If you only have a scan, run it through OCR PDF first.');
     } else if (p.garbled > 0.05) {
-      add('pdf-text', 'File', 'warn', 'Some text may come out garbled', `${pct(p.garbled * 1000, 1000)}% of the extracted characters are unreadable symbols, usually from a font with custom encoding.`, 'Re-export with a standard font (Arial, Calibri, Georgia, Inter…) and check that copying text out of the PDF gives normal words.');
+      add('pdf-text', 'File', 'warn', 'Some text may come out garbled', `${pct(p.garbled * 1000, 1000)}% of the extracted characters are unreadable symbols, usually from a font with custom encoding.`, 'Re-export with a standard font (Arial, Calibri, Georgia, Inter...) and check that copying text out of the PDF gives normal words.');
     } else add('pdf-text', 'File', 'pass', 'Text can be extracted', p.pages === 1 ? 'The page contains real, selectable text.' : `All ${p.pages} pages contain real, selectable text.`);
     if (!(p.scanned || p.textChars < 40 * p.pages)) {
       if (p.multiColumn) add('columns', 'File', 'warn', 'Looks like a multi-column layout', `Text on ${plural(p.multiColumn, 'page')} starts at two or more different horizontal positions, typical of sidebars and two-column templates. Many ATS read straight across the page and mix the columns.`, 'Use a single-column layout; put skills and contact details in normal sections instead of a sidebar.');
@@ -412,7 +412,7 @@ export function analyze(doc) {
 
   /* ---------- Contact ---------- */
   const email = text.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/);
-  // Phone: 9–15 digits with spaces, dots, dashes or brackets; not a date range like "2019 - 06/2022".
+  // Phone: 9-15 digits with spaces, dots, dashes or brackets; not a date range like "2019 - 06/2022".
   const phone = text.match(/(?:\+?\(?\d[\d ().-]{7,}\d)/g)?.find((p) => { const d = p.replace(/\D/g, ''); return d.length >= 9 && d.length <= 15 && !/\b(19|20)\d{2}\s*[-–]\s*(0?[1-9]|1[0-2]|(19|20)\d{2})\b/.test(p); });
   const linkedin = /linkedin\.com\/(in|pub)\/[\w%-]+/i.test(text);
   const github = /(github|gitlab|bitbucket)\.(com|io|org)\/[\w-]+/i.test(text);
@@ -438,14 +438,14 @@ export function analyze(doc) {
   add('sections', 'Structure', missingCore.length === 0 ? 'pass' : missingCore.length === 1 ? 'warn' : 'fail',
     missingCore.length ? `Missing section heading${missingCore.length > 1 ? 's' : ''}: ${missingCore.map((k) => SECTION_NAMES[k]).join(', ')}` : 'Standard section headings found',
     `${foundNames.length ? `Found: ${foundNames.join(', ')}.` : 'No standard headings were recognised.'}${!missingCore.length && optionalMissing.length ? ` Optional: a ${optionalMissing.join(' or ')} section can also help.` : ''}`,
-    missingCore.length ? 'ATS look for standard headings. Use plain names like “Experience”, “Education” and “Skills” on their own line.' : '');
+    missingCore.length ? 'ATS look for standard headings. Use plain names like "Experience", "Education" and "Skills" on their own line.' : '');
 
   /* ---------- Length ---------- */
   const pages = doc.pages || doc.pdf?.pages || 0;
   let lenLevel = 'pass'; let lenWhy = `${words.toLocaleString('en')} words${pages ? ` on ${plural(pages, 'page')}` : ''}.`; let lenFix = '';
   if (words < 200) { lenLevel = 'fail'; lenFix = 'This is very short. Add your experience with concrete achievements, your education and skills.'; }
-  else if (words < 350) { lenLevel = 'warn'; lenFix = 'A bit short. Most effective resumes have 400–800 words; add achievements and results.'; }
-  else if (words > 1200) { lenLevel = 'warn'; lenFix = 'Long. Unless you are in academia or very senior, cut to the most relevant 10–15 years and aim for 1–2 pages.'; }
+  else if (words < 350) { lenLevel = 'warn'; lenFix = 'A bit short. Most effective resumes have 400-800 words; add achievements and results.'; }
+  else if (words > 1200) { lenLevel = 'warn'; lenFix = 'Long. Unless you are in academia or very senior, cut to the most relevant 10-15 years and aim for 1-2 pages.'; }
   if (pages > 2 && lenLevel === 'pass') { lenLevel = 'warn'; lenFix = 'More than two pages. Recruiters spend seconds on a first read; trim older or less relevant roles.'; }
   add('length', 'Structure', lenLevel, lenLevel === 'pass' ? 'Good length' : words < 350 ? 'Resume is short' : 'Resume is long', lenWhy, lenFix);
 
@@ -458,7 +458,7 @@ export function analyze(doc) {
   }
   const nB = bullets.length;
   if (!nB) {
-    add('bullets', 'Content', 'warn', 'No bullet points found', 'Achievements written as bullet points are easier for recruiters to scan.', 'Under each job, list 3–6 achievements as bullet points.');
+    add('bullets', 'Content', 'warn', 'No bullet points found', 'Achievements written as bullet points are easier for recruiters to scan.', 'Under each job, list 3-6 achievements as bullet points.');
   } else {
     const firstWord = (t) => (t.match(/^[^\p{L}]*([\p{L}][\p{L}'’\-]*)/u)?.[1] || '').toLowerCase();
     const metric = /\d|%|[$€£₹¥]|\b(one|two|three|four|five|six|seven|eight|nine|ten|twelve|dozens?|hundreds?|thousands?|millions?|billions?|double[ds]?|tripled?|half|halved)\b/i;
@@ -472,7 +472,7 @@ export function analyze(doc) {
     const vShare = pct(verbs.length, nB);
     const notVerb = bullets.filter((b) => !ACTION_VERBS.has(firstWord(b.text)));
     add('verbs', 'Content', vShare >= 70 ? 'pass' : vShare >= 40 ? 'warn' : 'fail', `${vShare}% of bullet points start with an action verb`,
-      `${verbs.length} of ${plural(nB, 'bullet')} begin with a verb such as “Led”, “Built” or “Reduced”.`,
+      `${verbs.length} of ${plural(nB, 'bullet')} begin with a verb such as "Led", "Built" or "Reduced".`,
       vShare >= 70 ? '' : `Start each bullet with a strong verb. E.g. rewrite ${quote(notVerb[0]?.text || '', 50)}.`);
     const long = bullets.filter((b) => b.text.split(/\s+/).length > 35);
     add('long', 'Content', long.length ? 'warn' : 'pass', long.length ? `${plural(long.length, 'bullet')} longer than 35 words` : 'Bullet points are a good length',
@@ -490,12 +490,12 @@ export function analyze(doc) {
   }
   const weakN = weak.reduce((s, w) => s + w.n, 0);
   add('weak', 'Content', weakN === 0 ? 'pass' : weakN <= 2 ? 'warn' : 'fail', weakN ? `${plural(weakN, 'weak phrase')} found` : 'No weak phrases',
-    weakN ? weak.map((w) => `“${w.p}”${w.n > 1 ? ` ×${w.n}` : ''}`).join(', ') : 'No “responsible for”, “helped with” or similar filler.',
-    weakN ? 'Say what you achieved, not what you were assigned: “Responsible for hiring” → “Hired 12 engineers in 6 months”.' : '');
+    weakN ? weak.map((w) => `"${w.p}"${w.n > 1 ? ` ×${w.n}` : ''}`).join(', ') : 'No "responsible for", "helped with" or similar filler.',
+    weakN ? 'Say what you achieved, not what you were assigned: "Responsible for hiring" → "Hired 12 engineers in 6 months".' : '');
   const pron = [...text.matchAll(/(?<![\p{L}'’])(I|me|my|mine|myself|we|our|us)(?![\p{L}'’])/giu)].filter((m) => (m[1].toLowerCase() === 'i' ? m[1] === 'I' : m[1].toLowerCase() === 'us' ? m[1] === 'us' : true)).filter((m) => !(m[1] === 'US' || m[1] === 'Us'));
-  add('pronouns', 'Content', pron.length === 0 ? 'pass' : pron.length <= 3 ? 'warn' : 'fail', pron.length ? `${plural(pron.length, 'first-person pronoun')} (I, me, my, we…)` : 'No first-person pronouns',
-    pron.length ? `Found: ${[...new Set(pron.map((m) => m[1]))].join(', ')}.` : 'Resumes are conventionally written without “I” and “my”.',
-    pron.length ? 'Drop the pronoun and start with the verb: “I managed a team of 5” → “Managed a team of 5”.' : '');
+  add('pronouns', 'Content', pron.length === 0 ? 'pass' : pron.length <= 3 ? 'warn' : 'fail', pron.length ? `${plural(pron.length, 'first-person pronoun')} (I, me, my, we...)` : 'No first-person pronouns',
+    pron.length ? `Found: ${[...new Set(pron.map((m) => m[1]))].join(', ')}.` : 'Resumes are conventionally written without "I" and "my".',
+    pron.length ? 'Drop the pronoun and start with the verb: "I managed a team of 5" → "Managed a team of 5".' : '');
 
   /* ---------- Dates ---------- */
   const styles = new Map();
@@ -515,8 +515,8 @@ export function analyze(doc) {
   const st = [...styles.keys()];
   const yearsOnly = (text.match(/\b(19|20)\d{2}\b/g) || []).length;
   if (st.length <= 1) add('dates', 'Structure', yearsOnly || st.length ? 'pass' : 'warn', st.length ? `Dates use one format (${st[0]})` : yearsOnly ? 'Dates found' : 'No dates found',
-    st.length ? `e.g. ${styles.get(st[0])[0]}` : yearsOnly ? 'Years are given for your roles or studies.' : 'An ATS uses dates to work out how long you held each role.', yearsOnly || st.length ? '' : 'Add start and end dates (e.g. “Mar 2021 – Present”) to every job and degree.');
-  else add('dates', 'Structure', 'warn', `Dates use ${st.length} different formats`, st.map((s) => `${s} (${styles.get(s)[0]})`).join(', '), 'Pick one format, e.g. “Mar 2021 – Present”, and use it everywhere.');
+    st.length ? `e.g. ${styles.get(st[0])[0]}` : yearsOnly ? 'Years are given for your roles or studies.' : 'An ATS uses dates to work out how long you held each role.', yearsOnly || st.length ? '' : 'Add start and end dates (e.g. "Mar 2021 - Present") to every job and degree.');
+  else add('dates', 'Structure', 'warn', `Dates use ${st.length} different formats`, st.map((s) => `${s} (${styles.get(s)[0]})`).join(', '), 'Pick one format, e.g. "Mar 2021 - Present", and use it everywhere.');
 
   /* ---------- File name ---------- */
   if (doc.fileName) {
@@ -527,8 +527,8 @@ export function analyze(doc) {
     const hasName = nameParts.some((p) => lowBase.includes(p));
     const bad = /(final|draft|copy|v\d|version|untitled|document\d*|\(\d\)|new|temp|scan|img_|dsc_|\d{6,})/i.test(base);
     const ok = hasName && !bad && /(resume|cv|résumé)/i.test(base);
-    add('filename', 'File', ok ? 'pass' : 'warn', ok ? 'Clear file name' : 'File name could be clearer', `“${doc.fileName}”`,
-      ok ? '' : `Recruiters download hundreds of files. Use your name and “Resume”, e.g. ${nameParts.length ? nameParts.map((p) => p[0].toUpperCase() + p.slice(1)).join('-') : 'Firstname-Lastname'}-Resume.${(doc.fileName.split('.').pop() || 'pdf').toLowerCase()}${bad ? ', and drop words like “final” or version numbers' : ''}.`);
+    add('filename', 'File', ok ? 'pass' : 'warn', ok ? 'Clear file name' : 'File name could be clearer', `"${doc.fileName}"`,
+      ok ? '' : `Recruiters download hundreds of files. Use your name and "Resume", e.g. ${nameParts.length ? nameParts.map((p) => p[0].toUpperCase() + p.slice(1)).join('-') : 'Firstname-Lastname'}-Resume.${(doc.fileName.split('.').pop() || 'pdf').toLowerCase()}${bad ? ', and drop words like "final" or version numbers' : ''}.`);
   }
 
   return { checks, stats: { words, pages, bullets: nB, inferredBullets: inferred }, sectionsFound: [...found], bullets: bullets.map((b) => b.text) };

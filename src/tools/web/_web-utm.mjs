@@ -94,7 +94,7 @@ export function lint(params) {
   for (const [k, v] of Object.entries(params)) {
     if (!v) continue;
     if (/[A-Z]/.test(v)) w.push(`${k} has capital letters: analytics tools treat "Email" and "email" as different values.`);
-    if (/[&=?#]/.test(v)) w.push(`${k} contains ${v.match(/[&=?#]/)[0]} — it will be encoded, but is best avoided.`);
+    if (/[&=?#]/.test(v)) w.push(`${k} contains ${v.match(/[&=?#]/)[0]}. It will be encoded, but is best avoided.`);
   }
   return w;
 }

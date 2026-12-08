@@ -1,6 +1,6 @@
 // Font programs for PDF/A: embed metric-compatible substitutes for non-embedded standard fonts.
 // Liberation Sans (TrueType, metric-compatible with Helvetica/Arial) and Foxit Type 1 fonts (Times, Courier,
-// Symbol, Dingbats — the substitutes pdf.js itself uses) ship with pdfjs-dist.
+// Symbol, Dingbats - the substitutes pdf.js itself uses) ship with pdfjs-dist.
 
 /* ------------------------------------------------------------------ */
 /* Encodings                                                           */
@@ -65,7 +65,7 @@ export function glyphUnicode(name) {
 }
 
 /* ------------------------------------------------------------------ */
-/* CFF (bare Type 1C) parsing — the bundled Foxit fonts are CFF despite their .pfb names */
+/* CFF (bare Type 1C) parsing - the bundled Foxit fonts are CFF despite their .pfb names */
 /* ------------------------------------------------------------------ */
 
 const latin1 = (b, s = 0, e = b.length) => { let r = ""; for (let i = s; i < e; i += 0x8000) r += String.fromCharCode.apply(null, b.subarray(i, Math.min(e, i + 0x8000))); return r; };

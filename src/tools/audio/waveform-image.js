@@ -150,13 +150,13 @@ export async function mount(root) {
       button('Download PNG', async () => { try { const b = await canvasToBlob(canvas, 'image/png'); out.replaceChildren(results([{ name: `${baseName(file.name)}-waveform.png`, blob: b }])); } catch (e) { status.error(errorMessage(e)); } }, { iconName: 'Download' }),
       button('Download SVG', () => { const b = new Blob([svg()], { type: 'image/svg+xml' }); out.replaceChildren(results([{ name: `${baseName(file.name)}-waveform.svg`, blob: b }])); }, { variant: 'secondary', iconName: 'Download' })));
 
-  const dz = dropzone({ accept: MEDIA_ACCEPT, label: 'Choose an audio file', hint: 'MP3, WAV, M4A, OGG, FLAC… or a video.', onFiles: ([f]) => load(f) });
+  const dz = dropzone({ accept: MEDIA_ACCEPT, label: 'Choose an audio file', hint: 'MP3, WAV, M4A, OGG, FLAC... or a video.', onFiles: ([f]) => load(f) });
   left.append(dz);
   root.append(left, status.el, out);
 
   async function load(f) {
     file = f;
-    status.busy('Decoding audio…');
+    status.busy('Decoding audio...');
     out.replaceChildren();
     try {
       ab = await decodeAudio(f, (x) => status.busy(x));

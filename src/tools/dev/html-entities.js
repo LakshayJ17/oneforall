@@ -7,7 +7,7 @@ export const NAMED = new Map(NAMED_SRC.split(' ').map((p) => { const [n, c] = p.
 
 const MIN = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
-/** style: 'minimal' | 'named' | 'decimal' | 'hex' — non-minimal styles also encode every non-ASCII character. */
+/** style: 'minimal' | 'named' | 'decimal' | 'hex' - non-minimal styles also encode every non-ASCII character. */
 export function escapeHTML(text, style = 'minimal') {
   let out = '';
   for (const ch of text) {
@@ -45,7 +45,7 @@ export function unescapeHTML(text) {
 
 export async function mount(root) {
   const st = { op: 'escape', style: 'minimal' };
-  const inTa = textarea({ class: 'textarea dv-ta', placeholder: 'Text to escape, or HTML with entities to decode…', 'aria-label': 'Input' });
+  const inTa = textarea({ class: 'textarea dv-ta', placeholder: 'Text to escape, or HTML with entities to decode...', 'aria-label': 'Input' });
   const outTa = textarea({ class: 'textarea dv-ta', readonly: true, 'aria-label': 'Output' });
   const styleField = field('Encode as', select([['minimal', 'Minimal (& < > " \' only)'], ['named', 'Named entities (+ non-ASCII)'], ['decimal', 'Decimal &#NNN;'], ['hex', 'Hex &#xNN;']], st.style, (v) => { st.style = v; run(); }));
   function run() {

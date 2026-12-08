@@ -29,7 +29,7 @@ self.onmessage = async (e) => {
       keys.push(k); depths.push(d); parents.push(p);
       if (d > stats.maxDepth) stats.maxDepth = d;
       stats.nodes++;
-      if (v === null) { kinds.push(0); vals.push('null'); counts.push(0); ends.push(i + 1); stats.nulls++; } else if (typeof v === 'boolean') { kinds.push(1); vals.push(String(v)); counts.push(0); ends.push(i + 1); stats.bools++; } else if (typeof v === 'number') { kinds.push(2); vals.push(String(v)); counts.push(0); ends.push(i + 1); stats.numbers++; } else if (typeof v === 'string') { kinds.push(3); vals.push(v.length > 2000 ? `${v.slice(0, 2000)}…` : v); counts.push(0); ends.push(i + 1); stats.strings++; } else if (Array.isArray(v)) {
+      if (v === null) { kinds.push(0); vals.push('null'); counts.push(0); ends.push(i + 1); stats.nulls++; } else if (typeof v === 'boolean') { kinds.push(1); vals.push(String(v)); counts.push(0); ends.push(i + 1); stats.bools++; } else if (typeof v === 'number') { kinds.push(2); vals.push(String(v)); counts.push(0); ends.push(i + 1); stats.numbers++; } else if (typeof v === 'string') { kinds.push(3); vals.push(v.length > 2000 ? `${v.slice(0, 2000)}...` : v); counts.push(0); ends.push(i + 1); stats.strings++; } else if (Array.isArray(v)) {
         kinds.push(4); vals.push(''); counts.push(v.length); ends.push(0); stats.arrays++;
         fix.push(i); stack.push('END');
         for (let j = v.length - 1; j >= 0; j--) stack.push([v[j], j, d + 1, i]);

@@ -4,7 +4,7 @@ import { parseColor, formats, toHex, nearestNamed, contrast, over, palettes, lum
 
 function chip(c, onPick) {
   const hex = toHex({ ...c, a: 1 }).toUpperCase();
-  return h('button', { type: 'button', class: 'dv-chip', title: `${hex} — click to use, double-click to copy`, onclick: () => onPick(hex), ondblclick: () => copyText(hex) },
+  return h('button', { type: 'button', class: 'dv-chip', title: `${hex}: click to use, double-click to copy`, onclick: () => onPick(hex), ondblclick: () => copyText(hex) },
     h('span', { style: { background: hex } }), h('span', {}, hex));
 }
 

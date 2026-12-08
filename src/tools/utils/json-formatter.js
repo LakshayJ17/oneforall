@@ -171,7 +171,7 @@ function treeNode(key, v, budget) {
     const kids = h('div', { style: { paddingLeft: '18px' } });
     for (const [k, x] of entries) {
       const n = treeNode(arr ? null : k, x, budget);
-      if (!n) { kids.append(h('div', { class: 'muted' }, '… (tree truncated)')); break; }
+      if (!n) { kids.append(h('div', { class: 'muted' }, '... (tree truncated)')); break; }
       kids.append(arr ? h('div', {}, h('span', { class: 'muted' }, `${k}: `), n) : n);
     }
     budget.depth--;
@@ -184,7 +184,7 @@ function treeNode(key, v, budget) {
 const arrayLike = (k) => k == null;
 
 export async function mount(root) {
-  const input = textarea({ class: 'textarea ut-textarea-tall', placeholder: 'Paste JSON here…', 'aria-label': 'JSON input' });
+  const input = textarea({ class: 'textarea ut-textarea-tall', placeholder: 'Paste JSON here...', 'aria-label': 'JSON input' });
   const output = textarea({ class: 'textarea ut-textarea-tall', readonly: true, 'aria-label': 'Formatted JSON', placeholder: 'Formatted output appears here' });
   const msg = h('div', {});
   const statsEl = h('div', { class: 'stat-grid' });

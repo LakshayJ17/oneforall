@@ -9,7 +9,7 @@ export async function mount(root) {
     dropLabel: 'Choose a signed PDF',
     dropHint: 'Checks every digital signature locally in your browser.',
     onFile: async (file, area, { status }) => {
-      status.busy('Checking signatures…');
+      status.busy('Checking signatures...');
       const bytes = new Uint8Array(await file.arrayBuffer());
       if (!String.fromCharCode(...bytes.subarray(0, 1024)).includes('%PDF-')) throw new Error('This file does not look like a valid PDF.');
       let sigs;
@@ -37,7 +37,7 @@ function report(sigs, fileSize) {
         ? `The file was changed after the last signature (${formatBytes(fileSize - last.signedLength)} added). Those later changes are not covered by any signature.`
         : allOk ? 'The document has not been modified since it was last signed.' : 'The document was modified after signing, or a signature is damaged.')));
   const trust = h('p', { class: 'p5-note' }, icon('Info', 15),
-    ' Integrity check only: this tool confirms the signed bytes are unchanged and that the signature matches the embedded certificate. It does not check the certificate against a trust list (AATL/EUTL) or revocation (OCSP/CRL), so it cannot tell you whether the signer’s identity was vouched for by a certificate authority. Use Adobe Acrobat for that.');
+    ' Integrity check only: this tool confirms the signed bytes are unchanged and that the signature matches the embedded certificate. It does not check the certificate against a trust list (AATL/EUTL) or revocation (OCSP/CRL), so it cannot tell you whether the signer\'s identity was vouched for by a certificate authority. Use Adobe Acrobat for that.');
   return [summary, ...sigs.map((s) => sigCard(s, sigs.length)), trust];
 }
 

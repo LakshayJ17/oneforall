@@ -45,7 +45,7 @@ async function openParquet(file) {
   const read = (rowStart, rowEnd) => new Promise((res, rej) => { parquetRead({ file: buf, rowStart, rowEnd, compressors, utf8: false, rowFormat: 'array', onComplete: (rows) => res(fixRows(rows)) }).catch(rej); });
   const codecs = [...new Set(meta.row_groups.flatMap((g) => g.columns.map((c) => c.meta_data && c.meta_data.codec)).filter(Boolean))];
   return { kind: 'Parquet', columns, total: Number(meta.num_rows),
-    info: [['Row groups', meta.row_groups.length], ['Compression', codecs.join(', ') || 'none'], ['Created by', meta.created_by || '—'], ['Format version', meta.version]],
+    info: [['Row groups', meta.row_groups.length], ['Compression', codecs.join(', ') || 'none'], ['Created by', meta.created_by || '-'], ['Format version', meta.version]],
     page: read,
     async all(onChunk) { let s = 0; for (const g of meta.row_groups) { const n = Number(g.num_rows); onChunk(await read(s, s + n)); s += n; } } };
 }
@@ -60,7 +60,7 @@ async function openAvro(file) {
   const r = await readAvro(new Uint8Array(await file.arrayBuffer()), codecs);
   const fields = schemaFields(r.schema);
   const rows = r.rows.map((o) => (fields.length === 1 && fields[0][0] === 'value' && (typeof o !== 'object' || o === null) ? [o] : fields.map(([n]) => o[n])));
-  return { kind: 'Avro', columns: fields.map(([name, type]) => ({ name, type })), total: r.total, info: [['Codec', r.codec], ['Schema name', r.schema.name || '—'], ...Object.entries(r.meta).filter(([k]) => k !== 'avro.codec').slice(0, 4)],
+  return { kind: 'Avro', columns: fields.map(([name, type]) => ({ name, type })), total: r.total, info: [['Codec', r.codec], ['Schema name', r.schema.name || '-'], ...Object.entries(r.meta).filter(([k]) => k !== 'avro.codec').slice(0, 4)],
     page: async (s, e) => rows.slice(s, e), all: async (cb) => cb(rows), schemaText: JSON.stringify(r.schema, null, 2) };
 }
 
@@ -116,7 +116,7 @@ export async function mount(root) {
   const outSlot = h('div', {});
   async function load(f) {
     err.clear(); view.replaceChildren(); outSlot.replaceChildren(); file = f; pageNo = 0;
-    status.textContent = `Opening ${f.name} (${formatBytes(f.size)})…`; await tick();
+    status.textContent = `Opening ${f.name} (${formatBytes(f.size)})...`; await tick();
     try { src = await openAny(f); } catch (e) { status.textContent = ''; err.show(`${f.name}: ${e.message}`); return; }
     status.textContent = '';
     render();
@@ -134,7 +134,7 @@ export async function mount(root) {
         h('tbody', {}, src.columns.map((c, i) => h('tr', {}, h('td', { class: 'd2-rownum' }, String(i + 1)), h('td', { class: 'dv-mono' }, c.name), h('td', { class: 'dv-mono' }, c.type))))))),
       card(h('div', { class: 'd2-row' }, h('h3', { class: 'd2-grow' }, 'Rows'),
         button('Previous', () => { if (pageNo > 0) { pageNo--; render(); } }, { variant: 'ghost', iconName: 'ChevronLeft', disabled: pageNo === 0 }),
-        h('span', { class: 'dv-muted' }, `${src.total ? (pageNo * PAGE + 1).toLocaleString() : 0}–${Math.min(src.total, (pageNo + 1) * PAGE).toLocaleString()} of ${src.total.toLocaleString()}`),
+        h('span', { class: 'dv-muted' }, `${src.total ? (pageNo * PAGE + 1).toLocaleString() : 0}-${Math.min(src.total, (pageNo + 1) * PAGE).toLocaleString()} of ${src.total.toLocaleString()}`),
         button('Next', () => { if (pageNo < pages - 1) { pageNo++; render(); } }, { variant: 'ghost', iconName: 'ChevronRight', disabled: pageNo >= pages - 1 }),
         field('Page', select(Array.from({ length: Math.min(pages, 5000) }, (_, i) => [String(i), String(i + 1)]), String(pageNo), (v) => { pageNo = Number(v); render(); }))),
       grid(src.columns.map((c) => c.name), rows.map((r) => r.map(plain)), { max: PAGE, numbered: false })));
@@ -145,7 +145,7 @@ export async function mount(root) {
     if (kind === 'xlsx' && src.total > 1048575) { err.show(`Excel sheets hold at most 1,048,576 rows; this file has ${src.total.toLocaleString()}. Export CSV instead.`); return; }
     const base = file.name.replace(/\.[^.]+$/, '');
     const names = src.columns.map((c) => c.name);
-    status.textContent = 'Exporting…'; await tick();
+    status.textContent = 'Exporting...'; await tick();
     try {
       const parts = []; let done = 0; let first = true;
       if (kind === 'csv') parts.push(`﻿${names.map(csvEscape).join(',')}\r\n`);
@@ -158,7 +158,7 @@ export async function mount(root) {
           if (kind === 'json') { if (lines.length) parts.push((first ? '' : ',\n') + lines.join(',\n')); } else parts.push(lines.map((l) => `${l}\n`).join(''));
           if (lines.length) first = false;
         } else rows.forEach((r) => xrows.push(r.map((v) => { const p = plain(v); return p !== null && typeof p === 'object' ? JSON.stringify(p) : p; })));
-        done += rows.length; status.textContent = `Exporting… ${done.toLocaleString()} / ${src.total.toLocaleString()} rows`;
+        done += rows.length; status.textContent = `Exporting... ${done.toLocaleString()} / ${src.total.toLocaleString()} rows`;
       });
       let blob;
       if (kind === 'json') { parts.push('\n]\n'); blob = new Blob(parts, { type: 'application/json' }); } else if (kind === 'xlsx') {

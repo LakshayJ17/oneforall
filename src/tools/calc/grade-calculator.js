@@ -77,7 +77,7 @@ function convertView() {
   const got = num('Marks obtained', 437, { onInput: calc, min: 0 }), tot = num('Total marks', 500, { onInput: calc, min: 0 });
   function calc() {
     out.set(Number.isFinite(c.value) && Number.isFinite(mult.value) ? rows(row('CGPA as a percentage', `${fmt(cgpaToPercent(c.value, mult.value), 2)}%`, { big: true }), row('Formula', `${c.value} × ${mult.value}`)) : null,
-      got.value >= 0 && tot.value > 0 ? rows(row('Marks as a percentage', `${fmt((got.value / tot.value) * 100, 2)}%`, { big: true }), row('Equivalent CGPA at this multiplier', Number.isFinite(mult.value) && mult.value ? fmt((got.value / tot.value) * 100 / mult.value, 2) : '—')) : null);
+      got.value >= 0 && tot.value > 0 ? rows(row('Marks as a percentage', `${fmt((got.value / tot.value) * 100, 2)}%`, { big: true }), row('Equivalent CGPA at this multiplier', Number.isFinite(mult.value) && mult.value ? fmt((got.value / tot.value) * 100 / mult.value, 2) : '-')) : null);
   }
   const el = grid(card(heading('CGPA to percentage'), h('div', { class: 'calc-fields two' }, c.el, mult.el), heading('Marks to percentage'), h('div', { class: 'calc-fields two' }, got.el, tot.el)), out.el);
   calc();

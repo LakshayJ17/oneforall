@@ -103,16 +103,16 @@ export function runJob(status, job) {
   const dur = job.duration;
   return runFFmpeg({
     ...job,
-    onStatus: (s) => status.busy(s === 'Processing…' ? `${label}…` : s),
+    onStatus: (s) => status.busy(s === 'Processing...' ? `${label}...` : s),
     onProgress: (f) => {
       const pct = Math.round(f * 100);
       const tail = Number.isFinite(dur) && dur > 0 ? ` · ${formatTime(f * dur)} / ${formatTime(dur)}` : '';
-      status.progress(f, `${label}… ${pct}%${tail}`);
+      status.progress(f, `${label}... ${pct}%${tail}`);
     },
   }).catch((e) => {
     const m = String((e && (e.message || e)) || '');
     if (!m || m === 'undefined' || /memory access|RuntimeError|Aborted|unreachable|out of memory/i.test(m)) {
-      throw new Error('The media engine ran out of memory or crashed on this file. It has been restarted — try again with a smaller file or lower settings.');
+      throw new Error('The media engine ran out of memory or crashed on this file. It has been restarted. Try again with a smaller file or lower settings.');
     }
     throw e;
   });
@@ -200,7 +200,7 @@ export function sameAudioFormat(file) {
   return 'mp3';
 }
 
-/** atempo filter chain for any speed (each stage limited to 0.5–2). */
+/** atempo filter chain for any speed (each stage limited to 0.5-2). */
 export function atempoChain(speed) {
   const parts = [];
   let s = speed;
@@ -245,7 +245,7 @@ export function mediaPreview(file, bag, { audioOnly } = {}) {
   const isAudio = audioOnly || (file.type || '').startsWith('audio/') || ['mp3', 'wav', 'ogg', 'oga', 'opus', 'm4a', 'aac', 'flac', 'wma', 'aiff', 'aif', 'amr', 'mka', 'weba'].includes(extOf(file.name));
   const url = URL.createObjectURL(file);
   const media = h(isAudio ? 'audio' : 'video', { class: isAudio ? 'mt-audio' : 'mt-video', controls: true, preload: 'metadata', src: url, playsinline: true });
-  const info = h('div', { class: 'mt-info' }, h('span', { class: 'spinner mt-spin' }), 'Reading file…');
+  const info = h('div', { class: 'mt-info' }, h('span', { class: 'spinner mt-spin' }), 'Reading file...');
   const el = h('div', { class: 'mt-preview' }, media, info);
   bag.push(() => { media.pause(); media.removeAttribute('src'); media.load(); URL.revokeObjectURL(url); });
   const ready = new Promise((resolve) => {

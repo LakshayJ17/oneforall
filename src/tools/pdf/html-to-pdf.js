@@ -24,7 +24,7 @@ export async function mount(root) {
   const opts = { page: 'a4', landscape: false, margin: 15, font: 'sans' };
   const status = createStatus();
   const out = h('div', {});
-  const editor = h('textarea', { class: 'textarea', spellcheck: 'false', 'aria-label': 'HTML code', placeholder: '<h1>Hello</h1>\n<p>Paste HTML here…</p>' });
+  const editor = h('textarea', { class: 'textarea', spellcheck: 'false', 'aria-label': 'HTML code', placeholder: '<h1>Hello</h1>\n<p>Paste HTML here...</p>' });
   const saved = sessionStorage.getItem('ofa-html2pdf');
   editor.value = saved ?? SAMPLE;
   const frame = h('iframe', { class: 'p3-html-preview', title: 'Preview', sandbox: '' });
@@ -55,7 +55,7 @@ export async function mount(root) {
       button('Load example', () => { editor.value = SAMPLE; refresh(); }, { variant: 'ghost', iconName: 'Sparkles' }),
       button('Clear', () => { editor.value = ''; refresh(); }, { variant: 'ghost', iconName: 'Trash2' }),
       fileInput),
-    h('p', { class: 'note' }, 'Paste HTML or open a saved .html file. Inline styles and <style> blocks are applied. Web addresses can’t be converted directly: browsers block pages from reading other websites (CORS). To convert a live page, open it and use your browser’s “Save page as… HTML”, then open the file here. Scripts are removed, and external images may not load for the same reason.'),
+    h('p', { class: 'note' }, 'Paste HTML or open a saved .html file. Inline styles and <style> blocks are applied. Web addresses can\'t be converted directly: browsers block pages from reading other websites (CORS). To convert a live page, open it and use your browser\'s "Save page as... HTML", then open the file here. Scripts are removed, and external images may not load for the same reason.'),
     h('div', { class: 'p3-html-grid' },
       h('div', { class: 'field' }, h('span', { class: 'field-label' }, 'HTML'), editor),
       h('div', { class: 'field' }, h('span', { class: 'field-label' }, 'Preview'), frame)),
@@ -80,13 +80,13 @@ export async function mount(root) {
     const { html, css } = prepare(editor.value);
     if (!html.trim() && !css.trim()) { status.error('Paste some HTML first.'); return; }
     makeBtn.disabled = true;
-    status.busy('Laying out pages…');
+    status.busy('Laying out pages...');
     try {
       const body = `${css ? `<style>${scopeCss(css)}</style>` : ''}${html}`;
-      const res = await htmlToPdf(body, { page: pageOf(opts), landscape: opts.landscape, marginMm: opts.margin, font: opts.font, title: nameBase, onProgress: (f) => status.progress(f, 'Building PDF…') });
+      const res = await htmlToPdf(body, { page: pageOf(opts), landscape: opts.landscape, marginMm: opts.margin, font: opts.font, title: nameBase, onProgress: (f) => status.progress(f, 'Building PDF...') });
       status.clear();
       out.replaceChildren(...nn(
-        res.unsupported ? h('p', { class: 'note warn' }, `${res.unsupported} character(s) such as “${res.samples.join(' ')}” can’t be shown with standard PDF fonts and appear as “?”. Use “Print / Save as PDF” to keep them.`) : null,
+        res.unsupported ? h('p', { class: 'note warn' }, `${res.unsupported} character(s) such as "${res.samples.join(' ')}" can't be shown with standard PDF fonts and appear as "?". Use "Print / Save as PDF" to keep them.`) : null,
         results([{ name: `${nameBase}.pdf`, blob: res.blob, note: `${res.pages} page${res.pages === 1 ? '' : 's'}` }], { title: 'Your PDF is ready' })));
       out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     } catch (e) {

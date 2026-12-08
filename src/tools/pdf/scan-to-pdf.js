@@ -54,7 +54,7 @@ export async function mount(root) {
 
   /* ---------- adding pages ---------- */
   async function addFiles(files) {
-    status.busy('Reading photos…');
+    status.busy('Reading photos...');
     let failed = 0;
     for (const f of files) {
       try {
@@ -136,7 +136,7 @@ export async function mount(root) {
     const reset = (q) => { p.quad = q; p.thumb = null; renderAll(); };
     editor.replaceChildren(
       h('div', { class: 'p3-bar' },
-        h('span', { class: 'p3-fname' }, `Page ${active + 1} — drag the 4 corners onto the page edges`),
+        h('span', { class: 'p3-fname' }, `Page ${active + 1}: drag the 4 corners onto the page edges`),
         button('Auto-detect', () => { const q = detectCorners(src); if (q) reset(q); else status.info('No clear page edge found. Drag the corners by hand.'); }, { variant: 'ghost', iconName: 'ScanLine' }),
         button('Whole photo', () => reset(fullQuad(src)), { variant: 'ghost', iconName: 'Maximize' }),
         button('Rotate', () => { p.rot = (p.rot + 90) % 360; p.thumb = null; renderStrip(); }, { variant: 'ghost', iconName: 'RotateCw' })),
@@ -162,7 +162,7 @@ export async function mount(root) {
       pdf.setTitle('Scanned document');
       pdf.setCreator('OneForAll');
       for (let i = 0; i < pages.length; i++) {
-        status.busy(`Processing page ${i + 1} of ${pages.length}…`, i / pages.length);
+        status.busy(`Processing page ${i + 1} of ${pages.length}...`, i / pages.length);
         await new Promise((r) => setTimeout(r, 0));
         const p = pages[i];
         const c = applyFilter(rotateCanvas(warp(p.src, p.quad, 2600), p.rot), p.filter);
@@ -186,7 +186,7 @@ export async function mount(root) {
         pdf.addPage([W, H]).drawImage(img, { x: (W - w) / 2, y: (H - hh) / 2, width: w, height: hh });
         c.width = c.height = 0;
       }
-      status.busy('Saving…', 1);
+      status.busy('Saving...', 1);
       const bytes = await pdf.save();
       status.clear();
       out.replaceChildren(results([{ name: 'scan.pdf', blob: pdfBlob(bytes), note: `${pages.length} page${pages.length === 1 ? '' : 's'}` }], { title: 'Your scanned PDF is ready' }));

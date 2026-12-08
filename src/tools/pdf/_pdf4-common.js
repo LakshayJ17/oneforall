@@ -17,7 +17,7 @@ export const SIZES = [
 export const sizeByKey = Object.fromEntries(SIZES.map(([k, , w, hh]) => [k, [w, hh]]));
 
 /**
- * Open a PDF with pdf.js exposing real font names (fontExtraProperties) — used for bold/italic detection.
+ * Open a PDF with pdf.js exposing real font names (fontExtraProperties) - used for bold/italic detection.
  * Falls back to the shared opener (which throws friendly errors for passwords / invalid files).
  */
 export async function openPdfjsExtra(file) {
@@ -64,8 +64,8 @@ export function drawVisual(target, emb, rot, X, Y, sx, sy, degrees) {
 
 /**
  * Compute scale + placement for a page of visual size (vw, vh) into a box (bx, by, bw, bh).
- * mode: 'fit' (uniform, inside), 'fill' (uniform, cover — caller should clip), 'stretch', 'none' (scale 1).
- * Returns { X, Y, svx, svy } — visual-axis scales and the visual bottom-left.
+ * mode: 'fit' (uniform, inside), 'fill' (uniform, cover - caller should clip), 'stretch', 'none' (scale 1).
+ * Returns { X, Y, svx, svy } - visual-axis scales and the visual bottom-left.
  */
 export function fitInto(vw, vh, bx, by, bw, bh, mode = 'fit') {
   let svx, svy;

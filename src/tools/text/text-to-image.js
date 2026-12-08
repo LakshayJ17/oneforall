@@ -115,7 +115,7 @@ export async function mount(root) {
         h('div', { class: 'dv-opts' },
           h('div', { class: 'field' }, h('span', { class: 'field-label' }, 'Margin'), slider(o.padding, { min: 2, max: 25, onChange: set('padding'), format: (v) => `${v}%` })),
           h('div', { class: 'field' }, h('span', { class: 'field-label' }, 'Line spacing'), slider(o.lineHeight, { min: 1, max: 2, step: 0.05, onChange: set('lineHeight'), format: (v) => v.toFixed(2) })),
-          field('Credit line (optional)', input({ placeholder: '— Alan Kay', oninput: (e) => set('attribution')(e.target.value) })))),
+          field('Credit line (optional)', input({ placeholder: '- Alan Kay', oninput: (e) => set('attribution')(e.target.value) })))),
         card(h('div', { class: 'dv-opts' },
           field('Background', select([['gradient', 'Gradient'], ['solid', 'Solid colour'], ['image', 'Photo'], ['none', 'Transparent']], o.bg, (v) => { o.bg = v; syncBg(); redraw(); })),
           bg1Field, bg2Field, angleField, overlayField, bgBtn))),
@@ -125,7 +125,7 @@ export async function mount(root) {
           field('Format', select([['png', 'PNG'], ['jpg', 'JPG'], ['webp', 'WebP']], o.format, (v) => { o.format = v; })),
           field('Resolution', select([['1', '1× (as shown)'], ['2', '2× (sharper)'], ['3', '3× (print)']], '1', (v) => { o.scale = +v; })),
           button('Download image', save, { iconName: 'Download' })),
-        h('div', { class: 'dv-muted' }, 'The four named fonts cover Latin letters. Other scripts (Arabic, Hindi, Chinese…) use your device\'s fonts and wrap and align correctly, including right-to-left text.')))));
+        h('div', { class: 'dv-muted' }, 'The four named fonts cover Latin letters. Other scripts (Arabic, Hindi, Chinese...) use your device\'s fonts and wrap and align correctly, including right-to-left text.')))));
   await draw();
   return () => { if (bgUrl) URL.revokeObjectURL(bgUrl); };
 }

@@ -1,4 +1,4 @@
-// Archive helpers: libarchive.js (RAR, 7z, TAR, GZ/BZ2/XZ/ZST, ISO, CAB, CPIO, ZIP…) reading, and an own TAR (ustar + PAX) writer.
+// Archive helpers: libarchive.js (RAR, 7z, TAR, GZ/BZ2/XZ/ZST, ISO, CAB, CPIO, ZIP...) reading, and an own TAR (ustar + PAX) writer.
 
 let libP;
 /** libarchive.js with an explicit worker URL (Vite builds the module worker and emits libarchive.wasm next to it). */
@@ -89,7 +89,7 @@ const NO_DECRYPT = { 'RAR 4': 'RAR', 'RAR 5': 'RAR', '7-Zip': '7-Zip' };
 export async function openArchive(file, { password = '', onProgress } = {}) {
   const head = new Uint8Array(await file.slice(0, 512).arrayBuffer());
   let kind = archiveKind(file.name, head);
-  if (kind === 'Zstandard' || kind === 'TAR.ZST') throw new Error('Zstandard (.zst) compression is not supported in the browser yet. Decompress it with “zstd -d” or 7-Zip first.');
+  if (kind === 'Zstandard' || kind === 'TAR.ZST') throw new Error('Zstandard (.zst) compression is not supported in the browser yet. Decompress it with "zstd -d" or 7-Zip first.');
   let src = file;
   if (SINGLE_KIND[kind]) {
     const data = await decompressSingle(file, SINGLE_KIND[kind], onProgress);
@@ -117,7 +117,7 @@ export async function openArchive(file, { password = '', onProgress } = {}) {
   } catch (e) {
     await archive.close().catch(() => {});
     const m = (e && e.message) || String(e);
-    if (/passphrase|encrypt|password/i.test(m)) throw Object.assign(new Error(NO_DECRYPT[kind] ? `This ${NO_DECRYPT[kind]} archive encrypts its file names. Encrypted ${NO_DECRYPT[kind]} archives can’t be decrypted in the browser; use 7-Zip or WinRAR.` : 'This archive is password-protected (including its file names). Enter the password to open it.'), { needsPassword: !NO_DECRYPT[kind] });
+    if (/passphrase|encrypt|password/i.test(m)) throw Object.assign(new Error(NO_DECRYPT[kind] ? `This ${NO_DECRYPT[kind]} archive encrypts its file names. Encrypted ${NO_DECRYPT[kind]} archives can't be decrypted in the browser; use 7-Zip or WinRAR.` : 'This archive is password-protected (including its file names). Enter the password to open it.'), { needsPassword: !NO_DECRYPT[kind] });
     if (/Unrecognized archive format/i.test(m)) throw new Error(`"${file.name}" is not an archive format that can be read here.`);
     throw new Error(`"${file.name}" could not be read: ${m}`);
   }
@@ -126,10 +126,10 @@ export async function openArchive(file, { password = '', onProgress } = {}) {
   const entries = list.map(({ file: cf, path }) => ({ path: `${path}${cf.name}`, name: cf.name, size: cf.size, lastModified: cf.lastModified, cf }));
   if (!entries.length) {
     await archive.close().catch(() => {});
-    if (/^(LZ4|LZMA|Z|LZ)$/.test(kind)) throw new Error(`Single ${kind}-compressed files can’t be unpacked here (only TAR archives compressed with ${kind}).`);
+    if (/^(LZ4|LZMA|Z|LZ)$/.test(kind)) throw new Error(`Single ${kind}-compressed files can't be unpacked here (only TAR archives compressed with ${kind}).`);
     throw new Error(`No files were found in "${file.name}". It may be empty, damaged, or not an archive.`);
   }
-  const note = encrypted && NO_DECRYPT[kind] ? `This ${NO_DECRYPT[kind]} archive is encrypted. Encrypted ${NO_DECRYPT[kind]} files can’t be decrypted in the browser (only encrypted ZIP files can); use 7-Zip or WinRAR for those.` : '';
+  const note = encrypted && NO_DECRYPT[kind] ? `This ${NO_DECRYPT[kind]} archive is encrypted. Encrypted ${NO_DECRYPT[kind]} files can't be decrypted in the browser (only encrypted ZIP files can); use 7-Zip or WinRAR for those.` : '';
   return { archive, entries, encrypted: !!encrypted, kind, single: false, note, noDecrypt: !!NO_DECRYPT[kind] };
 }
 

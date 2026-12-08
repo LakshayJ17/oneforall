@@ -77,7 +77,7 @@ export async function mount(root) {
       const pages = Math.ceil(n / PER);
       pager.replaceChildren(
         button('Previous', () => { page = Math.max(0, page - 1); drawPage(); }, { variant: 'ghost', iconName: 'ChevronLeft', disabled: page === 0 }),
-        h('span', { class: 'muted small' }, `Glyphs ${from + 1}–${to} of ${n}`),
+        h('span', { class: 'muted small' }, `Glyphs ${from + 1}-${to} of ${n}`),
         button('Next', () => { page = Math.min(pages - 1, page + 1); drawPage(); }, { variant: 'ghost', iconName: 'ChevronRight', disabled: page >= pages - 1 }));
     };
     drawPage();
@@ -124,7 +124,7 @@ export async function mount(root) {
         checkbox('WOFF (web font, all browsers)', o.woff, (v) => { o.woff = v; }),
         checkbox('WOFF2 (web font, smallest)', o.woff2, (v) => { o.woff2 = v; }),
         checkbox('Include @font-face CSS', o.css, (v) => { o.css = v; }),
-        h('p', { class: 'note' }, 'Outlines are kept exactly as they are: TrueType fonts stay TrueType (.ttf) and PostScript/CFF fonts stay OpenType (.otf). Converting CFF outlines into TrueType curves is not done. Check the font’s license before using it on the web.'));
+        h('p', { class: 'note' }, 'Outlines are kept exactly as they are: TrueType fonts stay TrueType (.ttf) and PostScript/CFF fonts stay OpenType (.otf). Converting CFF outlines into TrueType curves is not done. Check the font\'s license before using it on the web.'));
     },
     actionLabel: 'Convert fonts',
     run: async (state, status) => {
@@ -139,7 +139,7 @@ export async function mount(root) {
         const base = f.name.replace(/\.[^.]+$/, '');
         const srcs = [];
         const push = (ext, bytes, note) => { const name = uniq(`${base}.${ext}`); items.push({ name, blob: new Blob([bytes], { type: MIME[ext] }), note }); return name; };
-        status.progress(i / state.files.length, `Converting ${f.name}…`);
+        status.progress(i / state.files.length, `Converting ${f.name}...`);
         if (o.woff2) {
           const w2 = d.source === 'woff2' ? new Uint8Array(await f.arrayBuffer()) : await sfntToWoff2(d.sfnt);
           srcs.push(`url('${push('woff2', w2, 'WOFF2')}') format('woff2')`);

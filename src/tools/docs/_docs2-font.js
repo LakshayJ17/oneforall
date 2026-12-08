@@ -237,7 +237,7 @@ export function readNames(sfnt) {
 let otP;
 export const getOpentype = () => (otP ||= import('opentype.js').then((m) => m.default || m));
 
-/** Parse metadata with opentype.js; returns { font (opentype), info: [[k,v]], family, style, weight, italic, glyphs } — font may be null if parsing fails. */
+/** Parse metadata with opentype.js; returns { font (opentype), info: [[k,v]], family, style, weight, italic, glyphs } - font may be null if parsing fails. */
 export async function fontInfo(sfnt) {
   const ot = await getOpentype();
   const { tables } = readSfntTables(sfnt);
@@ -261,13 +261,13 @@ export async function fontInfo(sfnt) {
   add('Full name', nm('fullName'));
   add('Version', nm('version'));
   add('Weight', `${weight}${WEIGHTS[weight] ? ` (${WEIGHTS[weight]})` : ''}`);
-  add('Outlines', tableTags.includes('CFF ') || tableTags.includes('CFF2') ? 'PostScript / CFF (OpenType)' : tableTags.includes('glyf') ? 'TrueType' : tableTags.includes('CBDT') || tableTags.includes('sbix') ? 'Bitmap / colour' : '—');
+  add('Outlines', tableTags.includes('CFF ') || tableTags.includes('CFF2') ? 'PostScript / CFF (OpenType)' : tableTags.includes('glyf') ? 'TrueType' : tableTags.includes('CBDT') || tableTags.includes('sbix') ? 'Bitmap / colour' : '-');
   if (font) {
     add('Glyphs', font.numGlyphs);
     add('Units per em', font.unitsPerEm);
     add('Ascender / descender', `${font.ascender} / ${font.descender}`);
     if (os2) { add('x-height / cap height', os2.sxHeight ? `${os2.sxHeight} / ${os2.sCapHeight}` : ''); add('Embedding', FS_TYPE(os2.fsType)); }
-    if (tableTags.includes('fvar') && font.tables.fvar) add('Variable axes', font.tables.fvar.axes.map((a) => `${a.tag} ${a.minValue}–${a.maxValue}`).join(', '));
+    if (tableTags.includes('fvar') && font.tables.fvar) add('Variable axes', font.tables.fvar.axes.map((a) => `${a.tag} ${a.minValue}-${a.maxValue}`).join(', '));
     add('Designer', nm('designer'));
     add('Manufacturer', nm('manufacturer'));
     add('Copyright', nm('copyright'));

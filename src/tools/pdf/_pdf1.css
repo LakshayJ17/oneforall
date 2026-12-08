@@ -2,7 +2,7 @@
 .p1-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
 @media (max-width: 900px) { .p1-wrap { grid-template-columns: 1fr; } }
 .p1-main { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; min-width: 0; }
-.p1-side { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 76px; }
+.p1-side { display: flex; flex-direction: column; gap: 14px; position: sticky; top: calc(var(--head-h, 98px) + 12px); }
 @media (max-width: 900px) { .p1-side { position: static; } }
 .p1-side > .panel { display: flex; flex-direction: column; gap: 14px; }
 .p1-file { display: flex; align-items: center; gap: 10px; min-width: 0; }

@@ -9,7 +9,7 @@ const FORMATS = [
   ['Page {n} of {total}', 'Page 1 of 10'],
   ['{n} / {total}', '1 / 10'],
   ['- {n} -', '- 1 -'],
-  ['custom', 'Custom…'],
+  ['custom', 'Custom...'],
 ];
 
 export async function mount(root) {
@@ -53,7 +53,7 @@ export async function mount(root) {
       const total = idx.length + start - 1;
       const color = hexToRgb(rgb, o.color);
       idx.forEach((pi, k) => {
-        status.progress(k / idx.length, `Numbering page ${pi + 1}…`);
+        status.progress(k / idx.length, `Numbering page ${pi + 1}...`);
         const text = tpl.replaceAll('{n}', String(start + k)).replaceAll('{total}', String(total));
         if (!canEncode(font, text)) { throw new Error('The text contains characters the standard PDF fonts can\'t show. Use Latin letters, numbers and punctuation.'); }
         const page = pages[pi];
@@ -64,7 +64,7 @@ export async function mount(root) {
         const p = fr.place(cx, cy, tw, th, 0);
         page.drawText(text, { x: p.x, y: p.y, size, font, color, rotate: p.rotate });
       });
-      status.busy('Saving…', 1);
+      status.busy('Saving...', 1);
       const bytes = await doc.save({ useObjectStreams: true });
       return [{ name: `${baseName(f.name)}_numbered.pdf`, blob: pdfBlob(bytes), note: `${idx.length} pages numbered` }];
     },

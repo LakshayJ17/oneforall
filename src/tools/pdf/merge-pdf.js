@@ -16,13 +16,13 @@ export async function mount(root) {
       const out = await PDFDocument.create();
       for (let i = 0; i < state.files.length; i++) {
         const f = state.files[i];
-        status.busy(`Adding ${f.name} (${i + 1}/${state.files.length})…`, i / state.files.length);
+        status.busy(`Adding ${f.name} (${i + 1}/${state.files.length})...`, i / state.files.length);
         let src;
         try { src = await loadPdfLib(f); } catch (e) { throw new Error(`${f.name}: ${e.message}`); }
         const pages = await out.copyPages(src, src.getPageIndices());
         pages.forEach((p) => out.addPage(p));
       }
-      status.busy('Saving…', 1);
+      status.busy('Saving...', 1);
       const bytes = await out.save();
       return [{ name: 'merged.pdf', blob: pdfBlob(bytes), note: `${out.getPageCount()} pages` }];
     },

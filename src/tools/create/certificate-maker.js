@@ -106,8 +106,8 @@ export async function mount(root) {
       h('p', { class: 'field-hint' }, 'Tip: make a transparent signature with the Signature Maker tool.'),
     ], { open: false }),
     section('Make many at once', [
-      field('Names — one per line, or paste a table with a “name” column', h('textarea', { class: 'textarea', rows: 6, spellcheck: false, placeholder: 'Priya Sharma\nJosé García\n…\n\nor:\nname,course,score\nPriya Sharma,Data Science,96', oninput: (e) => { s.names = e.target.value; change(); } }, s.names)),
-      h('p', { class: 'field-hint' }, 'With a table, use other columns anywhere in the text as {course}, {score}…'),
+      field('Names (one per line, or paste a table with a "name" column)', h('textarea', { class: 'textarea', rows: 6, spellcheck: false, placeholder: 'Priya Sharma\nJosé García\n...\n\nor:\nname,course,score\nPriya Sharma,Data Science,96', oninput: (e) => { s.names = e.target.value; change(); } }, s.names)),
+      h('p', { class: 'field-hint' }, 'With a table, use other columns anywhere in the text as {course}, {score}...'),
       field('Output', pick(s, 'bulkMode', [['combined', 'One PDF, one page per person'], ['separate', 'A separate PDF for each person (ZIP)']], change)),
     ]),
   ];
@@ -120,12 +120,12 @@ export async function mount(root) {
         const used = new Map(); const items = [];
         for (const [i, r] of list.entries()) {
           let n = safeName(r.name, 'certificate'); const c = (used.get(n) || 0) + 1; used.set(n, c); if (c > 1) n = `${n} (${c})`;
-          items.push(pdfItem(await pagesToPdf([buildCertificate(s, r)], { title: `${s.title} — ${r.name}` }), `${n}.pdf`));
-          status.progress((i + 1) / list.length, `Making certificates… ${i + 1} of ${list.length}`);
+          items.push(pdfItem(await pagesToPdf([buildCertificate(s, r)], { title: `${s.title}: ${r.name}` }), `${n}.pdf`));
+          status.progress((i + 1) / list.length, `Making certificates... ${i + 1} of ${list.length}`);
         }
         return { items, zipName: 'certificates.zip', title: `${items.length} certificates ready` };
       }
-      const bytes = await pagesToPdf(list.map((r) => buildCertificate(s, r)), { title: s.title, onProgress: (f) => status.progress(f, 'Making certificates…') });
+      const bytes = await pagesToPdf(list.map((r) => buildCertificate(s, r)), { title: s.title, onProgress: (f) => status.progress(f, 'Making certificates...') });
       return [pdfItem(bytes, list.length > 1 ? 'certificates.pdf' : `${safeName(list[0].name, 'certificate')}.pdf`, list.length > 1 ? `${list.length} pages` : undefined)];
     } },
     { label: 'PNG image', icon: 'Image', run: async () => { await fontsReady; const r = rowsNow()[0]; const [b] = await pdfToPngs(await pagesToPdf([buildCertificate(s, r)], {}), { scale: 2.5 }); return [{ name: `${safeName(r.name, 'certificate')}.png`, blob: b }]; } },

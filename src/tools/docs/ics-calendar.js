@@ -16,8 +16,8 @@ const fmtWhen = (e, startDate) => {
   const dur = +partsToDate(e.end || e.start) - +partsToDate(e.start);
   const en = dateToParts(new Date(+partsToDate(s) + dur));
   const dl = (p) => new Date(Date.UTC(p.y, p.m - 1, p.d)).toLocaleDateString(undefined, { timeZone: 'UTC', weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
-  if (e.allDay) { const last = dateToParts(new Date(+partsToDate(en) - 86400000)); return dStr(last) === dStr(s) || +partsToDate(last) < +partsToDate(s) ? dl(s) : `${dl(s)} – ${dl(last)}`; }
-  return `${dl(s)}, ${tStr(s)} – ${dStr(en) === dStr(s) ? '' : `${dl(en)}, `}${tStr(en)}${e.tzid ? ` (${e.tzid})` : ''}`;
+  if (e.allDay) { const last = dateToParts(new Date(+partsToDate(en) - 86400000)); return dStr(last) === dStr(s) || +partsToDate(last) < +partsToDate(s) ? dl(s) : `${dl(s)} - ${dl(last)}`; }
+  return `${dl(s)}, ${tStr(s)} - ${dStr(en) === dStr(s) ? '' : `${dl(en)}, `}${tStr(en)}${e.tzid ? ` (${e.tzid})` : ''}`;
 };
 
 async function readFile(file) {
@@ -46,7 +46,7 @@ export async function mount(root) {
   root.append(h('div', { class: 'fx-wrap' }, drop, status.el, h('div', { class: 'fx-cols wide-side' }, h('div', { class: 'stack' }, listBox, outBox), formBox)));
 
   async function importFiles(files) {
-    status.busy('Reading…');
+    status.busy('Reading...');
     const msgs = []; let added = 0;
     for (const f of files) {
       try {
@@ -93,7 +93,7 @@ export async function mount(root) {
       const names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
       const unit = { daily: 'day(s)', weekly: 'week(s)', monthly: 'month(s)', yearly: 'year(s)' }[f.repeat];
       put(rep, ...[
-        unit ? field(`Every … ${unit}`, h('input', { class: 'input', type: 'number', min: 1, max: 999, value: f.interval, oninput: (ev) => { f.interval = ev.target.valueAsNumber || 1; } })) : null,
+        unit ? field(`Every ... ${unit}`, h('input', { class: 'input', type: 'number', min: 1, max: 999, value: f.interval, oninput: (ev) => { f.interval = ev.target.valueAsNumber || 1; } })) : null,
         f.repeat === 'weekly' ? h('div', { class: 'fx-row', role: 'group', 'aria-label': 'Repeat on days' }, names.map((n, i) => checkbox(n, f.days.has(i) || (!f.days.size && i === dw), (v) => { if (!f.days.size) f.days.add(dw); if (v) f.days.add(i); else f.days.delete(i); }))) : null,
         f.repeat === 'monthly' ? field('Repeat on', select([['day', `Day ${s.d} of the month`], ['weekday', `The ${['first', 'second', 'third', 'fourth', 'last'][Math.min(4, Math.ceil(s.d / 7) - 1)]} ${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][dw]}`]], f.monthMode, (v) => { f.monthMode = v; })) : null,
         unit ? h('div', { class: 'grid2' },
@@ -123,7 +123,7 @@ export async function mount(root) {
         if (+partsToDate(end) < +partsToDate(start) || (f.allDay && +partsToDate(end) <= +partsToDate(start))) throw new Error('The event ends before it starts.');
         const emails = f.attendees.split(/[,;\s]+/).filter(Boolean);
         const badMail = emails.find((x) => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x));
-        if (badMail) throw new Error(`“${badMail}” is not an email address.`);
+        if (badMail) throw new Error(`"${badMail}" is not an email address.`);
         const rrule = buildRrule();
         if (rrule && !/^FREQ=(DAILY|WEEKLY|MONTHLY|YEARLY|HOURLY|MINUTELY|SECONDLY)/i.test(rrule)) throw new Error('A recurrence rule must start with FREQ=DAILY, WEEKLY, MONTHLY or YEARLY.');
         const ev = { uid: e ? e.uid : newUid(), summary: f.summary.trim(), description: f.description, location: f.location, url: f.url.trim(), start, end, allDay: f.allDay, tzid: f.allDay || f.tz === 'floating' ? '' : (isValidTz(f.tz) ? f.tz : ''), rrule, exdates: e ? e.exdates : [], rdates: [], alarms: [...f.alarms].sort((a, b) => a - b), organizer: f.organizer.trim(), attendees: emails.map((email) => ({ name: '', email })), categories: e ? e.categories : [], status: e ? e.status : '' };
@@ -142,7 +142,7 @@ export async function mount(root) {
       timeFields,
       field('Location', input({ value: f.location, oninput: (ev) => { f.location = ev.target.value; } })),
       field('Description', h('textarea', { class: 'input textarea', rows: 3, value: f.description, oninput: (ev) => { f.description = ev.target.value; } })),
-      field('Repeats', select([['none', 'Does not repeat'], ['daily', 'Daily'], ['weekly', 'Weekly'], ['monthly', 'Monthly'], ['yearly', 'Yearly'], ['custom', 'Custom rule…']], f.repeat, (v) => { f.repeat = v; paintRep(); })),
+      field('Repeats', select([['none', 'Does not repeat'], ['daily', 'Daily'], ['weekly', 'Weekly'], ['monthly', 'Monthly'], ['yearly', 'Yearly'], ['custom', 'Custom rule...']], f.repeat, (v) => { f.repeat = v; paintRep(); })),
       rep,
       h('div', { class: 'field' }, h('span', { class: 'field-label' }, 'Reminders before the event'), h('div', { class: 'fx-row' }, REM.map(([m, l]) => checkbox(l, f.alarms.has(m), (v) => { if (v) f.alarms.add(m); else f.alarms.delete(m); })))),
       h('details', {}, h('summary', {}, 'Invite, organizer and link'),
@@ -170,7 +170,7 @@ export async function mount(root) {
           e.rrule ? h('div', { class: 'small' }, icon('Repeat', 14), ' ', describeRrule(e.rrule)) : null,
           e.location ? h('div', { class: 'small' }, icon('MapPin', 14), ' ', e.location) : null,
           e.alarms && e.alarms.length ? h('div', { class: 'small muted' }, icon('Bell', 14), ` ${e.alarms.map((m) => (m >= 1440 ? `${m / 1440} d` : m >= 60 ? `${m / 60} h` : `${m} min`)).join(', ')} before`) : null,
-          e.description ? h('div', { class: 'small', style: { whiteSpace: 'pre-wrap', marginTop: '4px' } }, e.description.length > 300 ? `${e.description.slice(0, 300)}…` : e.description) : null))));
+          e.description ? h('div', { class: 'small', style: { whiteSpace: 'pre-wrap', marginTop: '4px' } }, e.description.length > 300 ? `${e.description.slice(0, 300)}...` : e.description) : null))));
       } else {
         const first = new Date(Date.UTC(month.y, month.m - 1, 1));
         const gridStart = new Date(+first - first.getUTCDay() * 86400000);
@@ -187,7 +187,7 @@ export async function mount(root) {
           const d = new Date(+gridStart + i * 86400000); const key = d.toISOString().slice(0, 10);
           const list = byDay.get(key) || [];
           cells.push(h('div', { class: d.getUTCMonth() + 1 === month.m ? '' : 'out' }, h('span', { class: 'fx-day' }, d.getUTCDate()),
-            list.slice(0, 3).map(({ e, s }) => h('span', { class: 'fx-ev', title: `${e.summary} — ${fmtWhen(e, s)}` }, `${e.allDay ? '' : `${tStr(dateToParts(s))} `}${e.summary}`)),
+            list.slice(0, 3).map(({ e, s }) => h('span', { class: 'fx-ev', title: `${e.summary}: ${fmtWhen(e, s)}` }, `${e.allDay ? '' : `${tStr(dateToParts(s))} `}${e.summary}`)),
             list.length > 3 ? h('span', { class: 'small muted' }, `+${list.length - 3} more`) : null));
         }
         const step = (n) => { const d = new Date(Date.UTC(month.y, month.m - 1 + n, 1)); month = { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1 }; paint(); };

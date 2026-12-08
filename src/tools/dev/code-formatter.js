@@ -74,7 +74,7 @@ function guessLang(text, name = '') {
 
 export async function mount(root) {
   const st = { lang: 'js', mode: 'format', tabWidth: 2, useTabs: false, printWidth: 80, singleQuote: false, semi: true, mangle: true, minifyInlineJs: true, auto: true, fileName: 'code' };
-  const inTa = textarea({ class: 'textarea dv-ta', placeholder: 'Paste code here…', 'aria-label': 'Input code' });
+  const inTa = textarea({ class: 'textarea dv-ta', placeholder: 'Paste code here...', 'aria-label': 'Input code' });
   const outTa = textarea({ class: 'textarea dv-ta', readonly: true, 'aria-label': 'Result' });
   const msg = h('div', {});
   const langSel = select(Object.entries(LANGS).map(([k, v]) => [k, v.label]), st.lang, (v) => { st.lang = v; st.auto = false; renderOpts(); run(); });
@@ -110,7 +110,7 @@ export async function mount(root) {
       const g = guessLang(code, st.fileName);
       if (g !== st.lang) { st.lang = g; langSel.value = g; renderOpts(); }
     }
-    msg.replaceChildren(h('div', { class: 'dv-muted' }, 'Working…'));
+    msg.replaceChildren(h('div', { class: 'dv-muted' }, 'Working...'));
     try {
       const res = st.mode === 'format' ? await formatCode(code, st.lang, st) : await minifyCode(code, st.lang, { mangle: st.mangle, minifyInlineJs: st.minifyInlineJs });
       if (my !== seq) return;

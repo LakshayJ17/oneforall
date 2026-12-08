@@ -5,10 +5,10 @@ import { head, textarea, kids, debounce } from './_dev-common.js';
 export const FORMATS = [
   ['CODE128', 'Code 128 (auto)', 'Any ASCII text'], ['CODE128A', 'Code 128 A', 'Uppercase, digits, control chars'], ['CODE128B', 'Code 128 B', 'Upper/lowercase, digits, symbols'], ['CODE128C', 'Code 128 C', 'Even number of digits'],
   ['EAN13', 'EAN-13', '12 digits (check digit added) or 13'], ['EAN8', 'EAN-8', '7 digits (check digit added) or 8'], ['EAN5', 'EAN-5 (add-on)', '5 digits'], ['EAN2', 'EAN-2 (add-on)', '2 digits'],
-  ['UPC', 'UPC-A', '11 digits (check digit added) or 12'], ['UPCE', 'UPC-E', '6 or 8 digits'], ['CODE39', 'Code 39', 'A–Z, 0–9, space, - . $ / + %'],
+  ['UPC', 'UPC-A', '11 digits (check digit added) or 12'], ['UPCE', 'UPC-E', '6 or 8 digits'], ['CODE39', 'Code 39', 'A-Z, 0-9, space, - . $ / + %'],
   ['ITF', 'ITF (Interleaved 2 of 5)', 'Even number of digits'], ['ITF14', 'ITF-14', '13 digits (check digit added) or 14'],
   ['MSI', 'MSI', 'Digits'], ['MSI10', 'MSI Mod 10', 'Digits'], ['MSI11', 'MSI Mod 11', 'Digits'], ['MSI1010', 'MSI Mod 1010', 'Digits'], ['MSI1110', 'MSI Mod 1110', 'Digits'],
-  ['pharmacode', 'Pharmacode', 'Number 3–131070'], ['codabar', 'Codabar', 'Digits and - $ : / . + (A–D start/stop optional)'],
+  ['pharmacode', 'Pharmacode', 'Number 3-131070'], ['codabar', 'Codabar', 'Digits and - $ : / . + (A-D start/stop optional)'],
 ];
 const SAMPLES = { CODE128: 'OneForAll-2026', CODE128A: 'ONEFORALL', CODE128B: 'OneForAll', CODE128C: '12345678', EAN13: '590123412345', EAN8: '9638507', EAN5: '54495', EAN2: '53', UPC: '03600029145', UPCE: '01245714', CODE39: 'CODE-39 TEST', ITF: '123456', ITF14: '1234567890123', MSI: '1234', MSI10: '1234', MSI11: '1234', MSI1010: '1234', MSI1110: '1234', pharmacode: '1234', codabar: 'A1234B' };
 
@@ -109,7 +109,7 @@ export async function mount(root) {
       try { files.push({ name: `${safe(v)}.${st.bulkFmt}`, blob: st.bulkFmt === 'png' ? await makePng(v, st) : makeSvg(v, st) }); } catch { bad.push(v); }
     }
     if (files.length) download(await zipFiles(files), `barcodes-${st.format}.zip`);
-    bulkMsg.replaceChildren(...kids(h('div', { class: 'dv-ok' }, `✓ ${files.length} barcode${files.length === 1 ? '' : 's'} created`), bad.length && h('div', { class: 'dv-err' }, `Skipped ${bad.length} invalid: ${bad.slice(0, 10).join(', ')}${bad.length > 10 ? '…' : ''}`)));
+    bulkMsg.replaceChildren(...kids(h('div', { class: 'dv-ok' }, `✓ ${files.length} barcode${files.length === 1 ? '' : 's'} created`), bad.length && h('div', { class: 'dv-err' }, `Skipped ${bad.length} invalid: ${bad.slice(0, 10).join(', ')}${bad.length > 10 ? '...' : ''}`)));
   }
 
   const fmtSel = select(FORMATS.map(([v, l]) => [v, l]), st.format, (v) => {

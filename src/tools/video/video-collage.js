@@ -104,7 +104,7 @@ export async function mount(root) {
         gridBox.hidden = s.layout === 'pip';
       };
       draw();
-      const audioOpts = [['mix', 'Mix the sound of all videos'], ...state.files.map((f, i) => [String(i), `Only video ${i + 1} (${f.name.length > 28 ? `${f.name.slice(0, 26)}…` : f.name})`]), ['none', 'No sound']];
+      const audioOpts = [['mix', 'Mix the sound of all videos'], ...state.files.map((f, i) => [String(i), `Only video ${i + 1} (${f.name.length > 28 ? `${f.name.slice(0, 26)}...` : f.name})`]), ['none', 'No sound']];
       if (!audioOpts.some((o) => o[0] === String(s.audio))) s.audio = 'mix';
       return h('div', { class: 'stack' },
         n > 4 ? h('p', { class: 'note warn' }, 'Only the first 4 videos are used.') : null,

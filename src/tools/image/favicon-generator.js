@@ -82,7 +82,7 @@ export async function mount(root) {
     },
     async run(state, status) {
       const o = state.opts;
-      status.busy('Rendering icons…');
+      status.busy('Rendering icons...');
       const dec = await getSrc(state.files[0]);
       const png = async (size, opts = o) => canvasToBlob(square(dec, size, opts), 'image/png');
       const ico = await encodeICO([16, 32, 48].map((sz) => square(dec, sz, o)));

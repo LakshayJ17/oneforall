@@ -29,7 +29,7 @@ async function editor(file, api, formats) {
   const out = makeCanvas(view.width, view.height);
   const overlay = h('div', { class: 'i2-overlay' });
   const wrapEl = h('div', { class: 'i2-canvaswrap' }, out, overlay);
-  const count = h('span', { class: 'i2-pill' }, 'Detecting…');
+  const count = h('span', { class: 'i2-pill' }, 'Detecting...');
   const stage = h('div', { class: 'i2-stage' }, wrapEl);
 
   /** Expand a box by pad% on each side (more on top for hair/forehead), clamped to the image. */
@@ -122,7 +122,7 @@ async function editor(file, api, formats) {
   wrapEl.addEventListener('pointercancel', endDrag);
 
   async function detect() {
-    api.status.busy('Looking for faces…');
+    api.status.busy('Looking for faces...');
     try {
       const found = await detectFaces(src, { minConfidence: st.conf / 100, onStatus: (t) => api.status.busy(t) });
       boxes = [...found.map((f) => ({ ...f, on: true, manual: false })), ...boxes.filter((b) => b.manual)];
@@ -167,7 +167,7 @@ async function editor(file, api, formats) {
         applyEffects(c, 1);
         const blob = await encode(c, st.format, 0.92);
         return [{ name: outName(file, st.format, '-blurred'), blob, note: `${boxes.filter((b) => b.on).length} areas hidden` }];
-      }, 'Rendering full resolution…'), { iconName: 'Download', class: 'btn btn-primary btn-lg' })),
+      }, 'Rendering full resolution...'), { iconName: 'Download', class: 'btn btn-primary btn-lg' })),
   ], { wide: true });
 
   render();

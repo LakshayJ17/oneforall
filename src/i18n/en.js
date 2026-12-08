@@ -4,7 +4,7 @@ export default {
     "heroTitleA": "Every file tool you need,",
     "heroTitleB": "in one place.",
     "lead": "{n} free tools for PDF, images, video, audio, Office documents, archives and more. Your files are processed on your own device and never leave your computer.",
-    "searchPlaceholder": "Search tools… e.g. \"compress pdf\", \"mp4 to gif\", \"heic\"",
+    "searchPlaceholder": "Search tools... e.g. \"compress pdf\", \"mp4 to gif\", \"heic\"",
     "searchLabel": "Search tools",
     "trustPrivate": "Private: no uploads",
     "trustFast": "Fast, no queues",
@@ -14,7 +14,7 @@ export default {
     "catTools": "{name} tools",
     "moreTools": "More {name} tools",
     "noMatch": "No tools match your search.",
-    "loadingTool": "Loading tool…",
+    "loadingTool": "Loading tool...",
     "notFound": "Page not found",
     "backHome": "Back to all tools",
     "toolUnavailable": "This tool is not available yet.",
@@ -39,12 +39,12 @@ export default {
     "phoneQrAlt": "QR code to upload a file from your phone",
     "phoneQrTitle": "Upload from your phone",
     "phoneQrSub": "Scan with your phone camera, pick a photo or file, and it opens here.",
-    "phoneQrStarting": "Preparing code…",
+    "phoneQrStarting": "Preparing code...",
     "phoneQrWaiting": "Ready: scan to connect",
     "phoneQrLocal": "Your phone can't reach localhost. Open this site by its network address.",
     "phoneQrConnected": "Connected to {device}: choose files on the phone",
     "phoneQrPhone": "your phone",
-    "phoneQrReceiving": "Receiving {name}… {pct}%",
+    "phoneQrReceiving": "Receiving {name}... {pct}%",
     "phoneQrError": "Couldn't connect. Check your internet connection and reload.",
     "continueWith": "Continue with another tool",
     "continueHint": "Send {name} to:",
@@ -253,7 +253,7 @@ export default {
     },
     "resize-pdf": {
       "name": "Resize PDF Pages",
-      "desc": "Change the page size (A4, Letter…) or scale content."
+      "desc": "Change the page size (A4, Letter...) or scale content."
     },
     "alternate-mix-pdf": {
       "name": "Alternate & Mix",
@@ -357,7 +357,7 @@ export default {
     },
     "upscale-image": {
       "name": "Upscale Image",
-      "desc": "Enlarge images 2×–4× with high-quality resampling and sharpening."
+      "desc": "Enlarge images 2×-4× with high-quality resampling and sharpening."
     },
     "meme-generator": {
       "name": "Meme Generator",
@@ -453,7 +453,7 @@ export default {
     },
     "crop-video": {
       "name": "Crop Video",
-      "desc": "Crop a video visually or to an aspect ratio (9:16, 1:1…)."
+      "desc": "Crop a video visually or to an aspect ratio (9:16, 1:1...)."
     },
     "watermark-video": {
       "name": "Add Text / Logo to Video",
@@ -700,7 +700,7 @@ export default {
       "desc": "Convert RAR, 7Z, TAR and GZ archives into ZIP."
     },
     "ocr": {
-      "name": "OCR — Image to Text",
+      "name": "OCR: Image to Text",
       "desc": "Recognize text in images and scanned PDFs."
     },
     "qr-generator": {
@@ -713,7 +713,7 @@ export default {
     },
     "qr-file-transfer": {
       "name": "QR File Transfer",
-      "desc": "Scan a QR code to send files and photos between your phone and this computer — directly, device to device."
+      "desc": "Scan a QR code to send files and photos between your phone and this computer, directly from device to device."
     },
     "hash-generator": {
       "name": "File Hash / Checksum",

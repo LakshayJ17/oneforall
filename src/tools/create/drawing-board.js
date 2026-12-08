@@ -219,7 +219,7 @@ export async function mount(root) {
   async function doExport(kind) {
     closeEditor(true); err.hidden = true;
     try {
-      if (!shapes.length) throw new Error('The board is empty — draw something first.');
+      if (!shapes.length) throw new Error('The board is empty. Draw something first.');
       await fontsReady;
       let item;
       if (kind === 'pdf') {

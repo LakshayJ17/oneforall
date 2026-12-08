@@ -1,4 +1,4 @@
-// Calendar arithmetic on plain dates (no time zone, no DST): a date is {y, m, d} with m = 1–12. Pure logic.
+// Calendar arithmetic on plain dates (no time zone, no DST): a date is {y, m, d} with m = 1-12. Pure logic.
 
 export const isLeap = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
 export const daysInMonth = (y, m) => [31, isLeap(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];
@@ -33,7 +33,7 @@ export const parseISO = (s) => {
 };
 export const toISO = ({ y, m, d }) => `${String(y).padStart(4, '0')}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
 export const cmp = (a, b) => toDays(a) - toDays(b);
-/** 0 = Sunday … 6 = Saturday */
+/** 0 = Sunday ... 6 = Saturday */
 export const weekday = (dt) => (((toDays(dt) + 4) % 7) + 7) % 7;
 export const today = () => { const n = new Date(); return { y: n.getFullYear(), m: n.getMonth() + 1, d: n.getDate() }; };
 

@@ -1,7 +1,7 @@
 // Pure calendar helpers (no DOM).
 
 export const daysInMonth = (y, m) => new Date(Date.UTC(y, m + 1, 0)).getUTCDate(); // m: 0-11
-/** Weekday of a date, 0 = Sunday. Uses UTC so no time-zone surprises; valid for years 1–9999. */
+/** Weekday of a date, 0 = Sunday. Uses UTC so no time-zone surprises; valid for years 1-9999. */
 export function weekday(y, m, d) { const t = new Date(Date.UTC(2000, m, d)); t.setUTCFullYear(y); return t.getUTCDay(); }
 
 /** Weeks of a month as arrays of 7 day numbers (null = outside the month). weekStart: 0 = Sunday, 1 = Monday. */

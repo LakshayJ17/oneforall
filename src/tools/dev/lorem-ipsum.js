@@ -52,7 +52,7 @@ export async function mount(root) {
     h('div', { class: 'dv-card' }, h('div', { class: 'dv-opts' },
       field('Generate', select([['paragraphs', 'Paragraphs'], ['sentences', 'Sentences'], ['words', 'Words'], ['list', 'List items']], st.unit, (v) => { st.unit = v; gen(); })),
       field('How many', numberInput(st.count, { min: 1, max: 1000, onChange: (v) => { if (v >= 1) { st.count = v; gen(); } }, style: { width: '110px' } })),
-      checkbox('Start with "Lorem ipsum…"', st.classic, (v) => { st.classic = v; gen(); }),
+      checkbox('Start with "Lorem ipsum..."', st.classic, (v) => { st.classic = v; gen(); }),
       checkbox('Wrap in HTML tags', st.html, (v) => { st.html = v; gen(); }),
       button('Regenerate', gen, { iconName: 'RefreshCw' }))),
     h('div', { class: 'dv-col' }, head('Text', copyButton(() => out.value), downloadButton(() => out.value, () => (st.html ? 'lorem-ipsum.html' : 'lorem-ipsum.txt'))), out, stats)));

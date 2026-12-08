@@ -22,7 +22,7 @@ export async function mount(root) {
         lvl,
         checkbox('Leave out system files (__MACOSX, ._*, .DS_Store, Thumbs.db)', o.skipJunk, (v) => { o.skipJunk = v; }),
         field('Password (only for encrypted ZIP files)', input({ type: 'password', value: o.password, autocomplete: 'off', oninput: (e) => { o.password = e.target.value; } })),
-        h('p', { class: 'note' }, 'Encrypted RAR and 7Z archives can’t be decrypted in the browser. Zstandard (.zst) is not supported.'));
+        h('p', { class: 'note' }, 'Encrypted RAR and 7Z archives can\'t be decrypted in the browser. Zstandard (.zst) is not supported.'));
     },
     actionLabel: 'Convert archives',
     run: async (state, status) => {
@@ -33,14 +33,14 @@ export async function mount(root) {
       for (let i = 0; i < state.files.length; i++) {
         const f = state.files[i];
         const span = 1 / state.files.length;
-        status.progress(i * span, `Reading ${f.name}…`);
+        status.progress(i * span, `Reading ${f.name}...`);
         let opened = null;
         let entries;
         try {
           opened = await openArchive(f, { password: o.password });
           entries = await extractAll(opened);
         } catch (e) {
-          if (e.needsPassword || (opened && opened.encrypted && !o.password)) throw new Error(`“${f.name}” is password-protected. Enter its password in the options.`);
+          if (e.needsPassword || (opened && opened.encrypted && !o.password)) throw new Error(`"${f.name}" is password-protected. Enter its password in the options.`);
           if (opened && opened.noDecrypt) throw new Error(opened.note);
           throw new Error(`${f.name}: ${e.message}`);
         } finally { await closeArchive(opened); }
@@ -53,7 +53,7 @@ export async function mount(root) {
           used.add(p);
           list.push({ path: p, file });
         }
-        if (!list.length) throw new Error(`“${f.name}” has no files to convert.`);
+        if (!list.length) throw new Error(`"${f.name}" has no files to convert.`);
         const base = baseName(f.name).replace(/\.tar$/i, '');
         const total = list.reduce((s, x) => s + x.file.size, 0);
         let blob; let ext;
@@ -62,11 +62,11 @@ export async function mount(root) {
           const z = new JSZip();
           for (const x of list) z.file(x.path, x.file, { date: zipDate(x.file.lastModified || Date.now()) });
           blob = await z.generateAsync({ type: 'blob', compression: o.level ? 'DEFLATE' : 'STORE', compressionOptions: { level: o.level || 1 } },
-            (m) => status.progress(i * span + (m.percent / 100) * span, `Zipping ${f.name}…`));
+            (m) => status.progress(i * span + (m.percent / 100) * span, `Zipping ${f.name}...`));
           blob = new Blob([blob], { type: o.format === 'cbz' ? 'application/vnd.comicbook+zip' : 'application/zip' });
           ext = o.format;
         } else {
-          status.progress(i * span + span / 2, `Building TAR for ${f.name}…`);
+          status.progress(i * span + span / 2, `Building TAR for ${f.name}...`);
           blob = buildTar(list.map((x) => ({ path: x.path, file: x.file, mtime: x.file.lastModified })));
           ext = 'tar';
           if (o.format === 'tgz') { blob = await gzipBlob(blob); ext = 'tar.gz'; }

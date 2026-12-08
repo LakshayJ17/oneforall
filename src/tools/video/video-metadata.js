@@ -51,7 +51,7 @@ export async function mount(root) {
 
   async function load(file) {
     out.replaceChildren(); work.replaceChildren();
-    status.busy(`Reading ${file.name}…`);
+    status.busy(`Reading ${file.name}...`);
     try {
       const info = await probeReport(file, (x) => status.busy(x));
       if (!info.streams.length) throw new Error('No video or audio streams were found.');
@@ -78,7 +78,7 @@ export async function mount(root) {
 
     const stripBox = h('div', { class: 'stack' },
       h('p', { class: 'note' }, 'Removes every tag: title, dates, GPS location, camera make and model, software and encoder names, plus hidden data tracks. Track languages are kept so players still label them.'),
-      sens.length ? h('p', { class: 'note warn', 'data-sensitive': '1' }, `Found in this file: ${sens.slice(0, 8).join(', ')}${sens.length > 8 ? '…' : ''}`) : null,
+      sens.length ? h('p', { class: 'note warn', 'data-sensitive': '1' }, `Found in this file: ${sens.slice(0, 8).join(', ')}${sens.length > 8 ? '...' : ''}`) : null,
       checkbox('Also remove chapter markers', s.stripChapters, (v) => { s.stripChapters = v; }),
       hasCover ? checkbox('Also remove the cover image', s.stripCover, (v) => { s.stripCover = v; }) : null,
       rotated ? h('p', { class: 'field-hint' }, 'The rotation flag is kept, otherwise the video would play sideways.') : null);
@@ -144,7 +144,7 @@ export async function mount(root) {
         status.clear();
         const blob = new Blob([res.data], { type: MIME[ext] || file.type || 'video/mp4' });
         const el = results([{ name: outName(file, s.mode === 'strip' ? '-clean' : '-tagged', ext), blob, preview: false, note: s.mode === 'strip' ? 'all tags and data tracks removed' : 'tags updated' }], {});
-        el.append(h('p', { class: 'res-time' }, `Done in ${((performance.now() - t0) / 1000).toFixed(1)}s — processed entirely on your device.`));
+        el.append(h('p', { class: 'res-time' }, `Done in ${((performance.now() - t0) / 1000).toFixed(1)}s. Processed entirely on your device.`));
         out.replaceChildren(el);
         el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       } catch (e) { console.warn(e); status.error(errorMessage(e)); } finally { btn.disabled = false; }

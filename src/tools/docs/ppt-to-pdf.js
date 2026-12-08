@@ -17,7 +17,7 @@ export async function mount(root) {
     actionLabel: 'Convert to PDF',
     options(state) {
       const o = state.opts;
-      const preview = h('div', { class: 'd2-slides' }, h('div', { class: 'd2-muted' }, h('span', { class: 'spinner' }), ' Rendering preview…'));
+      const preview = h('div', { class: 'd2-slides' }, h('div', { class: 'd2-muted' }, h('span', { class: 'spinner' }), ' Rendering preview...'));
       const info = h('div', { class: 'd2-muted' });
       const token = ++previewToken;
       const f = state.files[0];
@@ -55,13 +55,13 @@ export async function mount(root) {
       for (let i = 0; i < state.files.length; i++) {
         const f = state.files[i];
         const pre = state.files.length > 1 ? `(${i + 1}/${state.files.length}) ` : '';
-        status.busy(`${pre}Opening ${f.name}…`, i / state.files.length);
+        status.busy(`${pre}Opening ${f.name}...`, i / state.files.length);
         const deck = await getDeck(f).catch((e) => { decks.delete(f); throw e; });
         const out = await deckToPdf(deck, {
           mode: state.opts.mode, quality: state.opts.quality, skipHidden: state.opts.skipHidden,
-          onProgress: (p) => status.progress((i + p) / state.files.length, `${pre}Rendering slides… ${Math.round(p * 100)}%`),
+          onProgress: (p) => status.progress((i + p) / state.files.length, `${pre}Rendering slides... ${Math.round(p * 100)}%`),
         });
-        if (out.warnings.length) notes.push(`${f.name}: not supported — ${out.warnings.join(', ')}.`);
+        if (out.warnings.length) notes.push(`${f.name}: not supported (${out.warnings.join(', ')}).`);
         items.push({ name: `${baseName(f.name)}.pdf`, blob: out.blob, note: `${out.pages} page${out.pages > 1 ? 's' : ''}` });
       }
       if (notes.length) setTimeout(() => tool.status.info(notes.join(' ')), 0);

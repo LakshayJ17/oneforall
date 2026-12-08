@@ -21,11 +21,11 @@ function num(tok, name, sundayOne) {
   if (!/^\d+$/.test(t)) throw new Error(`"${tok}" is not valid in the ${f.label} field.`);
   let n = Number(t);
   if (name === 'dow') {
-    if (sundayOne) { if (n < 1 || n > 7) throw new Error(`Day of week must be 1–7 (1 = Sunday) in this format, got ${n}.`); return n - 1; }
-    if (n < 0 || n > 7) throw new Error(`Day of week must be 0–7, got ${n}.`);
+    if (sundayOne) { if (n < 1 || n > 7) throw new Error(`Day of week must be 1-7 (1 = Sunday) in this format, got ${n}.`); return n - 1; }
+    if (n < 0 || n > 7) throw new Error(`Day of week must be 0-7, got ${n}.`);
     return n % 7;
   }
-  if (n < f.min || n > f.max) throw new Error(`${f.label[0].toUpperCase()}${f.label.slice(1)} must be ${f.min}–${f.max}, got ${n}.`);
+  if (n < f.min || n > f.max) throw new Error(`${f.label[0].toUpperCase()}${f.label.slice(1)} must be ${f.min}-${f.max}, got ${n}.`);
   return n;
 }
 
@@ -49,7 +49,7 @@ function parseField(text, name, sundayOne) {
       let m = /^([A-Z0-9]+)L$/.exec(up); if (m && up !== 'L') { out.special.push({ t: 'lastDow', dow: num(m[1], 'dow', sundayOne) }); continue; }
       if (up === 'L') { out.set.add(6); continue; }
       m = /^([A-Z0-9]+)#(\d)$/.exec(up);
-      if (m) { const nth = Number(m[2]); if (nth < 1 || nth > 5) throw new Error('The number after # must be 1–5.'); out.special.push({ t: 'nthDow', dow: num(m[1], 'dow', sundayOne), nth }); continue; }
+      if (m) { const nth = Number(m[2]); if (nth < 1 || nth > 5) throw new Error('The number after # must be 1-5.'); out.special.push({ t: 'nthDow', dow: num(m[1], 'dow', sundayOne), nth }); continue; }
     }
     const [range, stepText, extra] = part.split('/');
     if (extra !== undefined) throw new Error(`Too many "/" in "${part}".`);
@@ -63,7 +63,7 @@ function parseField(text, name, sundayOne) {
       const [x, y, z] = range.split('-');
       if (z !== undefined || x === '' || y === '') throw new Error(`"${range}" is not a valid range in the ${f.label} field.`);
       a = num(x, name, sundayOne); b = num(y, name, sundayOne);
-      if (name === 'dow' && !sundayOne && /^7$/.test(y)) b = 7; // "5-7" means Fri–Sun
+      if (name === 'dow' && !sundayOne && /^7$/.test(y)) b = 7; // "5-7" means Fri-Sun
     } else { a = num(range, name, sundayOne); b = stepText !== undefined ? hi : a; }
     if (a > b) {
       if (name === 'year') throw new Error(`Range "${range}" is backwards.`);
@@ -102,7 +102,7 @@ export function parseCron(input, format = 'auto') {
       const yearLast = /^(\*|[\d,\-/*]*\d{4}[\d,\-/*]*)$/.test(parts[5]) && parts[5] !== '*' ? true : false;
       if (yearLast || parts[2] === '?' || parts[4] === '?') format = 'aws';
       else format = hasQuartz ? 'quartz' : 'seconds';
-    } else throw new Error(`A cron expression has 5 fields (or 6–7 with seconds/year); this one has ${parts.length}.`);
+    } else throw new Error(`A cron expression has 5 fields (or 6-7 with seconds/year); this one has ${parts.length}.`);
   }
   const need = { unix: [5], seconds: [6], quartz: [6, 7], aws: [6] }[format];
   if (!need.includes(parts.length)) throw new Error(`${{ unix: 'Unix cron', seconds: 'Cron with seconds', quartz: 'Quartz', aws: 'AWS EventBridge' }[format]} needs ${need.join(' or ')} fields; this expression has ${parts.length}.`);

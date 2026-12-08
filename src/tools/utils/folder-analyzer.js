@@ -70,7 +70,7 @@ export async function mount(root) {
   const start = () => put(body, folderPicker({ label: 'Choose a folder to analyze', hint: 'Only file names, sizes and dates are read. File contents are never opened and nothing leaves your device.', onItems: analyze }));
 
   async function analyze(items) {
-    put(body, h('div', { class: 'loading' }, h('span', { class: 'spinner' }), `Reading ${items.length.toLocaleString()} files…`));
+    put(body, h('div', { class: 'loading' }, h('span', { class: 'spinner' }), `Reading ${items.length.toLocaleString()} files...`));
     await yieldUI();
     const files = items.map((x) => ({ path: x.path, size: x.file.size, lastModified: x.file.lastModified, name: x.file.name }));
     const tree = buildTree(files);
@@ -104,7 +104,7 @@ export async function mount(root) {
         const dirs = [...n.dirs.values()].sort((a, b) => b.size - a.size);
         const leaves = [...n.leaves].sort((a, b) => b.size - a.size);
         kidsBox.append(...dirs.map((d) => treeNode(d, false)), ...leaves.slice(0, 200).map((l) => h('div', { class: 'fx-leaf' }, h('span', { class: 'fx-tname', title: l.name }, l.name), h('span', { class: 'fx-tsize' }, formatBytes(l.size)))),
-          ...(leaves.length > 200 ? [h('div', { class: 'fx-leaf' }, `… ${leaves.length - 200} more files`)] : []));
+          ...(leaves.length > 200 ? [h('div', { class: 'fx-leaf' }, `... ${leaves.length - 200} more files`)] : []));
       };
       det.append(h('summary', {}, h('span', { class: 'fx-tname', title: n.path }, n.name || 'All files'), h('span', { class: 'fx-tsize' }, `${formatBytes(n.size)} · ${pct(n.size)} · ${n.files.toLocaleString()} files`)), kidsBox);
       det.addEventListener('toggle', () => { if (det.open) fill(); });
@@ -146,7 +146,7 @@ export async function mount(root) {
       h('div', { class: 'fx-panel fx-row' }, h('div', { class: 'fx-grow' }, h('strong', {}, top.name || 'Selected files'), ` · ${formatBytes(total)}`),
         button('Export CSV', () => download(csvBlob([['Path', 'Size (bytes)', 'Modified', 'Extension'], ...sorted.map((f) => [f.path, f.size, f.lastModified ? new Date(f.lastModified).toISOString() : '', (/\.([^./]+)$/.exec(f.name) || [])[1] || ''])]), 'folder-contents.csv'), { variant: 'secondary', iconName: 'FileSpreadsheet' }),
         button('Analyze another folder', start, { variant: 'ghost', iconName: 'RotateCcw' })),
-      statGrid([['Total size', formatBytes(total)], ['Files', files.length.toLocaleString()], ['Subfolders', Math.max(0, allDirs.length - wrappers).toLocaleString()], ['Largest file', sorted[0] ? formatBytes(sorted[0].size) : '—'], ['Average file', files.length ? formatBytes(Math.round(total / files.length)) : '—'], ['File types', byExt.size.toLocaleString()]]),
+      statGrid([['Total size', formatBytes(total)], ['Files', files.length.toLocaleString()], ['Subfolders', Math.max(0, allDirs.length - wrappers).toLocaleString()], ['Largest file', sorted[0] ? formatBytes(sorted[0].size) : '-'], ['Average file', files.length ? formatBytes(Math.round(total / files.length)) : '-'], ['File types', byExt.size.toLocaleString()]]),
       tabs([['tree', 'Folder tree'], ['map', 'Map'], ['folders', 'Biggest folders'], ['types', 'File types'], ['largest', 'Largest files'], ['dates', 'Oldest & newest']], 'tree', showView),
       view,
       h('p', { class: 'small muted' }, 'Sizes are the sizes of the files themselves; the space used on disk can be slightly larger. Hidden system files that the browser cannot list are not counted.'));

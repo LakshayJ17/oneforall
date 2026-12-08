@@ -5,7 +5,7 @@ import './_media3-common.js';
 import { spectrogram, renderSpectrogram, scalePos, freqTicks, colorLut, COLOR_MAPS } from './_media3-dsp.mjs';
 
 const LONG = 20 * 60; // seconds; longer files are decoded at a lower sample rate by the media engine
-const MAP_LABELS = { magma: 'Magma', viridis: 'Viridis', inferno: 'Inferno', classic: 'Classic (blue–red–yellow)', gray: 'Grayscale', 'gray-inv': 'Grayscale (white background)' };
+const MAP_LABELS = { magma: 'Magma', viridis: 'Viridis', inferno: 'Inferno', classic: 'Classic (blue-red-yellow)', gray: 'Grayscale', 'gray-inv': 'Grayscale (white background)' };
 
 const fmtHz = (f) => (f >= 1000 ? `${+(f / 1000).toFixed(1)}k` : String(f));
 function timeTicks(duration) {
@@ -34,7 +34,7 @@ export function drawFigure(spec, o, title) {
   g.putImageData(new ImageData(px, pw, ph), m.l, m.t);
   g.strokeStyle = dim; g.lineWidth = 1; g.strokeRect(m.l - 0.5, m.t - 0.5, pw + 1, ph + 1);
   g.fillStyle = fg; g.font = '12px system-ui, -apple-system, Segoe UI, sans-serif';
-  if (title) { g.textAlign = 'left'; g.textBaseline = 'middle'; g.font = '600 14px system-ui, -apple-system, Segoe UI, sans-serif'; g.fillText(title.length > 90 ? `${title.slice(0, 88)}…` : title, m.l, 17); g.font = '12px system-ui, -apple-system, Segoe UI, sans-serif'; }
+  if (title) { g.textAlign = 'left'; g.textBaseline = 'middle'; g.font = '600 14px system-ui, -apple-system, Segoe UI, sans-serif'; g.fillText(title.length > 90 ? `${title.slice(0, 88)}...` : title, m.l, 17); g.font = '12px system-ui, -apple-system, Segoe UI, sans-serif'; }
   // Frequency axis
   g.textAlign = 'right'; g.textBaseline = 'middle';
   let lastY = Infinity;
@@ -73,7 +73,7 @@ async function loadMono(file, status) {
     const [res] = await runJob(status, { inputs: [{ name, file }], args: ['-i', name, '-map', '0:a:0', '-ac', '1', '-ar', String(sr), '-f', 'f32le', 'spec.raw'], output: 'spec.raw', duration: D, label: 'Decoding (long file, analysed up to 11 kHz)' });
     return { x: new Float32Array(res.data.buffer, res.data.byteOffset, res.data.byteLength >> 2), sr };
   }
-  status.busy('Decoding audio…');
+  status.busy('Decoding audio...');
   const ab = await decodeAudio(file, (x) => status.busy(x));
   return { x: monoMix(ab), sr: ab.sampleRate };
 }
@@ -111,9 +111,9 @@ export async function mount(root) {
       const key = `${s.fft}|${s.window}|${cols}`;
       if (!c.specs[key]) {
         c.specs = {}; // keep only the latest analysis in memory
-        c.specs[key] = await spectrogram(c.mono.x, c.mono.sr, { fftSize: s.fft, window: s.window, columns: cols, pause: yieldUI, onProgress: (p) => status.progress(p, `Analysing… ${Math.round(p * 100)}%`) });
+        c.specs[key] = await spectrogram(c.mono.x, c.mono.sr, { fftSize: s.fft, window: s.window, columns: cols, pause: yieldUI, onProgress: (p) => status.progress(p, `Analysing... ${Math.round(p * 100)}%`) });
       }
-      status.busy('Drawing…');
+      status.busy('Drawing...');
       await yieldUI();
       const canvas = drawFigure(c.specs[key], { width: W, height: H, scale: s.scale, fmax: s.fmax, dbMin: s.dbMin, dbMax: Math.max(s.dbMax, s.dbMin + 10), colormap: s.colormap }, f.name);
       const blob = await canvasToBlob(canvas, 'image/png');

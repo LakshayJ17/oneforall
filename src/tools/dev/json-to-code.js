@@ -12,7 +12,7 @@ export async function mount(root) {
   const err = errorBox();
   const info = muted('');
   const out = codeOutput({ label: 'Generated code', getName: () => { const l = LANGS.find((x) => x[0] === st.lang); return `${l[2] === 'json' ? 'schema' : pascal(st.rootName || 'Root')}.${l[2]}`; } });
-  const inp = codeInput({ label: 'JSON', accept: '.json,.txt,application/json,text/plain', sample: SAMPLE, onInput: run, placeholder: 'Paste a JSON sample…' });
+  const inp = codeInput({ label: 'JSON', accept: '.json,.txt,application/json,text/plain', sample: SAMPLE, onInput: run, placeholder: 'Paste a JSON sample...' });
   const strictBox = checkbox('Forbid extra properties (additionalProperties: false)', st.strict, (v) => { st.strict = v; run(); });
   const draftSel = field('Schema draft', select([['2020-12', 'Draft 2020-12'], ['07', 'Draft-07']], st.draft, (v) => { st.draft = v; run(); }));
   function run() {

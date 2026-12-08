@@ -30,7 +30,7 @@ export async function mount(root) {
         checkbox('Add a "Source" column with the file (and sheet) name', o.source, (v) => { o.source = v; }),
         field('Save as', segmented([['xlsx', 'Excel (.xlsx)'], ['csv', 'CSV'], ['ods', 'ODS']], o.format, (v) => { o.format = v; })));
       const sheetsBox = h('div', { class: 'stack' },
-        h('p', { class: 'note' }, 'Every sheet is copied as-is (values, formulas, merged cells, column widths) into one workbook. Sheet names are made unique and shortened to Excel’s 31-character limit.'),
+        h('p', { class: 'note' }, 'Every sheet is copied as-is (values, formulas, merged cells, column widths) into one workbook. Sheet names are made unique and shortened to Excel\'s 31-character limit.'),
         field('Save as', segmented([['xlsx', 'Excel (.xlsx)'], ['ods', 'ODS']], o.format === 'csv' ? 'xlsx' : o.format, (v) => { o.format = v; })));
       const show = () => { appendBox.hidden = o.mode !== 'append'; sheetsBox.hidden = o.mode !== 'sheets'; };
       const total = state.files.reduce((a, f) => a + (books.has(f) ? books.get(f).SheetNames.length : 0), 0);
@@ -71,7 +71,7 @@ export async function mount(root) {
         const rows = [];
         let k = 0;
         for (const s of sources) {
-          status.progress(++k / sources.length, `Reading ${s.fileBase}…`);
+          status.progress(++k / sources.length, `Reading ${s.fileBase}...`);
           const aoa = XLSX.utils.sheet_to_json(s.ws, { header: 1, raw: true, defval: null, blankrows: false });
           if (!aoa.length) continue;
           let colFor = (ci) => ci;

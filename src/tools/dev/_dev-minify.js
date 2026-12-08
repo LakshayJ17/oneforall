@@ -1,6 +1,6 @@
 // Small, careful minifiers for CSS, HTML and JSON (string/comment aware).
 
-/** Minify CSS: removes comments (keeps /*! … *\/), collapses whitespace, never touches strings or url(...) contents. */
+/** Minify CSS: removes comments (keeps /*! ... *\/), collapses whitespace, never touches strings or url(...) contents. */
 export function minifyCSS(css) {
   let out = '';
   let i = 0;
@@ -40,7 +40,7 @@ export function minifyCSS(css) {
       i = j + 1;
       continue;
     }
-    // url( unquoted ) — copy verbatim
+    // url( unquoted ) - copy verbatim
     if ((c === 'u' || c === 'U') && /^url\(/i.test(css.slice(i, i + 4))) {
       let j = i + 4;
       while (j < n && /\s/.test(css[j])) j++;
@@ -62,7 +62,7 @@ export function minifyCSS(css) {
     if (c === '(') parenDepth++;
     if (c === ')') parenDepth = Math.max(0, parenDepth - 1);
     if (c === '}' && out.endsWith(';')) out = out.slice(0, -1);
-    // Inside selectors a space before ':' is meaningful ("a :hover"), so only strip after ':' — handled by noSpaceAfter.
+    // Inside selectors a space before ':' is meaningful ("a :hover"), so only strip after ':' - handled by noSpaceAfter.
     push(c);
     i++;
   }

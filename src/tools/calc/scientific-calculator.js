@@ -15,7 +15,7 @@ export async function mount(root) {
     st.justEvaluated = false;
     const s = expr.value.trim();
     if (!s) { result.textContent = '0'; hint.textContent = ''; return; }
-    try { result.textContent = formatResult(evaluate(s, opts())); hint.textContent = ''; } catch (e) { hint.textContent = ''; result.textContent = '…'; result.title = e.message; }
+    try { result.textContent = formatResult(evaluate(s, opts())); hint.textContent = ''; } catch (e) { hint.textContent = ''; result.textContent = '...'; result.title = e.message; }
   }
   function equals() {
     const s = expr.value.trim();

@@ -99,7 +99,7 @@ export async function mount(root) {
     accept: '.docx,.odt,.fodt,.rtf,.md,.markdown,.txt,.text,.html,.htm', compact: true,
     label: 'Open a Word, ODT, RTF, Markdown, HTML or text file',
     onFiles: async ([f]) => {
-      status.busy(`Reading ${f.name}…`);
+      status.busy(`Reading ${f.name}...`);
       try {
         const ext = (f.name.split('.').pop() || '').toLowerCase();
         if (ext === 'docx') {
@@ -162,9 +162,9 @@ export async function mount(root) {
       clearTimeout(timer); render();
       if (!chapters.length) throw new Error('There is no text to put in the book yet.');
       if (!o.title.trim()) throw new Error('Please give the book a title.');
-      status.busy('Building EPUB…');
+      status.busy('Building EPUB...');
       const cover = o.cover || (o.autoCover ? await generateCover(o.title, o.author) : null);
-      const blob = await buildEpub(chapters, { title: o.title, author: o.author, language: o.language, publisher: o.publisher, description: o.description, cover }, { onProgress: (p) => status.progress(p, 'Building EPUB…') });
+      const blob = await buildEpub(chapters, { title: o.title, author: o.author, language: o.language, publisher: o.publisher, description: o.description, cover }, { onProgress: (p) => status.progress(p, 'Building EPUB...') });
       const name = `${o.title.trim().replace(/[\\/:*?"<>|]+/g, '').slice(0, 80) || 'book'}.epub`;
       download(blob, name);
       status.success(`Saved ${name} (${chapters.length} chapter${chapters.length === 1 ? '' : 's'}).`);

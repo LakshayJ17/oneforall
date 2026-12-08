@@ -43,11 +43,11 @@ export async function mount(root) {
       const orientRow = group('Orientation', segmented([['auto', 'Same as original'], ['portrait', 'Portrait'], ['landscape', 'Landscape']], o.orient, (v) => { o.orient = v; }));
       orientRow.hidden = o.size === 'custom';
       return h('div', {},
-        field('New page size', select([...SIZES.map(([k, l]) => [k, l]), ['custom', 'Custom size…']], o.size, (v) => { o.size = v; custom.hidden = v !== 'custom'; orientRow.hidden = v === 'custom'; })),
+        field('New page size', select([...SIZES.map(([k, l]) => [k, l]), ['custom', 'Custom size...']], o.size, (v) => { o.size = v; custom.hidden = v !== 'custom'; orientRow.hidden = v === 'custom'; })),
         custom,
         orientRow,
-        group('Content', segmented([['fit', 'Scale to fit'], ['fill', 'Fill page (crop)'], ['stretch', 'Stretch'], ['none', 'Don’t scale']], o.mode, (v) => { o.mode = v; }),
-          'Scale to fit keeps everything visible and centred. Don’t scale only changes the paper around the content.'),
+        group('Content', segmented([['fit', 'Scale to fit'], ['fill', 'Fill page (crop)'], ['stretch', 'Stretch'], ['none', 'Don\'t scale']], o.mode, (v) => { o.mode = v; }),
+          'Scale to fit keeps everything visible and centred. Don\'t scale only changes the paper around the content.'),
         field('Margin (mm)', numberInput(o.margin, { min: 0, max: 100, step: 1, onChange: (v) => { o.margin = Number.isFinite(v) && v >= 0 ? v : 0; } })),
         h('p', { class: 'note' }, 'Text and graphics stay sharp (vector). Links, form fields and comments are not carried over.'));
     },
@@ -57,7 +57,7 @@ export async function mount(root) {
       const items = [];
       for (let fi = 0; fi < state.files.length; fi++) {
         const f = state.files[fi];
-        status.busy(`Reading ${f.name}…`);
+        status.busy(`Reading ${f.name}...`);
         let src;
         try { src = await loadPdfLib(f); } catch (e) { throw new Error(`${f.name}: ${e.message}`); }
         const out = await PDFDocument.create();
@@ -65,7 +65,7 @@ export async function mount(root) {
         const embs = await out.embedPages(pages, pages.map((p) => bboxOf(p.getCropBox())));
         const m = o.margin * MM;
         pages.forEach((p, i) => {
-          status.progress((fi + i / pages.length) / state.files.length, `${f.name}: page ${i + 1} of ${pages.length}…`);
+          status.progress((fi + i / pages.length) / state.files.length, `${f.name}: page ${i + 1} of ${pages.length}...`);
           const { rot, w: vw, h: vh } = visualBox(p);
           const [W, H] = targetSize(o, vw, vh);
           if (2 * m >= Math.min(W, H)) throw new Error('The margin is larger than the page.');
@@ -77,7 +77,7 @@ export async function mount(root) {
           if (clipIt) np.pushOperators(popGraphicsState());
         });
         copyInfo(src, out);
-        status.busy('Saving…');
+        status.busy('Saving...');
         const bytes = await out.save({ useObjectStreams: true });
         const first = out.getPage(0).getSize();
         items.push({ name: `${baseName(f.name)}-resized.pdf`, blob: pdfBlob(bytes), note: `${out.getPageCount()} pages · ${Math.round(first.width / MM)} × ${Math.round(first.height / MM)} mm` });

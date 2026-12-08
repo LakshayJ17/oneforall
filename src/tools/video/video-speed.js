@@ -13,7 +13,7 @@ export async function mount(root) {
     actionLabel: 'Change speed',
     options(state, ctx) {
       const s = state.opts;
-      const customF = field('Custom speed (0.1× – 16×)', numberInput(s.custom, { min: 0.1, max: 16, step: 0.05, onChange: (v) => { s.custom = v; upd(); } }));
+      const customF = field('Custom speed (0.1× - 16×)', numberInput(s.custom, { min: 0.1, max: 16, step: 0.05, onChange: (v) => { s.custom = v; upd(); } }));
       const est = h('p', { class: 'note' });
       let dur = NaN;
       const sp = () => (s.speed === 'custom' ? s.custom : +s.speed);

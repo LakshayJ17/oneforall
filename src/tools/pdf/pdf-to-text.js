@@ -34,7 +34,7 @@ export async function mount(root) {
         const words = (out.value.match(/\S+/g) || []).length;
         stats.textContent = `${idx.length} page${idx.length > 1 ? 's' : ''} · ${words.toLocaleString()} words · ${out.value.length.toLocaleString()} characters · ${formatBytes(new Blob([out.value]).size)}`;
         copyBtn.disabled = dlBtn.disabled = !out.value;
-        if (!out.value.trim()) status.info('No text found on these pages. They may be scanned images — try the OCR tool.');
+        if (!out.value.trim()) status.info('No text found on these pages. They may be scanned images. Try the OCR tool.');
       }
 
       const rangeIn = input({ value: opts.range, oninput: (e) => { opts.range = e.target.value; if (pages) compose(); } });
@@ -46,8 +46,8 @@ export async function mount(root) {
           checkbox('Add page separators', opts.separators, (v) => { opts.separators = v; if (pages) compose(); }),
           checkbox('Join lines into paragraphs', opts.joinLines, (v) => { opts.joinLines = v; if (pages) compose(); }))));
 
-      status.busy('Extracting text…', 0);
-      pages = await extractText(doc, (f) => status.progress(f, `Extracting text… ${Math.round(f * 100)}%`));
+      status.busy('Extracting text...', 0);
+      pages = await extractText(doc, (f) => status.progress(f, `Extracting text... ${Math.round(f * 100)}%`));
       doc.destroy();
       status.clear();
       compose();

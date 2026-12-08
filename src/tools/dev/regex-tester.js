@@ -56,7 +56,7 @@ export async function mount(root) {
   const replOut = h('div', { class: 'dv-out' });
 
   const FLAGS = [['g', 'global'], ['i', 'ignore case'], ['m', 'multiline'], ['s', 'dotAll'], ['u', 'unicode'], ['y', 'sticky'], ['d', 'indices']];
-  const flagBoxes = h('div', { class: 'dv-flaglist' }, FLAGS.map(([f, name]) => checkbox(`${f} — ${name}`, st.flags.has(f), (v) => { if (v) st.flags.add(f); else st.flags.delete(f); run(); })));
+  const flagBoxes = h('div', { class: 'dv-flaglist' }, FLAGS.map(([f, name]) => checkbox(`${f}: ${name}`, st.flags.has(f), (v) => { if (v) st.flags.add(f); else st.flags.delete(f); run(); })));
 
   async function run() {
     const flags = FLAGS.map(([f]) => f).filter((f) => st.flags.has(f)).join('');
@@ -66,7 +66,7 @@ export async function mount(root) {
     try { new RegExp(pat.value, flags); } catch (e) {
       status.replaceChildren(h('div', { class: 'dv-err' }, `✗ ${e.message}`)); hl.textContent = text; list.replaceChildren(); replOut.textContent = ''; return;
     }
-    status.replaceChildren(h('div', { class: 'dv-muted' }, 'Running…'));
+    status.replaceChildren(h('div', { class: 'dv-muted' }, 'Running...'));
     const r = await runner.run({ pattern: pat.value, flags, text, replacement: repl.value, doReplace: true });
     if (r.superseded) return;
     if (r.timeout) { status.replaceChildren(h('div', { class: 'dv-err' }, `✗ Stopped after ${TIMEOUT_MS / 1000}s. This pattern is likely to cause catastrophic backtracking (e.g. nested quantifiers like (a+)+). Simplify it.`)); return; }
@@ -79,7 +79,7 @@ export async function mount(root) {
     ms.forEach((m, i) => {
       if (m.index < pos) return;
       frag.push(text.slice(pos, m.index));
-      frag.push(m.text === '' ? h('mark', { class: 'empty', title: `Empty match at ${m.index}` }) : h('mark', { class: i % 2 ? 'alt' : '', title: `Match ${i + 1}: ${m.index}–${m.end}` }, m.text));
+      frag.push(m.text === '' ? h('mark', { class: 'empty', title: `Empty match at ${m.index}` }) : h('mark', { class: i % 2 ? 'alt' : '', title: `Match ${i + 1}: ${m.index}-${m.end}` }, m.text));
       pos = m.end;
     });
     frag.push(text.slice(pos));
@@ -90,8 +90,8 @@ export async function mount(root) {
     list.replaceChildren(ms.length ? h('div', { class: 'table-wrap' }, h('table', { class: 'dv-table' },
       h('thead', {}, h('tr', {}, h('th', {}, '#'), h('th', {}, 'Match'), h('th', {}, 'Position'),
         Array.from({ length: maxG }, (_, g) => h('th', {}, names.length && ms[0].named ? (groupName(pat.value, g + 1) || `Group ${g + 1}`) : `Group ${g + 1}`)))),
-      h('tbody', {}, ms.slice(0, 500).map((m, i) => h('tr', {}, h('td', {}, i + 1), h('td', { class: 'dv-mono' }, JSON.stringify(m.text)), h('td', { class: 'dv-mono' }, `${m.index}–${m.end}`),
-        m.groups.map((g) => h('td', { class: 'dv-mono' }, g === null ? '—' : JSON.stringify(g)))))))) : '');
+      h('tbody', {}, ms.slice(0, 500).map((m, i) => h('tr', {}, h('td', {}, i + 1), h('td', { class: 'dv-mono' }, JSON.stringify(m.text)), h('td', { class: 'dv-mono' }, `${m.index}-${m.end}`),
+        m.groups.map((g) => h('td', { class: 'dv-mono' }, g === null ? '-' : JSON.stringify(g)))))))) : '');
     replOut.textContent = r.replaced ?? '';
   }
 

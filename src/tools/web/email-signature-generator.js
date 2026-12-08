@@ -111,7 +111,7 @@ export async function mount(root) {
     exampleNote.hidden = !blank;
     code.set(html);
     const kb = new Blob([html]).size / 1024;
-    sizeNote.textContent = `${kb.toFixed(1)} KB${kb > 10 ? ' — Gmail allows 10,000 characters: use an image URL instead of an uploaded photo if Gmail rejects it.' : ''}`;
+    sizeNote.textContent = `${kb.toFixed(1)} KB${kb > 10 ? '. Gmail allows 10,000 characters: use an image URL instead of an uploaded photo if Gmail rejects it.' : ''}`;
   }, 120);
   const sizeNote = h('span', { class: 'dv-muted' });
   const bind = (k, attrs = {}) => input({ value: s[k] ?? '', ...attrs, oninput: (e) => { s[k] = e.target.value; update(); } });
@@ -158,7 +158,7 @@ export async function mount(root) {
       card('Photo or logo',
         h('div', { class: 'wb-row' }, button('Upload image', () => photoIn.click(), { variant: 'secondary', iconName: 'ImageUp' }), photoIn, button('Remove', () => { s.photo = ''; s.photoUrl = ''; urlIn.value = ''; update(); }, { variant: 'ghost', iconName: 'X' }),
           h('label', { class: 'check' }, h('span', {}, 'Shape'), select([['round', 'Circle'], ['rounded', 'Rounded'], ['square', 'Square']], s.photoShape, (v) => { s.photoShape = v; update(); }))),
-        field('…or image URL (most reliable in every mail app)', urlIn), note),
+        field('...or image URL (most reliable in every mail app)', urlIn), note),
       card('Social links', h('div', { class: 'wb-grid' }, SOCIALS.map(([k, label, ph]) => field(label, input({ value: s.social[k] || '', placeholder: ph, oninput: (e) => { s.social[k] = e.target.value; update(); } })))),
         field('Icon style', segmented([['filled', 'Filled'], ['outline', 'Outline']], s.iconStyle, (v) => { s.iconStyle = v; update(); }))),
       card('Design',

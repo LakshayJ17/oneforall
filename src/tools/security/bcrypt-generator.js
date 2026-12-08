@@ -1,4 +1,4 @@
-// Bcrypt Hash Generator & Verifier — bcrypt (bcryptjs), PBKDF2 (WebCrypto / noble) and scrypt (noble).
+// Bcrypt Hash Generator & Verifier - bcrypt (bcryptjs), PBKDF2 (WebCrypto / noble) and scrypt (noble).
 import { pbkdf2Async } from '@noble/hashes/pbkdf2.js';
 import { scryptAsync } from '@noble/hashes/scrypt.js';
 import { sha256, sha512 } from '@noble/hashes/sha2.js';
@@ -62,7 +62,7 @@ export async function verify(password, hashStr) {
     const w = unb64(want);
     return eq(await scryptAsync(enc.encode(password), unb64(salt), { N: 2 ** ln, r: +m[2], p: +m[3], dkLen: w.length }), w);
   }
-  throw new Error('Unrecognised hash. Supported: bcrypt ($2a$, $2b$, $2y$), PBKDF2 (pbkdf2_sha256$…) and scrypt ($scrypt$…).');
+  throw new Error('Unrecognised hash. Supported: bcrypt ($2a$, $2b$, $2y$), PBKDF2 (pbkdf2_sha256$...) and scrypt ($scrypt$...).');
 }
 
 export async function mount(root) {
@@ -77,7 +77,7 @@ export async function mount(root) {
       const pw = passwordField({ placeholder: 'Password to hash', autocomplete: 'off' });
       const optBox = h('div', { class: 'stack' });
       const renderOpts = () => {
-        if (st.alg === 'bcrypt') optBox.replaceChildren(field('Cost factor (rounds)', slider(st.cost, { min: 4, max: 15, onChange: (v) => { st.cost = v; }, format: (v) => `${v} (2^${v})` }), 'Each step doubles the work. 10–12 is typical for web apps; higher takes noticeably longer here.'));
+        if (st.alg === 'bcrypt') optBox.replaceChildren(field('Cost factor (rounds)', slider(st.cost, { min: 4, max: 15, onChange: (v) => { st.cost = v; }, format: (v) => `${v} (2^${v})` }), 'Each step doubles the work. 10-12 is typical for web apps; higher takes noticeably longer here.'));
         else if (st.alg === 'pbkdf2') optBox.replaceChildren(h('div', { class: 'row' },
           field('Hash', select([['sha256', 'SHA-256'], ['sha512', 'SHA-512']], st.pbHash, (v) => { st.pbHash = v; })),
           field('Iterations', numberInput(st.iterations, { min: 1000, max: 10000000, step: 1000, onChange: (v) => { st.iterations = v; } }), 'OWASP suggests 600,000 for SHA-256.')));
@@ -92,7 +92,7 @@ export async function mount(root) {
           const password = pw.value;
           if (!password) throw new Error('Enter a password to hash.');
           go.disabled = true;
-          status.busy('Hashing…', 0);
+          status.busy('Hashing...', 0);
           await new Promise((r) => setTimeout(r, 30));
           const t0 = performance.now();
           let result; let notes = [];
@@ -106,7 +106,7 @@ export async function mount(root) {
             result = await pbkdf2Hash(password, { iterations: Math.round(st.iterations), hash: st.pbHash });
             notes.push('Format: pbkdf2_<hash>$<iterations>$<salt>$<Base64 hash>, as used by Django.');
           } else {
-            if (!(st.r >= 1 && st.r <= 32 && st.p >= 1 && st.p <= 16)) throw new Error('r must be 1–32 and p 1–16.');
+            if (!(st.r >= 1 && st.r <= 32 && st.p >= 1 && st.p <= 16)) throw new Error('r must be 1-32 and p 1-16.');
             if (2 ** st.ln * st.r * 128 > 1.5 * 2 ** 30) throw new Error('These settings need more than 1.5 GB of memory. Lower N or r.');
             result = await scryptHash(password, { ln: st.ln, r: Math.round(st.r), p: Math.round(st.p), onProgress: (p) => status.progress(p) });
             notes.push('Format: PHC string, $scrypt$ln=<log2 N>,r=,p=$<salt>$<hash> (Base64 without padding, 32-byte key).');
@@ -125,7 +125,7 @@ export async function mount(root) {
         optBox, h('div', { class: 'run-row' }, go), status.el), out);
     } else {
       const pw = passwordField({ placeholder: 'Password to check', autocomplete: 'off' });
-      const hashIn = h('textarea', { class: 'textarea sec-out', rows: 3, placeholder: '$2b$10$…  or  pbkdf2_sha256$…  or  $scrypt$…', spellcheck: 'false', 'aria-label': 'Hash' });
+      const hashIn = h('textarea', { class: 'textarea sec-out', rows: 3, placeholder: '$2b$10$...  or  pbkdf2_sha256$...  or  $scrypt$...', spellcheck: 'false', 'aria-label': 'Hash' });
       const kindEl = h('span', { class: 'field-hint' });
       hashIn.addEventListener('input', () => { const k = detect(hashIn.value); kindEl.textContent = hashIn.value.trim() ? (k ? `Detected: ${k}` : 'Unrecognised hash format') : ''; });
       const go = button('Verify', async () => {
@@ -133,7 +133,7 @@ export async function mount(root) {
           if (!hashIn.value.trim()) throw new Error('Paste the hash to check against.');
           if (!pw.value) throw new Error('Enter the password.');
           go.disabled = true;
-          status.busy('Checking…');
+          status.busy('Checking...');
           await new Promise((r) => setTimeout(r, 30));
           const ok = await verify(pw.value, hashIn.value);
           status.clear();

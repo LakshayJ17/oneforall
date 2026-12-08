@@ -8,7 +8,7 @@
 /* ---------- Editor ---------- */
 .p3-editor { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 16px; align-items: start; }
 @media (max-width: 900px) { .p3-editor { grid-template-columns: 1fr; } }
-.p3-toolbar { position: sticky; top: 64px; z-index: 5; display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); margin-bottom: 12px; }
+.p3-toolbar { position: sticky; top: calc(var(--head-h, 98px) + 8px); z-index: 5; display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); margin-bottom: 12px; }
 .p3-tbtn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--text-2); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
 .p3-tbtn:hover:not(:disabled) { background: var(--bg-sunk); color: var(--text); }
 .p3-tbtn.active { background: var(--brand-soft); color: var(--brand); border-color: color-mix(in srgb, var(--brand) 35%, transparent); }
@@ -27,7 +27,7 @@
 .p3-handle[data-h='ne'], .p3-handle[data-h='sw'] { cursor: nesw-resize; }
 .p3-obj { cursor: move; }
 .p3-textedit { position: absolute; margin: 0; padding: 0; border: 1px dashed #2563eb; background: rgba(255, 255, 255, .6); outline: none; resize: none; overflow: hidden; white-space: pre; line-height: 1.2; min-width: 40px; z-index: 3; }
-.p3-side { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 64px; }
+.p3-side { display: flex; flex-direction: column; gap: 14px; position: sticky; top: calc(var(--head-h, 98px) + 8px); }
 .p3-side .card { display: flex; flex-direction: column; gap: 12px; }
 .p3-side h3 { font-size: 15px; }
 .p3-colors { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
@@ -96,3 +96,5 @@
 .p3-hf-preview .p3-hf-row span:nth-child(2) { text-align: center; }
 .p3-hf-preview .p3-hf-row span:nth-child(3) { text-align: right; }
 .p3-hf-lines { position: absolute; left: 8%; right: 8%; top: 14%; bottom: 14%; background: repeating-linear-gradient(#e8e8ee 0 3px, transparent 3px 11px); opacity: .9; }
+.p3-page[data-tool='edittext'] svg.p3-ovl { cursor: text; }
+.p3-page[data-tool='mark'] svg.p3-ovl, .p3-page[data-tool='sign'] svg.p3-ovl { cursor: pointer; }

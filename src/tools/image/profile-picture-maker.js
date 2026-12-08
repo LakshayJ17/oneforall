@@ -89,7 +89,7 @@ async function editor(file, api) {
 
   async function ensureCut() {
     if (st.cut && st.cut.mode === st.cutMode) return true;
-    api.status.busy('Removing the background…');
+    api.status.busy('Removing the background...');
     try {
       const { u2netMask, personMask, refineMask } = await import('./_image2-ai.js');
       const work = (() => { const s = Math.min(1, 2400 / Math.max(src.width, src.height)); return s < 1 ? scaleCanvas(src, src.width * s, src.height * s) : src; })();

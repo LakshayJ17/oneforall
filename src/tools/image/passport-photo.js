@@ -5,17 +5,17 @@ import { setJpegDpi } from './_image2-dpi.js';
 
 // Sizes in mm; head = chin-to-crown range in mm (official guidance; always check your authority's current rules).
 export const PRESETS = [
-  { id: 'us', label: 'USA passport / visa — 2×2 in', w: 50.8, h: 50.8, head: [25, 35] },
-  { id: 'india', label: 'India passport — 35×45 mm', w: 35, h: 45, head: [25, 35] },
-  { id: 'india-visa', label: 'India visa / OCI — 2×2 in', w: 50.8, h: 50.8, head: [25, 35] },
-  { id: 'uk', label: 'UK passport — 35×45 mm', w: 35, h: 45, head: [29, 34] },
-  { id: 'eu', label: 'EU / Schengen — 35×45 mm', w: 35, h: 45, head: [32, 36] },
-  { id: 'au', label: 'Australia — 35×45 mm', w: 35, h: 45, head: [32, 36] },
-  { id: 'ca', label: 'Canada — 50×70 mm', w: 50, h: 70, head: [31, 36] },
-  { id: 'cn', label: 'China — 33×48 mm', w: 33, h: 48, head: [28, 33] },
-  { id: 'jp', label: 'Japan — 35×45 mm', w: 35, h: 45, head: [32, 36] },
-  { id: 'my', label: 'Malaysia — 35×50 mm', w: 35, h: 50, head: [32, 36] },
-  { id: 'custom', label: 'Custom size…', w: 35, h: 45, head: [31, 36] },
+  { id: 'us', label: 'USA passport / visa (2×2 in)', w: 50.8, h: 50.8, head: [25, 35] },
+  { id: 'india', label: 'India passport (35×45 mm)', w: 35, h: 45, head: [25, 35] },
+  { id: 'india-visa', label: 'India visa / OCI (2×2 in)', w: 50.8, h: 50.8, head: [25, 35] },
+  { id: 'uk', label: 'UK passport (35×45 mm)', w: 35, h: 45, head: [29, 34] },
+  { id: 'eu', label: 'EU / Schengen (35×45 mm)', w: 35, h: 45, head: [32, 36] },
+  { id: 'au', label: 'Australia (35×45 mm)', w: 35, h: 45, head: [32, 36] },
+  { id: 'ca', label: 'Canada (50×70 mm)', w: 50, h: 70, head: [31, 36] },
+  { id: 'cn', label: 'China (33×48 mm)', w: 33, h: 48, head: [28, 33] },
+  { id: 'jp', label: 'Japan (35×45 mm)', w: 35, h: 45, head: [32, 36] },
+  { id: 'my', label: 'Malaysia (35×50 mm)', w: 35, h: 50, head: [32, 36] },
+  { id: 'custom', label: 'Custom size...', w: 35, h: 45, head: [31, 36] },
 ];
 const DPI = 300;
 const mmToPx = (mm) => Math.round((mm / 25.4) * DPI);
@@ -141,7 +141,7 @@ async function editor(file, api) {
   async function setBg(on) {
     st.bgOn = on;
     if (on && !cutout) {
-      api.status.busy('Separating you from the background…');
+      api.status.busy('Separating you from the background...');
       try {
         personSmall = personSmall || await personMask(src, (t) => api.status.busy(t));
         const mask = refineMask(personSmall, src.width, src.height, { refine: 60, feather: Math.max(1, src.width / 1500) });
@@ -200,7 +200,7 @@ async function editor(file, api) {
     h('div', { class: 'panel stack' },
       group('Print sheet', segmented([['4x6', '4×6 in'], ['5x7', '5×7 in'], ['a4', 'A4']], st.sheet, (v) => { st.sheet = v; updSheet(); })),
       sheetInfo,
-      button('Create photo + print sheet', () => api.run(exportAll, 'Rendering at 300 DPI…'), { iconName: 'Download', class: 'btn btn-primary btn-lg' })),
+      button('Create photo + print sheet', () => api.run(exportAll, 'Rendering at 300 DPI...'), { iconName: 'Download', class: 'btn btn-primary btn-lg' })),
   ]);
 
   async function exportAll() {

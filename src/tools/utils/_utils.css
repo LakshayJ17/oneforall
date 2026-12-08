@@ -1,4 +1,4 @@
-/* Utilities tools — every selector is prefixed with .ut- */
+/* Utilities tools - every selector is prefixed with .ut- */
 .ut-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .ut-toolbar .ut-spacer { flex: 1; }
 .ut-split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }

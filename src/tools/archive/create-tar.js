@@ -60,7 +60,7 @@ export async function mount(root) {
       h('span', { class: 'dx-name', title: it.path }, it.path),
       h('span', { class: 'dx-size' }, it.file ? formatBytes(it.file.size) : 'folder'),
       h('button', { type: 'button', class: 'icon-btn danger', title: 'Remove', 'aria-label': `Remove ${it.path}`, onclick: () => { items.splice(items.indexOf(it), 1); render(); } }, icon('X', 16))))));
-    if (items.length > shown.length) listEl.append(h('li', { class: 'dx-row muted small' }, `…and ${items.length - shown.length} more.`));
+    if (items.length > shown.length) listEl.append(h('li', { class: 'dx-row muted small' }, `...and ${items.length - shown.length} more.`));
   }
 
   const zone = h('div', { class: 'dropzone', tabindex: 0, role: 'button', 'aria-label': 'Add files or folders',
@@ -76,7 +76,7 @@ export async function mount(root) {
       const plain = [...e.dataTransfer.files];
       const out = [];
       try {
-        status.busy('Reading dropped items…');
+        status.busy('Reading dropped items...');
         if (entries.some(Boolean)) { for (const en of entries) if (en) await readEntry(en, '', out); }
         else plain.forEach((f) => out.push({ path: f.name, file: f }));
         add(out);
@@ -121,7 +121,7 @@ export async function mount(root) {
         outItems = [];
         const seen = new Set();
         for (let i = 0; i < files.length; i++) {
-          status.busy(`Compressing ${files[i].path}…`, i / files.length);
+          status.busy(`Compressing ${files[i].path}...`, i / files.length);
           let name = `${files[i].path.split('/').pop()}.gz`;
           for (let k = 2; seen.has(name); k++) name = `${files[i].path.split('/').pop().replace(/(\.[^.]*)?$/, ` (${k})$1`)}.gz`;
           seen.add(name);
@@ -129,12 +129,12 @@ export async function mount(root) {
           outItems.push({ name, blob, note: `${formatBytes(files[i].file.size)} → ${formatBytes(blob.size)}` });
         }
       } else {
-        status.busy('Building TAR…');
+        status.busy('Building TAR...');
         const tar = buildTar(items.map((it) => (it.file ? { path: it.path, file: it.file, mtime: it.file.lastModified } : { path: it.path, dir: true })));
         const base = (o.name.trim() || 'archive').replace(/\.(tar\.gz|tgz|tar|gz)$/i, '').replace(/[\\/:*?"<>|]+/g, '_');
         if (o.format === 'tar') outItems = [{ name: `${base}.tar`, blob: tar, note: `${files.length} file${files.length === 1 ? '' : 's'}` }];
         else {
-          status.busy('Compressing (gzip)…');
+          status.busy('Compressing (gzip)...');
           const gz = await gzipBlob(tar);
           outItems = [{ name: `${base}.${o.format === 'tgz2' ? 'tgz' : 'tar.gz'}`, blob: gz, note: `${files.length} file${files.length === 1 ? '' : 's'}` }];
         }

@@ -53,7 +53,7 @@ export async function mount(root) {
       h('div', { class: 'wb-row' },
         input({ value: r.from, placeholder: r.match === 'regex' ? '^/blog/(\\d+)/(.*)$' : r.match === 'prefix' ? '/old-folder' : '/old-page', 'aria-label': `Rule ${i + 1} source`, style: { fontFamily: 'var(--mono)' }, oninput: (e) => { r.from = e.target.value; update(); } }),
         icon('ArrowRight', 16),
-        input({ value: r.to, placeholder: r.match === 'regex' ? '/articles/$2' : r.match === 'prefix' ? '/new-folder' : '/new-page or https://…', 'aria-label': `Rule ${i + 1} target`, style: { fontFamily: 'var(--mono)' }, oninput: (e) => { r.to = e.target.value; update(); } })),
+        input({ value: r.to, placeholder: r.match === 'regex' ? '/articles/$2' : r.match === 'prefix' ? '/new-folder' : '/new-page or https://...', 'aria-label': `Rule ${i + 1} target`, style: { fontFamily: 'var(--mono)' }, oninput: (e) => { r.to = e.target.value; update(); } })),
       h('div', { class: 'wb-row' },
         select([['exact', 'Exact path'], ['prefix', 'Folder (and everything under it)'], ['regex', 'Regular expression']], r.match, (v) => { r.match = v; renderRules(); update(); }),
         select(CODES.map(([c, l]) => [c, l]), r.code, (v) => { r.code = +v; update(); }),

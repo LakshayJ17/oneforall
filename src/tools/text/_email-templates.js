@@ -398,7 +398,7 @@ export const TEMPLATES = [
 ];
 
 /* ------------------------------ rendering ------------------------------ */
-export const GREETINGS = [['auto', 'Match the tone'], ['dear', 'Dear …,'], ['hello', 'Hello …,'], ['hi', 'Hi …,'], ['morning', 'Good morning …,'], ['whom', 'To whom it may concern,'], ['none', 'No greeting']];
+export const GREETINGS = [['auto', 'Match the tone'], ['dear', 'Dear ...,'], ['hello', 'Hello ...,'], ['hi', 'Hi ...,'], ['morning', 'Good morning ...,'], ['whom', 'To whom it may concern,'], ['none', 'No greeting']];
 export const SIGNOFFS = [['auto', 'Match the tone'], ['Kind regards', 'Kind regards'], ['Best regards', 'Best regards'], ['Sincerely', 'Sincerely'], ['Yours faithfully', 'Yours faithfully'], ['Many thanks', 'Many thanks'], ['Thanks', 'Thanks'], ['Best', 'Best'], ['Warm wishes', 'Warm wishes'], ['Cheers', 'Cheers'], ['none', 'No sign-off']];
 const AUTO_SIGN = { formal: 'Kind regards', neutral: 'Best regards', friendly: 'Best' };
 

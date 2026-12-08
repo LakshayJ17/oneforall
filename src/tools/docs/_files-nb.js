@@ -100,7 +100,7 @@ function tex(src, display, mode) {
   try { return libs.katex.renderToString(src, { displayMode: display, throwOnError: false, output: mode === 'mathml' ? 'mathml' : 'htmlAndMathml', trust: false, strict: 'ignore', maxExpand: 2000, maxSize: 50 }); } catch { return `<code>${esc(src)}</code>`; }
 }
 
-/** Markdown (with $…$, $$…$$, \(…\), \[…\] and LaTeX environments) → sanitised HTML. */
+/** Markdown (with $...$, $$...$$, \(...\), \[...\] and LaTeX environments) → sanitised HTML. */
 export function renderMarkdown(src, { attachments, mode = 'screen', stats } = {}) {
   const { marked } = libs;
   const keep = [];
@@ -161,7 +161,7 @@ export function renderOutput(o, { mode = 'screen', stats = {} } = {}) {
   if (d['application/json']) return `<pre class="fx-out-text">${esc(JSON.stringify(d['application/json'], null, 2))}</pre>`;
   if (d['text/plain']) return `<pre class="fx-out-text">${ansiToHtml(join(d['text/plain']))}</pre>`;
   const kinds = Object.keys(d);
-  if (kinds.some((k) => /widget|javascript|vnd\.plotly|vnd\.bokeh|vegalite|vega/.test(k))) return '<p class="fx-out-note">[Interactive output (widget or script) — shown only in a running notebook]</p>';
+  if (kinds.some((k) => /widget|javascript|vnd\.plotly|vnd\.bokeh|vegalite|vega/.test(k))) return '<p class="fx-out-note">[Interactive output (widget or script), shown only in a running notebook]</p>';
   return kinds.length ? `<p class="fx-out-note">[Output of type ${esc(kinds.join(', '))} not shown]</p>` : '';
 }
 

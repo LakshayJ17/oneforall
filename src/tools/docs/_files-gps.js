@@ -261,7 +261,7 @@ export function stats(m) {
 }
 
 /* ---------------- Operations ---------------- */
-/** Douglas–Peucker with a tolerance in metres (local equirectangular projection). */
+/** Douglas-Peucker with a tolerance in metres (local equirectangular projection). */
 export function simplifySegment(seg, tol) {
   if (seg.length < 3 || !(tol > 0)) return seg;
   const lat0 = rad(seg[0].lat);

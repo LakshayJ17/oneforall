@@ -25,7 +25,7 @@ export function singleFileFlow(root, { accept = '.pdf,application/pdf', dropLabe
       h('span', { class: 'p2-fname', title: file.name }, file.name),
       button('Change file', reset, { variant: 'ghost', iconName: 'RefreshCw' }));
     wrap.replaceChildren(head, status.el, area);
-    status.busy('Opening file…');
+    status.busy('Opening file...');
     try {
       const c = await onFile(file, area, { reset, status });
       if (typeof c === 'function') cleanup = c;

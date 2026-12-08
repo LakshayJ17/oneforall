@@ -29,7 +29,7 @@ export async function mount(root) {
       const headerRow = () => {
         const ws = wb.Sheets[wb.SheetNames[o.sheet]];
         if (!ws) return [];
-        return (XLSX.utils.sheet_to_json(ws, { header: 1, raw: false, defval: '' })[0] || []).map((v, i) => [i, `${XLSX.utils.encode_col(i)} — ${String(v).slice(0, 40) || '(empty)'}`]);
+        return (XLSX.utils.sheet_to_json(ws, { header: 1, raw: false, defval: '' })[0] || []).map((v, i) => [i, `${XLSX.utils.encode_col(i)}: ${String(v).slice(0, 40) || '(empty)'}`]);
       };
       const colField = () => field('Split by the values in column', select(headerRow(), o.column, (v) => { o.column = +v; }));
       const colBox = h('div', {}, colField());
@@ -71,7 +71,7 @@ export async function mount(root) {
       if (o.mode === 'sheets') {
         let n = 0;
         for (const sn of wb.SheetNames) {
-          status.progress(++n / wb.SheetNames.length, `Writing ${sn}…`);
+          status.progress(++n / wb.SheetNames.length, `Writing ${sn}...`);
           const ws = wb.Sheets[sn];
           if (!ws || sheetDims(XLSX, ws).rows === 0) continue;
           const it = write(ws, sn, sn);
@@ -93,10 +93,10 @@ export async function mount(root) {
         if (parts > 2000) throw new Error(`That would create ${parts.toLocaleString()} files. Use a larger number of rows per file.`);
         const pad = String(parts).length;
         for (let i = 0; i < parts; i++) {
-          if (i % 20 === 0) { status.progress(i / parts, `Writing part ${i + 1} of ${parts}…`); await new Promise((r) => setTimeout(r)); }
+          if (i % 20 === 0) { status.progress(i / parts, `Writing part ${i + 1} of ${parts}...`); await new Promise((r) => setTimeout(r)); }
           const chunk = body.slice(i * n, (i + 1) * n);
           const it = write(mk(chunk), sn, `part ${String(i + 1).padStart(pad, '0')}`);
-          it.note = `rows ${(i * n + 1).toLocaleString()}–${(i * n + chunk.length).toLocaleString()}`;
+          it.note = `rows ${(i * n + 1).toLocaleString()}-${(i * n + chunk.length).toLocaleString()}`;
         }
         return { items, zipName: `${base}-split.zip`, title: `${parts} file${parts > 1 ? 's' : ''} ready` };
       }
@@ -109,10 +109,10 @@ export async function mount(root) {
         if (!groups.has(key)) groups.set(key, []);
         groups.get(key).push(r);
       }
-      if (groups.size > 2000) throw new Error(`Column has ${groups.size.toLocaleString()} different values — too many files. Pick another column.`);
+      if (groups.size > 2000) throw new Error(`Column has ${groups.size.toLocaleString()} different values: too many files. Pick another column.`);
       let i = 0;
       for (const [key, rows] of groups) {
-        if (i++ % 20 === 0) { status.progress(i / groups.size, `Writing ${key}…`); await new Promise((r) => setTimeout(r)); }
+        if (i++ % 20 === 0) { status.progress(i / groups.size, `Writing ${key}...`); await new Promise((r) => setTimeout(r)); }
         const it = write(mk(rows), key, key);
         it.note = `${rows.length.toLocaleString()} row${rows.length > 1 ? 's' : ''}`;
       }

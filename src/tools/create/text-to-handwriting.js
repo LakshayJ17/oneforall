@@ -5,7 +5,7 @@ import { draft, pick, toggle, section, grid, grid3, field, exportBar, editorLayo
 
 const FONTS = ['caveat', 'kalam', 'patrick-hand', 'indie-flower', 'shadows-into-light', 'homemade-apple', 'dancing-script'];
 const INKS = { blue: '#1f3fae', navy: '#14245c', black: '#1b1b1f', red: '#b3261e', green: '#1d6b3a' };
-const SAMPLE = 'Dear Asha,\n\nThank you for the notes you sent last week. I read them twice on the train and they made the whole chapter much easier to follow.\n\nI have copied the main formulas here so we can go through them together on Friday:\n1. Speed = distance / time\n2. Density = mass / volume\n\nSee you soon — शुक्रिया!\nRohan';
+const SAMPLE = 'Dear Asha,\n\nThank you for the notes you sent last week. I read them twice on the train and they made the whole chapter much easier to follow.\n\nI have copied the main formulas here so we can go through them together on Friday:\n1. Speed = distance / time\n2. Density = mass / volume\n\nSee you soon, शुक्रिया!\nRohan';
 
 /** Deterministic PRNG so the same text always gives the same "handwriting". */
 function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -36,7 +36,7 @@ export async function buildPages(s) {
       if (!tok) continue;
       if (/^\s+$/.test(tok)) { flow.append(document.createTextNode(tok)); continue; }
       // a zero-size baseline marker inside each (unbreakable) word tells us exactly which line it landed on,
-      // whatever fallback font (₹, Devanagari…) makes its box taller
+      // whatever fallback font (₹, Devanagari...) makes its box taller
       const mark = h('span', { style: { display: 'inline-block', width: '0', height: '0' } });
       const sp = h('span', { style: { display: 'inline-block', verticalAlign: 'top', height: `${L}px`, whiteSpace: 'nowrap', fontSize: `${(size * (1 + jit * (rnd() - 0.5) * 0.07)).toFixed(2)}px`, marginRight: `${(jit * rnd() * 2.2).toFixed(2)}px` } }, mark, tok);
       words.push({ el: sp, mark, text: tok, dy: jit * (rnd() - 0.5) * 2.6 });
@@ -112,7 +112,7 @@ export async function mount(root) {
     } catch (e) { if (my === token) info.textContent = e.message; }
   };
   const change = debounce(() => { d.data = s; render(); }, 220);
-  const ta = h('textarea', { class: 'textarea prose', rows: 12, 'aria-label': 'Text to write', placeholder: 'Type or paste your text…', oninput: (e) => { s.text = e.target.value; change(); } }, s.text);
+  const ta = h('textarea', { class: 'textarea prose', rows: 12, 'aria-label': 'Text to write', placeholder: 'Type or paste your text...', oninput: (e) => { s.text = e.target.value; change(); } }, s.text);
   const fileIn = h('input', { type: 'file', accept: '.txt,text/plain', hidden: true, onchange: async (e) => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; s.text = (await f.text()).slice(0, 200000); ta.value = s.text; change(); } });
   const form = [
     section('Text', [ta, h('div', { class: 'cr-row' }, h('button', { type: 'button', class: 'btn btn-secondary', onclick: () => fileIn.click() }, 'Open a .txt file'), fileIn)]),

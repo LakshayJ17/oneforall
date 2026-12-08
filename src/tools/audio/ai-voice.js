@@ -7,7 +7,7 @@ import { encodeWav, encodeFrom, note } from './_audio2-common.js';
 const SR = 24000;
 const MAX_CHARS = 20000;
 const PRECISION = [['q8', 'Standard (8-bit) · 92 MB'], ['fp32', 'Full precision · 326 MB']];
-// [id, name, accent, gender, grade] — Kokoro v1.0 English voices; grades from the model authors' VOICES.md.
+// [id, name, accent, gender, grade] - Kokoro v1.0 English voices; grades from the model authors' VOICES.md.
 const VOICES = [
   ['af_heart', 'Heart', 'us', 'F', 'A'], ['af_bella', 'Bella', 'us', 'F', 'A-'], ['af_nicole', 'Nicole (soft, close-mic)', 'us', 'F', 'B-'],
   ['af_aoede', 'Aoede', 'us', 'F', 'C+'], ['af_kore', 'Kore', 'us', 'F', 'C+'], ['af_sarah', 'Sarah', 'us', 'F', 'C+'],
@@ -67,7 +67,7 @@ export async function mount(root) {
   const out = h('div', { class: 'stack' });
 
   const count = h('div', { class: 'ai-count' });
-  const text = h('textarea', { class: 'textarea ai-text', placeholder: 'Type or paste English text here…', spellcheck: 'true', oninput: () => updCount() });
+  const text = h('textarea', { class: 'textarea ai-text', placeholder: 'Type or paste English text here...', spellcheck: 'true', oninput: () => updCount() });
   const updCount = () => {
     const n = text.value.length;
     const chunks = chunkText(text.value).length;
@@ -135,7 +135,7 @@ export async function mount(root) {
   async function start(input, isPreview = false) {
     const chunks = chunkText(input);
     if (!chunks.length) { status.error('Type some text to turn into speech first.'); return; }
-    if (input.length > MAX_CHARS) { status.error(`That's ${input.length.toLocaleString()} characters — the limit is ${MAX_CHARS.toLocaleString()} per run. Split your text into smaller pieces.`); return; }
+    if (input.length > MAX_CHARS) { status.error(`That's ${input.length.toLocaleString()} characters. The limit is ${MAX_CHARS.toLocaleString()} per run. Split your text into smaller pieces.`); return; }
     cancel();
     runBtn.disabled = previewBtn.disabled = true;
     stopBtn.hidden = false;
@@ -150,12 +150,12 @@ export async function mount(root) {
       const t0 = performance.now();
       await new Promise((resolve, reject) => {
         worker.onmessage = ({ data: m }) => {
-          if (m.type === 'download') status.busy(`Downloading voice model… ${formatBytes(m.loaded)}${m.total ? ` of ${formatBytes(m.total)}` : ''}`, m.total ? m.loaded / m.total : null);
+          if (m.type === 'download') status.busy(`Downloading voice model... ${formatBytes(m.loaded)}${m.total ? ` of ${formatBytes(m.total)}` : ''}`, m.total ? m.loaded / m.total : null);
           else if (m.type === 'status') status.busy(m.text);
           else if (m.type === 'chunk') {
             parts.push(m.audio);
             playChunk(m.audio);
-            status.busy(isPreview ? 'Playing preview…' : `Generating speech… part ${m.index + 1} of ${m.total}`, (m.index + 1) / m.total);
+            status.busy(isPreview ? 'Playing preview...' : `Generating speech... part ${m.index + 1} of ${m.total}`, (m.index + 1) / m.total);
             if (!isPreview) {
               live.hidden = false;
               live.replaceChildren(h('strong', {}, 'Now generating'), h('mark', {}, chunks[Math.min(m.index + 1, chunks.length - 1)]));
@@ -179,7 +179,7 @@ export async function mount(root) {
       let o = 0;
       for (const p of parts) { all.set(p, o); o += p.length; }
       const duration = n / SR;
-      status.busy('Saving…');
+      status.busy('Saving...');
       const wav = encodeWav([all], SR);
       const { blob: mp3 } = await encodeFrom(wav, 'mp3', { bitrate: 128, status, duration, label: 'Encoding MP3' });
       status.clear();
@@ -189,7 +189,7 @@ export async function mount(root) {
       out.replaceChildren(results([
         { name: `${name}.mp3`, blob: mp3, note: `MP3 · ${formatTime(duration)}` },
         { name: `${name}.wav`, blob: wav, note: `WAV 24 kHz mono · ${formatTime(duration)}` },
-      ], { zipName: `${name}.zip`, title: `Speech ready — ${formatTime(duration)} generated in ${secs} s` }));
+      ], { zipName: `${name}.zip`, title: `Speech ready: ${formatTime(duration)} generated in ${secs} s` }));
       stopBtn.hidden = !sources.length;
     } catch (e) {
       console.warn(e);
@@ -199,7 +199,7 @@ export async function mount(root) {
       if (worker) { worker.terminate(); worker = null; }
       const m = errorMessage(e);
       if (m === 'Cancelled.') status.clear();
-      else status.error(/fetch|network|Failed to load|404/i.test(m) ? `Could not download the voice model — check your internet connection and try again. (${m})` : m);
+      else status.error(/fetch|network|Failed to load|404/i.test(m) ? `Could not download the voice model. Check your internet connection and try again. (${m})` : m);
     } finally {
       runBtn.disabled = previewBtn.disabled = false;
     }

@@ -51,7 +51,7 @@ export async function mount(root) {
   function decUI() {
     const status = createStatus();
     const out = h('div');
-    const ta = h('textarea', { class: 'textarea', rows: 8, placeholder: 'Paste a data URI (data:image/png;base64,…) or raw Base64 here', spellcheck: false });
+    const ta = h('textarea', { class: 'textarea', rows: 8, placeholder: 'Paste a data URI (data:image/png;base64,...) or raw Base64 here', spellcheck: false });
     const go = button('Decode image', async () => {
       out.replaceChildren(); status.clear();
       try {

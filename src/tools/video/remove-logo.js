@@ -63,7 +63,7 @@ export async function mount(root) {
         const rad = clamp(Math.round((s.strength / 100) * maxR), 1, Math.min(maxR, 60));
         graph = `[0:v]split[a][b];[b]crop=${w}:${hh}:${x}:${y},boxblur=${rad}:${Math.max(1, Math.round(s.strength / 25))}[bl];[a][bl]overlay=${x}:${y}`;
       } else {
-        // Block size grows with strength: 5%–30% of the area's shorter side.
+        // Block size grows with strength: 5%-30% of the area's shorter side.
         const block = Math.max(2, Math.round(Math.min(w, hh) * (0.05 + 0.25 * (s.strength / 100))));
         const sw = Math.max(1, Math.round(w / block));
         const sh = Math.max(1, Math.round(hh / block));

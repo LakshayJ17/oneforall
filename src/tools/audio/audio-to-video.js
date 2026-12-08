@@ -64,7 +64,7 @@ export async function mount(root) {
     accept: MEDIA_ACCEPT,
     audioOnly: true,
     dropLabel: 'Choose an audio file',
-    dropHint: 'MP3, WAV, M4A, FLAC… Turn music or podcasts into an MP4 for YouTube or social media.',
+    dropHint: 'MP3, WAV, M4A, FLAC... Turn music or podcasts into an MP4 for YouTube or social media.',
     defaults: { size: '720p', bg: 'gradient', fit: 'contain', image: null, color1: '#4f46e5', color2: '#db2777', textColor: '#ffffff', title: '', subtitle: '', visual: 'waveform', waveColor: '#ffffff', fps: 24 },
     actionLabel: 'Create video',
     options(state, ctx) {
@@ -102,7 +102,7 @@ export async function mount(root) {
         field('Background', segmented([['gradient', 'Gradient'], ['color', 'Solid color'], ['image', 'Image']], s.bg, (v) => { s.bg = v; syncBg(); refresh(); })),
         imgBox, colorBox,
         field('Title', input({ value: s.title, placeholder: 'Song or episode title', oninput: (e) => { s.title = e.target.value; refresh(); } })),
-        field('Subtitle', input({ value: s.subtitle, placeholder: 'Artist, show name…', oninput: (e) => { s.subtitle = e.target.value; refresh(); } })),
+        field('Subtitle', input({ value: s.subtitle, placeholder: 'Artist, show name...', oninput: (e) => { s.subtitle = e.target.value; refresh(); } })),
         h('div', { class: 'a2-row' }, field('Text color', colorInput(s.textColor, (v) => { s.textColor = v; refresh(); }))),
         field('Visualizer', segmented([['waveform', 'Waveform'], ['bars', 'Frequency bars'], ['spectrum', 'Spectrum'], ['static', 'None (fastest)']], s.visual, (v) => { s.visual = v; refresh(); })),
         h('div', { class: 'grid2' },
@@ -118,7 +118,7 @@ export async function mount(root) {
       if (!Number.isFinite(duration) || duration <= 0) throw new Error('Could not read the audio length.');
       const [W, H] = SIZES[s.size];
       const bandH = s.visual === 'static' ? 0 : Math.round(H * 0.22 / 2) * 2;
-      status.busy('Drawing background…');
+      status.busy('Drawing background...');
       const bg = await renderBackground(s, W, H, bandH);
       const an = inName(f, 1);
       const col = s.waveColor.replace('#', '0x');

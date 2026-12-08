@@ -80,7 +80,7 @@ export async function mount(root) {
         .map((c) => [`${c} · ${nameOf(c)}`, money(convertWith(r, a, st.from, c), c), fmt(convertWith(r, 1, st.from, c), 5)]), { numeric: [1, 2], maxHeight: 440 }));
   }
   async function refresh(force = false) {
-    status.set(h('span', { class: 'calc-sub' }, 'Loading exchange rates…'));
+    status.set(h('span', { class: 'calc-sub' }, 'Loading exchange rates...'));
     const d = await loadRates({ force });
     if (!st.alive) return;
     st.data = d;

@@ -38,7 +38,7 @@ export async function mount(root) {
 
   const drop = dropzone({ accept: IMAGE_ACCEPT, label: 'Choose an image', hint: 'The main colours are picked out of the picture.', compact: false,
     onFiles: async ([file]) => {
-      status.busy('Reading the image…');
+      status.busy('Reading the image...');
       try {
         const canvas = await fileToCanvas(file, 16e6);
         // Work on a ≤ 400 px copy: plenty for colour statistics.

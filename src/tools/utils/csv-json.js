@@ -34,7 +34,7 @@ export async function mount(root) {
   }
 
   function renderOpts() {
-    input.placeholder = st.mode === 'csv2json' ? 'Paste CSV here, or open a .csv file…\n\nname,age,city\n"Smith, Jane",34,"New\nYork"' : 'Paste JSON here, or open a .json file…\n\n[{"name": "Jane", "address": {"city": "Paris"}}]';
+    input.placeholder = st.mode === 'csv2json' ? 'Paste CSV here, or open a .csv file...\n\nname,age,city\n"Smith, Jane",34,"New\nYork"' : 'Paste JSON here, or open a .json file...\n\n[{"name": "Jane", "address": {"city": "Paris"}}]';
     if (st.mode === 'csv2json') {
       optsBox.replaceChildren(
         field('Delimiter', select(DELIMS, st.delim, (v) => { st.delim = v; convert(); })),

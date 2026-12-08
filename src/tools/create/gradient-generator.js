@@ -3,7 +3,7 @@ import { h, button, results, segmented, errorMessage } from '../../ui.js';
 import { draft, section, grid, grid3, field, pick, num, debounce } from './_create-ui.js';
 import { toCss, paint, toSvg, sortedStops, PRESETS } from './_create-gradient.mjs';
 
-const SIZES = [['1920x1080', 'Full HD 1920 × 1080'], ['2560x1440', 'QHD 2560 × 1440'], ['3840x2160', '4K 3840 × 2160'], ['1080x1080', 'Square 1080 × 1080'], ['1080x1920', 'Phone / story 1080 × 1920'], ['1500x500', 'Banner 1500 × 500'], ['custom', 'Custom…']];
+const SIZES = [['1920x1080', 'Full HD 1920 × 1080'], ['2560x1440', 'QHD 2560 × 1440'], ['3840x2160', '4K 3840 × 2160'], ['1080x1080', 'Square 1080 × 1080'], ['1080x1920', 'Phone / story 1080 × 1920'], ['1500x500', 'Banner 1500 × 500'], ['custom', 'Custom...']];
 const blank = () => ({ mode: 'gradient', type: 'linear', angle: 135, cx: 50, cy: 50, spread: 62, noise: 0, stops: structuredClone(PRESETS[0].stops), pattern: 'stripes', c1: '#1f3a5f', c2: '#f4efe6', psize: 28, size: '1920x1080', cw: 1600, ch: 900 });
 
 export async function mount(root) {

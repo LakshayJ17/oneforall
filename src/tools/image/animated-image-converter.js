@@ -48,13 +48,13 @@ export async function mount(root) {
       for (let i = 0; i < state.files.length; i++) {
         const file = state.files[i];
         const label = state.files.length > 1 ? `${file.name} (${i + 1}/${state.files.length})` : file.name;
-        status.busy(`Reading ${label}…`);
+        status.busy(`Reading ${label}...`);
         await tick();
-        const src = await decodeAnimation(file, { onProgress: (p) => status.progress(p * 0.3, `Reading ${label}…`) });
+        const src = await decodeAnimation(file, { onProgress: (p) => status.progress(p * 0.3, `Reading ${label}...`) });
         const anim = transformFrames(src, { speed: o.speed, maxWidth: o.maxWidth, everyNth: o.everyNth, maxFrames: o.maxFrames });
         const loop = o.loopMode === 'forever' ? 0 : o.loopMode === 'once' ? 1 : o.loopMode === 'count' ? o.loopCount : src.loop;
         const blob = await encodeAnimation(anim, o.to, { loop, quality: o.quality / 100, lossless: o.lossless, colors: o.colors,
-          onProgress: (p) => status.progress(0.3 + p * 0.7, `Encoding ${label}… ${Math.round(p * 100)}%`) });
+          onProgress: (p) => status.progress(0.3 + p * 0.7, `Encoding ${label}... ${Math.round(p * 100)}%`) });
         original += file.size;
         const n = anim.frames.length;
         items.push({ name: `${baseName(file.name)}.${TARGETS[o.to].ext}`, blob,

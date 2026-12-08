@@ -45,7 +45,7 @@ export function inspectSitemap(text, byteSize) {
   if (dups) P('warn', `${fmt(dups)} duplicate ${what}${dups === 1 ? '' : 's'}.`);
   if (badMod) P('error', `${fmt(badMod)} <lastmod> value(s) are not valid W3C dates (use YYYY-MM-DD or YYYY-MM-DDThh:mm:ss+00:00).`);
   if (badFreq) P('error', `${fmt(badFreq)} <changefreq> value(s) are not one of: ${FREQS.join(', ')}.`);
-  if (badPr) P('error', `${fmt(badPr)} <priority> value(s) are outside 0.0–1.0.`);
+  if (badPr) P('error', `${fmt(badPr)} <priority> value(s) are outside 0.0-1.0.`);
   if (items.length > MAX_URLS) P('error', `${fmt(items.length)} entries: the limit is ${fmt(MAX_URLS)} per file. Split it and use a sitemap index.`);
   if (byteSize > MAX_BYTES) P('error', `File is ${formatBytes(byteSize)}: the limit is 50 MB uncompressed.`);
   if (hosts.size > 1) P('warn', `URLs point to ${hosts.size} different hosts (${[...hosts.keys()].slice(0, 4).join(', ')}). A sitemap should normally list one host, with one protocol.`);
@@ -85,7 +85,7 @@ export async function mount(root) {
   async function run() {
     resEl.replaceChildren(); status.clear();
     const { entries, errors, duplicates } = parseUrlList(st.text, { base: st.base });
-    if (!entries.length) { status.error(errors.length ? `No valid URLs. First problem — line ${errors[0].line}: "${errors[0].text}" ${errors[0].msg}.` : 'Add at least one URL.'); return; }
+    if (!entries.length) { status.error(errors.length ? `No valid URLs. First problem: line ${errors[0].line}: "${errors[0].text}" ${errors[0].msg}.` : 'Add at least one URL.'); return; }
     const extraErrs = parseExtra(entries);
     const lm = st.lastmod === 'today' ? today : st.lastmod === 'date' ? st.lastmodDate : '';
     const { files, index } = buildSitemaps(entries, { lastmod: lm, changefreq: st.changefreq, priority: st.priority, baseUrl: st.base, indexLastmod: today });
@@ -93,7 +93,7 @@ export async function mount(root) {
       ...files.map((f) => ({ name: f.name, blob: new Blob([f.xml], { type: 'application/xml' }), note: `${fmt(f.urls)} URLs` }))];
     const msgs = [];
     if (duplicates) msgs.push(['warn', `${fmt(duplicates)} duplicate URL${duplicates === 1 ? '' : 's'} removed.`]);
-    if (errors.length) msgs.push(['err', `${fmt(errors.length)} problem${errors.length === 1 ? '' : 's'} in your list: ${errors.slice(0, 5).map((e) => `line ${e.line} "${e.text}" (${e.msg})`).join('; ')}${errors.length > 5 ? '…' : ''}`]);
+    if (errors.length) msgs.push(['err', `${fmt(errors.length)} problem${errors.length === 1 ? '' : 's'} in your list: ${errors.slice(0, 5).map((e) => `line ${e.line} "${e.text}" (${e.msg})`).join('; ')}${errors.length > 5 ? '...' : ''}`]);
     extraErrs.slice(0, 5).forEach((m) => msgs.push(['err', m]));
     if (index) msgs.push(['ok', `Split into ${files.length} files (limit: ${fmt(MAX_URLS)} URLs or 50 MB each). Upload them all, and submit ${index.name} to search engines.`]);
     resEl.replaceChildren(...kids(
@@ -104,7 +104,7 @@ export async function mount(root) {
 
   // ---------- validator
   const vOut = h('div', { class: 'wb-stack' });
-  const vTa = textarea({ class: 'textarea dv-ta', placeholder: 'Paste sitemap XML here, or open a .xml / .xml.gz file…', 'aria-label': 'Sitemap XML' });
+  const vTa = textarea({ class: 'textarea dv-ta', placeholder: 'Paste sitemap XML here, or open a .xml / .xml.gz file...', 'aria-label': 'Sitemap XML' });
   let vUrls = [];
   const validate = (text, size, fname) => {
     if (!text.trim()) { vOut.replaceChildren(); return; }
@@ -127,7 +127,7 @@ export async function mount(root) {
       let text; let size = f.size;
       const head = new Uint8Array(await f.slice(0, 2).arrayBuffer());
       if (head[0] === 0x1f && head[1] === 0x8b) { const buf = await new Response(f.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); size = buf.byteLength; text = new TextDecoder().decode(buf); } else text = await f.text();
-      vTa.value = text.length > 400000 ? `${text.slice(0, 400000)}\n… (file too large to show in full; the whole file was checked)` : text;
+      vTa.value = text.length > 400000 ? `${text.slice(0, 400000)}\n... (file too large to show in full; the whole file was checked)` : text;
       validate(text, size, f.name);
     } catch (err) { vOut.replaceChildren(h('div', { class: 'wb-msg err' }, icon('CircleX', 16), h('span', {}, `Could not read the file: ${err.message}`))); }
   } });

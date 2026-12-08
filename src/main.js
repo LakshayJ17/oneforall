@@ -56,7 +56,7 @@ document.addEventListener('click', (e) => {
 });
 window.addEventListener('popstate', route);
 
-/* ------------------------------ Handoff (Continue with…) ------------------------------ */
+/* ------------------------------ Handoff (Continue with...) ------------------------------ */
 
 let pendingFiles = null; // Files to feed into the next tool page.
 
@@ -93,7 +93,7 @@ hooks.resultsExtra = (items) => {
   const label = files.length > 1 ? t('continueAll', { count: files.length }) : t('continueHint', { name: files[0].name });
   const more = rest.length ? h('select', { class: 'input handoff-more', 'aria-label': t('continueWith'),
     onchange: (e) => { const x = toolById[e.target.value]; if (x) send(x); } },
-  h('option', { value: '' }, `+ ${rest.length} more…`), rest.map((x) => h('option', { value: x.id }, tTool(x).name))) : null;
+  h('option', { value: '' }, `+ ${rest.length} more...`), rest.map((x) => h('option', { value: x.id }, tTool(x).name))) : null;
   return h('div', { class: 'handoff' },
     h('div', { class: 'handoff-head' }, icon('ArrowRightLeft', 18), h('strong', {}, t('continueWith'))),
     h('p', { class: 'handoff-hint' }, label),
@@ -126,6 +126,8 @@ function toggleTheme() {
 }
 
 let header, main, footer, installBtn;
+// Sticky panels in tools sit below the header: publish its height as --head-h.
+const headObserver = new ResizeObserver(([e]) => document.documentElement.style.setProperty('--head-h', `${Math.round(e.target.getBoundingClientRect().height)}px`));
 let pendingQuery = ''; // typed in the header search while on another page
 let deferredInstall = null;
 
@@ -165,6 +167,7 @@ function buildShell() {
   if (!main) main = h('main', { id: 'main' });
   if (header) header.replaceWith(newHeader); else app.append(newHeader);
   header = newHeader;
+  headObserver.disconnect(); headObserver.observe(header);
   if (!main.isConnected) header.after(main);
   if (footer) footer.replaceWith(newFooter); else app.append(newFooter);
   footer = newFooter;
@@ -452,10 +455,10 @@ function route() {
   });
   document.body.classList.toggle('is-home', !seg || seg === 'category');
   const hs = header.querySelector('.head-search-input'); if (hs && seg) hs.value = '';
-  const suffix = ' — OneForAll';
+  const suffix = ' | OneForAll';
   if (!seg) {
     main.replaceChildren(homePage());
-    setMeta(`OneForAll — ${t('heroTitleA')} ${t('heroTitleB')}`, t('lead', { n: TOOLS.length }));
+    setMeta(`OneForAll | ${t('heroTitleA')} ${t('heroTitleB')}`, t('lead', { n: TOOLS.length }));
   } else if (seg === 'category' && catById[arg]) {
     main.replaceChildren(homePage(arg));
     const c = tCat(catById[arg]);

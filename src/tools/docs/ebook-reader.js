@@ -13,7 +13,7 @@ const THEMES = {
   dark: { bg: '#141414', fg: '#dcdcdc', link: '#8ab4f8', label: 'Dark' },
   night: { bg: '#000000', fg: '#b8b0a2', link: '#c9a86a', label: 'Black' },
 };
-const FONTS = [['publisher', 'Book’s own'], ['serif', 'Serif'], ['sans', 'Sans-serif'], ['mono', 'Monospace']];
+const FONTS = [['publisher', 'Book\'s own'], ['serif', 'Serif'], ['sans', 'Sans-serif'], ['mono', 'Monospace']];
 const STACK = { serif: "Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif", sans: "system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif", mono: "ui-monospace, Menlo, Consolas, monospace" };
 const DEFAULTS = { theme: 'auto', font: 'publisher', size: 100, lineHeight: 1.5, margin: 6, width: 720, flow: 'paginated', columns: 2, justify: true, hyphenate: true, publisherColors: false };
 
@@ -207,13 +207,13 @@ export async function mount(root) {
         const query = q.value.trim(); const my = ++searchRun;
         view.clearSearch();
         if (!query) { put(out); return; }
-        const list = h('ol', { class: 'fx-search-list' }); const info = h('p', { class: 'small muted' }, 'Searching…');
+        const list = h('ol', { class: 'fx-search-list' }); const info = h('p', { class: 'small muted' }, 'Searching...');
         put(out, info, list); let n = 0;
         try {
           for await (const r of view.search({ query, matchCase: opts.matchCase, matchDiacritics: false, matchWholeWords: opts.wholeWords })) {
             if (my !== searchRun) return;
             if (r === 'done') break;
-            if (r.progress != null) { info.textContent = `Searching… ${pct(r.progress)} · ${n} found`; continue; }
+            if (r.progress != null) { info.textContent = `Searching... ${pct(r.progress)} · ${n} found`; continue; }
             for (const s of r.subitems || []) {
               n++;
               if (n > 500) continue;
@@ -222,7 +222,7 @@ export async function mount(root) {
                 h('span', {}, s.excerpt.pre, h('mark', {}, s.excerpt.match), s.excerpt.post))));
             }
           }
-          info.textContent = n ? `${n} match${n === 1 ? '' : 'es'}${n > 500 ? ' (first 500 shown)' : ''}` : `No matches for “${query}”.`;
+          info.textContent = n ? `${n} match${n === 1 ? '' : 'es'}${n > 500 ? ' (first 500 shown)' : ''}` : `No matches for "${query}".`;
         } catch (e) { info.textContent = `Search failed: ${errorMessage(e)}`; }
       };
       q.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); run(); } });
@@ -251,7 +251,7 @@ export async function mount(root) {
         row('Columns on wide screens', segmented([['2', 'Up to 2'], ['1', 'One']], String(settings.columns), (v) => { settings.columns = +v; saveSettings(); })),
         checkbox('Justify text', settings.justify, (v) => { settings.justify = v; saveSettings(); }),
         checkbox('Hyphenate', settings.hyphenate, (v) => { settings.hyphenate = v; saveSettings(); }),
-        checkbox('Keep the book’s own colours (light theme)', settings.publisherColors, (v) => { settings.publisherColors = v; saveSettings(); }),
+        checkbox('Keep the book\'s own colours (light theme)', settings.publisherColors, (v) => { settings.publisherColors = v; saveSettings(); }),
         button('Reset to defaults', () => { Object.assign(settings, DEFAULTS); saveSettings(); showPanel('settings'); }, { variant: 'ghost', iconName: 'RotateCcw' }));
     } else if (which === 'info') {
       const coverBox = h('div', { class: 'fx-ebook-cover' });
@@ -269,7 +269,7 @@ export async function mount(root) {
   async function open(f, { keepRemote = false } = {}) {
     if (!f) return;
     if (!keepRemote) allowRemote = false;
-    status.busy(`Opening ${f.name}…`);
+    status.busy(`Opening ${f.name}...`);
     try {
       const b = await openBook(f);
       const hsh = await sha256Blob(f);
@@ -300,7 +300,7 @@ export async function mount(root) {
       if (rawRender) r.render = (...a) => { try { return rawRender(...a); } catch (e) { if (!/style|getComputedStyle|null/.test(String(e?.message))) throw e; return undefined; } };
       applyStyles();
       put(titleEl, h('strong', {}, meta.title || file.name), authorLine(meta) ? h('span', { class: 'muted' }, ` · ${authorLine(meta)}`) : null);
-      titleEl.title = [meta.title, authorLine(meta)].filter(Boolean).join(' — ');
+      titleEl.title = [meta.title, authorLine(meta)].filter(Boolean).join(', ');
       progress.dir = book.dir === 'rtl' ? 'rtl' : 'ltr';
       const resumeAt = state.cfi; const resumeFrac = state.fraction;
       if (resumeAt) await view.init({ lastLocation: resumeAt }); else await view.init({ showTextStart: false });

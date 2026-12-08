@@ -13,7 +13,7 @@ async function toCanvas(file) {
 
 /**
  * Pixel difference. Returns { canvas (visual diff), changed (0..1), maxDiff, meanDiff, psnr }.
- * threshold: per-pixel max channel difference (0–255) that counts as "changed".
+ * threshold: per-pixel max channel difference (0-255) that counts as "changed".
  */
 export function diffImages(a, b, threshold = 16) {
   const W = a.width, H = a.height;

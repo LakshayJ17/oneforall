@@ -76,7 +76,7 @@ export async function mount(root) {
           checkbox(`Merge duplicate contacts${dup ? ` (${dup} found)` : ''}`, o.merge, (v) => { o.merge = v; }),
           h('h3', {}, `Preview (${all.length} contact${all.length === 1 ? '' : 's'})`),
           h('div', { class: 'fx-cards' }, all.slice(0, 8).map(card)),
-          all.length > 8 ? h('p', { class: 'small muted' }, `…and ${all.length - 8} more.`) : null);
+          all.length > 8 ? h('p', { class: 'small muted' }, `...and ${all.length - 8} more.`) : null);
       };
       paint();
       return box;

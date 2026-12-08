@@ -196,7 +196,7 @@ function fmtValue(name, v) {
     case 'LensSpecification': {
       if (!Array.isArray(v) || v.length < 4) break;
       const [a, b, c, d] = v.map(rat);
-      return `${trim(a, 1)}${b && b !== a ? `–${trim(b, 1)}` : ''} mm f/${trim(c, 1)}${d && d !== c ? `–${trim(d, 1)}` : ''}`;
+      return `${trim(a, 1)}${b && b !== a ? `-${trim(b, 1)}` : ''} mm f/${trim(c, 1)}${d && d !== c ? `-${trim(d, 1)}` : ''}`;
     }
     case 'MakerNote': return `${v.length ?? '?'} bytes (manufacturer-specific, not decoded)`;
     case 'ComponentsConfiguration': return v instanceof Uint8Array ? [...v].map((c) => ['-', 'Y', 'Cb', 'Cr', 'R', 'G', 'B'][c] || '?').join('') : String(v);
@@ -300,7 +300,7 @@ function findTiffAfterExif(u8) {
 export async function readMetadata(file) {
   const u8 = new Uint8Array(await file.arrayBuffer());
   const r = { format: 'Unknown', sections: [], gps: null, thumbnail: null, xmp: null, raw: {} };
-  const file_ = [['File name', file.name], ['File size', `${file.size.toLocaleString()} bytes`], ['MIME type', file.type || '—']];
+  const file_ = [['File name', file.name], ['File size', `${file.size.toLocaleString()} bytes`], ['MIME type', file.type || '-']];
   if (file.lastModified) file_.push(['Last modified', new Date(file.lastModified).toLocaleString()]);
   const image = [];
   let tiff = null;

@@ -66,7 +66,7 @@ export async function mount(root) {
   const smTa = h('textarea', { class: 'textarea', rows: 2, style: { minHeight: '60px' }, placeholder: 'https://example.com/sitemap.xml', value: st.sitemaps, oninput: (e) => { st.sitemaps = e.target.value; update(); } });
 
   // ---------- tester
-  const tTa = textarea({ class: 'textarea dv-ta', 'aria-label': 'robots.txt to test', placeholder: 'Paste a robots.txt here…' }); tTa.value = st.test;
+  const tTa = textarea({ class: 'textarea dv-ta', 'aria-label': 'robots.txt to test', placeholder: 'Paste a robots.txt here...' }); tTa.value = st.test;
   const tUrl = input({ value: st.testUrl, placeholder: '/path/page.html or a full URL', 'aria-label': 'URL or path to test', style: { fontFamily: 'var(--mono)' } });
   const tAgent = input({ value: st.testAgent, list: 'wb-agents', placeholder: 'Googlebot', 'aria-label': 'Crawler name' });
   const tOut = h('div', { class: 'wb-stack' });
@@ -83,7 +83,7 @@ export async function mount(root) {
       h('div', { class: 'wb-row' }, badge(main.allowed ? 'ok' : 'bad', main.allowed ? 'ALLOWED' : 'BLOCKED'), h('strong', { 'data-result': main.allowed ? 'allowed' : 'blocked' }, `${agent} ${main.allowed ? 'may' : 'may not'} crawl this URL`)),
       h('p', { class: 'dv-muted' }, main.reason),
       more.length ? h('div', { class: 'wb-scroll' }, h('table', { class: 'dv-table' }, h('thead', {}, h('tr', {}, h('th', {}, 'URL'), h('th', {}, 'Result'), h('th', {}, 'Deciding rule'))),
-        h('tbody', {}, more.map((r) => h('tr', {}, h('td', { class: 'dv-mono' }, r.u), h('td', {}, badge(r.allowed ? 'ok' : 'bad', r.allowed ? 'Allowed' : 'Blocked')), h('td', { class: 'dv-mono' }, r.rule ? `${r.rule.type === 'allow' ? 'Allow' : 'Disallow'}: ${r.rule.path}` : '—')))))) : null,
+        h('tbody', {}, more.map((r) => h('tr', {}, h('td', { class: 'dv-mono' }, r.u), h('td', {}, badge(r.allowed ? 'ok' : 'bad', r.allowed ? 'Allowed' : 'Blocked')), h('td', { class: 'dv-mono' }, r.rule ? `${r.rule.type === 'allow' ? 'Allow' : 'Disallow'}: ${r.rule.path}` : '-')))))) : null,
       parsed.warnings.length ? h('div', { class: 'wb-msgs' }, parsed.warnings.slice(0, 30).map((w) => h('div', { class: 'wb-msg warn' }, icon('TriangleAlert', 16), h('span', {}, `Line ${w.line}: ${w.msg}`)))) : h('div', { class: 'wb-msg ok' }, icon('CircleCheck', 16), h('span', {}, `Syntax looks fine: ${parsed.groups.length} group${parsed.groups.length === 1 ? '' : 's'}, ${parsed.sitemaps.length} sitemap${parsed.sitemaps.length === 1 ? '' : 's'}.`)));
   };
   const deb = debounce(runTest, 150);

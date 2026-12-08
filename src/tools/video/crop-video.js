@@ -16,7 +16,7 @@ export async function mount(root) {
       if (s.forFile !== f) { s.forFile = f; s.rect = null; s.src = null; }
       const stage = mediaStage(f, ctx.preview, ctx.bag);
       const inputs = rectInputs((r) => ed && ed.set({ x: r.x, y: r.y, w: r.w, h: r.h }));
-      const sizeOut = h('span', { class: 'pill' }, '…');
+      const sizeOut = h('span', { class: 'pill' }, '...');
       let ed = null;
       stage.ready.then(({ w, h: hh }) => {
         s.src = { w, h: hh };

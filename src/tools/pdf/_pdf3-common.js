@@ -1,4 +1,4 @@
-// Helpers shared by the pdf3 tools (edit, redact, header/footer, OCR, flatten…).
+// Helpers shared by the pdf3 tools (edit, redact, header/footer, OCR, flatten...).
 import './_pdf3.css';
 import { canEncode, hexToRgb } from './_pdf1-place.js';
 

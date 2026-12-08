@@ -14,7 +14,7 @@ const SAMPLE = `{
 
 export async function mount(root) {
   const st = { from: 'auto', to: 'yaml', indent: 2, attrPrefix: '@_', root: 'root', delimiter: 'auto', header: true, inferTypes: true, sortKeys: false, fileName: 'data' };
-  const inTa = textarea({ class: 'textarea dv-ta', placeholder: 'Paste JSON, YAML, XML, TOML or CSV…', 'aria-label': 'Input data' });
+  const inTa = textarea({ class: 'textarea dv-ta', placeholder: 'Paste JSON, YAML, XML, TOML or CSV...', 'aria-label': 'Input data' });
   const outTa = textarea({ class: 'textarea dv-ta', readonly: true, 'aria-label': 'Converted output' });
   const msg = h('div', {});
   const detected = h('span', { class: 'dv-badge info', hidden: true });

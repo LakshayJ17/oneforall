@@ -33,7 +33,7 @@ export function parseTime(s) {
 }
 
 const escHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-/** Keep only <i>, <b>, <u> tags (and their closers) — everything else is stripped; other text is unescaped. */
+/** Keep only <i>, <b>, <u> tags (and their closers) - everything else is stripped; other text is unescaped. */
 function normalizeTags(s) {
   return s
     .replace(/<\s*(\/?)\s*(i|b|u)\s*>/gi, (m, c, t) => `\u0001${c}${t.toLowerCase()}\u0002`)

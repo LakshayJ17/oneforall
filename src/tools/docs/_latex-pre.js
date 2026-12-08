@@ -1,12 +1,12 @@
 // LaTeX source preprocessor for the latex.js preview.
 //
 // latex.js 0.13 understands a fairly small LaTeX subset (no tabular, equation/align, floats, footnotes,
-// \newcommand, verbatim…). This module rewrites the source into something latex.js can parse, while keeping
+// \newcommand, verbatim...). This module rewrites the source into something latex.js can parse, while keeping
 // every line on the same line number so parser errors still point at the user's own source.
-// Rewritten constructs are emitted as private \lx… macros that _latex-render.js implements.
+// Rewritten constructs are emitted as private \lx... macros that _latex-render.js implements.
 
 export const NATIVE_PACKAGES = new Set(['color', 'xcolor', 'echo', 'gensymb', 'graphics', 'graphicx', 'hyperref', 'latexsym', 'multicol', 'stix', 'textcomp', 'textgreek']);
-/** Packages whose features the preview provides itself (math via KaTeX, tables, theorems…). */
+/** Packages whose features the preview provides itself (math via KaTeX, tables, theorems...). */
 export const BUILTIN_PACKAGES = new Set(['amsmath', 'amssymb', 'amsfonts', 'amsthm', 'mathtools', 'bm', 'mathrsfs', 'booktabs', 'array', 'multirow', 'tabularx', 'tabulary', 'longtable', 'float', 'geometry', 'url', 'enumitem', 'colortbl', 'verbatim', 'listings', 'fancyvrb', 'ulem', 'soul', 'makecell', 'graphicx', 'wrapfig', 'cite', 'footmisc', 'adjustbox', 'siunitx', 'upgreek', 'esint', 'cancel', 'physics']);
 /** Packages that only change fonts, spacing, headers or language: no visible effect in the preview. */
 export const IGNORED_PACKAGES = new Set(['inputenc', 'fontenc', 'lmodern', 'babel', 'polyglossia', 'microtype', 'parskip', 'setspace', 'fancyhdr', 'titlesec', 'titling', 'csquotes', 'xspace', 'caption', 'subcaption', 'subfig', 'times', 'mathptmx', 'helvet', 'courier', 'palatino', 'mathpazo', 'charter', 'libertine', 'fontspec', 'unicode-math', 'lastpage', 'datetime', 'etoolbox', 'xparse', 'ifthen', 'calc', 'indentfirst', 'tocloft', 'appendix', 'placeins', 'afterpage', 'needspace', 'marginnote', 'sectsty', 'lipsum', 'blindtext', 'nameref', 'cleveref', 'varioref', 'hyphenat', 'ragged2e', 'anyfontsize', 'textpos', 'eso-pic', 'background', 'draftwatermark', 'bookmark', 'hypcap', 'epstopdf', 'pdfpages', 'tcolorbox', 'framed', 'mdframed', 'enumerate', 'paralist', 'multicolrule', 'fontawesome', 'fontawesome5', 'academicons', 'marvosym', 'pifont', 'wasysym', 'dsfont', 'stmaryrd', 'mathabx', 'nicefrac', 'xfrac', 'units', 'environ', 'kvoptions', 'keyval', 'pgfkeys']);
@@ -131,7 +131,7 @@ export function splitTop(s, sepRe) {
 }
 
 /**
- * Walk the text, calling fn(textSegment) for non-math parts and leaving math ($…$, $$…$$, \[…\], \(…\)) intact.
+ * Walk the text, calling fn(textSegment) for non-math parts and leaving math ($...$, $$...$$, \[...\], \(...\)) intact.
  */
 export function mapOutsideMath(s, fn) {
   let out = '', buf = '', i = 0;
@@ -388,7 +388,7 @@ function passPreamble(s, ctx) {
     let use = cls;
     if (!['article', 'book', 'report'].includes(cls)) {
       use = 'article';
-      ctx.notices.push({ kind: 'info', text: `Document class “${cls}” is not available, so the article layout is used.` });
+      ctx.notices.push({ kind: 'info', text: `Document class "${cls}" is not available, so the article layout is used.` });
     }
     ctx.cssClass = use === 'article' ? 'article' : 'book';
     return keepLines(whole, `\\documentclass${keep.length ? `[${keep.join(',')}]` : ''}{${use}}`);
@@ -780,7 +780,7 @@ function stripCommands(t, ctx) {
       const a = readArg(t, i); if (!a) break; i = a.end;
     }
     if (name === 'geometry' || name === 'newgeometry') parseGeometryOpts(t.slice(m.index + m[0].length).replace(/^\s*\{([^}]*)\}[\s\S]*$/, '$1'), ctx);
-    if (name === 'input' || name === 'include') ctx.notices.push({ kind: 'warn', text: `\\${name} on line ${lineAt(t, m.index)} was skipped: other files can’t be read. Paste their content into this document instead.` });
+    if (name === 'input' || name === 'include') ctx.notices.push({ kind: 'warn', text: `\\${name} on line ${lineAt(t, m.index)} was skipped: other files can't be read. Paste their content into this document instead.` });
     if (name === 'setcounter') { STRIP_RE.lastIndex = i; continue; } // latex.js handles \setcounter itself
     const whole = t.slice(m.index, i);
     out += t.slice(last, m.index) + keepLines(whole, '');
@@ -802,7 +802,7 @@ function passInline(s, ctx) {
       return `[${labels.join(', ')}${post ? `, ${post}` : ''}]`;
     });
     t = t.replace(/\\(bibliography|addbibresource|printbibliography)\s*(?:\[[^\]]*\])?\s*(\{[^}]*\})?/g, (whole, cmd) => {
-      ctx.notices.push({ kind: 'warn', text: `\\${cmd} needs BibTeX/biblatex, which can’t run in the browser. List references with \\begin{thebibliography} instead.` });
+      ctx.notices.push({ kind: 'warn', text: `\\${cmd} needs BibTeX/biblatex, which can't run in the browser. List references with \\begin{thebibliography} instead.` });
       return keepLines(whole, '');
     });
     t = t.replace(/\\eqref\s*\{([^}]*)\}/g, (_, k) => `(${ctx.labels.get(k.trim()) ?? '??'})`);

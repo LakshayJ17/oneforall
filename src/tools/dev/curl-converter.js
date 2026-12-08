@@ -23,10 +23,10 @@ export async function mount(root) {
       const t = TARGETS.find((x) => x[0] === st.target);
       out.set(t[3](r));
       warn.replaceChildren(...r.warnings.map((w) => h('div', { class: 'note warn' }, w)));
-      const bodyDesc = { none: '—', json: 'JSON', raw: 'Raw text', multipart: `Multipart form (${r.form.length} field${r.form.length === 1 ? '' : 's'})`, file: `File: ${r.bodyFile}` }[r.bodyType];
+      const bodyDesc = { none: '-', json: 'JSON', raw: 'Raw text', multipart: `Multipart form (${r.form.length} field${r.form.length === 1 ? '' : 's'})`, file: `File: ${r.bodyFile}` }[r.bodyType];
       summary.replaceChildren(h('dl', { class: 'd2-kv' }, kids(
         h('dt', {}, 'Method'), h('dd', {}, r.method), h('dt', {}, 'URL'), h('dd', {}, r.url),
-        h('dt', {}, 'Headers'), h('dd', {}, r.headers.length ? r.headers.map(([k, v]) => `${k}: ${v}`).join('\n') : '—'),
+        h('dt', {}, 'Headers'), h('dd', {}, r.headers.length ? r.headers.map(([k, v]) => `${k}: ${v}`).join('\n') : '-'),
         h('dt', {}, 'Body'), h('dd', {}, bodyDesc),
         r.auth ? [h('dt', {}, 'Basic auth'), h('dd', {}, `${r.auth.user}:${'•'.repeat(Math.min(8, r.auth.pass.length))}`)] : null,
         (r.follow || r.insecure || r.compressed || r.timeout) ? [h('dt', {}, 'Options'), h('dd', {}, [r.follow && 'follow redirects', r.insecure && 'skip TLS verification', r.compressed && 'compressed', r.timeout && `timeout ${r.timeout}s`].filter(Boolean).join(', '))] : null)));

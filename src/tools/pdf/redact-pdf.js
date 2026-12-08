@@ -17,7 +17,7 @@ export async function mount(root) {
   async function start(file) {
     const status = createStatus();
     wrap.replaceChildren(status.el);
-    status.busy('Opening PDF…');
+    status.busy('Opening PDF...');
     try {
       const bytes = await readArrayBuffer(file);
       await loadPdfLib(bytes);
@@ -62,7 +62,7 @@ async function redactor(wrap, file, bytes, doc, reset) {
         h('div', { class: 'card' },
           field('Quality of redacted pages', select([[150, '150 DPI (smaller)'], [200, '200 DPI (recommended)'], [300, '300 DPI (sharp)']], opts.dpi, (v) => { opts.dpi = +v; })),
           checkbox('Also remove document metadata', opts.meta, (v) => { opts.meta = v; }),
-          h('p', { class: 'muted small' }, 'Pages with redactions are turned into images with the boxes burned in, so the hidden text can’t be recovered or copied. Other pages stay unchanged.'),
+          h('p', { class: 'muted small' }, 'Pages with redactions are turned into images with the boxes burned in, so the hidden text can\'t be recovered or copied. Other pages stay unchanged.'),
           button('Clear all boxes', () => { boxes.forEach((b, i) => { boxes[i] = []; }); redrawAll(); }, { variant: 'ghost', iconName: 'Trash2' }),
           applyBtn),
         status.el)),
@@ -122,7 +122,7 @@ async function redactor(wrap, file, bytes, doc, reset) {
   async function search() {
     const terms = opts.query.split('|').map((t) => t.trim()).filter(Boolean);
     if (!terms.length) { searchMsg.textContent = 'Type something to search for.'; return; }
-    searchMsg.textContent = 'Searching…';
+    searchMsg.textContent = 'Searching...';
     const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s*');
     const wb = opts.wholeWord ? '(?<![\\p{L}\\p{N}_])' : '';
     const we = opts.wholeWord ? '(?![\\p{L}\\p{N}_])' : '';
@@ -158,7 +158,7 @@ async function redactor(wrap, file, bytes, doc, reset) {
       let done = 0;
       for (let i = 0; i < src.getPageCount(); i++) {
         if (!redactIdx.has(i)) { dst.addPage(copiedMap.get(i)); continue; }
-        status.busy(`Redacting page ${i + 1}…`, done / redactIdx.size);
+        status.busy(`Redacting page ${i + 1}...`, done / redactIdx.size);
         const pg = viewer.pages[i];
         const c = await renderPdfjsPage(pg.pdfPage, scale);
         const ctx = c.getContext('2d');
@@ -173,7 +173,7 @@ async function redactor(wrap, file, bytes, doc, reset) {
       if (opts.meta) {
         dst.setTitle(''); dst.setAuthor(''); dst.setSubject(''); dst.setKeywords([]); dst.setCreator(''); dst.setProducer('');
       } else copyInfo(src, dst);
-      status.busy('Saving…', 1);
+      status.busy('Saving...', 1);
       const outBytes = await dst.save();
       status.clear();
       const n = boxes.reduce((s, b) => s + b.length, 0);

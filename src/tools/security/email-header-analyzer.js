@@ -53,7 +53,7 @@ function hopView(x) {
     h('div', { class: 'em-hop-body' },
       h('div', { class: 'em-hop-title' }, x.fromHost || x.fromIp ? [fromLabel, ipNote && (fromLabel ? `[${ipNote}]` : ipNote)].filter(Boolean).join(' ') : 'Created', ' → ', x.byHost || 'unknown'),
       h('div', { class: 'em-hop-meta' }, kids(fmtTime(x.time), x.protocol && `with ${x.protocol}`, x.tls ? 'encrypted (TLS)' : x.protocol && !/^(HTTP|LMTP|local)$/i.test(x.protocol) ? 'no TLS noted' : null, x.fromRdns && x.fromRdns !== x.fromHost ? `reverse DNS ${x.fromRdns}` : null).join(' · '),
-        ' ', h('span', { class: `em-delay${delayCls}`, title: x.n === 1 ? 'Time since the Date header' : 'Time since the previous hop' }, Number.isFinite(x.delay) ? `${x.delay >= 0 ? '+' : ''}${fmtDelay(x.delay)}` : '—')),
+        ' ', h('span', { class: `em-delay${delayCls}`, title: x.n === 1 ? 'Time since the Date header' : 'Time since the previous hop' }, Number.isFinite(x.delay) ? `${x.delay >= 0 ? '+' : ''}${fmtDelay(x.delay)}` : '-')),
       h('details', { class: 'em-details' }, h('summary', {}, 'Raw header'), h('div', { class: 'em-mono', style: { fontSize: '12px' } }, x.raw))));
 }
 
@@ -78,7 +78,7 @@ export async function mount(root) {
     const text = ta.value;
     if (!text.trim()) { out.replaceChildren(); return; }
     const r = analyseHeaders(text);
-    if (r.empty) { out.replaceChildren(card(msg('warn', 'No headers found', 'Headers look like "Name: value" lines, for example "From: …" and "Received: …".'))); return; }
+    if (r.empty) { out.replaceChildren(card(msg('warn', 'No headers found', 'Headers look like "Name: value" lines, for example "From: ..." and "Received: ...".'))); return; }
     const s = r.summary;
     const fails = r.flags.filter((f) => f.kind === 'fail').length; const warns = r.flags.filter((f) => f.kind === 'warn').length;
     const verdict = fails ? `${fails} serious warning sign${fails === 1 ? '' : 's'}${warns ? ` and ${warns} more to check` : ''}` : warns ? `${warns} thing${warns === 1 ? '' : 's'} worth checking` : 'No warning signs';
@@ -92,10 +92,10 @@ export async function mount(root) {
 
     const sigs = r.dkimSigs.length ? h('div', { class: 'em-table-wrap' }, h('table', { class: 'em-table' },
       h('thead', {}, h('tr', {}, ['Domain (d=)', 'Selector (s=)', 'Algorithm (a=)', 'Canonicalisation (c=)', 'Signed', 'Signed headers (h=)'].map((x) => h('th', {}, x)))),
-      h('tbody', {}, r.dkimSigs.map((g) => h('tr', { 'data-dkim': g.d || '' }, h('td', { class: 'mono' }, g.d || '—'), h('td', { class: 'mono' }, g.s || '—'), h('td', { class: 'mono' }, g.a || '—'), h('td', { class: 'mono' }, g.c || 'simple/simple'),
-        h('td', {}, g.t && /^\d+$/.test(g.t) ? fmtTime(+g.t * 1000) : '—'), h('td', { class: 'mono wrap' }, (g.h || '').split(':').join(', '))))))) : null;
+      h('tbody', {}, r.dkimSigs.map((g) => h('tr', { 'data-dkim': g.d || '' }, h('td', { class: 'mono' }, g.d || '-'), h('td', { class: 'mono' }, g.s || '-'), h('td', { class: 'mono' }, g.a || '-'), h('td', { class: 'mono' }, g.c || 'simple/simple'),
+        h('td', {}, g.t && /^\d+$/.test(g.t) ? fmtTime(+g.t * 1000) : '-'), h('td', { class: 'mono wrap' }, (g.h || '').split(':').join(', '))))))) : null;
 
-    const search = input({ type: 'search', placeholder: 'Filter headers…', 'aria-label': 'Filter headers', style: { maxWidth: '320px' } });
+    const search = input({ type: 'search', placeholder: 'Filter headers...', 'aria-label': 'Filter headers', style: { maxWidth: '320px' } });
     const tbody = h('tbody');
     const count = h('span', { class: 'em-muted' });
     const fill = () => {

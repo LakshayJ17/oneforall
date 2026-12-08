@@ -71,7 +71,7 @@ function findBreak(ctx, width, start, end, k) {
 const CP1252_EXTRA = new Set([...'€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ']);
 const fitsStandardFonts = (ch) => { const c = ch.codePointAt(0); return c < 0x100 || CP1252_EXTRA.has(ch); };
 
-/** Does this HTML hold letters or digits that the standard PDF fonts cannot draw (Cyrillic, Greek, CJK…)? A stray emoji or symbol does not count. */
+/** Does this HTML hold letters or digits that the standard PDF fonts cannot draw (Cyrillic, Greek, CJK...)? A stray emoji or symbol does not count. */
 export function needsRaster(html) {
   const tpl = document.createElement('template'); tpl.innerHTML = html;
   tpl.content.querySelectorAll('style,script').forEach((e) => e.remove());

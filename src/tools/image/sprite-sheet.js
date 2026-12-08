@@ -44,9 +44,9 @@ function packUI(box) {
   let imgs = [];
   const work = h('div', {});
   const resBox = h('div', {});
-  const start = () => { imgs = []; resBox.replaceChildren(); work.replaceChildren(dropzone({ accept: IMAGE_ACCEPT, multiple: true, label: 'Choose the images to pack', hint: 'Icons, game frames, UI pieces… You get one PNG plus CSS and JSON coordinates.', onFiles: add }), status.el); status.clear(); };
+  const start = () => { imgs = []; resBox.replaceChildren(); work.replaceChildren(dropzone({ accept: IMAGE_ACCEPT, multiple: true, label: 'Choose the images to pack', hint: 'Icons, game frames, UI pieces... You get one PNG plus CSS and JSON coordinates.', onFiles: add }), status.el); status.clear(); };
   async function add(files) {
-    status.busy('Reading images…');
+    status.busy('Reading images...');
     try {
       const got = await loadAll(files, { maxPixels: 16e6 });
       imgs.push(...got.map((g) => ({ name: g.file.name, canvas: g.canvas, w: g.canvas.width, h: g.canvas.height })));
@@ -88,7 +88,7 @@ function packUI(box) {
         h('div', { class: 'panel stack' },
           button('Create sprite sheet', async () => {
             if (!layout) return;
-            status.busy('Building the sheet…');
+            status.busy('Building the sheet...');
             try {
               await tick();
               const png = `${o.name}.png`;
@@ -96,7 +96,7 @@ function packUI(box) {
               resBox.replaceChildren(results([
                 { name: png, blob, note: `${layout.width}×${layout.height} · ${imgs.length} sprites` },
                 { name: `${o.name}.css`, blob: new Blob([spriteCss(layout, png, o.prefix)], { type: 'text/css' }), note: 'CSS classes' },
-                { name: `${o.name}.json`, blob: new Blob([JSON.stringify(spriteJson(layout, png), null, 2) + '\n'], { type: 'application/json' }), note: 'TexturePacker JSON (hash): Phaser, PixiJS, Godot…' },
+                { name: `${o.name}.json`, blob: new Blob([JSON.stringify(spriteJson(layout, png), null, 2) + '\n'], { type: 'application/json' }), note: 'TexturePacker JSON (hash): Phaser, PixiJS, Godot...' },
               ], { zipName: `${o.name}.zip`, title: 'Sprite sheet ready', onReset: start }));
               status.clear();
               resBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -118,7 +118,7 @@ function sliceUI(box) {
   const resBox = h('div', {});
   const start = () => { resBox.replaceChildren(); status.clear(); work.replaceChildren(dropzone({ accept: IMAGE_ACCEPT, label: 'Choose a sprite sheet', hint: 'Cut it into separate images by a grid, or find the sprites automatically.', onFiles: ([f]) => load(f) }), status.el); };
   async function load(file) {
-    status.busy('Reading the sheet…');
+    status.busy('Reading the sheet...');
     try { editor(file, await fileToCanvas(file, 64e6)); } catch (e) { console.warn(e); status.error(errorMessage(e)); }
   }
   function editor(file, img) {
@@ -174,7 +174,7 @@ function sliceUI(box) {
         h('div', { class: 'panel stack' },
           button('Split into frames', async () => {
             if (!boxes.length) { status.error('No frames to save with these settings.'); return; }
-            status.busy('Cutting frames…');
+            status.busy('Cutting frames...');
             try {
               const items = [];
               const digits = Math.max(2, String(boxes.length - 1).length);
@@ -183,7 +183,7 @@ function sliceUI(box) {
                 const c = makeCanvas(b.w, b.h);
                 c.getContext('2d').drawImage(img, b.x, b.y, b.w, b.h, 0, 0, b.w, b.h);
                 items.push({ name: `${stem(file)}_${String(i).padStart(digits, '0')}.png`, blob: await canvasToBlob(c, 'image/png'), note: `${b.w}×${b.h}` });
-                if (i % 16 === 15) { status.progress(i / boxes.length, `Cutting frame ${i + 1} of ${boxes.length}…`); await tick(); }
+                if (i % 16 === 15) { status.progress(i / boxes.length, `Cutting frame ${i + 1} of ${boxes.length}...`); await tick(); }
               }
               resBox.replaceChildren(results(items, { zipName: `${stem(file)}-frames.zip`, onReset: start }));
               status.clear();

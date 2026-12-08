@@ -21,7 +21,7 @@ export async function mount(root) {
       const readout = h('div', { class: 'field-hint' });
       const upd = () => {
         const r = Math.pow(2, (s.semis + s.cents / 100) / 12);
-        readout.textContent = `Frequency ratio ×${r.toFixed(4)} — e.g. A4 440 Hz → ${(440 * r).toFixed(1)} Hz. Tempo stays the same.`;
+        readout.textContent = `Frequency ratio ×${r.toFixed(4)} (e.g. A4 440 Hz → ${(440 * r).toFixed(1)} Hz). Tempo stays the same.`;
       };
       upd();
       return h('div', { class: 'stack' },

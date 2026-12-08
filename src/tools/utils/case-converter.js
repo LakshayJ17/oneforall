@@ -36,7 +36,7 @@ export const CASES = [
 ];
 
 export async function mount(root) {
-  const ta = textarea({ class: 'textarea prose', placeholder: 'Type or paste text to convert…', 'aria-label': 'Input text', style: { minHeight: '180px' } });
+  const ta = textarea({ class: 'textarea prose', placeholder: 'Type or paste text to convert...', 'aria-label': 'Input text', style: { minHeight: '180px' } });
   ta.value = 'The quick brown fox jumps over the lazy dog';
   const grid = h('div', { class: 'ut-case-grid' });
   const outs = CASES.map(([name, fn]) => {

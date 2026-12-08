@@ -93,7 +93,7 @@ export function bunzip2(data, onProgress) {
 }
 
 function decodeBzBlock(br, tt, blockMax, out) {
-  if (br.bit()) throw new Error('This bzip2 file uses the obsolete “randomised” mode, which is not supported.');
+  if (br.bit()) throw new Error('This bzip2 file uses the obsolete "randomised" mode, which is not supported.');
   const origPtr = br.bits(24);
   // Symbol map
   const used = br.bits(16);

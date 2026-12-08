@@ -4,7 +4,7 @@ export default {
     "heroTitleA": "Semua alat file yang Anda butuhkan,",
     "heroTitleB": "dalam satu tempat.",
     "lead": "{n} alat gratis untuk PDF, gambar, video, audio, dokumen Office, arsip, dan lainnya. File Anda diproses di perangkat Anda sendiri dan tidak pernah meninggalkan komputer Anda.",
-    "searchPlaceholder": "Cari alat… mis. \"kompres pdf\", \"mp4 ke gif\", \"heic\"",
+    "searchPlaceholder": "Cari alat... mis. \"kompres pdf\", \"mp4 ke gif\", \"heic\"",
     "searchLabel": "Cari alat",
     "trustPrivate": "Privat: tanpa unggah",
     "trustFast": "Cepat, tanpa antre",
@@ -14,7 +14,7 @@ export default {
     "catTools": "Alat {name}",
     "moreTools": "Alat {name} lainnya",
     "noMatch": "Tidak ada alat yang cocok dengan pencarian Anda.",
-    "loadingTool": "Memuat alat…",
+    "loadingTool": "Memuat alat...",
     "notFound": "Halaman tidak ditemukan",
     "backHome": "Kembali ke semua alat",
     "toolUnavailable": "Alat ini belum tersedia.",
@@ -39,12 +39,12 @@ export default {
     "phoneQrAlt": "Kode QR untuk mengunggah file dari ponsel",
     "phoneQrTitle": "Unggah dari ponsel",
     "phoneQrSub": "Pindai dengan kamera ponsel, pilih foto atau file, lalu file terbuka di sini.",
-    "phoneQrStarting": "Menyiapkan kode…",
+    "phoneQrStarting": "Menyiapkan kode...",
     "phoneQrWaiting": "Siap: pindai untuk terhubung",
     "phoneQrLocal": "Ponsel tidak bisa menjangkau localhost. Buka situs ini lewat alamat jaringannya.",
     "phoneQrConnected": "Terhubung ke {device}: pilih file di ponsel",
     "phoneQrPhone": "ponsel Anda",
-    "phoneQrReceiving": "Menerima {name}… {pct}%",
+    "phoneQrReceiving": "Menerima {name}... {pct}%",
     "phoneQrError": "Tidak dapat terhubung. Periksa koneksi internet lalu muat ulang.",
     "continueWith": "Lanjutkan dengan alat lain",
     "continueHint": "Kirim {name} ke:",
@@ -286,7 +286,7 @@ export default {
     },
     "resize-pdf": {
       "name": "Ubah Ukuran Halaman PDF",
-      "desc": "Ganti ukuran halaman (A4, Letter…) atau skalakan isinya.",
+      "desc": "Ganti ukuran halaman (A4, Letter...) atau skalakan isinya.",
       "kw": "ukuran halaman a4 kertas skala"
     },
     "alternate-mix-pdf": {
@@ -416,7 +416,7 @@ export default {
     },
     "upscale-image": {
       "name": "Perbesar Gambar",
-      "desc": "Perbesar gambar 2×–4× dengan resampling dan penajaman berkualitas tinggi.",
+      "desc": "Perbesar gambar 2×-4× dengan resampling dan penajaman berkualitas tinggi.",
       "kw": "perbesar tingkatkan resolusi upscale"
     },
     "meme-generator": {
@@ -536,7 +536,7 @@ export default {
     },
     "crop-video": {
       "name": "Pangkas Video",
-      "desc": "Potong bingkai video secara visual atau ke rasio (9:16, 1:1…).",
+      "desc": "Potong bingkai video secara visual atau ke rasio (9:16, 1:1...).",
       "kw": "crop rasio vertikal persegi reels"
     },
     "watermark-video": {
@@ -845,7 +845,7 @@ export default {
       "kw": "rar ke zip 7z konversi"
     },
     "ocr": {
-      "name": "OCR — Gambar ke Teks",
+      "name": "OCR: Gambar ke Teks",
       "desc": "Kenali teks dalam gambar dan PDF hasil pindai.",
       "kw": "ocr pindai kenali ekstrak teks"
     },
@@ -861,7 +861,7 @@ export default {
     },
     "qr-file-transfer": {
       "name": "Transfer File via QR",
-      "desc": "Pindai kode QR untuk mengirim file dan foto antara ponsel dan komputer ini — langsung, dari perangkat ke perangkat.",
+      "desc": "Pindai kode QR untuk mengirim file dan foto antara ponsel dan komputer ini, langsung dari perangkat ke perangkat.",
       "kw": "ponsel hp kirim bagikan transfer"
     },
     "hash-generator": {

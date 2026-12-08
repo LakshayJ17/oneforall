@@ -129,7 +129,7 @@ export async function mount(root) {
       const items = [];
       for (let i = 0; i < state.files.length; i++) {
         const f = state.files[i];
-        status.busy(`Watermarking ${f.name} (${i + 1}/${state.files.length})…`, i / state.files.length);
+        status.busy(`Watermarking ${f.name} (${i + 1}/${state.files.length})...`, i / state.files.length);
         const dec = await decode(f);
         try {
           const c = document.createElement('canvas');

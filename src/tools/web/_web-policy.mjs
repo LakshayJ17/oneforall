@@ -295,7 +295,7 @@ export function toHtml(doc, { fragment = true } = {}) {
     for (const b of sec.blocks) s += typeof b === 'string' ? `<p>${linkify(b)}</p>\n` : `<ul>\n${b.list.map((x) => `  <li>${linkify(x)}</li>`).join('\n')}\n</ul>\n`;
   }
   if (fragment) return s;
-  return `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${esc(doc.title)} — ${esc(doc.subtitle)}</title>\n<style>body{font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;color:#1a1a1a}h1{font-size:30px}h2{font-size:19px;margin-top:32px}a{color:#1a56db}</style>\n</head>\n<body>\n${s}</body>\n</html>\n`;
+  return `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${esc(doc.title)}: ${esc(doc.subtitle)}</title>\n<style>body{font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;color:#1a1a1a}h1{font-size:30px}h2{font-size:19px;margin-top:32px}a{color:#1a56db}</style>\n</head>\n<body>\n${s}</body>\n</html>\n`;
 }
 /** Escape characters Markdown would treat as markup (HTML tags, emphasis, links) in user-supplied text. */
 const mdEsc = (s) => String(s).replace(/\\/g, '\\\\').replace(/[<>*_`[\]]/g, (c) => `\\${c}`);

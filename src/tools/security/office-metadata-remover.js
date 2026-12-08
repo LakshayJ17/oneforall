@@ -1,4 +1,4 @@
-// Remove Document Metadata — DOCX / XLSX / PPTX (docProps, comments, authors, rsids, thumbnails, picture EXIF) and PDF (Info + XMP).
+// Remove Document Metadata - DOCX / XLSX / PPTX (docProps, comments, authors, rsids, thumbnails, picture EXIF) and PDF (Info + XMP).
 import { h, simpleTool, checkbox, formatBytes } from '../../ui.js';
 import { getPdfLib } from '../../lib/pdf.js';
 import './_security.css';
@@ -28,7 +28,7 @@ export async function mount(root) {
       const m = await import('./_security-meta.js');
       const items = []; const blocks = [];
       for (const [i, f] of state.files.entries()) {
-        status.busy(`Cleaning ${f.name}…`, i / state.files.length);
+        status.busy(`Cleaning ${f.name}...`, i / state.files.length);
         const kind = m.kindOf(f.name);
         if (!kind) throw new Error(`${f.name}: only DOCX, XLSX, PPTX and PDF files are supported. Old .doc/.xls/.ppt files must be saved in the new format first.`);
         const data = new Uint8Array(await f.arrayBuffer());

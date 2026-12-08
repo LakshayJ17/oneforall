@@ -32,7 +32,7 @@ export async function mount(root) {
     actionLabel: 'Convert',
     options(state, ctx) {
       const s = state.opts;
-      const info = h('p', { class: 'note' }, 'Reading the current frame rate…');
+      const info = h('p', { class: 'note' }, 'Reading the current frame rate...');
       let P = null;
       ffProbe(state.files[0]).then((p) => { P = p; upd(); }).catch(() => { info.textContent = 'Could not read this video.'; });
       const customF = field('Custom frame rate', numberInput(s.custom, { min: 1, max: 120, step: 0.001, onChange: (v) => { s.custom = v; upd(); } }));

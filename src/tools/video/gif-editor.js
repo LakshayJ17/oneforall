@@ -67,7 +67,7 @@ export async function mount(root) {
         splitBtn.disabled = true;
         try {
           const res = await runJob(splitStatus, { inputs: [{ name: 'in.gif', file: f }], args: ['-i', 'in.gif', '-vsync', '0', 'frame_%04d.png'], output: { pattern: /^frame_\d+\.png$/ }, label: 'Extracting frames' });
-          splitStatus.busy('Zipping…');
+          splitStatus.busy('Zipping...');
           const items = res.map((r) => ({ name: r.name, blob: new Blob([r.data], { type: 'image/png' }) }));
           const zip = await zipFiles(items);
           splitStatus.clear();
@@ -89,7 +89,7 @@ export async function mount(root) {
           field('Frame rate', select([[0, 'Keep original'], [30, '30 fps'], [25, '25 fps'], [20, '20 fps'], [15, '15 fps'], [10, '10 fps'], [5, '5 fps']], s.fps, (v) => { s.fps = +v; }), 'Fewer frames = smaller file.'),
           field('Colors', select([[256, '256 (best)'], [128, '128'], [64, '64'], [32, '32'], [16, '16 (smallest)']], s.colors, (v) => { s.colors = +v; }))),
         h('div', { class: 'grid2' },
-          field('Dithering', select([['sierra2_4a', 'Smooth (Sierra)'], ['floyd_steinberg', 'Floyd–Steinberg'], ['bayer:bayer_scale=3', 'Pattern (Bayer, smaller)'], ['none', 'None (smallest)']], s.dither, (v) => { s.dither = v; })),
+          field('Dithering', select([['sierra2_4a', 'Smooth (Sierra)'], ['floyd_steinberg', 'Floyd-Steinberg'], ['bayer:bayer_scale=3', 'Pattern (Bayer, smaller)'], ['none', 'None (smallest)']], s.dither, (v) => { s.dither = v; })),
           field('Loop', select([[0, 'Forever'], [-1, 'Play once'], [1, 'Twice'], [2, '3 times'], [4, '5 times']], s.loop, (v) => { s.loop = +v; }))),
         h('hr', { class: 'sep' }),
         splitBtn, splitStatus.el, splitOut);

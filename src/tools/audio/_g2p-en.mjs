@@ -445,7 +445,7 @@ export function punctTag(tok, prev, next) {
   if (t === '%') return 'NN';
   if (t === '&' || t === '+') return 'CC';
   if (t === '/' ) return 'SYM';
-  if (EXTRA_SYMBOLS[t]) return 'SYM'; // readable symbol (=, °, ×, …)
+  if (EXTRA_SYMBOLS[t]) return 'SYM'; // readable symbol (=, °, ×, ...)
   if (/^[^\p{L}\d]+$/u.test(t)) return 'NFP';
   return null;
 }
@@ -492,7 +492,7 @@ export function senseRules(words, tags) {
   for (let i = 0; i < lw.length; i++) {
     const w = lw[i], prev = lw[i - 1] || '', pt = tags[i - 1] || '', nt = tags[i + 1] || '', t = tags[i] || '';
     if (!t || /^[^A-Z]/.test(t)) continue;
-    // "the roads wind through…", "the shops close at…": plural noun / pronoun subject + heteronym tagged as noun/adjective
+    // "the roads wind through...", "the shops close at...": plural noun / pronoun subject + heteronym tagged as noun/adjective
     if (HETERO_VERBS.has(w) && /^(NN|JJ)/.test(t) && (pt === 'NNS' || /^(we|they|you|i)$/.test(prev)) && (!nt || /^(IN|RB|RP|DT|PRP|PRP\$|TO|WRB|CD|\.|,|:|CC)$/.test(nt))) tags[i] = 'VBP';
     // "collects refuse", "made progress": heteronym tagged as verb right after another verb (not an auxiliary/infinitive)
     else if (HETERO_VERBS.has(w) && /^VB[PZ]?$/.test(t) && /^VB[DZPN]?$/.test(pt) && !BE.has(prev) && !/^(do|does|did|will|would|can|could|should|shall|may|might|must|to|help|let|make|made|helps)$/.test(prev) && !/^(RP|PRP|PRP\$|DT)$/.test(nt)) tags[i] = 'NN';

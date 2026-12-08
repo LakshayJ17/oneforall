@@ -30,7 +30,7 @@ const STARTERS = {
   body: [
     ['A key achievement', 'In my current role at [company], I [achievement with a number, e.g. cut processing time by 30%]. I did this by [how you did it]. I would bring the same focus to {company}.'],
     ['Matching the job requirements', 'Your posting asks for [requirement 1] and [requirement 2]. At [company], I [evidence for requirement 1], and I [evidence for requirement 2].'],
-    ['Why this company', 'I admire {company}’s [product, mission or recent news]. [One sentence on why it matters to you and how your work connects to it.]'],
+    ['Why this company', 'I admire {company}\'s [product, mission or recent news]. [One sentence on why it matters to you and how your work connects to it.]'],
   ],
   closing: [
     ['Thank you and next step', 'Thank you for considering my application. I would welcome the chance to discuss how I can contribute to {company}. You can reach me at {phone} or {email}.'],
@@ -125,7 +125,7 @@ export async function buildLetterDocx(s) {
   P([R(s.signoff.trim() || 'Kind regards,')], { spacing: { before: 280 }, keepNext: true });
   P([R(name, { bold: true })], { spacing: { before: 480 } });
   const m = convertMillimetersToTwip(margin);
-  const doc = new Document({ creator: s.name || 'OneForAll', title: `${s.name || 'Cover letter'} — Cover letter`, sections: [{ properties: { page: { size: { width: convertMillimetersToTwip(pageW), height: convertMillimetersToTwip(pageHmm) }, margin: { top: m, bottom: m, left: m, right: m } } }, children: out }] });
+  const doc = new Document({ creator: s.name || 'OneForAll', title: `${s.name || 'Cover letter'}: Cover letter`, sections: [{ properties: { page: { size: { width: convertMillimetersToTwip(pageW), height: convertMillimetersToTwip(pageHmm) }, margin: { top: m, bottom: m, left: m, right: m } } }, children: out }] });
   return Packer.toBlob(doc);
 }
 
@@ -151,7 +151,7 @@ export async function mount(root) {
     requestAnimationFrame(() => {
       const n = Math.max(1, Math.ceil((el.offsetHeight - 112) / (page.h / PX - 112) - 0.02));
       const ph = placeholders(s);
-      info.textContent = [n > 1 ? `About ${n} pages — a cover letter should fit on one.` : 'Fits on one page.', ph.length ? `${ph.length} placeholder${ph.length > 1 ? 's' : ''} in [brackets] still to replace.` : ''].filter(Boolean).join(' ');
+      info.textContent = [n > 1 ? `About ${n} pages. A cover letter should fit on one.` : 'Fits on one page.', ph.length ? `${ph.length} placeholder${ph.length > 1 ? 's' : ''} in [brackets] still to replace.` : ''].filter(Boolean).join(' ');
     });
   };
   const change = debounce(() => { d.data = s; render(); }, 150);
@@ -170,7 +170,7 @@ export async function mount(root) {
       const text = fill(STARTERS[key][+i][1]);
       s[key] = s[key].trim() ? `${s[key].replace(/\s+$/, '')}\n\n${text}` : text;
       ta.value = s[key]; change(); ta.focus();
-    } }, h('option', { value: '' }, 'Insert a starter…'), STARTERS[key].map(([l], i) => h('option', { value: String(i) }, l)));
+    } }, h('option', { value: '' }, 'Insert a starter...'), STARTERS[key].map(([l], i) => h('option', { value: String(i) }, l)));
     return h('div', { class: 'field' }, h('div', { class: 'rs-para-head' }, h('span', { class: 'field-label' }, label), sel), ta, hint ? h('span', { class: 'field-hint' }, hint) : null);
   }
 
@@ -204,7 +204,7 @@ export async function mount(root) {
         field('Subject line (optional)', txt(s, 'subject', change, { placeholder: 'Application for Product Designer' })),
       ]),
       section('Letter', [
-        field('Greeting', txt(s, 'greeting', change, { placeholder: 'Dear Hiring Manager,' }), 'Leave empty to use “Dear [recipient name],” or “Dear Hiring Manager,”.'),
+        field('Greeting', txt(s, 'greeting', change, { placeholder: 'Dear Hiring Manager,' }), 'Leave empty to use "Dear [recipient name]," or "Dear Hiring Manager,".'),
         paraField('opening', 'Opening paragraph', 3, 'Say which job you want and why you are a good fit, in two or three sentences.'),
         paraField('body', 'Main paragraphs', 7, 'One or two short paragraphs with evidence: achievements, numbers, and how they match the job. Leave a blank line between paragraphs.'),
         paraField('closing', 'Closing paragraph', 3),
@@ -215,7 +215,7 @@ export async function mount(root) {
   }
   const rebuild = () => { formHost.replaceChildren(...buildForm()); change(); };
 
-  const makePdf = async () => { await fontsReady; const { el, page } = buildLetter(s); return flowToPdf(el, { pageH: page.h / PX, top: 56, bottom: 56, title: `${s.name || 'Cover letter'} — Cover letter`, author: s.name, subject: s.role ? `Application for ${s.role}` : 'Cover letter' }); };
+  const makePdf = async () => { await fontsReady; const { el, page } = buildLetter(s); return flowToPdf(el, { pageH: page.h / PX, top: 56, bottom: 56, title: `${s.name || 'Cover letter'}: Cover letter`, author: s.name, subject: s.role ? `Application for ${s.role}` : 'Cover letter' }); };
   const base = () => safeName(`${s.name || 'cover'} cover letter${s.company ? ` ${s.company}` : ''}`).replace(/\s+/g, '-');
   const bar = exportBar([
     { label: 'Download PDF', primary: true, icon: 'FileDown', run: async () => [pdfItem(await makePdf(), `${base()}.pdf`)] },

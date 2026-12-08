@@ -69,8 +69,8 @@ export async function mount(root) {
         const fmt = resolveFormat(s.fmt, f);
         const out = `out.${fmt}`;
         const D = await getDuration(f, (x) => status.busy(x));
-        status.busy(`${tag}Measuring loudness…`);
-        const m = await measure(f, name, { duration: D, onProgress: (p) => status.progress(p, `${tag}Measuring loudness… ${Math.round(p * 100)}%`) });
+        status.busy(`${tag}Measuring loudness...`);
+        const m = await measure(f, name, { duration: D, onProgress: (p) => status.progress(p, `${tag}Measuring loudness... ${Math.round(p * 100)}%`) });
         if (!Number.isFinite(m.i) && s.mode === 'lufs') throw new Error(`${f.name} is silent (or too short to measure), so it cannot be normalized.`);
         if (!Number.isFinite(m.peak) && s.mode === 'peak') throw new Error(`${f.name} is silent, so it cannot be normalized.`);
         let plan = planGain(m, s);
@@ -86,7 +86,7 @@ export async function mount(root) {
           if (post) af += `,volume=${post.toFixed(2)}dB`;
           const [res] = await runJob(status, { inputs: [{ name, file: f }], args: ['-i', name, '-map', '0:a:0', '-af', af, ...audioArgs(fmt, { bitrate: s.bitrate }), out], output: out, duration: D, label: `${tag}Normalizing` });
           blob = outBlob(res.data, MIME[fmt]);
-          status.busy(`${tag}Checking the result…`);
+          status.busy(`${tag}Checking the result...`);
           after = await measure(blob, `chk.${fmt}`, { duration: D });
           if (!plan.limit || pass === 4) break;
           const over = after.tp - s.ceiling;
