@@ -48,3 +48,7 @@ build/               build-time page generation, service worker, PROJECT.md gene
 ```
 
 To add a tool: add it to `src/registry.js` and `src/filetypes.js`, create `src/tools/<folder>/<id>.js` exporting `async function mount(root, tool)`, and add its name to the files in `src/i18n/`. Then run `node build/gen-project-md.mjs` to refresh the catalogue in PROJECT.md.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE). Bundled fonts are under the SIL Open Font License, and third-party libraries keep their own licences (listed in PROJECT.md).
