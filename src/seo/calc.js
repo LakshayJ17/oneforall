@@ -384,4 +384,109 @@ export default {
       ['How does the Pomodoro timer work?', 'It runs a focus session, then a short break, and after a set number of sessions a long break. You choose the length of each.'],
     ],
   },
+  'salary-calculator': {
+    "title": "CTC to In-Hand Salary Calculator India (FY 2026-27)",
+    "desc": "Free CTC to in-hand salary calculator for India: salary breakup, PF, professional tax and income tax under the new and old regimes for FY 2026-27.",
+    "h1": "CTC to In-Hand Salary Calculator",
+    "intro": "OneForAll CTC to In-Hand Salary Calculator turns the annual CTC in an Indian offer letter into the salary that reaches your bank each month. It splits the CTC into basic pay, HRA and special allowance, takes off PF, professional tax and income tax, and compares the new and old tax regimes for FY 2026-27.",
+    "steps": [
+      "Enter your annual CTC and any variable pay or bonus included in it.",
+      "Set basic pay as a % of fixed CTC, HRA as a % of basic, and how PF is calculated.",
+      "Add professional tax for your state and, for the old regime, rent, 80C, 80D, NPS and home loan interest.",
+      "Read the monthly in-hand salary, the regime that costs less tax, and the full breakup. Copy it or download a CSV."
+    ],
+    "about": [
+      "CTC (cost to company) includes money you never receive as salary: the employer PF contribution, gratuity and variable pay. This calculator removes those first to get your gross salary, then subtracts your own PF contribution, professional tax, other deductions and income tax (TDS) to show the in-hand amount for each month. Bonus is shown separately with the tax on it.",
+      "Tax uses the FY 2026-27 rules: new regime slabs in steps of 4 lakh from 5% to 30%, a 75,000 standard deduction, and the Section 87A rebate that makes taxable income up to 12 lakh tax free, with marginal relief just above it. The old regime uses the 50,000 standard deduction, HRA exemption, 80C (with your PF), 80D, 80CCD(1B) and home loan interest. Both include 4% cess and surcharge.",
+      "Your figures stay in your browser and are remembered for your next visit, so you can try different basic pay, PF or rent values and compare. Payroll at your company may round differently, add reimbursements or spread bonus tax another way, so use the result as a close estimate."
+    ],
+    "faq": [
+      [
+        "What is the in-hand salary for 12 lakh CTC?",
+        "With basic at 50% of CTC, 12% PF on full basic and 2,400 professional tax, in-hand pay is about 87,800 a month under the new regime, which has no tax at that level. Changing basic % or PF changes the figure."
+      ],
+      [
+        "Which tax regime is better for me?",
+        "The calculator works out both and shows the one with less tax. The old regime usually wins only with large deductions such as HRA on high rent, full 80C, health insurance and home loan interest."
+      ],
+      [
+        "Is income up to 12 lakh tax free in the new regime?",
+        "Yes, for FY 2026-27, when taxable income after the 75,000 standard deduction is up to 12 lakh, the Section 87A rebate cancels the tax. For a salaried person that means a salary of up to 12.75 lakh."
+      ],
+      [
+        "Why is my in-hand pay lower than CTC divided by 12?",
+        "CTC includes the employer PF share, gratuity and variable pay, which are not paid monthly. Your own PF share, professional tax and income tax are then deducted from the gross salary."
+      ]
+    ]
+  },
+  'salary-hike-calculator': {
+    "title": "Salary Hike Calculator: New Salary and Hike % Online",
+    "desc": "Free salary hike calculator: work out a new salary from a hike %, the hike % of a job offer, the real raise after inflation and salary growth over years.",
+    "h1": "Salary Hike Calculator",
+    "intro": "OneForAll Salary Hike Calculator shows what an appraisal or job offer really means. Enter your current salary and a hike percentage to get the new yearly and monthly salary, or enter a new offer to get the hike percentage, then see the real raise after inflation and how the salary grows over the next years.",
+    "steps": [
+      "Choose whether you know the hike % or the new salary.",
+      "Enter your current salary as a yearly or monthly figure and pick a currency.",
+      "Enter the hike % (or the offer) and an inflation rate.",
+      "Read the new salary, the increase per month and per year, the real hike and the projection table."
+    ],
+    "about": [
+      "The hike percentage is the new salary divided by the current salary, minus one. A 10% hike on 10 lakh gives 11 lakh a year, about 8,333 more each month. Going the other way, an offer of 13.5 lakh against a current 10 lakh is a 35% hike, a useful number when you negotiate or compare offers.",
+      "Inflation reduces what a raise is worth. The real hike is (1 + hike) divided by (1 + inflation), minus one, so a 10% raise with 5% inflation is a real raise of about 4.76%. If the hike is below inflation, the calculator warns that your pay buys less than before.",
+      "The projection shows the salary for each year if the same hike repeats, with a column in today's money when you set inflation, and the total growth over the period. Work with yearly or monthly figures in any currency. Nothing you type leaves your browser."
+    ],
+    "faq": [
+      [
+        "How do I calculate a salary hike percentage?",
+        "Subtract the current salary from the new salary, divide by the current salary and multiply by 100. For example, from 50,000 to 60,000 a month is (60,000 - 50,000) / 50,000 x 100 = 20%."
+      ],
+      [
+        "How do I calculate my new salary after a hike?",
+        "Multiply the current salary by 1 plus the hike divided by 100. A 12% hike on 8,00,000 gives 8,00,000 x 1.12 = 8,96,000."
+      ],
+      [
+        "What is a real salary hike?",
+        "It is the raise after inflation. With a 6% hike and 6% inflation the real hike is zero: your salary keeps pace with prices but buys nothing more."
+      ],
+      [
+        "Does the hike apply to CTC or in-hand salary?",
+        "Hikes are usually quoted on CTC. To see the in-hand effect in India, put the new CTC into the CTC to In-Hand Salary Calculator."
+      ]
+    ]
+  },
+  'meeting-planner': {
+    "title": "Meeting Planner Across Time Zones: Find Overlap Hours",
+    "desc": "Free meeting planner for time zones: compare up to 10 cities, see overlapping working hours, pick a time that suits everyone and get a calendar invite (.ics).",
+    "h1": "Meeting Planner for Time Zones",
+    "intro": "OneForAll Meeting Planner finds a meeting time that works for people in different countries. Add up to 10 cities or time zones and pick a date, and it shows each hour side by side, marks working hours, evenings and nights, and highlights the hours when everyone is at work.",
+    "steps": [
+      "Add the cities or time zones of everyone in the meeting. Your own zone is added first.",
+      "Pick the date and, if needed, change the working hours.",
+      "Read the shared working hours above the grid, or click any hour to select it.",
+      "Choose the meeting length, then copy the times for each city or download a calendar file (.ics)."
+    ],
+    "about": [
+      "Remote and global teams lose time working out who is awake when. The planner shows a 24-hour grid for the chosen date with one row per location. Every cell is calculated from the time zone rules in your browser, so daylight saving changes and half-hour zones such as India, Nepal and parts of Australia are always correct, and weekend days are marked.",
+      "When all locations share working hours, the planner names the shared window, for example 15:00-18:00 IST and 09:30-12:30 GMT. When no hour suits everyone, it shows the hours that suit the most people. Selecting a time lists the local date and time in each city, with next day and previous day labels.",
+      "The .ics file adds the meeting to Google Calendar, Outlook or Apple Calendar in each person's own time, and Copy text gives a plain list of local times to paste into chat or email. Your list of cities and your working hours are remembered in your browser."
+    ],
+    "faq": [
+      [
+        "How do I find a meeting time for India, UK and US teams?",
+        "Add Kolkata (or any Indian city), London and New York. India and the US East Coast barely overlap in normal working hours, so the planner shows the hours when two of the three are at work, usually India evening and US morning."
+      ],
+      [
+        "Does it handle daylight saving time?",
+        "Yes. Each hour is converted with the time zone rules for that exact date, so the gap between cities changes correctly in March and November, including the weeks when the US and Europe change on different dates."
+      ],
+      [
+        "Can I send the meeting as a calendar invite?",
+        "Yes. Download the .ics file and open it, or import it into your calendar. The start and end are stored in UTC, so every attendee sees their own local time."
+      ],
+      [
+        "Can I change working hours?",
+        "Yes. The default is 09:00 to 18:00. Change it once and it applies to every location."
+      ]
+    ]
+  },
 };

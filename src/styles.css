@@ -422,6 +422,7 @@ table.data th { background: var(--bg-sunk); position: sticky; top: 0; font-weigh
 .site-footer { border-top: 1px solid var(--border); padding: 40px 0 44px; color: var(--text-2); font-size: 14px; margin-top: 24px; }
 .footer-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 32px 56px; }
 .footer-about { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; max-width: 40ch; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .footer-links a { color: var(--text); font-weight: 550; }
 .footer-cats h2 { font-size: 12px; font-weight: 600; color: var(--text-3); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 12px; }
 .footer-cats ul { list-style: none; margin: 0; padding: 0; columns: 3; column-gap: 32px; }

@@ -114,7 +114,7 @@ export default {
     },
     "create": {
       "name": "Create & Design",
-      "blurb": "Make invoices, resumes, charts, calendars, certificates and graphics."
+      "blurb": "Make invoices, resumes, payslips, contracts, charts, calendars and certificates."
     },
     "web": {
       "name": "Web & SEO",
@@ -858,6 +858,10 @@ export default {
       "name": "Time Zone Converter",
       "desc": "Convert a time between cities and time zones, and find meeting times that work."
     },
+    "meeting-planner": {
+      "name": "Meeting Planner",
+      "desc": "Find a meeting time that works across time zones, see overlapping working hours and save it to your calendar."
+    },
     "loan-calculator": {
       "name": "Loan / EMI Calculator",
       "desc": "Monthly payment, total interest and a full amortization schedule for any loan."
@@ -869,6 +873,14 @@ export default {
     "tax-discount-calculator": {
       "name": "GST / VAT / Discount Calculator",
       "desc": "Add or remove GST, VAT or sales tax, and work out discounts and final prices."
+    },
+    "salary-calculator": {
+      "name": "CTC to In-Hand Salary Calculator",
+      "desc": "Turn an Indian CTC into monthly in-hand pay with PF, professional tax and income tax under the new and old regimes."
+    },
+    "salary-hike-calculator": {
+      "name": "Salary Hike Calculator",
+      "desc": "Work out a new salary from a hike %, the hike % of an offer, and the real raise after inflation."
     },
     "bmi-calculator": {
       "name": "BMI & Health Calculator",
@@ -949,6 +961,34 @@ export default {
     "label-maker": {
       "name": "Label & Sticker Sheet Maker",
       "desc": "Lay out address labels, name tags, barcodes or QR stickers on a printable sheet."
+    },
+    "nda-generator": {
+      "name": "NDA Generator",
+      "desc": "Make a mutual or one-way non-disclosure agreement from a form. Download as PDF or Word."
+    },
+    "service-agreement": {
+      "name": "Service Agreement Generator",
+      "desc": "Make a service or freelance contract with scope, fees, payment terms and IP. PDF or Word."
+    },
+    "sales-agreement": {
+      "name": "Sales Agreement Generator",
+      "desc": "Make a contract for the sale of goods with items, price, delivery and warranty. PDF or Word."
+    },
+    "partnership-agreement": {
+      "name": "Partnership Agreement Generator",
+      "desc": "Make a partnership agreement or deed with capital, profit shares and decision rules. PDF or Word."
+    },
+    "payslip-generator": {
+      "name": "Payslip Generator",
+      "desc": "Make salary slips with earnings, deductions, loss of pay and net pay in words. PDF or PNG."
+    },
+    "expense-report": {
+      "name": "Expense Report Maker",
+      "desc": "Make an expense claim with categories, advance and receipts attached as pages. PDF or CSV."
+    },
+    "resignation-letter": {
+      "name": "Resignation Letter Generator",
+      "desc": "Write a resignation letter with the notice period and last working day worked out. PDF, Word or email."
     },
     "collage-maker": {
       "name": "Photo Collage Maker",

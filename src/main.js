@@ -1,5 +1,5 @@
 import './styles.css';
-import { h, icon, errorMessage, formatBytes, presetStore, hooks, results } from './ui.js';
+import { h, icon, errorMessage, formatBytes, presetStore, hooks, results, pasteTarget } from './ui.js';
 import { CATEGORIES, TOOLS, toolById, catById } from './registry.js';
 import { CONVERSIONS, conversionBySlug } from './conversions.js';
 import { toolsForFile, TOOL_INPUTS, extOfName } from './filetypes.js';
@@ -241,7 +241,9 @@ function search(q) {
     const kw = fold(l.kw);
     const hay = fold(`${name} ${tool.desc} ${l.desc} ${kw} ${catById[tool.cat].name} ${tCat(catById[tool.cat]).name}`);
     if (!terms.every((w) => hay.includes(w))) return null;
-    let score = terms.reduce((s, w) => s + (name.includes(w) ? 2 : 0) + (kw.includes(w) ? 1 : 0), 0);
+    // Whole words count more than parts of words ("nda" should find NDA Generator before "calendar").
+    const words = new Set(`${name} ${kw}`.split(/[^\p{L}\p{N}]+/u));
+    let score = terms.reduce((s, w) => s + (name.includes(w) ? 2 : 0) + (kw.includes(w) ? 1 : 0) + (words.has(w) ? 3 : 0), 0);
     if (`${name} ${kw}`.includes(phrase)) score += 10;
     return { tool, score };
   }).filter(Boolean).sort((a, b) => b.score - a.score).map((x) => x.tool);
@@ -265,6 +267,8 @@ function smartDrop() {
   h('span', { class: 'btn btn-secondary btn-sm' }, icon('Upload', 16), t('dropAnyButton')),
   input);
 
+  zone.handleFiles = (files) => show(files);
+  pasteTarget(zone);
   function show(files) {
     if (!files.length) return;
     const f = files[0];

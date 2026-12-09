@@ -1041,6 +1041,11 @@ export default {
       "desc": "Converta horários entre cidades e fusos e encontre um horário para reuniões.",
       "kw": "fuso horário hora mundial utc gmt reunião"
     },
+    "meeting-planner": {
+      "name": "Planejador de reuniões",
+      "desc": "Encontre um horário de reunião entre fusos horários, veja o expediente em comum e salve no calendário.",
+      "kw": "planejador reunião fusos horários expediente calendário"
+    },
     "loan-calculator": {
       "name": "Calculadora de empréstimo / parcelas",
       "desc": "Parcela mensal, juros totais e tabela de amortização completa de qualquer empréstimo.",
@@ -1055,6 +1060,16 @@ export default {
       "name": "Calculadora de impostos / GST / desconto",
       "desc": "Adicione ou remova VAT, GST ou impostos e calcule descontos e preços finais.",
       "kw": "imposto gst vat icms desconto preço"
+    },
+    "salary-calculator": {
+      "name": "Calculadora de salário líquido a partir do CTC (Índia)",
+      "desc": "Converta um CTC indiano no salário líquido mensal com PF, imposto profissional e imposto de renda nos regimes novo e antigo.",
+      "kw": "ctc salário líquido índia imposto de renda calculadora"
+    },
+    "salary-hike-calculator": {
+      "name": "Calculadora de aumento salarial",
+      "desc": "Calcule o novo salário com um aumento em %, o aumento de uma oferta e o aumento real após a inflação.",
+      "kw": "aumento salarial reajuste porcentagem oferta inflação"
     },
     "bmi-calculator": {
       "name": "Calculadora de IMC e saúde",
@@ -1155,6 +1170,41 @@ export default {
       "name": "Criador de etiquetas e adesivos",
       "desc": "Monte etiquetas de endereço, crachás, códigos de barras ou QR em uma folha para imprimir.",
       "kw": "etiquetas adesivos pimaco endereço folha"
+    },
+    "nda-generator": {
+      "name": "Gerador de NDA (acordo de confidencialidade)",
+      "desc": "Crie um acordo de confidencialidade mútuo ou unilateral a partir de um formulário. Baixe em PDF ou Word.",
+      "kw": "acordo de confidencialidade nda modelo contrato"
+    },
+    "service-agreement": {
+      "name": "Gerador de contrato de prestação de serviços",
+      "desc": "Crie um contrato de serviços ou freelance com escopo, honorários, pagamento e propriedade intelectual. PDF ou Word.",
+      "kw": "contrato de prestação de serviços freelancer modelo"
+    },
+    "sales-agreement": {
+      "name": "Gerador de contrato de compra e venda",
+      "desc": "Crie um contrato de venda de mercadorias com itens, preço, entrega e garantia. PDF ou Word.",
+      "kw": "contrato de compra e venda mercadorias modelo"
+    },
+    "partnership-agreement": {
+      "name": "Gerador de contrato de sociedade",
+      "desc": "Crie um acordo de sócios com capital, divisão de lucros e regras de decisão. PDF ou Word.",
+      "kw": "acordo de sócios contrato de sociedade modelo"
+    },
+    "payslip-generator": {
+      "name": "Gerador de holerite",
+      "desc": "Crie holerites com proventos, descontos, faltas e salário líquido por extenso. PDF ou PNG.",
+      "kw": "holerite contracheque recibo de salário modelo"
+    },
+    "expense-report": {
+      "name": "Criador de relatório de despesas",
+      "desc": "Crie um relatório de despesas com categorias, adiantamento e recibos anexados como páginas. PDF ou CSV.",
+      "kw": "relatório despesas reembolso viagem recibos modelo"
+    },
+    "resignation-letter": {
+      "name": "Gerador de carta de demissão",
+      "desc": "Escreva uma carta de pedido de demissão com aviso prévio e último dia calculados. PDF, Word ou e-mail.",
+      "kw": "carta demissão pedido aviso prévio último dia modelo"
     },
     "collage-maker": {
       "name": "Criador de colagens",

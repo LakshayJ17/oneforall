@@ -1041,6 +1041,11 @@ export default {
       "desc": "Uhrzeiten zwischen Städten und Zeitzonen umrechnen und einen Termin für Meetings finden.",
       "kw": "zeitzone weltzeit utc gmt meeting uhrzeit"
     },
+    "meeting-planner": {
+      "name": "Meeting-Planer",
+      "desc": "Einen Termin über Zeitzonen hinweg finden, gemeinsame Arbeitszeiten sehen und im Kalender speichern.",
+      "kw": "meeting planer zeitzonen besprechung arbeitszeit überschneidung kalender"
+    },
     "loan-calculator": {
       "name": "Kreditrechner / Ratenrechner",
       "desc": "Monatliche Rate, Gesamtzinsen und vollständiger Tilgungsplan für jeden Kredit.",
@@ -1055,6 +1060,16 @@ export default {
       "name": "MwSt- / GST- / Rabattrechner",
       "desc": "MwSt, GST oder Steuer aufschlagen oder herausrechnen sowie Rabatte und Endpreise berechnen.",
       "kw": "mwst mehrwertsteuer gst steuer rabatt netto brutto"
+    },
+    "salary-calculator": {
+      "name": "CTC-Netto-Gehaltsrechner (Indien)",
+      "desc": "Ein indisches CTC in das monatliche Nettogehalt umrechnen, mit PF, Berufssteuer und Einkommensteuer im neuen und alten System.",
+      "kw": "ctc netto gehalt indien einkommensteuer rechner"
+    },
+    "salary-hike-calculator": {
+      "name": "Gehaltserhöhungsrechner",
+      "desc": "Neues Gehalt aus einer Erhöhung in %, die Erhöhung eines Angebots und die reale Erhöhung nach Inflation berechnen.",
+      "kw": "gehaltserhöhung lohnerhöhung prozent angebot inflation rechner"
     },
     "bmi-calculator": {
       "name": "BMI- und Gesundheitsrechner",
@@ -1155,6 +1170,41 @@ export default {
       "name": "Etiketten- und Aufkleber-Ersteller",
       "desc": "Adressetiketten, Namensschilder, Barcodes oder QR-Codes auf einem Druckbogen anordnen.",
       "kw": "etiketten aufkleber avery adresse druckbogen"
+    },
+    "nda-generator": {
+      "name": "NDA-Generator (Geheimhaltungsvereinbarung)",
+      "desc": "Eine gegenseitige oder einseitige Geheimhaltungsvereinbarung per Formular erstellen. Als PDF oder Word herunterladen.",
+      "kw": "geheimhaltungsvereinbarung vertraulichkeitsvereinbarung nda vorlage vertrag"
+    },
+    "service-agreement": {
+      "name": "Dienstleistungsvertrag-Generator",
+      "desc": "Einen Dienstleistungs- oder Freelancer-Vertrag mit Leistungen, Honorar, Zahlungsbedingungen und Rechten erstellen. PDF oder Word.",
+      "kw": "dienstleistungsvertrag freelancer vertrag beratervertrag vorlage"
+    },
+    "sales-agreement": {
+      "name": "Kaufvertrag-Generator",
+      "desc": "Einen Kaufvertrag für Waren mit Positionen, Preis, Lieferung und Gewährleistung erstellen. PDF oder Word.",
+      "kw": "kaufvertrag warenkauf vorlage vertrag"
+    },
+    "partnership-agreement": {
+      "name": "Gesellschaftsvertrag-Generator (Partnerschaft)",
+      "desc": "Einen Partnerschafts- oder Gesellschaftsvertrag mit Einlagen, Gewinnanteilen und Entscheidungsregeln erstellen. PDF oder Word.",
+      "kw": "gesellschaftsvertrag partnerschaftsvertrag gbr gründer vorlage"
+    },
+    "payslip-generator": {
+      "name": "Gehaltsabrechnung-Generator",
+      "desc": "Gehaltsabrechnungen mit Bezügen, Abzügen, unbezahlten Tagen und Nettolohn in Worten erstellen. PDF oder PNG.",
+      "kw": "gehaltsabrechnung lohnabrechnung lohnzettel vorlage mitarbeiter"
+    },
+    "expense-report": {
+      "name": "Spesenabrechnung erstellen",
+      "desc": "Eine Spesenabrechnung mit Kategorien, Vorschuss und Belegen als Seiten erstellen. PDF oder CSV.",
+      "kw": "spesenabrechnung reisekosten auslagen belege erstattung vorlage"
+    },
+    "resignation-letter": {
+      "name": "Kündigungsschreiben-Generator",
+      "desc": "Ein Kündigungsschreiben mit Kündigungsfrist und letztem Arbeitstag erstellen. PDF, Word oder E-Mail.",
+      "kw": "kündigung kündigungsschreiben arbeitnehmer kündigungsfrist vorlage"
     },
     "collage-maker": {
       "name": "Collage-Ersteller",

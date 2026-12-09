@@ -1041,6 +1041,11 @@ export default {
       "desc": "Convierte una hora entre ciudades y zonas horarias y encuentra horarios para reuniones.",
       "kw": "zona horaria hora mundial utc gmt reunión"
     },
+    "meeting-planner": {
+      "name": "Planificador de reuniones",
+      "desc": "Encuentra una hora de reunión entre zonas horarias, ve el horario laboral común y guárdala en tu calendario.",
+      "kw": "planificador reuniones zonas horarias horario laboral calendario"
+    },
     "loan-calculator": {
       "name": "Calculadora de préstamos / cuotas",
       "desc": "Cuota mensual, intereses totales y tabla de amortización completa de cualquier préstamo.",
@@ -1055,6 +1060,16 @@ export default {
       "name": "Calculadora de IVA / GST / descuentos",
       "desc": "Añade o quita IVA, GST o impuesto de venta y calcula descuentos y precios finales.",
       "kw": "iva gst impuesto descuento precio margen"
+    },
+    "salary-calculator": {
+      "name": "Calculadora de salario neto desde CTC (India)",
+      "desc": "Convierte un CTC indio en el salario neto mensual con PF, impuesto profesional e impuesto sobre la renta en los regímenes nuevo y antiguo.",
+      "kw": "ctc salario neto india impuesto renta calculadora"
+    },
+    "salary-hike-calculator": {
+      "name": "Calculadora de aumento de sueldo",
+      "desc": "Calcula el nuevo sueldo con un aumento en %, el aumento de una oferta y el aumento real tras la inflación.",
+      "kw": "aumento sueldo subida salarial porcentaje oferta inflación"
     },
     "bmi-calculator": {
       "name": "Calculadora de IMC y salud",
@@ -1155,6 +1170,41 @@ export default {
       "name": "Creador de etiquetas y pegatinas",
       "desc": "Diseña etiquetas de dirección, identificadores, códigos de barras o QR en hojas imprimibles.",
       "kw": "etiquetas pegatinas avery dirección hoja"
+    },
+    "nda-generator": {
+      "name": "Generador de NDA (acuerdo de confidencialidad)",
+      "desc": "Crea un acuerdo de confidencialidad mutuo o unilateral desde un formulario. Descárgalo en PDF o Word.",
+      "kw": "acuerdo de confidencialidad nda plantilla contrato"
+    },
+    "service-agreement": {
+      "name": "Generador de contrato de servicios",
+      "desc": "Crea un contrato de servicios o freelance con alcance, honorarios, condiciones de pago y propiedad intelectual. PDF o Word.",
+      "kw": "contrato de servicios freelance consultoría plantilla"
+    },
+    "sales-agreement": {
+      "name": "Generador de contrato de compraventa",
+      "desc": "Crea un contrato de compraventa de bienes con artículos, precio, entrega y garantía. PDF o Word.",
+      "kw": "contrato de compraventa venta de bienes plantilla"
+    },
+    "partnership-agreement": {
+      "name": "Generador de acuerdo de sociedad",
+      "desc": "Crea un acuerdo de socios con aportaciones, reparto de beneficios y reglas de decisión. PDF o Word.",
+      "kw": "acuerdo de socios contrato de sociedad pacto de socios plantilla"
+    },
+    "payslip-generator": {
+      "name": "Generador de nóminas",
+      "desc": "Crea nóminas con devengos, deducciones, días no pagados y neto en letras. PDF o PNG.",
+      "kw": "nómina recibo de sueldo plantilla empleado"
+    },
+    "expense-report": {
+      "name": "Creador de informe de gastos",
+      "desc": "Crea una nota de gastos con categorías, anticipo y recibos añadidos como páginas. PDF o CSV.",
+      "kw": "informe gastos reembolso viaje recibos plantilla"
+    },
+    "resignation-letter": {
+      "name": "Generador de carta de renuncia",
+      "desc": "Escribe una carta de renuncia con el preaviso y el último día de trabajo calculados. PDF, Word o correo.",
+      "kw": "carta renuncia dimisión preaviso último día plantilla"
     },
     "collage-maker": {
       "name": "Creador de collages",

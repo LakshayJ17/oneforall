@@ -1041,6 +1041,11 @@ export default {
       "desc": "Konversi jam antar kota dan zona waktu, dan cari jam rapat yang cocok.",
       "kw": "zona waktu jam dunia utc gmt wib rapat"
     },
+    "meeting-planner": {
+      "name": "Perencana Rapat",
+      "desc": "Cari waktu rapat lintas zona waktu, lihat jam kerja yang sama, dan simpan ke kalender.",
+      "kw": "perencana rapat zona waktu jam kerja jadwal kalender"
+    },
     "loan-calculator": {
       "name": "Kalkulator pinjaman / cicilan",
       "desc": "Cicilan bulanan, total bunga, dan tabel amortisasi lengkap untuk pinjaman apa pun.",
@@ -1055,6 +1060,16 @@ export default {
       "name": "Kalkulator pajak / PPN / GST / diskon",
       "desc": "Tambah atau keluarkan PPN, GST, atau pajak, dan hitung diskon serta harga akhir.",
       "kw": "pajak ppn gst vat diskon harga"
+    },
+    "salary-calculator": {
+      "name": "Kalkulator Gaji Bersih dari CTC (India)",
+      "desc": "Ubah CTC India menjadi gaji bersih bulanan dengan PF, pajak profesi, dan pajak penghasilan rezim baru dan lama.",
+      "kw": "ctc gaji bersih india pajak penghasilan kalkulator"
+    },
+    "salary-hike-calculator": {
+      "name": "Kalkulator Kenaikan Gaji",
+      "desc": "Hitung gaji baru dari kenaikan %, persentase kenaikan dari tawaran, dan kenaikan riil setelah inflasi.",
+      "kw": "kenaikan gaji persen tawaran inflasi kalkulator"
     },
     "bmi-calculator": {
       "name": "Kalkulator BMI dan kesehatan",
@@ -1155,6 +1170,41 @@ export default {
       "name": "Pembuat label dan stiker",
       "desc": "Atur label alamat, name tag, barcode, atau kode QR di lembar siap cetak.",
       "kw": "label stiker alamat name tag lembar"
+    },
+    "nda-generator": {
+      "name": "Pembuat NDA (perjanjian kerahasiaan)",
+      "desc": "Buat perjanjian kerahasiaan dua arah atau satu arah dari formulir. Unduh sebagai PDF atau Word.",
+      "kw": "perjanjian kerahasiaan nda template kontrak"
+    },
+    "service-agreement": {
+      "name": "Pembuat perjanjian jasa",
+      "desc": "Buat kontrak jasa atau freelance dengan lingkup kerja, biaya, syarat pembayaran dan hak kekayaan intelektual. PDF atau Word.",
+      "kw": "kontrak jasa freelance konsultan template"
+    },
+    "sales-agreement": {
+      "name": "Pembuat perjanjian jual beli",
+      "desc": "Buat perjanjian jual beli barang dengan daftar barang, harga, pengiriman dan garansi. PDF atau Word.",
+      "kw": "perjanjian jual beli kontrak penjualan template"
+    },
+    "partnership-agreement": {
+      "name": "Pembuat perjanjian kemitraan",
+      "desc": "Buat perjanjian kemitraan dengan modal, pembagian keuntungan dan aturan keputusan. PDF atau Word.",
+      "kw": "perjanjian kemitraan perjanjian pendiri template"
+    },
+    "payslip-generator": {
+      "name": "Pembuat slip gaji",
+      "desc": "Buat slip gaji dengan pendapatan, potongan, hari tidak dibayar dan gaji bersih terbilang. PDF atau PNG.",
+      "kw": "slip gaji template karyawan penggajian"
+    },
+    "expense-report": {
+      "name": "Pembuat Laporan Pengeluaran",
+      "desc": "Buat klaim pengeluaran dengan kategori, uang muka, dan kuitansi sebagai halaman. PDF atau CSV.",
+      "kw": "laporan pengeluaran reimburse klaim perjalanan kuitansi"
+    },
+    "resignation-letter": {
+      "name": "Pembuat Surat Pengunduran Diri",
+      "desc": "Tulis surat pengunduran diri dengan masa pemberitahuan dan hari kerja terakhir yang dihitung. PDF, Word, atau email.",
+      "kw": "surat pengunduran diri resign masa pemberitahuan hari terakhir"
     },
     "collage-maker": {
       "name": "Pembuat kolase",

@@ -312,4 +312,194 @@ export default {
       ['Can I use a sheet that is partly used?', 'Yes. Set Labels already used on the first sheet, and printing starts after them.'],
     ],
   },
+
+  'nda-generator': {
+    title: 'NDA Generator: Free Non-Disclosure Agreement Template',
+    desc: 'Make a mutual or one-way NDA free in your browser. Fill in the parties, purpose and term, then download a ready-to-sign PDF or Word file. No sign-up.',
+    h1: 'Free NDA Generator',
+    intro: 'OneForAll NDA Generator is a free tool that builds a non-disclosure agreement from a short form in your browser. Choose a mutual or one-way NDA, enter both parties, the purpose and how long information stays confidential, and download it as PDF, Word or plain text.',
+    steps: [
+      'Choose Mutual or One-way under Type of NDA.',
+      'Enter both parties, the purpose of sharing information and the time periods.',
+      'Set the governing law and the city for disputes, and add witness lines or extra terms if you need them.',
+      'Check that no blanks in [brackets] are left, then click Download PDF or Word (.docx).',
+    ],
+    about: [
+      'A non-disclosure agreement protects information you share before a deal: with an investor, a manufacturer, a freelancer or a possible partner. The template covers the definition of confidential information, the usual exclusions, how the receiver must protect it, disclosure required by law, returning or destroying information, no licence, the term, and remedies such as an injunction.',
+      'Optional parts include a no-poaching clause, keeping trade secrets confidential for as long as they stay secret, and lines for two witnesses. Each party can be a company, a firm or LLP, or an individual. The preview updates as you type and counts any blanks still to fill in, and the Word file can be edited further.',
+      'The wording is a general plain-English template, not legal advice. Laws differ between countries and states, and some places require stamp duty or other formalities, so have a lawyer review agreements that matter. Your draft is saved in your browser and never uploaded.',
+    ],
+    faq: [
+      ['What is the difference between a mutual and a one-way NDA?', 'In a mutual NDA both parties share confidential information and both must protect it. In a one-way NDA only the disclosing party shares information, and only the receiving party has obligations.'],
+      ['Can I edit the NDA after downloading it?', 'Yes. Download the Word (.docx) version and edit it in Microsoft Word, Google Docs or LibreOffice. You can also add your own terms in the Additional terms box before downloading.'],
+      ['Is an NDA made with this tool legally binding?', 'An NDA signed by both parties is usually a binding contract, but rules on formalities such as stamp duty differ by country. The template is not legal advice, so ask a lawyer for important deals.'],
+      ['Is my information uploaded?', 'No. The agreement is put together in your browser, and the draft is saved only on your device.'],
+    ],
+  },
+
+  'service-agreement': {
+    title: 'Service Agreement Generator: Free Contract Template',
+    desc: 'Create a service or freelance contract free: scope, fees, invoicing, IP ownership, confidentiality and termination. Download PDF or Word. No sign-up.',
+    h1: 'Service Agreement Generator',
+    intro: 'OneForAll Service Agreement Generator is a free tool that builds a service or freelance contract in your browser. You describe the services and deliverables, choose a fixed fee, hourly rate or monthly retainer, set payment and ownership terms, and download the agreement as PDF, Word or plain text.',
+    steps: [
+      'Enter the Client and the Service Provider, each as a company, firm or individual.',
+      'List the services and deliverables, one per line, and choose when the agreement starts and ends.',
+      'Pick the fee type, amount, currency and invoicing, then choose who owns the work and which optional clauses to include.',
+      'Set the governing law and dispute method, then click Download PDF or Word (.docx).',
+    ],
+    about: [
+      'A written service agreement prevents the most common freelance and agency disputes: unclear scope, late payment and who owns the work. This template covers services and deliverables, term, fees and invoicing, client responsibilities and change requests, independent contractor status, intellectual property, termination and what is paid when the work stops.',
+      'Options include a deposit before work starts, interest on late payments, reimbursed expenses, tax on top of fees (GST, VAT or sales tax), a confidentiality clause, a limit of liability to 12 months of fees, and a no-poaching clause. The Client can own the work after paying, or the provider can keep it and give the Client a licence.',
+      'It suits freelancers, consultants, agencies and the companies that hire them. It is a general template, not legal advice, so have important contracts reviewed. The draft is saved on your device and nothing is uploaded.',
+    ],
+    faq: [
+      ['Can I use this as a freelance contract?', 'Yes. Set the Service Provider as an individual, list your services and deliverables, and choose a fixed fee, hourly rate or monthly retainer.'],
+      ['Who owns the work under this agreement?', 'You choose. With Client owns it after paying, the rights pass to the Client once the fees are paid in full. With the other option, the provider keeps ownership and the Client gets a permanent licence to use the work.'],
+      ['Can I ask for a deposit?', 'Yes. With a fixed fee, choose Deposit, then balance on completion and set the deposit percentage. The amounts are calculated and written into the payment clause.'],
+      ['Does it include taxes like GST or VAT?', 'You can state that fees are plus tax, which makes the client pay GST, VAT or sales tax on top, or that fees already include tax.'],
+    ],
+  },
+
+  'sales-agreement': {
+    title: 'Sales Agreement Generator: Sale of Goods Contract',
+    desc: 'Make a sale of goods agreement free: list items and prices, set payment, delivery, inspection, ownership and warranty. Download PDF or Word. No upload.',
+    h1: 'Sales Agreement Generator',
+    intro: 'OneForAll Sales Agreement Generator is a free tool that builds a contract for selling goods in your browser. You list the goods with quantities and prices, choose how and when the buyer pays, set delivery, inspection, ownership and warranty terms, and download it as PDF, Word or plain text.',
+    steps: [
+      'Enter the Seller and the Buyer.',
+      'Add each item with its quantity and unit price, plus any delivery charge; the total is calculated for you.',
+      'Choose the payment terms, delivery date and address, inspection period, when ownership passes and the warranty.',
+      'Set the governing law, then click Download PDF or Word (.docx).',
+    ],
+    about: [
+      'A sales agreement records exactly what is being sold, for how much and on what terms, which protects both the seller and the buyer in a business sale of goods such as furniture, equipment, stock or machinery. The goods are shown in a table with line amounts, delivery and the total price.',
+      'Payment can be in full before delivery, a deposit with the balance on delivery, in full on delivery, or within a set number of days after delivery. The template covers delivery or collection, inspection and rejection of faulty goods, ownership passing on payment or on delivery, risk, a warranty against defects or sale as is, a cap on liability, termination and events outside either party\'s control.',
+      'It is a general template for business sales, not legal advice. Consumer sales and sales of land, vehicles or shares often have extra legal rules, so check local law. Everything is prepared in your browser and saved only on your device.',
+    ],
+    faq: [
+      ['What is the difference between a sales agreement and an invoice?', 'An invoice asks for payment for a sale. A sales agreement sets the terms of the sale before it happens: delivery, inspection, ownership, warranty and what happens if something goes wrong.'],
+      ['When does the buyer own the goods?', 'You choose: ownership passes after full payment, which protects the seller, or on delivery. Risk of loss passes to the buyer on delivery in both cases.'],
+      ['Can I sell goods as is, with no warranty?', 'Yes. Choose Sold as is under Warranty. The seller still confirms it has the right to sell the goods.'],
+      ['Can I use it for a car or property sale?', 'It is written for the sale of goods between businesses. Vehicles, land and shares usually need extra documents and registration, so use a specific form for those.'],
+    ],
+  },
+
+  'partnership-agreement': {
+    title: 'Partnership Agreement Generator: Free Deed Template',
+    desc: 'Create a partnership agreement or deed free: partners, capital, profit shares, decisions, banking, exit and dissolution. Download PDF or Word.',
+    h1: 'Partnership Agreement Generator',
+    intro: 'OneForAll Partnership Agreement Generator is a free tool that builds a partnership agreement, also called a partnership deed, in your browser. You add the partners with their capital and profit shares, set how decisions and bank payments are approved, and download the agreement as PDF, Word or plain text.',
+    steps: [
+      'Enter the partnership name, its business and its principal place of business.',
+      'Add each partner with their address, capital contribution and profit share; the shares should add up to 100%.',
+      'Choose how decisions are made, who approves bank payments, the spending limit and the notice period for leaving.',
+      'Set the governing law, then click Download PDF or Word (.docx).',
+    ],
+    about: [
+      'A partnership agreement sets out how partners run a business together before any disagreement starts. This template covers the firm name and business, start and duration, capital contributions, profit and loss sharing, management and the decisions that need every partner, partners\' duties, the bank account and books, new partners, a partner leaving or dying, and dissolution.',
+      'You can add any number of partners, and the tool checks that profit shares add up to 100%. Options include partner salaries only with everyone\'s agreement, a ban on competing businesses, the financial year end, and how long the firm has to pay out a partner who leaves.',
+      'In some countries a partnership deed needs stamp duty or registration, for example under the Indian Partnership Act. This is a general template, not legal advice, so check local rules. The draft stays on your device.',
+    ],
+    faq: [
+      ['Is a partnership agreement the same as a partnership deed?', 'Yes. Partnership deed is the common name in India and some other countries. The document is the same: it records the partners, capital, profit shares and rules of the firm.'],
+      ['How many partners can I add?', 'At least two and as many as you need. Each partner gets their own capital amount, profit share and signature block.'],
+      ['What happens if a partner leaves?', 'The template gives a notice period, lets the remaining partners continue the business, and pays the leaving partner their capital and profit share within the number of months you set.'],
+      ['Do I need to register the partnership?', 'It depends on your country. In India, registration with the Registrar of Firms is optional but useful, and the deed is usually printed on stamp paper. Check the rules where you are.'],
+    ],
+  },
+
+  'payslip-generator': {
+    title: 'Payslip Generator: Free Salary Slip Maker Online',
+    desc: 'Make salary slips free in your browser: earnings, deductions, loss of pay days and net pay in words. Add your logo and download PDF or PNG.',
+    h1: 'Free Payslip Generator',
+    intro: 'OneForAll Payslip Generator is a free salary slip maker that runs in your browser. Enter the company and employee details, the earnings and deductions for the month, and the paid days, and it calculates gross pay, net pay and the amount in words, ready to download as a PDF or PNG.',
+    steps: [
+      'Add the company name, address and an optional logo.',
+      'Pick the month, then enter the working days and paid days.',
+      'Fill in the employee details, the full-month earnings and the deductions.',
+      'Click Download PDF, and use Next month to make the following payslip with the same details.',
+    ],
+    about: [
+      'Founders and small businesses need payslips for employees to show banks, landlords and visa offices. Each payslip lists the employee details, an earnings table and a deductions table side by side, gross earnings, total deductions, net pay, and net pay in words in the Indian lakh and crore style for rupees or the international style for other currencies.',
+      'With Reduce earnings for unpaid days turned on, earnings are scaled by paid days divided by working days, and loss of pay days are shown. You can rename or add any earning or deduction (basic salary, HRA, bonus, PF, professional tax, TDS), round to whole numbers, choose from 21 currencies and set an accent colour.',
+      'Salary details never leave your device: the draft is saved in your browser for next month. The tool does not calculate tax or PF for you, so check deductions against your local rules.',
+    ],
+    faq: [
+      ['How is loss of pay calculated?', 'Each earning is multiplied by paid days divided by working days. For example, with 30 working days and 28 paid days, a basic salary of 30,000 becomes 28,000. Deductions are not reduced.'],
+      ['Does it calculate PF or income tax automatically?', 'No. You enter the deduction amounts, because rates and rules differ by country and by employee. Check them with your accountant or payroll rules.'],
+      ['Can I make payslips for several months?', 'Yes. After downloading one, click Next month: the details stay, the month moves forward and the working days are set for the new month.'],
+      ['Is the salary information private?', 'Yes. The payslip is built in your browser and the draft is saved only on your device. Nothing is uploaded.'],
+    ],
+  },
+  'expense-report': {
+    "title": "Expense Report Maker: Free Reimbursement Claim Form",
+    "desc": "Make an expense report free: list expenses by category, subtract the advance, attach receipt photos and PDFs as pages, and download a PDF or CSV.",
+    "h1": "Free Expense Report Maker",
+    "intro": "OneForAll Expense Report Maker builds a reimbursement claim in your browser. Add each expense with its date, category and amount, attach the receipt photo or PDF, and download one PDF with the summary, totals, advance, amount to reimburse in words and every receipt as a page after it.",
+    "steps": [
+      "Fill in your name, employee ID, department, approver and the trip or purpose.",
+      "Add each expense: date, category, description and amount.",
+      "Attach a receipt to each line as a photo (JPG, PNG, WebP or HEIC) or a PDF.",
+      "Enter any advance you received, then download the PDF, or a CSV for your finance team."
+    ],
+    "about": [
+      "Employees claiming travel, cab, hotel, meal or client expenses need a clean report their manager can approve. The report shows a numbered table of expenses, a summary by category, the total, the advance already received and the amount to reimburse, or the amount to return when the advance was larger, with the figure in words and signature lines for employee and approver.",
+      "Receipts are added after the report, one per page, each with a caption that names its line, so finance can match every bill. Receipts in PDF keep all their pages. Phone photos in HEIC are converted in your browser.",
+      "Nothing is uploaded. The text of the report is saved as a draft in your browser, but receipts are kept only while the page is open, so add them again after a reload."
+    ],
+    "faq": [
+      [
+        "How do I attach receipts to an expense report?",
+        "Use the receipt button on each expense line to add a photo or PDF. When you download, every receipt is added as a page after the report with a caption such as Receipt for line 3."
+      ],
+      [
+        "What if my advance is more than my expenses?",
+        "The report then shows Amount to return instead of Amount to reimburse, with the difference and the amount in words."
+      ],
+      [
+        "Can I open the expenses in Excel?",
+        "Yes. Download the CSV: it has one row per expense plus the total, advance and balance, and opens in Excel or Google Sheets."
+      ],
+      [
+        "Are my receipts uploaded anywhere?",
+        "No. The PDF is built in your browser. Receipts are not even saved in the draft, so they stay only in the open page."
+      ]
+    ]
+  },
+  'resignation-letter': {
+    "title": "Resignation Letter Generator: Free Template with Notice",
+    "desc": "Write a resignation letter free: standard, short, with a reason, early release or retirement. Last working day worked out. PDF, Word or email.",
+    "h1": "Free Resignation Letter Generator",
+    "intro": "OneForAll Resignation Letter Generator writes a polite, professional resignation letter in your browser. Enter your details, your manager and the notice period, and it works out your last working day, fills in the wording for the type of letter you need, and gives you a PDF, a Word file or ready-to-send email text.",
+    "steps": [
+      "Enter your name, job title, company and the manager or HR person it goes to.",
+      "Set the date of the letter and the notice period in days, weeks or months.",
+      "Pick the letter type: standard, short, with a reason, shorter notice request or retirement.",
+      "Edit the paragraphs if you want, then download a PDF or Word file, or copy it as an email."
+    ],
+    "about": [
+      "A resignation letter should state that you are resigning, your last working day, thanks for the time at the company and an offer to hand over your work. This generator writes those paragraphs for five situations, including a request to be relieved early that offers a notice buyout or leave adjustment, and a retirement letter.",
+      "The last working day is counted from the date of the letter: days and weeks are added as calendar days, and months keep the same day of the month. You can type a different date if your contract counts notice another way. Placeholders in [brackets] are counted, so you can see what still needs your words.",
+      "Choose a classic, modern or formal letter design on A4 or US Letter, then download a PDF to print and sign, or a Word file to edit further. The letter stays in your browser and is saved as a draft only on your device, ready when you come back."
+    ],
+    "faq": [
+      [
+        "How do I calculate my last working day?",
+        "Add the notice period to the date of your letter. For example, a letter dated 10 December 2026 with 30 days notice gives 9 January 2027, and with 2 months notice gives 10 February 2027. Check your contract, as some companies count differently."
+      ],
+      [
+        "Can I ask to leave before my notice period ends?",
+        "Yes. Choose the shorter notice request type. It asks for an earlier release and offers to discuss a notice buyout or adjusting leave against the notice period."
+      ],
+      [
+        "Should I give a reason for resigning?",
+        "It is not required. The standard and short letters give no reason. Use the With a reason type if you want to mention a new role, higher studies, relocation, family or health."
+      ],
+      [
+        "Can I send the resignation by email?",
+        "Yes. Copy as email gives a subject line such as Resignation - your name, job title and the letter as plain text to paste into your email."
+      ]
+    ]
+  },
 };

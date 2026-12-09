@@ -73,7 +73,7 @@ npm run dev          # http://localhost:5173
 ## 4. Tool catalogue
 
 <!-- catalogue:start -->
-**315 tools in 14 categories** and **93 conversion pages**. Each tool lives at `/<id>` (for example `/merge-pdf`).
+**325 tools in 14 categories** and **93 conversion pages**. Each tool lives at `/<id>` (for example `/merge-pdf`).
 
 | Category | Tools |
 |---|---|
@@ -85,8 +85,8 @@ npm run dev          # http://localhost:5173
 | Archive | 5 |
 | 3D | 2 |
 | Text & Writing | 24 |
-| Calculators | 17 |
-| Create & Design | 14 |
+| Calculators | 20 |
+| Create & Design | 21 |
 | Developer & Data | 32 |
 | Web & SEO | 13 |
 | Security & Privacy | 13 |
@@ -361,7 +361,7 @@ Count, clean, sort, transform, encode and compare text.
 | Text Repeater & Reverser | `/text-repeater` | Repeat text many times, reverse it, flip it upside down or mirror words. |
 | Columns, Prefix & Join Tools | `/line-tools` | Add prefixes or suffixes, join or split lines, extract columns and wrap text. |
 
-### Calculators (17)
+### Calculators (20)
 
 Unit, currency, date, finance, health and math calculators.
 
@@ -373,9 +373,12 @@ Unit, currency, date, finance, health and math calculators.
 | Age Calculator | `/age-calculator` | Exact age in years, months and days, next birthday and total days lived. |
 | Date Calculator | `/date-calculator` | Days between two dates, add or subtract days, working days and week numbers. |
 | Time Zone Converter | `/time-zone-converter` | Convert a time between cities and time zones, and find meeting times that work. |
+| Meeting Planner | `/meeting-planner` | Find a meeting time that works across time zones, see overlapping working hours and save it to your calendar. |
 | Loan / EMI Calculator | `/loan-calculator` | Monthly payment, total interest and a full amortization schedule for any loan. |
 | Compound Interest & SIP Calculator | `/investment-calculator` | Growth of savings and monthly investments with compound interest, with a year-by-year table. |
 | GST / VAT / Discount Calculator | `/tax-discount-calculator` | Add or remove GST, VAT or sales tax, and work out discounts and final prices. |
+| CTC to In-Hand Salary Calculator | `/salary-calculator` | Turn an Indian CTC into monthly in-hand pay with PF, professional tax and income tax under the new and old regimes. |
+| Salary Hike Calculator | `/salary-hike-calculator` | Work out a new salary from a hike %, the hike % of an offer, and the real raise after inflation. |
 | BMI & Health Calculator | `/bmi-calculator` | BMI, BMR, daily calories, ideal weight and body fat estimates. |
 | Scientific Calculator | `/scientific-calculator` | A full scientific calculator with history, functions, constants and keyboard input. |
 | Tip & Bill Split Calculator | `/tip-split-calculator` | Work out the tip and split a bill fairly between any number of people. |
@@ -385,9 +388,9 @@ Unit, currency, date, finance, health and math calculators.
 | GPA & Grade Calculator | `/grade-calculator` | GPA, CGPA, weighted grades, percentage and the marks needed on a final. |
 | Timer, Stopwatch & Pomodoro | `/timer-stopwatch` | Countdown timer, stopwatch with laps and a Pomodoro focus timer with alerts. |
 
-### Create & Design (14)
+### Create & Design (21)
 
-Make invoices, resumes, charts, calendars, certificates and graphics.
+Make invoices, resumes, payslips, contracts, charts, calendars and certificates.
 
 | Tool | URL | What it does |
 |---|---|---|
@@ -405,6 +408,13 @@ Make invoices, resumes, charts, calendars, certificates and graphics.
 | Text to Handwriting | `/text-to-handwriting` | Turn typed text into realistic handwritten pages on lined or plain paper. |
 | Flashcard Maker | `/flashcard-maker` | Make flashcards from a list or CSV, study them, and print as PDF. |
 | Label & Sticker Sheet Maker | `/label-maker` | Lay out address labels, name tags, barcodes or QR stickers on a printable sheet. |
+| NDA Generator | `/nda-generator` | Make a mutual or one-way non-disclosure agreement from a form. Download as PDF or Word. |
+| Service Agreement Generator | `/service-agreement` | Make a service or freelance contract with scope, fees, payment terms and IP. PDF or Word. |
+| Sales Agreement Generator | `/sales-agreement` | Make a contract for the sale of goods with items, price, delivery and warranty. PDF or Word. |
+| Partnership Agreement Generator | `/partnership-agreement` | Make a partnership agreement or deed with capital, profit shares and decision rules. PDF or Word. |
+| Payslip Generator | `/payslip-generator` | Make salary slips with earnings, deductions, loss of pay and net pay in words. PDF or PNG. |
+| Expense Report Maker | `/expense-report` | Make an expense claim with categories, advance and receipts attached as pages. PDF or CSV. |
+| Resignation Letter Generator | `/resignation-letter` | Write a resignation letter with the notice period and last working day worked out. PDF, Word or email. |
 
 ### Developer & Data (32)
 

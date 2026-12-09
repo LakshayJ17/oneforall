@@ -343,7 +343,7 @@ export function dropzone({ accept = '*', multiple = false, label, hint, onFiles,
   },
   h('div', { class: 'dz-icon' }, icon(compact ? 'Plus' : 'Upload', compact ? 20 : 32)),
   h('div', { class: 'dz-label' }, label || (multiple ? 'Choose files' : 'Choose a file')),
-  compact ? null : h('div', { class: 'dz-sub' }, 'or drop ', multiple ? 'them' : 'it', ' here'),
+  compact ? null : h('div', { class: 'dz-sub' }, 'or drop ', multiple ? 'them' : 'it', ' here', canPaste() ? ` or paste (${pasteKeys()})` : ''),
   compact ? null : h('span', { class: 'btn btn-primary dz-btn', 'aria-hidden': 'true' }, icon('FolderOpen', 18), multiple ? 'Browse files' : 'Browse'),
   hint ? h('div', { class: 'dz-hint' }, hint) : null,
   inputEl, errEl);
@@ -359,7 +359,45 @@ export function dropzone({ accept = '*', multiple = false, label, hint, onFiles,
   }
   zone.handleFiles = handle;
   zone.open = () => inputEl.click();
+  pasteTarget(zone);
   return zone;
+}
+
+/* Paste (Ctrl/Cmd+V) adds copied files or screenshots to the upload box on the page.
+   One listener for the whole app; tools with their own paste handling call preventDefault and win. */
+let pasteReady = false, lastZone = null;
+const canPaste = () => typeof matchMedia === 'function' && matchMedia('(pointer: fine)').matches;
+const pasteKeys = () => (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? 'Cmd+V' : 'Ctrl+V');
+function pastedName(f) {
+  if (f.name && !/^image\.(png|jpe?g|gif|webp|bmp|tiff?)$/i.test(f.name)) return f;
+  const d = new Date(), p = (n) => String(n).padStart(2, '0');
+  const ext = (f.type.split('/')[1] || 'png').replace('jpeg', 'jpg').replace(/\+.*/, '');
+  return new File([f], `pasted-image-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.${ext}`, { type: f.type, lastModified: Date.now() });
+}
+/** Register an element with a handleFiles(files[]) method as a paste target. */
+export function pasteTarget(zone) {
+  const mark = () => { lastZone = zone; };
+  zone.addEventListener('pointerenter', mark);
+  zone.addEventListener('focusin', mark);
+  if (pasteReady || typeof window === 'undefined') return;
+  pasteReady = true;
+  window.addEventListener('paste', (e) => {
+    if (e.defaultPrevented) return;
+    const el = e.target instanceof Element ? e.target : document.activeElement;
+    // In a text field, text on the clipboard (including a copied file's name) stays a normal paste.
+    const typing = el?.closest?.('input:not([type=file]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), textarea, select, [contenteditable]:not([contenteditable="false"])');
+    if (typing && (e.clipboardData?.types || []).some((t) => t === 'text/plain' || t === 'text/html')) return;
+    let files = [...(e.clipboardData?.files || [])];
+    if (!files.length) files = [...(e.clipboardData?.items || [])].filter((i) => i.kind === 'file').map((i) => i.getAsFile()).filter(Boolean);
+    if (!files.length) return;
+    const zones = [...document.querySelectorAll('.dropzone, .smart-drop')].filter((z) => z.handleFiles && z.getClientRects().length && !z.closest('[hidden], [inert]'));
+    if (!zones.length) return;
+    const zone = zones.find((z) => z.contains(document.activeElement)) || (zones.includes(lastZone) ? lastZone : zones[0]);
+    e.preventDefault();
+    zone.classList.add('over');
+    setTimeout(() => zone.classList.remove('over'), 350);
+    zone.handleFiles(files.map(pastedName));
+  });
 }
 
 /* ------------------------------------------------------------------ */

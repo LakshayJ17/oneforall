@@ -101,23 +101,24 @@ export const CATEGORY = {
     ],
   },
   calc: {
-    title: 'Free Online Calculators: Unit, Date, Finance and Health',
-    desc: 'Free calculators for units, dates, age, percentages, loans, BMI and more. Free, no sign-up, and they work right in your browser.',
+    title: 'Free Online Calculators: Unit, Date, Salary and Finance',
+    desc: 'Free calculators for units, dates, salary and tax, percentages, loans, BMI and time zones. No sign-up, and they work right in your browser.',
     h1: 'Free Online Calculators',
-    intro: 'OneForAll has {n} free calculators that run in your browser, covering unit conversion, dates and age, percentages, loans and interest, and health measures such as BMI.',
+    intro: 'OneForAll has {n} free calculators that run in your browser, covering unit conversion, dates and age, salary, hikes and income tax, percentages, loans and interest, meeting times across time zones, and health measures such as BMI.',
     faq: [
       ['Are the calculators free?', 'Yes. Every calculator is free and needs no sign-up.'],
       ['Do the calculators work offline?', 'Yes, once the page has loaded. Currency Converter needs a connection only to refresh its daily exchange rates, and keeps the last ones it downloaded.'],
     ],
   },
   create: {
-    title: 'Free Online Makers: Invoice, Resume, Chart and Calendar',
-    desc: 'Make invoices, resumes, charts, calendars, certificates and graphics free in your browser. Download as PDF or image with no sign-up and no watermark.',
+    title: 'Free Online Makers: Invoice, Resume, Contract and Payslip',
+    desc: 'Make invoices, resumes, payslips, expense reports, NDAs and contracts, charts and certificates free in your browser. PDF or Word, no sign-up.',
     h1: 'Free Online Create and Design Tools',
-    intro: 'OneForAll has {n} free makers that run in your browser: build invoices, resumes, charts, calendars, certificates and graphics from simple forms, then download them as PDF or image files with no sign-up and no watermark.',
+    intro: 'OneForAll has {n} free makers that run in your browser: build invoices, resumes, payslips, expense reports, resignation letters, NDAs, service, sales and partnership agreements, charts, calendars and certificates from simple forms, then download them as PDF, Word or image files with no sign-up and no watermark.',
     faq: [
       ['Can I make a resume for free without signing up?', 'Yes. Resume / CV Builder works in your browser and downloads a PDF with no account and no watermark.'],
       ['Is my information saved anywhere?', 'What you type stays in your browser on your device. It is not sent to a server.'],
+      ['Are the contract templates legal advice?', 'No. The NDA, service, sales and partnership agreements are general plain-English templates. Laws and formalities such as stamp duty differ by country, so have important agreements reviewed by a lawyer.'],
     ],
   },
   dev: {

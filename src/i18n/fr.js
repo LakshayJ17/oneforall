@@ -1041,6 +1041,11 @@ export default {
       "desc": "Convertissez une heure entre villes et fuseaux et trouvez un créneau de réunion.",
       "kw": "fuseau horaire heure mondiale utc gmt réunion"
     },
+    "meeting-planner": {
+      "name": "Planificateur de réunions",
+      "desc": "Trouvez un horaire de réunion entre fuseaux horaires, voyez les heures de travail communes et ajoutez-le au calendrier.",
+      "kw": "planificateur réunion fuseaux horaires heures de travail calendrier"
+    },
     "loan-calculator": {
       "name": "Simulateur de prêt / mensualités",
       "desc": "Mensualité, intérêts totaux et tableau d'amortissement complet pour tout prêt.",
@@ -1055,6 +1060,16 @@ export default {
       "name": "Calcul TVA / GST / remise",
       "desc": "Ajoutez ou retirez la TVA, la GST ou une taxe, et calculez remises et prix finaux.",
       "kw": "tva gst taxe remise prix ht ttc"
+    },
+    "salary-calculator": {
+      "name": "Calculateur de salaire net depuis le CTC (Inde)",
+      "desc": "Convertissez un CTC indien en salaire net mensuel avec PF, taxe professionnelle et impôt sur le revenu, ancien et nouveau régime.",
+      "kw": "ctc salaire net inde impôt revenu calculateur"
+    },
+    "salary-hike-calculator": {
+      "name": "Calculateur d'augmentation de salaire",
+      "desc": "Calculez le nouveau salaire avec une augmentation en %, l'augmentation d'une offre et la hausse réelle après inflation.",
+      "kw": "augmentation salaire pourcentage offre inflation"
     },
     "bmi-calculator": {
       "name": "Calcul de l'IMC et santé",
@@ -1155,6 +1170,41 @@ export default {
       "name": "Créateur d'étiquettes et autocollants",
       "desc": "Mettez en page étiquettes d'adresse, badges, codes-barres ou QR sur une planche à imprimer.",
       "kw": "étiquettes autocollants avery adresse planche"
+    },
+    "nda-generator": {
+      "name": "Générateur de NDA (accord de confidentialité)",
+      "desc": "Créez un accord de confidentialité mutuel ou unilatéral à partir d'un formulaire. Téléchargez en PDF ou Word.",
+      "kw": "accord de confidentialité nda modèle contrat"
+    },
+    "service-agreement": {
+      "name": "Générateur de contrat de prestation de services",
+      "desc": "Créez un contrat de prestation ou de freelance avec périmètre, honoraires, conditions de paiement et propriété intellectuelle. PDF ou Word.",
+      "kw": "contrat de prestation freelance consultant modèle"
+    },
+    "sales-agreement": {
+      "name": "Générateur de contrat de vente",
+      "desc": "Créez un contrat de vente de marchandises avec articles, prix, livraison et garantie. PDF ou Word.",
+      "kw": "contrat de vente marchandises modèle"
+    },
+    "partnership-agreement": {
+      "name": "Générateur de contrat d'associés",
+      "desc": "Créez un contrat d'associés avec apports, parts des bénéfices et règles de décision. PDF ou Word.",
+      "kw": "pacte d'associés contrat de société partenariat modèle"
+    },
+    "payslip-generator": {
+      "name": "Générateur de fiche de paie",
+      "desc": "Créez des fiches de paie avec gains, retenues, absences non payées et net en lettres. PDF ou PNG.",
+      "kw": "fiche de paie bulletin de salaire modèle employé"
+    },
+    "expense-report": {
+      "name": "Créateur de note de frais",
+      "desc": "Créez une note de frais avec catégories, avance et justificatifs ajoutés en pages. PDF ou CSV.",
+      "kw": "note de frais remboursement déplacement justificatifs modèle"
+    },
+    "resignation-letter": {
+      "name": "Générateur de lettre de démission",
+      "desc": "Rédigez une lettre de démission avec le préavis et le dernier jour de travail calculés. PDF, Word ou e-mail.",
+      "kw": "lettre démission préavis dernier jour modèle"
     },
     "collage-maker": {
       "name": "Créateur de collages",

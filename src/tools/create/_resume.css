@@ -65,3 +65,11 @@
 .rs-chk-fix strong { font-weight: 600; }
 .rs-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .rs-pre { margin: 0; max-height: 420px; overflow: auto; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-sunk); font-family: var(--mono); font-size: 12px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Resignation Letter Generator form. Every selector starts with .rl- */
+.rl-para-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; max-width: 100%; }
+.rl-para .check { margin-top: 2px; }
+.rl-notice { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; min-width: 0; }
+.rl-notice > .input { flex: 1 1 120px; min-width: 0; }
+.rl-email { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.rl-email-text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; min-height: 180px; }
