@@ -1071,6 +1071,16 @@ export default {
       "desc": "Calculez le nouveau salaire avec une augmentation en %, l'augmentation d'une offre et la hausse réelle après inflation.",
       "kw": "augmentation salaire pourcentage offre inflation"
     },
+    "business-calculator": {
+      "name": "Calculatrice d'entreprise",
+      "desc": "Seuil de rentabilité, ROI, commissions, taux horaire freelance, comparaison de prix unitaire et inflation.",
+      "kw": "seuil de rentabilité roi commission taux horaire freelance prix unitaire inflation"
+    },
+    "marketing-calculator": {
+      "name": "Calculatrice de métriques marketing et pub",
+      "desc": "Calculez CPM, CPC, CTR, taux de conversion, CPA, ROAS et ROI, ou planifiez clics, impressions et budget.",
+      "kw": "cpm cpc ctr taux de conversion roas budget publicitaire marketing"
+    },
     "bmi-calculator": {
       "name": "Calcul de l'IMC et santé",
       "desc": "IMC, métabolisme de base, calories journalières, poids idéal et masse grasse estimée.",
@@ -1115,6 +1125,31 @@ export default {
       "name": "Générateur de factures",
       "desc": "Créez une facture professionnelle avec logo, taxes et totaux, et téléchargez-la en PDF.",
       "kw": "facture devis reçu pdf tva"
+    },
+    "receipt-generator": {
+      "name": "Générateur de reçus",
+      "desc": "Créez des reçus de paiement avec tampon PAYÉ, mode de paiement, date et montant reçu. PDF ou PNG.",
+      "kw": "reçu de paiement quittance reçu de loyer modèle"
+    },
+    "purchase-order-generator": {
+      "name": "Générateur de bons de commande",
+      "desc": "Créez un bon de commande avec fournisseur, livraison, date, conditions de paiement et taxes. PDF ou PNG.",
+      "kw": "bon de commande achat fournisseur commande modèle"
+    },
+    "packing-slip-generator": {
+      "name": "Générateur de bons de livraison",
+      "desc": "Créez des bons de livraison et listes de colisage avec articles, quantités, adresse et suivi. Sans prix.",
+      "kw": "bon de livraison liste de colisage expédition suivi"
+    },
+    "credit-note-generator": {
+      "name": "Générateur d'avoirs",
+      "desc": "Émettez un avoir sur une facture avec le motif, les articles, les taxes et le total crédité. PDF ou PNG.",
+      "kw": "avoir note de crédit remboursement retour facture"
+    },
+    "proforma-invoice-generator": {
+      "name": "Générateur de facture proforma",
+      "desc": "Créez une facture proforma avec articles, taxes et date de validité, ou facturez à l'heure. PDF ou PNG.",
+      "kw": "facture proforma acompte devis facturation horaire"
     },
     "resume-builder": {
       "name": "Créateur de CV",
@@ -1401,6 +1436,46 @@ export default {
       "desc": "Ouvrez des fichiers Parquet, Avro, Arrow et NDJSON, parcourez les lignes et exportez en CSV ou JSON.",
       "kw": "parquet avro arrow données visionneuse csv"
     },
+    "gitignore-generator": {
+      "name": "Générateur de gitignore",
+      "desc": "Créez un .gitignore à partir de modèles pour langages, éditeurs et systèmes, sans doublons.",
+      "kw": "gitignore git modèle node python java"
+    },
+    "commit-message-helper": {
+      "name": "Assistant Conventional Commits",
+      "desc": "Rédigez et vérifiez des messages de commit Conventional Commits, avec commande git, branche et version.",
+      "kw": "conventional commits git message de commit branche"
+    },
+    "semver-calculator": {
+      "name": "Calculatrice semver",
+      "desc": "Analysez, incrémentez, comparez et triez des versions, et vérifiez des plages npm comme ^1.2.3.",
+      "kw": "semver versionnage sémantique comparer versions plage npm"
+    },
+    "http-status-codes": {
+      "name": "Codes HTTP et types MIME",
+      "desc": "Cherchez tous les codes de statut HTTP et types MIME courants, et détectez un type de fichier par ses octets.",
+      "kw": "codes http 404 500 type mime content-type extension"
+    },
+    "mock-data-generator": {
+      "name": "Générateur de données de test",
+      "desc": "Générez des données fictives avec une graine : noms, e-mails, dates et plus en JSON, CSV, SQL ou TypeScript.",
+      "kw": "données de test données fictives json csv sql générateur"
+    },
+    "sql-insert-generator": {
+      "name": "JSON / CSV vers SQL INSERT",
+      "desc": "Transformez du JSON ou CSV en requêtes CREATE TABLE et INSERT pour PostgreSQL, MySQL, SQLite ou SQL Server.",
+      "kw": "json vers sql csv vers sql insert create table import"
+    },
+    "json-tools": {
+      "name": "Comparer, aplatir et trier du JSON",
+      "desc": "Comparez deux JSON par structure, aplatissez les chemins, triez les clés, formatez ou minifiez.",
+      "kw": "comparer json diff json aplatir trier clés"
+    },
+    "jwt-generator": {
+      "name": "Générateur de JWT",
+      "desc": "Créez et signez des JSON Web Tokens avec HS256, RS256, PS256, ES256 ou EdDSA dans le navigateur.",
+      "kw": "créer jwt signer json web token hs256 rs256"
+    },
     "diagram-maker": {
       "name": "Créateur de diagrammes (Mermaid)",
       "desc": "Écrivez organigrammes, séquences, classes, ER et Gantt en texte. Export SVG ou PNG.",
@@ -1541,6 +1616,31 @@ export default {
       "desc": "Ajoutez préfixes ou suffixes, joignez ou séparez des lignes, extrayez des colonnes.",
       "kw": "préfixe suffixe joindre séparer colonnes lignes"
     },
+    "thread-splitter": {
+      "name": "Découpeur de threads",
+      "desc": "Découpez un long texte en thread numéroté pour X, Threads, Bluesky ou Mastodon, chaque post dans la limite.",
+      "kw": "thread twitter x découper texte bluesky mastodon threads"
+    },
+    "social-character-counter": {
+      "name": "Compteur de caractères pour réseaux sociaux",
+      "desc": "Comptage en direct pour X, Instagram, LinkedIn, TikTok, YouTube, Google, SMS et plus, avec la coupure affichée.",
+      "kw": "compteur de caractères limite instagram twitter linkedin sms meta description"
+    },
+    "caption-formatter": {
+      "name": "Formateur de légendes et sauts de ligne Instagram",
+      "desc": "Gardez les lignes vides sur Instagram et LinkedIn, rangez puces et hashtags et voyez la coupure.",
+      "kw": "instagram saut de ligne espace légende hashtags linkedin"
+    },
+    "repeated-phrase-finder": {
+      "name": "Détecteur de mots et phrases répétés",
+      "desc": "Trouvez les mots répétés ou trop utilisés, les phrases répétées de 2 à 6 mots et les mots doublés.",
+      "kw": "mots répétés répétitions phrases densité écriture"
+    },
+    "markdown-toc-generator": {
+      "name": "Générateur de table des matières Markdown",
+      "desc": "Créez une table des matières pour un README avec ancres GitHub, insérez-la et listez tous les liens.",
+      "kw": "markdown table des matières toc readme github ancres"
+    },
     "email-viewer": {
       "name": "Lecteur d'e-mails (EML / MSG)",
       "desc": "Ouvrez des e-mails .eml et .msg d'Outlook, enregistrez les pièces jointes et convertissez en PDF.",
@@ -1605,6 +1705,16 @@ export default {
       "name": "Analyse de la taille des dossiers",
       "desc": "Choisissez un dossier et voyez ce qui prend de la place : par type, par dossier et plus gros fichiers.",
       "kw": "taille dossier espace disque gros fichiers"
+    },
+    "keyboard-tester": {
+      "name": "Testeur de clavier",
+      "desc": "Appuyez sur les touches pour les voir s'allumer, trouvez les touches mortes et testez le rollover.",
+      "kw": "test clavier touches keycode rollover ghosting"
+    },
+    "browser-info": {
+      "name": "Quel est mon navigateur",
+      "desc": "Voyez votre navigateur, version, système, écran, viewport, fuseau horaire, GPU et fonctions web.",
+      "kw": "quel navigateur version user agent résolution écran"
     },
     "ebook-reader": {
       "name": "Liseuse e-book (EPUB / MOBI / FB2)",

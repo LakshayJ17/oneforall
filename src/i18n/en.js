@@ -882,6 +882,14 @@ export default {
       "name": "Salary Hike Calculator",
       "desc": "Work out a new salary from a hike %, the hike % of an offer, and the real raise after inflation."
     },
+    "business-calculator": {
+      "name": "Business Calculator",
+      "desc": "Break-even point, ROI, commission, freelance hourly rate, unit price comparison and inflation in one calculator."
+    },
+    "marketing-calculator": {
+      "name": "Marketing & Ad Metrics Calculator",
+      "desc": "Work out CPM, CPC, CTR, conversion rate, CPA, ROAS and ROI, or plan clicks, impressions and budget for a goal."
+    },
     "bmi-calculator": {
       "name": "BMI & Health Calculator",
       "desc": "BMI, BMR, daily calories, ideal weight and body fat estimates."
@@ -917,6 +925,26 @@ export default {
     "invoice-generator": {
       "name": "Invoice Generator",
       "desc": "Create a professional invoice with your logo, taxes and totals, and download it as PDF."
+    },
+    "receipt-generator": {
+      "name": "Receipt Generator",
+      "desc": "Make payment receipts with a PAID stamp, payment method, date and amount received. PDF or PNG."
+    },
+    "purchase-order-generator": {
+      "name": "Purchase Order Generator",
+      "desc": "Create a purchase order with vendor, ship to, delivery date, payment terms and GST. PDF or PNG."
+    },
+    "packing-slip-generator": {
+      "name": "Packing Slip Generator",
+      "desc": "Make packing slips and delivery notes with items, quantities, ship to and tracking. No prices."
+    },
+    "credit-note-generator": {
+      "name": "Credit Note Generator",
+      "desc": "Issue a credit note against an invoice, with the reason, items, GST and total credit. PDF or PNG."
+    },
+    "proforma-invoice-generator": {
+      "name": "Proforma Invoice Generator",
+      "desc": "Make a proforma invoice with items, tax and a valid until date, or bill by the hour. PDF or PNG."
     },
     "resume-builder": {
       "name": "Resume / CV Builder",
@@ -1146,6 +1174,38 @@ export default {
       "name": "Parquet / Avro / Arrow Viewer",
       "desc": "Open Parquet, Avro, Arrow and NDJSON data files, preview rows and export CSV or JSON."
     },
+    "gitignore-generator": {
+      "name": "Gitignore Generator",
+      "desc": "Build a .gitignore from templates for languages, editors and operating systems, with duplicates removed."
+    },
+    "commit-message-helper": {
+      "name": "Conventional Commit Message Helper",
+      "desc": "Write and check Conventional Commit messages, with a git commit command, branch name and version bump."
+    },
+    "semver-calculator": {
+      "name": "Semver Calculator",
+      "desc": "Parse, bump, compare and sort versions, and check npm ranges like ^1.2.3 with plain explanations."
+    },
+    "http-status-codes": {
+      "name": "HTTP Status Codes & MIME Types",
+      "desc": "Search every HTTP status code and common MIME types, and check a file type by its magic bytes."
+    },
+    "mock-data-generator": {
+      "name": "Mock Data Generator",
+      "desc": "Generate fake test data with a seed: names, emails, dates and more as JSON, CSV, SQL or TypeScript."
+    },
+    "sql-insert-generator": {
+      "name": "JSON / CSV to SQL INSERT",
+      "desc": "Turn JSON or CSV into CREATE TABLE and INSERT statements for PostgreSQL, MySQL, SQLite or SQL Server."
+    },
+    "json-tools": {
+      "name": "JSON Diff, Flatten & Sort",
+      "desc": "Compare two JSON files by structure, flatten or unflatten paths, sort keys, pretty print or minify."
+    },
+    "jwt-generator": {
+      "name": "JWT Generator",
+      "desc": "Create and sign JSON Web Tokens with HS256, RS256, PS256, ES256 or EdDSA, all in your browser."
+    },
     "diagram-maker": {
       "name": "Diagram Maker (Mermaid)",
       "desc": "Write flowcharts, sequence, class, ER and Gantt diagrams as text. Export SVG or PNG."
@@ -1258,6 +1318,26 @@ export default {
       "name": "Columns, Prefix & Join Tools",
       "desc": "Add prefixes or suffixes, join or split lines, extract columns and wrap text."
     },
+    "thread-splitter": {
+      "name": "Thread Splitter",
+      "desc": "Split long text into a numbered thread for X, Threads, Bluesky or Mastodon, each post within the limit."
+    },
+    "social-character-counter": {
+      "name": "Social Media Character Counter",
+      "desc": "Live character counts for X, Instagram, LinkedIn, TikTok, YouTube, Google, SMS and more, with the cut shown."
+    },
+    "caption-formatter": {
+      "name": "Instagram Caption & Line Break Formatter",
+      "desc": "Keep blank lines in Instagram and LinkedIn captions, tidy bullets and hashtags, and preview the more cut."
+    },
+    "repeated-phrase-finder": {
+      "name": "Repeated Word & Phrase Finder",
+      "desc": "Find repeated and overused words, repeated 2-6 word phrases and doubled words, highlighted in your text."
+    },
+    "markdown-toc-generator": {
+      "name": "Markdown Table of Contents Generator",
+      "desc": "Make a nested TOC for a README with GitHub anchor links, insert it between toc markers, and list all links."
+    },
     "email-viewer": {
       "name": "Email Viewer (EML / MSG)",
       "desc": "Open .eml and Outlook .msg emails, save attachments, and convert to PDF."
@@ -1309,6 +1389,14 @@ export default {
     "folder-analyzer": {
       "name": "Folder Size Analyzer",
       "desc": "Pick a folder and see what takes the space: by type, by folder and largest files."
+    },
+    "keyboard-tester": {
+      "name": "Keyboard Tester",
+      "desc": "Press keys to see them light up, find dead keys, read key codes and test key rollover."
+    },
+    "browser-info": {
+      "name": "What Is My Browser",
+      "desc": "See your browser, version, OS, screen, viewport, time zone, GPU and supported web features."
     },
     "ebook-reader": {
       "name": "E-book Reader (EPUB / MOBI / FB2)",

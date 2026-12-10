@@ -73,7 +73,7 @@ npm run dev          # http://localhost:5173
 ## 4. Tool catalogue
 
 <!-- catalogue:start -->
-**325 tools in 14 categories** and **93 conversion pages**. Each tool lives at `/<id>` (for example `/merge-pdf`).
+**347 tools in 14 categories** and **93 conversion pages**. Each tool lives at `/<id>` (for example `/merge-pdf`).
 
 | Category | Tools |
 |---|---|
@@ -84,13 +84,13 @@ npm run dev          # http://localhost:5173
 | Office & Docs | 37 |
 | Archive | 5 |
 | 3D | 2 |
-| Text & Writing | 24 |
-| Calculators | 20 |
-| Create & Design | 21 |
-| Developer & Data | 32 |
+| Text & Writing | 29 |
+| Calculators | 22 |
+| Create & Design | 26 |
+| Developer & Data | 40 |
 | Web & SEO | 13 |
 | Security & Privacy | 13 |
-| Utilities | 13 |
+| Utilities | 15 |
 
 ### PDF (42)
 
@@ -330,7 +330,7 @@ View and convert 3D models (STL, OBJ, GLB, PLY).
 | 3D Model Viewer | `/3d-viewer` | View STL, OBJ, GLB/GLTF, PLY, FBX and 3MF models in 3D. |
 | 3D Model Converter | `/3d-converter` | Convert between STL, OBJ, GLB, PLY and more. |
 
-### Text & Writing (24)
+### Text & Writing (29)
 
 Count, clean, sort, transform, encode and compare text.
 
@@ -360,8 +360,13 @@ Count, clean, sort, transform, encode and compare text.
 | Online Notepad | `/notepad` | A distraction-free notepad that saves automatically on your device. Export as TXT, PDF or Word. |
 | Text Repeater & Reverser | `/text-repeater` | Repeat text many times, reverse it, flip it upside down or mirror words. |
 | Columns, Prefix & Join Tools | `/line-tools` | Add prefixes or suffixes, join or split lines, extract columns and wrap text. |
+| Thread Splitter | `/thread-splitter` | Split long text into a numbered thread for X, Threads, Bluesky or Mastodon, each post within the limit. |
+| Social Media Character Counter | `/social-character-counter` | Live character counts for X, Instagram, LinkedIn, TikTok, YouTube, Google, SMS and more, with the cut shown. |
+| Instagram Caption & Line Break Formatter | `/caption-formatter` | Keep blank lines in Instagram and LinkedIn captions, tidy bullets and hashtags, and preview the more cut. |
+| Repeated Word & Phrase Finder | `/repeated-phrase-finder` | Find repeated and overused words, repeated 2-6 word phrases and doubled words, highlighted in your text. |
+| Markdown Table of Contents Generator | `/markdown-toc-generator` | Make a nested TOC for a README with GitHub anchor links, insert it between toc markers, and list all links. |
 
-### Calculators (20)
+### Calculators (22)
 
 Unit, currency, date, finance, health and math calculators.
 
@@ -379,6 +384,8 @@ Unit, currency, date, finance, health and math calculators.
 | GST / VAT / Discount Calculator | `/tax-discount-calculator` | Add or remove GST, VAT or sales tax, and work out discounts and final prices. |
 | CTC to In-Hand Salary Calculator | `/salary-calculator` | Turn an Indian CTC into monthly in-hand pay with PF, professional tax and income tax under the new and old regimes. |
 | Salary Hike Calculator | `/salary-hike-calculator` | Work out a new salary from a hike %, the hike % of an offer, and the real raise after inflation. |
+| Business Calculator | `/business-calculator` | Break-even point, ROI, commission, freelance hourly rate, unit price comparison and inflation in one calculator. |
+| Marketing & Ad Metrics Calculator | `/marketing-calculator` | Work out CPM, CPC, CTR, conversion rate, CPA, ROAS and ROI, or plan clicks, impressions and budget for a goal. |
 | BMI & Health Calculator | `/bmi-calculator` | BMI, BMR, daily calories, ideal weight and body fat estimates. |
 | Scientific Calculator | `/scientific-calculator` | A full scientific calculator with history, functions, constants and keyboard input. |
 | Tip & Bill Split Calculator | `/tip-split-calculator` | Work out the tip and split a bill fairly between any number of people. |
@@ -388,13 +395,18 @@ Unit, currency, date, finance, health and math calculators.
 | GPA & Grade Calculator | `/grade-calculator` | GPA, CGPA, weighted grades, percentage and the marks needed on a final. |
 | Timer, Stopwatch & Pomodoro | `/timer-stopwatch` | Countdown timer, stopwatch with laps and a Pomodoro focus timer with alerts. |
 
-### Create & Design (21)
+### Create & Design (26)
 
 Make invoices, resumes, payslips, contracts, charts, calendars and certificates.
 
 | Tool | URL | What it does |
 |---|---|---|
 | Invoice Generator | `/invoice-generator` | Create a professional invoice with your logo, taxes and totals, and download it as PDF. |
+| Receipt Generator | `/receipt-generator` | Make payment receipts with a PAID stamp, payment method, date and amount received. PDF or PNG. |
+| Purchase Order Generator | `/purchase-order-generator` | Create a purchase order with vendor, ship to, delivery date, payment terms and GST. PDF or PNG. |
+| Packing Slip Generator | `/packing-slip-generator` | Make packing slips and delivery notes with items, quantities, ship to and tracking. No prices. |
+| Credit Note Generator | `/credit-note-generator` | Issue a credit note against an invoice, with the reason, items, GST and total credit. PDF or PNG. |
+| Proforma Invoice Generator | `/proforma-invoice-generator` | Make a proforma invoice with items, tax and a valid until date, or bill by the hour. PDF or PNG. |
 | Resume / CV Builder | `/resume-builder` | Fill in your details, pick a template and download your resume as PDF or Word. |
 | Cover Letter Builder | `/cover-letter-builder` | Write a cover letter from a template and download it as PDF or Word. |
 | Resume ATS Checker | `/resume-checker` | Compare your resume with a job description: match score, missing keywords and formatting issues. |
@@ -416,7 +428,7 @@ Make invoices, resumes, payslips, contracts, charts, calendars and certificates.
 | Expense Report Maker | `/expense-report` | Make an expense claim with categories, advance and receipts attached as pages. PDF or CSV. |
 | Resignation Letter Generator | `/resignation-letter` | Write a resignation letter with the notice period and last working day worked out. PDF, Word or email. |
 
-### Developer & Data (32)
+### Developer & Data (40)
 
 Formatters, converters, encoders and generators for developers.
 
@@ -453,6 +465,14 @@ Formatters, converters, encoders and generators for developers.
 | User Agent & Device Info | `/user-agent-parser` | Parse a user-agent string and see your browser, OS, screen and device capabilities. |
 | Query CSV with SQL | `/csv-sql` | Load CSV, Excel or JSON files as tables and run SQL queries on them. Export the result. |
 | Parquet / Avro / Arrow Viewer | `/parquet-viewer` | Open Parquet, Avro, Arrow and NDJSON data files, preview rows and export CSV or JSON. |
+| Gitignore Generator | `/gitignore-generator` | Build a .gitignore from templates for languages, editors and operating systems, with duplicates removed. |
+| Conventional Commit Message Helper | `/commit-message-helper` | Write and check Conventional Commit messages, with a git commit command, branch name and version bump. |
+| Semver Calculator | `/semver-calculator` | Parse, bump, compare and sort versions, and check npm ranges like ^1.2.3 with plain explanations. |
+| HTTP Status Codes & MIME Types | `/http-status-codes` | Search every HTTP status code and common MIME types, and check a file type by its magic bytes. |
+| Mock Data Generator | `/mock-data-generator` | Generate fake test data with a seed: names, emails, dates and more as JSON, CSV, SQL or TypeScript. |
+| JSON / CSV to SQL INSERT | `/sql-insert-generator` | Turn JSON or CSV into CREATE TABLE and INSERT statements for PostgreSQL, MySQL, SQLite or SQL Server. |
+| JSON Diff, Flatten & Sort | `/json-tools` | Compare two JSON files by structure, flatten or unflatten paths, sort keys, pretty print or minify. |
+| JWT Generator | `/jwt-generator` | Create and sign JSON Web Tokens with HS256, RS256, PS256, ES256 or EdDSA, all in your browser. |
 | Diagram Maker (Mermaid) | `/diagram-maker` | Write flowcharts, sequence, class, ER and Gantt diagrams as text. Export SVG or PNG. |
 
 ### Web & SEO (13)
@@ -495,7 +515,7 @@ Encrypt files, check passwords, 2FA codes, keys and certificates.
 | Remove Document Metadata | `/office-metadata-remover` | Strip author, company, comments and hidden data from Word, Excel, PowerPoint and PDF files. |
 | Secret Sharing (Shamir) | `/secret-splitter` | Split a secret into parts so that any chosen number of them can restore it. |
 
-### Utilities (13)
+### Utilities (15)
 
 OCR, QR codes, file transfer, hashes, Base64 and file helpers.
 
@@ -514,6 +534,8 @@ OCR, QR codes, file transfer, hashes, Base64 and file helpers.
 | Duplicate File Finder | `/duplicate-finder` | Find identical files in a selection or folder by content, and see how much space they waste. |
 | File Splitter & Joiner | `/file-splitter` | Split a large file into smaller parts and join them back together. |
 | Folder Size Analyzer | `/folder-analyzer` | Pick a folder and see what takes the space: by type, by folder and largest files. |
+| Keyboard Tester | `/keyboard-tester` | Press keys to see them light up, find dead keys, read key codes and test key rollover. |
+| What Is My Browser | `/browser-info` | See your browser, version, OS, screen, viewport, time zone, GPU and supported web features. |
 
 ### Conversion pages (93)
 

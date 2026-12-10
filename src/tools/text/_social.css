@@ -1,0 +1,75 @@
+/* Social media text tools (thread splitter, character counter, caption formatter, repeated phrases, Markdown TOC).
+   Every selector is prefixed with .so- ; colours come from the shared CSS variables (phone previews are light on purpose). */
+.so-meter { height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; min-width: 40px; }
+.so-meter > div { height: 100%; border-radius: 999px; background: var(--ok); max-width: 100%; }
+.so-meter.warn > div { background: var(--warn); }
+.so-meter.bad > div { background: var(--err); }
+.so-num { font-variant-numeric: tabular-nums; font-size: 12.5px; color: var(--text-2); white-space: nowrap; }
+.so-num.bad { color: var(--err); font-weight: 700; }
+.so-num.warn { color: var(--warn); font-weight: 650; }
+.so-muted { color: var(--text-3); font-size: 12.5px; }
+.so-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.so-chip { font-size: 12.5px; padding: 2px 8px; border-radius: 999px; background: var(--bg-sunk); border: 1px solid var(--border); color: var(--text-2); overflow-wrap: anywhere; }
+
+/* Thread splitter */
+.so-posts { display: flex; flex-direction: column; gap: 10px; }
+.so-post { border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-elev); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.so-post.over { border-color: var(--err); background: color-mix(in srgb, var(--err) 5%, var(--bg-elev)); }
+.so-post-head { display: flex; align-items: center; gap: 10px; }
+.so-post-head .so-meter { flex: 1; }
+.so-post-idx { font-weight: 700; font-size: 13px; color: var(--text-2); min-width: 22px; }
+.so-post-text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; line-height: 1.5; }
+.so-post-head .btn { height: 30px; padding: 0 10px; font-size: 13px; }
+
+/* Character counter */
+.so-groups { columns: 3 320px; column-gap: 12px; }
+.so-group { break-inside: avoid; margin-bottom: 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.so-group h4 { margin: 0; font-size: 14px; font-weight: 700; }
+.so-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; min-width: 0; }
+.so-row-name { font-size: 13px; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.so-row-name small { font-weight: 450; color: var(--text-3); font-size: 12px; margin-left: 4px; }
+.so-row .so-meter { grid-column: 1 / -1; }
+.so-cut { grid-column: 1 / -1; font-size: 12.5px; color: var(--text-2); background: var(--bg-sunk); border-radius: 6px; padding: 5px 8px; overflow-wrap: anywhere; white-space: pre-wrap; line-height: 1.45; }
+.so-cut .so-lost { color: var(--err); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--err) 60%, transparent); }
+.so-cut .so-fold { color: var(--text-3); }
+.so-cut .so-mark { display: inline-block; width: 2px; height: 1.1em; vertical-align: text-bottom; background: var(--err); margin: 0 2px; }
+.so-cut .so-mark.fold { background: var(--brand); }
+.so-row-note { grid-column: 1 / -1; font-size: 12px; color: var(--text-3); }
+
+/* Caption formatter */
+.so-cap { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: start; }
+@media (max-width: 900px) { .so-cap { grid-template-columns: minmax(0, 1fr); } }
+.so-phone { width: 340px; max-width: 100%; margin: 0 auto; background: #fff; color: #111; border: 1px solid var(--border); border-radius: 26px; overflow: hidden; font-family: -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif; box-shadow: var(--shadow); }
+.so-ph-top { display: flex; align-items: center; gap: 8px; padding: 12px 14px; font-size: 13.5px; font-weight: 650; }
+.so-ph-av { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #f5a623, #d6249f 55%, #285aeb); flex: none; }
+.so-ph-av.li { border-radius: 50%; background: #9aa5b1; width: 38px; height: 38px; }
+.so-ph-sub { font-size: 11.5px; color: #666; font-weight: 400; }
+.so-ph-img { aspect-ratio: 1 / 1; background: repeating-linear-gradient(45deg, #eceef1 0 14px, #e3e6ea 14px 28px); display: grid; place-items: center; color: #8a8f98; font-size: 13px; }
+.so-ph-img.li { aspect-ratio: 1.91 / 1; }
+.so-ph-acts { display: flex; gap: 14px; padding: 10px 14px 4px; color: #111; }
+.so-ph-likes { font-size: 13px; font-weight: 650; padding: 2px 14px; }
+.so-ph-cap { font-size: 13.5px; line-height: 1.4; padding: 4px 14px 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.so-ph-cap b { font-weight: 650; }
+.so-ph-more { border: 0; background: none; padding: 0; font: inherit; color: #737373; cursor: pointer; }
+.so-ph-cap.li { padding: 0 14px 12px; font-size: 14px; }
+.so-ph-comment { border-top: 1px solid #efefef; font-size: 13px; padding: 10px 14px 14px; white-space: pre-wrap; overflow-wrap: anywhere; color: #111; }
+.so-ph-comment b { font-weight: 650; }
+.so-explain { font-size: 12.5px; color: var(--text-2); margin: 0; }
+.so-explain code { font-family: var(--mono); background: var(--bg-sunk); padding: 0 4px; border-radius: 4px; }
+
+/* Repeated phrases */
+.so-rp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .so-rp { grid-template-columns: minmax(0, 1fr); } }
+.so-click { cursor: pointer; }
+.so-click:hover td { background: var(--bg-sunk); }
+.so-click.active td { background: var(--brand-soft); }
+.so-term { border: 0; background: none; padding: 0; font: inherit; color: var(--text); cursor: pointer; text-align: left; overflow-wrap: anywhere; }
+.so-term:hover { color: var(--brand); text-decoration: underline; }
+.so-hl { font-family: var(--font); font-size: 14.5px; line-height: 1.65; max-height: 560px; }
+.so-hl mark { background: color-mix(in srgb, var(--warn) 38%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
+.so-hl mark.cur { outline: 2px solid var(--warn); }
+.so-hl mark.dbl { background: color-mix(in srgb, var(--err) 28%, transparent); }
+
+/* Markdown TOC */
+.so-links .tx-table td { overflow-wrap: anywhere; }
+.so-type { font-size: 11.5px; font-weight: 650; color: var(--text-2); background: var(--bg-sunk); border: 1px solid var(--border); border-radius: 999px; padding: 1px 7px; white-space: nowrap; }

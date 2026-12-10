@@ -54,3 +54,19 @@ export function computeInvoice(s) {
 export function money(n, currency, locale) {
   try { return new Intl.NumberFormat(locale || (currency === 'INR' ? 'en-IN' : undefined), { style: 'currency', currency }).format(n); } catch { return `${currency} ${Number(n).toFixed(2)}`; }
 }
+
+/** Hours typed as "1.5", "1:30", "1h 30m", "90m" or "45 min" -> decimal hours (1:30 = 1.5). NaN when unreadable. */
+export function parseHours(v) {
+  const t = String(v ?? '').trim().toLowerCase().replace(',', '.');
+  if (!t) return 0;
+  let m = t.match(/^(\d*):(\d{1,2})$/);
+  if (m) return (Number(m[1]) || 0) + Number(m[2]) / 60;
+  m = t.match(/^(\d+(?:\.\d+)?)\s*h(?:rs?|ours?)?\s*(?:(\d+(?:\.\d+)?)\s*m(?:in(?:s|utes?)?)?)?$/);
+  if (m) return Number(m[1]) + (Number(m[2]) || 0) / 60;
+  m = t.match(/^(\d+(?:\.\d+)?)\s*m(?:in(?:s|utes?)?)?$/);
+  if (m) return Number(m[1]) / 60;
+  return /^\d*\.?\d+$/.test(t) ? Number(t) : NaN;
+}
+
+/** Decimal hours for display: up to 2 decimals, no trailing zeros (1.5, 12.25, 3). */
+export const fmtHours = (n) => String(Math.round((Number(n) || 0) * 100) / 100);

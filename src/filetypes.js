@@ -53,7 +53,7 @@ export const TOOL_INPUTS = {
   '3d-viewer': M3D, '3d-converter': M3D,
   // Utilities & developer
   'ocr': [...RASTER, 'pdf', 'tif', 'tiff'], 'qr-scanner': RASTER, 'qr-file-transfer': '*', 'hash-generator': '*', 'base64': '*', 'json-formatter': ['json'],
-  'csv-json': ['csv', 'tsv', 'json'], 'word-counter': TXT, 'text-diff': TXT, 'case-converter': ['txt'], 'file-info': '*',
+  'csv-json': ['csv', 'tsv', 'json'], 'word-counter': TXT, 'sql-insert-generator': ['json', 'ndjson', 'jsonl', 'csv', 'tsv', 'txt'], 'json-tools': ['json', 'txt'], 'thread-splitter': TXT, 'social-character-counter': TXT, 'caption-formatter': TXT, 'repeated-phrase-finder': TXT, 'markdown-toc-generator': ['md', 'markdown', 'mdx', 'txt'], 'text-diff': TXT, 'case-converter': ['txt'], 'file-info': '*',
   'text-cleaner': TXT, 'text-to-speech': ['txt'], 'data-converter': ['json', 'yaml', 'yml', 'xml', 'toml', 'csv'],
   'code-formatter': ['js', 'mjs', 'cjs', 'ts', 'jsx', 'tsx', 'css', 'scss', 'less', 'html', 'htm', 'json', 'md', 'yaml', 'yml', 'graphql'],
   'xml-formatter': ['xml', 'svg'], 'barcode-scanner': RASTER,

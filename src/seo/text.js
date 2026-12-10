@@ -532,4 +532,195 @@ export default {
       ['How do I turn a list into an SQL IN clause?', 'Choose Lines to SQL IN (...) list. Text is quoted, numbers can stay unquoted, and duplicates can be removed.'],
     ],
   },
+  'thread-splitter': {
+    "title": "Thread Splitter: Long Text to X, Threads or Bluesky Posts",
+    "desc": "Split long text into a numbered thread for X, Threads, Bluesky or Mastodon. Each post fits the limit, counted the way the platform counts. Free and private.",
+    "h1": "Thread Splitter for X, Threads and Bluesky",
+    "intro": "OneForAll Thread Splitter turns a long post, article or set of notes into a numbered thread in your browser. Pick X, Threads, Bluesky or Mastodon and every post is kept inside that platform's limit, split at paragraphs, then sentences, then words, so links are never cut. Your text is not uploaded.",
+    "steps": [
+      "Paste your text into the box, or open a text file.",
+      "Choose the platform: X (280), Threads (500), Bluesky (300) or Mastodon (500).",
+      "Pick numbering at the start or end, a number style, and whether each paragraph gets its own post.",
+      "Put a line with only --- or === wherever you want to force a new post.",
+      "Copy each post with its own button, or click Copy all."
+    ],
+    "about": [
+      "Each platform counts differently, and the splitter follows those rules. X uses a weighted count: most Latin letters and punctuation count 1, Chinese, Japanese and Korean characters count 2, an emoji counts 2 and every link counts 23. Bluesky counts graphemes, so a whole emoji sequence counts 1. Mastodon counts every link as 23 and a remote mention only by its @name part.",
+      "The text is split at paragraph breaks first, then between sentences, then between words. Links are never cut, and a word is only cut when it is longer than a whole post. The number label, such as 1/7 or (1/7), is counted inside the limit, and the width of the label grows when the thread reaches ten posts or more.",
+      "Every post appears as a card with a bar and a count against the limit, and a red card warns when a single link is longer than a whole post. Copy all puts every post on the clipboard separated by --- lines, so you can paste it back later and get the same split."
+    ],
+    "faq": [
+      [
+        "How does X count characters in a thread?",
+        "X uses a weighted count: most Latin letters and punctuation count 1, CJK characters and emoji count 2, and every link counts 23 no matter how long it is. A standard post allows 280."
+      ],
+      [
+        "Does the number label count toward the limit?",
+        "Yes. Labels like 1/7 at the start or end are included when each post is measured, so every numbered post still fits."
+      ],
+      [
+        "Can I choose where a new post starts?",
+        "Yes. Put a line containing only --- or === and the next text starts a new post. You can also start every paragraph in a new post."
+      ],
+      [
+        "Will it cut a link in half?",
+        "No. Links are always kept whole. If a single link is longer than a whole post on Bluesky or Threads, that post is shown in red so you can shorten the link."
+      ],
+      [
+        "Is my text sent anywhere?",
+        "No. Splitting and counting happen in your browser and nothing is posted or uploaded."
+      ]
+    ]
+  },
+  'social-character-counter': {
+    "title": "Social Media Character Counter for Every Platform",
+    "desc": "Count characters for X, Instagram, LinkedIn, Facebook, TikTok, YouTube, Bluesky, Threads, Mastodon, Pinterest, Google and SMS, with a preview of the cut.",
+    "h1": "Social Media Character Counter",
+    "intro": "OneForAll Social Media Character Counter checks one piece of text against the limits of X, Instagram, Facebook, LinkedIn, Threads, Bluesky, Mastodon, TikTok, YouTube, Pinterest, Google and SMS at the same time. Each row shows a bar, the count against the limit and a preview of where the text gets cut. It runs in your browser.",
+    "steps": [
+      "Type or paste your post, caption, title or description.",
+      "Read the totals at the top: characters, X weighted length, words, hashtags, mentions, links and lines.",
+      "Scan the platform cards. Rows over a hard limit turn red; guidelines such as meta title length turn amber.",
+      "Read the preview under a row to see the last words that fit and the part that would be cut off."
+    ],
+    "about": [
+      "Most rows count characters as you see them, so an emoji counts 1. X is different: it uses a weighted count where CJK characters and emoji count 2 and every link counts 23, and the counter shows that number for X posts and X Premium posts. Mastodon also counts each link as 23. Instagram rows check the 2,200 character caption limit, 30 hashtags and 20 mentions, and show the roughly 125 characters visible before more.",
+      "The SMS row detects whether your message fits the GSM-7 alphabet. If it does, one message holds 160 characters and longer messages are sent in parts of 153, with characters like { } [ ] and the euro sign counting 2. A single character outside GSM-7, such as an emoji, switches the whole message to UCS-2: 70 per message, 67 per part. The tool lists the characters that caused the switch.",
+      "Hashtags, mentions and links found in the text are listed as chips, so you can check spelling and spot a missing tag before posting. Platforms change their limits from time to time; the numbers here are the published limits when the tool was written."
+    ],
+    "faq": [
+      [
+        "How many characters can an X post have?",
+        "280 weighted characters without Premium, and 25,000 with Premium. Links count 23, and CJK characters and emoji count 2."
+      ],
+      [
+        "Why does my SMS split into more messages than expected?",
+        "One character outside the GSM-7 alphabet, such as an emoji or a curly quote, switches the message to UCS-2, which allows 70 characters per message and 67 per part instead of 160 and 153."
+      ],
+      [
+        "How much of an Instagram caption shows before more?",
+        "About the first 125 characters, depending on the screen. The Instagram card shows exactly where that point falls in your text."
+      ],
+      [
+        "How long should a meta title and description be?",
+        "Aim for about 60 characters for a title and 160 for a description. Google cuts by pixel width, so these rows are shown as guidelines in amber rather than hard limits."
+      ],
+      [
+        "Is my text uploaded?",
+        "No. All counting runs in your browser."
+      ]
+    ]
+  },
+  'caption-formatter': {
+    "title": "Instagram Line Break Generator: Keep Spaces in Captions",
+    "desc": "Keep blank lines in Instagram and LinkedIn captions with an invisible character, tidy bullets and hashtags, and preview the more cut. Free, in your browser.",
+    "h1": "Instagram Caption and Line Break Formatter",
+    "intro": "OneForAll Instagram Caption and Line Break Formatter keeps your paragraphs and blank lines when you paste a caption into Instagram or LinkedIn. It fills empty lines with an invisible character, removes trailing spaces, can turn dashes into bullets and moves hashtags to the end or into a first comment. A phone-style preview shows the more cut.",
+    "steps": [
+      "Paste your caption with its line breaks, emoji and hashtags.",
+      "Choose what fills empty lines: Braille blank, left-to-right mark or nothing.",
+      "Pick a bullet style and choose to leave hashtags, move them to the end or move them to a first comment.",
+      "Check the preview and the counts for characters and hashtags.",
+      "Click Copy and paste the caption into the app."
+    ],
+    "about": [
+      "Apps often drop blank lines between paragraphs, and a space at the end of a line can stop a line break from being kept. The formatter removes those trailing spaces and fills each empty line with an invisible character. Braille blank (U+2800) looks like an empty line and is rarely removed, but screen readers may announce it. The left-to-right mark (U+200E) has no width at all, though a few apps strip it.",
+      "Hashtags that sit on their own line or at the end of a line can be gathered into one block at the end, with optional dot lines before them, or moved into a separate first comment. Duplicates are removed without regard to case, and you can lowercase every tag. Hashtags inside a sentence stay where they are, and the counter warns when a caption has more than 30 hashtags.",
+      "The preview shows an Instagram-style or LinkedIn-style post with your account name. Instagram shows about 125 characters or 2 lines before more, and LinkedIn about 210 characters or 3 lines before see more. Click more in the preview to expand it."
+    ],
+    "faq": [
+      [
+        "Why does Instagram remove my line breaks?",
+        "Instagram and some other apps can collapse blank lines, and a space at the end of a line can break the formatting. Filling empty lines with an invisible character and removing trailing spaces keeps the layout."
+      ],
+      [
+        "Which invisible character should I use?",
+        "Braille blank (U+2800) is the most reliable choice for keeping a visible empty line. The left-to-right mark (U+200E) is truly zero width, but a few apps strip it and the gap may collapse."
+      ],
+      [
+        "Can it move hashtags to the first comment?",
+        "Yes. Choose Move to a first comment and the hashtags appear in their own box with a Copy button, ready to paste as your first comment."
+      ],
+      [
+        "Does it work for LinkedIn posts?",
+        "Yes. The same formatting works for LinkedIn, and the preview has a LinkedIn view with the see more cut."
+      ]
+    ]
+  },
+  'repeated-phrase-finder': {
+    "title": "Repeated Word Finder: Spot Overused Words and Phrases",
+    "desc": "Find repeated words, overused words, repeated phrases of 2 to 6 words and doubled words like \"the the\". Click any phrase to highlight it in your text.",
+    "h1": "Repeated Word and Phrase Finder",
+    "intro": "OneForAll Repeated Word and Phrase Finder shows which words and phrases you use too often in an essay, article or web page. It counts repeated phrases of 2 to 6 words, flags overused words and doubled words like \"the the\", and highlights every occurrence when you click one. Everything runs in your browser.",
+    "steps": [
+      "Paste your text or open a text file.",
+      "Set the shortest and longest phrase, the minimum number of repeats and the overused threshold.",
+      "Choose whether to ignore common words like the, and and of.",
+      "Open the Phrases, Words or Doubled tab and click an entry to highlight it in the text.",
+      "Use Previous and Next to step through each place it appears, or copy the list or download a CSV."
+    ],
+    "about": [
+      "Case and punctuation are ignored, so Quick and quick count as the same word, and phrases never run across the end of a sentence. With common words ignored, the English stop word list is skipped in the word counts, and phrases that start or end with one, like of the, are left out. A phrase is hidden when a longer phrase containing it appears just as often, so the list stays short.",
+      "Density shows how much of the text a term takes up. Word density is the number of uses divided by all words. Phrase density uses the usual keyword density formula: uses times phrase length divided by all words. A word is marked overused when it appears at least 3 times and reaches the percentage you set, which is 2 percent by default.",
+      "Writers use it to vary their wording before submitting a draft, editors to catch doubled words left after edits, and SEO writers to check that a keyword is not stuffed into a page. The Doubled tab lists repeats like the the that have only spaces between them."
+    ],
+    "faq": [
+      [
+        "How is keyword density calculated?",
+        "For a single word it is the number of uses divided by the total words. For a phrase it is the number of uses times the number of words in the phrase, divided by the total words."
+      ],
+      [
+        "What counts as a doubled word?",
+        "The same word twice in a row with only spaces between them, like the the. Words separated by a comma or full stop are not flagged."
+      ],
+      [
+        "Why are some shorter phrases missing?",
+        "When a longer phrase that contains a shorter one appears just as often, the shorter one adds nothing new and is hidden. Untick the option to see every phrase."
+      ],
+      [
+        "Does it work for languages other than English?",
+        "Counting and highlighting work for any language that separates words with spaces, but the list of common words to ignore is English only."
+      ]
+    ]
+  },
+  'markdown-toc-generator': {
+    "title": "Markdown Table of Contents Generator with GitHub Anchors",
+    "desc": "Generate a nested table of contents for a README or Markdown file with GitHub-style anchor links, insert it between toc markers, and list every link.",
+    "h1": "Markdown Table of Contents Generator",
+    "intro": "OneForAll Markdown Table of Contents Generator builds a nested TOC from the headings of a README or any Markdown file, with anchors that match GitHub. It inserts the TOC between <!-- toc --> markers or at the top, ignores headings inside code blocks and lists every link in the document. It runs in your browser.",
+    "steps": [
+      "Paste your Markdown or open a .md file.",
+      "Choose the heading levels to include, the bullet style (-, * or 1.) and the indent (2 or 4 spaces).",
+      "Choose where to insert it: between <!-- toc --> markers or at the top, after the title.",
+      "Copy or download the table of contents, or the whole document with the TOC inserted.",
+      "Check the Links panel and copy the URLs or a Markdown list of links."
+    ],
+    "about": [
+      "Both heading styles are read: lines starting with # and text underlined with === or ---. Headings inside fenced code blocks and HTML comments are ignored. Anchors follow GitHub rules: lowercase, punctuation removed except - and _, each space turned into -, and repeated headings get -1, -2 and so on, so the links work on GitHub.",
+      "Levels are nested by their depth, and a skipped level, such as an H4 right under an H2, nests only one step so the list stays valid. Numbered lists are indented at least 3 spaces so they render correctly. The TOC is wrapped in <!-- toc --> and <!-- tocstop --> markers, so running the tool again on the result replaces the old TOC instead of adding a second one.",
+      "The Links panel lists inline links, images, <autolinks>, reference-style links and bare URLs with their line numbers, and skips anything inside code. Reference definitions that no link uses are listed too, which helps when cleaning up old docs. Copy URLs gives one URL per line, and Copy as list gives a Markdown list."
+    ],
+    "faq": [
+      [
+        "How do I add a table of contents to a GitHub README?",
+        "Put <!-- toc --> and <!-- tocstop --> on their own lines where you want it, paste the README here, and copy the document with the TOC inserted. If there are no markers, the TOC goes at the top after the title."
+      ],
+      [
+        "Are the anchor links the same as GitHub's?",
+        "Yes. Slugs are lowercased, punctuation is removed except - and _, spaces become -, and duplicate headings get -1, -2 like on GitHub."
+      ],
+      [
+        "Are headings inside code blocks included?",
+        "No. Lines inside fenced code blocks, such as a # comment in a bash example, are skipped."
+      ],
+      [
+        "Can I leave out the H1 title?",
+        "Yes. H1 headings are left out by default. Tick Include H1 headings or change the From and To levels to choose exactly which headings appear."
+      ],
+      [
+        "Is my document uploaded?",
+        "No. Parsing happens in your browser and your file stays on your device."
+      ]
+    ]
+  },
 };

@@ -2,11 +2,11 @@
 export default {
   'invoice-generator': {
     title: 'Free Invoice Generator: Create PDF Invoices with GST',
-    desc: 'Create a professional invoice, quote, estimate or receipt with your logo, items, discounts and GST, VAT or sales tax. Download as PDF or PNG. No sign-up.',
+    desc: 'Create invoices, quotes, receipts, purchase orders and credit notes with your logo, items and GST, VAT or sales tax. PDF or PNG, no sign-up.',
     h1: 'Free Invoice Generator',
     intro: 'OneForAll Invoice Generator is a free online tool for making invoices, quotes, estimates and receipts in your browser. Add your logo, client details, line items, discounts and GST, VAT or sales tax, and the totals are worked out for you. Download the result as a PDF or PNG, with no account and no watermark.',
     steps: [
-      'Choose the document Type: Invoice, Quote, Estimate or Receipt.',
+      'Choose the Document type: invoice, proforma, quote, estimate, receipt, purchase order, packing slip, delivery note or credit note.',
       'Fill in From (your business) and Bill to, and click Add logo if you have one.',
       'Add each item with its quantity and Rate, then set the Tax type, discount, shipping and Amount already paid.',
       'Pick a Template, Accent colour and Paper, then click Download PDF or PNG image.',
@@ -499,6 +499,176 @@ export default {
       [
         "Can I send the resignation by email?",
         "Yes. Copy as email gives a subject line such as Resignation - your name, job title and the letter as plain text to paste into your email."
+      ]
+    ]
+  },
+  'receipt-generator': {
+    "title": "Free Receipt Generator: Make Payment Receipts as PDF",
+    "desc": "Make a payment receipt with a PAID stamp, payment method, payment date, amount received and GST. Download as PDF or PNG. No sign-up, no watermark.",
+    "h1": "Free Receipt Generator",
+    "intro": "OneForAll Receipt Generator makes payment receipts in your browser. Add what was paid for, the payment method, date and reference, and the receipt shows a PAID stamp, the amount received and any balance still due. Download it as a PDF or PNG with no account and no watermark.",
+    "steps": [
+      "Fill in From (your business) and Received from with the payer's name and address.",
+      "Add each item with its quantity and Rate, and set the Tax type if you charge GST, VAT or sales tax.",
+      "In Payment, choose the Payment method and Payment date, add a transaction reference and the Amount received (leave it at 0 for the full total).",
+      "Pick a Template and Paper, then click Download PDF or PNG image."
+    ],
+    "about": [
+      "The receipt shows the receipt number, date, payment date, payment method and transaction reference at the top, with a PAID stamp when the full total was received. If you enter a smaller amount, the stamp reads PART PAID and the balance due is shown under the totals. You can turn on the amount in words, for example Rupees Sixty-Two Thousand Sixty-Eight Only.",
+      "Receipts use the same engine as the Invoice Generator, so line discounts, an overall discount, shipping and GST with CGST and SGST or IGST all work. Click Load example to see a filled-in receipt. The Document type menu switches to an invoice, quote, credit note or another type at any time. Your draft is saved in this browser only and is kept apart from your invoice draft. Nothing is uploaded, so customer names and amounts stay on your device."
+    ],
+    "faq": [
+      [
+        "Can I show how the customer paid?",
+        "Yes. Choose Cash, UPI, Bank transfer, Card, Cheque, PayPal or Other as the Payment method, and add a transaction or cheque reference."
+      ],
+      [
+        "What if the customer paid only part of the total?",
+        "Enter the Amount received. The receipt then shows PART PAID and the balance due."
+      ],
+      [
+        "Can I add GST to a receipt?",
+        "Yes. Choose GST (India) as the tax type, add your GSTIN and pick CGST + SGST or IGST."
+      ],
+      [
+        "Is my data uploaded anywhere?",
+        "No. The receipt is made in your browser and the draft is saved on this device only."
+      ]
+    ]
+  },
+  'purchase-order-generator': {
+    "title": "Free Purchase Order Generator: Create a PO as PDF",
+    "desc": "Create a purchase order with vendor and ship to addresses, PO number, delivery date, payment terms, items and GST. Download a PDF or PNG, no sign-up.",
+    "h1": "Free Purchase Order Generator",
+    "intro": "OneForAll Purchase Order Generator lets you issue a purchase order to a supplier from your browser. Add the vendor, the ship to address, the PO number, delivery date and payment terms, then list the items with quantities and prices. The totals and tax are worked out for you, and you can download the PO as a PDF or PNG.",
+    "steps": [
+      "Fill in From (buyer: your business) with your company name, address and GSTIN.",
+      "Enter the Vendor details, and the Ship to name and address if goods go somewhere else.",
+      "Set the PO number, PO date, Delivery date and Payment terms such as Net 30.",
+      "Add each item with its quantity and Rate, set tax and shipping, then click Download PDF."
+    ],
+    "about": [
+      "A purchase order is sent by the buyer to a supplier, so this layout says Vendor and Ship to instead of Bill to. If you leave Ship to empty, your own business address is used. The PO can carry a supplier quote reference, payment terms and your delivery, inspection and payment terms in the Terms box.",
+      "Items support quantity, rate, line discount and tax percent, with an overall discount and shipping. GST (India) splits into CGST and SGST or IGST, and VAT and sales tax are also available, along with an optional amount in words. Choose the Classic, Modern or Minimal serif template on A4 or US Letter. Drafts are saved in your browser only, separately from your invoices. Nothing is sent to a server."
+    ],
+    "faq": [
+      [
+        "What is the difference between a purchase order and an invoice?",
+        "The buyer sends a purchase order to order goods or services. The supplier sends an invoice to ask for payment. This tool can make both: change the Document type."
+      ],
+      [
+        "Can the goods be delivered to a different address?",
+        "Yes. Fill in the Ship to section. If you leave it empty, your business address is shown as the delivery address."
+      ],
+      [
+        "Can I add payment terms like Net 30?",
+        "Yes. Type them in Payment terms. They appear next to the PO number and delivery date."
+      ],
+      [
+        "Does it calculate GST?",
+        "Yes. Choose GST (India) and set the tax percent on each item. CGST and SGST or IGST are calculated for you."
+      ]
+    ]
+  },
+  'packing-slip-generator': {
+    "title": "Free Packing Slip and Delivery Note Generator (PDF)",
+    "desc": "Make a packing slip or delivery note with items, quantities, ship to address, order number, carrier and tracking number. No prices shown. PDF or PNG.",
+    "h1": "Packing Slip Generator",
+    "intro": "OneForAll Packing Slip Generator makes packing slips and delivery notes in your browser. List the items and quantities, add the ship to address, order number, shipping method and tracking number, and download a clean PDF or PNG to put in the box. Prices and totals are left out on purpose, so the recipient only sees what was sent.",
+    "steps": [
+      "Fill in From (your business) and Ship to with the recipient's name and delivery address.",
+      "Enter the Order number, and in Shipping add the carrier, tracking number, packages and weight if you want them shown.",
+      "Add each item with its description and quantity.",
+      "Choose Packing slip or Delivery note as the Document type, then click Download PDF or PNG image."
+    ],
+    "about": [
+      "A packing slip lists what is inside a shipment without any prices. This one shows each item and its quantity, the total quantity, and the shipping details at the top: order number, ship via, tracking number, number of packages and weight. A line at the bottom lets the recipient sign that the goods arrived in good condition.",
+      "Pick Delivery note in the Document type menu if you prefer that heading, which also uses a DN- number. Click Load example to see a filled-in slip. You can pick the Classic, Modern or Minimal serif template on A4 or US Letter paper. Your draft is saved in this browser only and nothing is uploaded."
+    ],
+    "faq": [
+      [
+        "Does the packing slip show prices?",
+        "No. Packing slips and delivery notes show items and quantities only, with no prices, tax or totals."
+      ],
+      [
+        "Can I add a tracking number?",
+        "Yes. Add the carrier in Shipping method and the Tracking number, and both appear at the top of the slip."
+      ],
+      [
+        "What is the difference between a packing slip and a delivery note?",
+        "They hold the same information. Choose the heading your customer expects in the Document type menu."
+      ],
+      [
+        "Can the customer sign it?",
+        "Yes. Each slip ends with a line for the recipient's name, signature and date."
+      ]
+    ]
+  },
+  'credit-note-generator': {
+    "title": "Free Credit Note Generator: Create Credit Notes in PDF",
+    "desc": "Create a credit note that refers to the original invoice number and date, with the reason, items, GST and total credit. Download a PDF or PNG.",
+    "h1": "Free Credit Note Generator",
+    "intro": "OneForAll Credit Note Generator lets you issue a credit note against an earlier invoice in your browser. Enter the original invoice number and date, give the reason for the credit, and list the items being credited. Tax and the total credit are worked out for you, and you can download the credit note as a PDF or PNG.",
+    "steps": [
+      "Fill in From (your business) and the Customer you are crediting.",
+      "In Original invoice, enter the invoice number and date, and write the Reason for credit.",
+      "Add the items or amounts being credited, with quantity, Rate and tax percent.",
+      "Pick a Template and Paper, then click Download PDF or PNG image."
+    ],
+    "about": [
+      "A credit note reduces what a customer owes, for example after returned goods, a price correction or a cancelled service. This one shows the credit note number and date next to the original invoice number and date, a Reason for credit box, the credited items and a Total credit line, with an optional amount in words.",
+      "Tax works as on the invoice: GST (India) with CGST and SGST or IGST, VAT or sales tax, so the tax is credited along with the amount. Your draft is saved in this browser only, separately from your invoice draft, and nothing is uploaded."
+    ],
+    "faq": [
+      [
+        "When do I need a credit note?",
+        "When you need to reduce or cancel an amount you already invoiced, such as for returned goods, a discount given later or a cancelled service."
+      ],
+      [
+        "Does the credit note mention the original invoice?",
+        "Yes. The original invoice number and date are printed at the top next to the credit note number."
+      ],
+      [
+        "Is GST included in the credit?",
+        "If you choose a tax type, the tax on each line is calculated and included in the Total credit."
+      ],
+      [
+        "Can I add my logo?",
+        "Yes. Click Add logo in From (your business) and choose an image."
+      ]
+    ]
+  },
+  'proforma-invoice-generator': {
+    "title": "Free Proforma Invoice Generator: Make a PDF Proforma",
+    "desc": "Make a proforma invoice with your logo, items, GST or VAT and a valid until date, or bill by the hour. Download it as a PDF or PNG, no sign-up.",
+    "h1": "Free Proforma Invoice Generator",
+    "intro": "OneForAll Proforma Invoice Generator makes proforma invoices in your browser, so a client can see the exact amount before work starts or goods ship. Add your logo, client, items, discounts and GST, VAT or sales tax, set a Valid until date, and download the proforma as a PDF or PNG with no account and no watermark.",
+    "steps": [
+      "Fill in From (your business) and Bill to, and click Add logo if you have one.",
+      "Set the proforma Number, Date and Valid until date.",
+      "Add each item with its quantity and Rate, or turn on Bill by the hour and enter hours such as 1:30.",
+      "Set the tax, discount and shipping, then click Download PDF or PNG image."
+    ],
+    "about": [
+      "A proforma invoice is a preliminary bill sent before a sale is final, often to request an advance or for import paperwork. It looks like an invoice but carries the heading Proforma Invoice, a PI- number and a Valid until date instead of a due date. Use Notes to say that a tax invoice will follow on payment.",
+      "With Bill by the hour, the columns become Hours and Rate per hour, and the total hours appear in the totals. Hours can be typed as 1:30, 1.5 or 2h 15m. GST can be split into CGST and SGST or IGST, and the amount can be shown in words. Drafts stay in this browser and nothing is uploaded."
+    ],
+    "faq": [
+      [
+        "Is a proforma invoice a tax invoice?",
+        "No. It is a quote in invoice form. Issue a regular invoice once the sale is confirmed or paid: switch the Document type to Invoice."
+      ],
+      [
+        "Can I bill by the hour?",
+        "Yes. Turn on Bill by the hour, then enter hours as 1:30 or 1.5 and a Rate per hour. For example 1:30 at 2,000 per hour is 3,000."
+      ],
+      [
+        "Can I set how long the proforma is valid?",
+        "Yes. Set the Valid until date and it is printed next to the proforma number."
+      ],
+      [
+        "Where is my data stored?",
+        "Only in your browser on this device. Nothing is sent to a server."
       ]
     ]
   },

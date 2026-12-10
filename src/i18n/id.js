@@ -1071,6 +1071,16 @@ export default {
       "desc": "Hitung gaji baru dari kenaikan %, persentase kenaikan dari tawaran, dan kenaikan riil setelah inflasi.",
       "kw": "kenaikan gaji persen tawaran inflasi kalkulator"
     },
+    "business-calculator": {
+      "name": "Kalkulator Bisnis",
+      "desc": "Titik impas, ROI, komisi, tarif per jam freelance, perbandingan harga satuan, dan inflasi.",
+      "kw": "titik impas break even roi komisi tarif freelance harga satuan inflasi"
+    },
+    "marketing-calculator": {
+      "name": "Kalkulator Metrik Marketing & Iklan",
+      "desc": "Hitung CPM, CPC, CTR, tingkat konversi, CPA, ROAS, dan ROI, atau rencanakan klik, tayangan, dan anggaran.",
+      "kw": "cpm cpc ctr konversi roas anggaran iklan marketing"
+    },
     "bmi-calculator": {
       "name": "Kalkulator BMI dan kesehatan",
       "desc": "BMI, BMR, kalori harian, berat ideal, dan perkiraan lemak tubuh.",
@@ -1115,6 +1125,31 @@ export default {
       "name": "Pembuat invoice",
       "desc": "Buat invoice profesional dengan logo, pajak, dan total, lalu unduh sebagai PDF.",
       "kw": "invoice faktur tagihan kuitansi pdf"
+    },
+    "receipt-generator": {
+      "name": "Pembuat Kuitansi",
+      "desc": "Buat kuitansi pembayaran dengan cap LUNAS, metode pembayaran, tanggal, dan jumlah diterima. PDF atau PNG.",
+      "kw": "kuitansi bukti pembayaran nota kwitansi sewa template"
+    },
+    "purchase-order-generator": {
+      "name": "Pembuat Purchase Order",
+      "desc": "Buat purchase order dengan vendor, alamat kirim, tanggal pengiriman, syarat pembayaran, dan pajak. PDF atau PNG.",
+      "kw": "purchase order po pesanan pembelian vendor pemasok"
+    },
+    "packing-slip-generator": {
+      "name": "Pembuat Surat Jalan",
+      "desc": "Buat surat jalan dan packing list dengan barang, jumlah, alamat kirim, dan nomor resi. Tanpa harga.",
+      "kw": "surat jalan packing list pengiriman resi delivery note"
+    },
+    "credit-note-generator": {
+      "name": "Pembuat Nota Kredit",
+      "desc": "Terbitkan nota kredit atas faktur dengan alasan, barang, pajak, dan total kredit. PDF atau PNG.",
+      "kw": "nota kredit credit note retur refund faktur"
+    },
+    "proforma-invoice-generator": {
+      "name": "Pembuat Faktur Proforma",
+      "desc": "Buat faktur proforma dengan barang, pajak, dan tanggal berlaku, atau tagih per jam. PDF atau PNG.",
+      "kw": "faktur proforma invoice proforma uang muka per jam"
     },
     "resume-builder": {
       "name": "Pembuat CV",
@@ -1401,6 +1436,46 @@ export default {
       "desc": "Buka file Parquet, Avro, Arrow, dan NDJSON, lihat barisnya, dan ekspor ke CSV atau JSON.",
       "kw": "parquet avro arrow data penampil csv"
     },
+    "gitignore-generator": {
+      "name": "Pembuat Gitignore",
+      "desc": "Buat .gitignore dari template untuk bahasa, editor, dan sistem operasi, tanpa duplikat.",
+      "kw": "gitignore git template node python java"
+    },
+    "commit-message-helper": {
+      "name": "Pembantu Conventional Commit",
+      "desc": "Tulis dan periksa pesan commit Conventional Commits, dengan perintah git, nama branch, dan versi.",
+      "kw": "conventional commits git pesan commit branch"
+    },
+    "semver-calculator": {
+      "name": "Kalkulator Semver",
+      "desc": "Urai, naikkan, bandingkan, dan urutkan versi, serta periksa rentang npm seperti ^1.2.3.",
+      "kw": "semver versi semantik bandingkan versi rentang npm"
+    },
+    "http-status-codes": {
+      "name": "Kode Status HTTP & Tipe MIME",
+      "desc": "Cari semua kode status HTTP dan tipe MIME umum, dan kenali tipe file dari magic bytes.",
+      "kw": "kode http 404 500 tipe mime content-type ekstensi"
+    },
+    "mock-data-generator": {
+      "name": "Pembuat Data Uji",
+      "desc": "Buat data palsu dengan seed: nama, email, tanggal, dan lainnya sebagai JSON, CSV, SQL, atau TypeScript.",
+      "kw": "data uji data palsu dummy json csv sql generator"
+    },
+    "sql-insert-generator": {
+      "name": "JSON / CSV ke SQL INSERT",
+      "desc": "Ubah JSON atau CSV menjadi perintah CREATE TABLE dan INSERT untuk PostgreSQL, MySQL, SQLite, atau SQL Server.",
+      "kw": "json ke sql csv ke sql insert create table impor"
+    },
+    "json-tools": {
+      "name": "Bandingkan, Ratakan & Urutkan JSON",
+      "desc": "Bandingkan dua JSON berdasarkan struktur, ratakan jalur, urutkan kunci, rapikan, atau perkecil.",
+      "kw": "bandingkan json diff json ratakan urutkan kunci"
+    },
+    "jwt-generator": {
+      "name": "Pembuat JWT",
+      "desc": "Buat dan tanda tangani JSON Web Token dengan HS256, RS256, PS256, ES256, atau EdDSA di browser.",
+      "kw": "buat jwt tanda tangan json web token hs256 rs256"
+    },
     "diagram-maker": {
       "name": "Pembuat diagram (Mermaid)",
       "desc": "Tulis flowchart, sequence, class, ER, dan Gantt sebagai teks. Ekspor SVG atau PNG.",
@@ -1541,6 +1616,31 @@ export default {
       "desc": "Tambah awalan atau akhiran, gabung atau pisah baris, dan ambil kolom.",
       "kw": "awalan akhiran gabung pisah kolom baris"
     },
+    "thread-splitter": {
+      "name": "Pemecah Thread",
+      "desc": "Pecah teks panjang menjadi thread bernomor untuk X, Threads, Bluesky, atau Mastodon sesuai batas.",
+      "kw": "thread twitter x pecah teks bluesky mastodon threads"
+    },
+    "social-character-counter": {
+      "name": "Penghitung Karakter Media Sosial",
+      "desc": "Hitung karakter langsung untuk X, Instagram, LinkedIn, TikTok, YouTube, Google, SMS, dan lainnya.",
+      "kw": "hitung karakter batas instagram twitter linkedin sms meta deskripsi"
+    },
+    "caption-formatter": {
+      "name": "Pemformat Caption & Baris Instagram",
+      "desc": "Pertahankan baris kosong di caption Instagram dan LinkedIn, rapikan poin dan hashtag, lihat potongannya.",
+      "kw": "instagram baris baru spasi caption hashtag linkedin"
+    },
+    "repeated-phrase-finder": {
+      "name": "Pencari Kata & Frasa Berulang",
+      "desc": "Temukan kata berulang atau berlebihan, frasa berulang 2 sampai 6 kata, dan kata ganda dalam teks.",
+      "kw": "kata berulang frasa berulang kepadatan kata menulis"
+    },
+    "markdown-toc-generator": {
+      "name": "Pembuat Daftar Isi Markdown",
+      "desc": "Buat daftar isi bertingkat untuk README dengan anchor GitHub, sisipkan, dan daftar semua tautan.",
+      "kw": "markdown daftar isi toc readme github anchor"
+    },
     "email-viewer": {
       "name": "Penampil email (EML / MSG)",
       "desc": "Buka file .eml dan .msg Outlook, simpan lampiran, dan konversi ke PDF.",
@@ -1605,6 +1705,16 @@ export default {
       "name": "Penganalisis ukuran folder",
       "desc": "Pilih folder dan lihat apa yang memakan ruang: per jenis, per folder, dan file terbesar.",
       "kw": "ukuran folder ruang disk file besar"
+    },
+    "keyboard-tester": {
+      "name": "Penguji Keyboard",
+      "desc": "Tekan tombol untuk melihatnya menyala, temukan tombol mati, baca kode tombol, dan uji rollover.",
+      "kw": "tes keyboard tombol keycode rollover ghosting"
+    },
+    "browser-info": {
+      "name": "Browser Apa yang Saya Pakai",
+      "desc": "Lihat browser, versi, OS, layar, viewport, zona waktu, GPU, dan fitur web yang didukung.",
+      "kw": "browser apa versi user agent resolusi layar"
     },
     "ebook-reader": {
       "name": "Pembaca e-book (EPUB / MOBI / FB2)",

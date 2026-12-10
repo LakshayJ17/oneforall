@@ -1071,6 +1071,16 @@ export default {
       "desc": "Neues Gehalt aus einer Erhöhung in %, die Erhöhung eines Angebots und die reale Erhöhung nach Inflation berechnen.",
       "kw": "gehaltserhöhung lohnerhöhung prozent angebot inflation rechner"
     },
+    "business-calculator": {
+      "name": "Business-Rechner",
+      "desc": "Break-even, ROI, Provision, Stundensatz für Freiberufler, Grundpreisvergleich und Inflation in einem Rechner.",
+      "kw": "break even roi provision stundensatz freiberufler grundpreis inflation rechner"
+    },
+    "marketing-calculator": {
+      "name": "Marketing- und Werbekennzahlen-Rechner",
+      "desc": "CPM, CPC, CTR, Conversion-Rate, CPA, ROAS und ROI berechnen oder Klicks, Impressionen und Budget für ein Ziel planen.",
+      "kw": "cpm cpc ctr conversion rate roas werbebudget marketing kennzahlen"
+    },
     "bmi-calculator": {
       "name": "BMI- und Gesundheitsrechner",
       "desc": "BMI, Grundumsatz, Tageskalorien, Idealgewicht und geschätzter Körperfettanteil.",
@@ -1115,6 +1125,31 @@ export default {
       "name": "Rechnungsgenerator",
       "desc": "Professionelle Rechnung mit Logo, Steuern und Summen erstellen und als PDF herunterladen.",
       "kw": "rechnung angebot quittung pdf mwst"
+    },
+    "receipt-generator": {
+      "name": "Quittung erstellen",
+      "desc": "Zahlungsquittungen mit BEZAHLT-Stempel, Zahlungsart, Datum und erhaltenem Betrag erstellen. PDF oder PNG.",
+      "kw": "quittung zahlungsbeleg kassenbeleg mietquittung beleg vorlage"
+    },
+    "purchase-order-generator": {
+      "name": "Bestellschein-Generator",
+      "desc": "Eine Bestellung mit Lieferant, Lieferadresse, Liefertermin, Zahlungsbedingungen und Steuer erstellen. PDF oder PNG.",
+      "kw": "bestellung bestellschein einkauf lieferant auftrag vorlage"
+    },
+    "packing-slip-generator": {
+      "name": "Lieferschein-Generator",
+      "desc": "Lieferscheine und Packlisten mit Artikeln, Mengen, Lieferadresse und Sendungsnummer erstellen. Ohne Preise.",
+      "kw": "lieferschein packliste versand sendungsnummer vorlage"
+    },
+    "credit-note-generator": {
+      "name": "Gutschrift-Generator",
+      "desc": "Eine Gutschrift zu einer Rechnung mit Grund, Positionen, Steuer und Gutschriftsbetrag erstellen. PDF oder PNG.",
+      "kw": "gutschrift rechnungskorrektur erstattung storno vorlage"
+    },
+    "proforma-invoice-generator": {
+      "name": "Proformarechnung erstellen",
+      "desc": "Eine Proformarechnung mit Positionen, Steuer und Gültigkeitsdatum erstellen oder nach Stunden abrechnen. PDF oder PNG.",
+      "kw": "proformarechnung pro forma vorauskasse angebot stundenabrechnung"
     },
     "resume-builder": {
       "name": "Lebenslauf-Generator",
@@ -1401,6 +1436,46 @@ export default {
       "desc": "Parquet-, Avro-, Arrow- und NDJSON-Dateien öffnen, Zeilen durchsehen und als CSV oder JSON exportieren.",
       "kw": "parquet avro arrow daten viewer csv"
     },
+    "gitignore-generator": {
+      "name": "Gitignore-Generator",
+      "desc": "Eine .gitignore aus Vorlagen für Sprachen, Editoren und Betriebssysteme erstellen, ohne doppelte Zeilen.",
+      "kw": "gitignore git vorlage node python java"
+    },
+    "commit-message-helper": {
+      "name": "Conventional-Commit-Helfer",
+      "desc": "Commit-Nachrichten nach Conventional Commits schreiben und prüfen, mit git-Befehl, Branch-Name und Versionssprung.",
+      "kw": "conventional commits git commit nachricht branch name"
+    },
+    "semver-calculator": {
+      "name": "Semver-Rechner",
+      "desc": "Versionen parsen, erhöhen, vergleichen und sortieren und npm-Bereiche wie ^1.2.3 verständlich prüfen.",
+      "kw": "semver versionierung version vergleichen npm bereich"
+    },
+    "http-status-codes": {
+      "name": "HTTP-Statuscodes und MIME-Typen",
+      "desc": "Alle HTTP-Statuscodes und gängigen MIME-Typen durchsuchen und den Dateityp an den Magic Bytes erkennen.",
+      "kw": "http statuscode 404 500 mime typ content-type dateiendung"
+    },
+    "mock-data-generator": {
+      "name": "Testdaten-Generator",
+      "desc": "Testdaten mit Seed erzeugen: Namen, E-Mails, Daten und mehr als JSON, CSV, SQL oder TypeScript.",
+      "kw": "testdaten fake daten dummy daten json csv sql generator"
+    },
+    "sql-insert-generator": {
+      "name": "JSON / CSV zu SQL INSERT",
+      "desc": "JSON oder CSV in CREATE TABLE- und INSERT-Befehle für PostgreSQL, MySQL, SQLite oder SQL Server umwandeln.",
+      "kw": "json zu sql csv zu sql insert create table import"
+    },
+    "json-tools": {
+      "name": "JSON vergleichen, abflachen und sortieren",
+      "desc": "Zwei JSON-Dateien strukturell vergleichen, Pfade abflachen, Schlüssel sortieren, formatieren oder minimieren.",
+      "kw": "json vergleichen json diff abflachen schlüssel sortieren"
+    },
+    "jwt-generator": {
+      "name": "JWT-Generator",
+      "desc": "JSON Web Tokens mit HS256, RS256, PS256, ES256 oder EdDSA im Browser erstellen und signieren.",
+      "kw": "jwt erstellen signieren json web token hs256 rs256"
+    },
     "diagram-maker": {
       "name": "Diagramm-Ersteller (Mermaid)",
       "desc": "Flussdiagramme, Sequenz-, Klassen-, ER- und Gantt-Diagramme als Text schreiben. Export SVG oder PNG.",
@@ -1541,6 +1616,31 @@ export default {
       "desc": "Präfixe oder Suffixe hinzufügen, Zeilen verbinden oder trennen, Spalten extrahieren.",
       "kw": "präfix suffix verbinden trennen spalten zeilen"
     },
+    "thread-splitter": {
+      "name": "Thread-Splitter",
+      "desc": "Langen Text in einen nummerierten Thread für X, Threads, Bluesky oder Mastodon aufteilen, jeder Beitrag im Limit.",
+      "kw": "thread aufteilen twitter x tweet bluesky mastodon threads"
+    },
+    "social-character-counter": {
+      "name": "Zeichenzähler für soziale Medien",
+      "desc": "Live-Zeichenzählung für X, Instagram, LinkedIn, TikTok, YouTube, Google, SMS und mehr, mit Anzeige der Kürzung.",
+      "kw": "zeichen zählen zeichenlimit instagram twitter linkedin sms meta beschreibung"
+    },
+    "caption-formatter": {
+      "name": "Instagram-Caption und Zeilenumbruch-Formatierer",
+      "desc": "Leerzeilen in Instagram- und LinkedIn-Texten behalten, Aufzählungen und Hashtags ordnen und die Kürzung ansehen.",
+      "kw": "instagram zeilenumbruch leerzeile caption hashtags linkedin"
+    },
+    "repeated-phrase-finder": {
+      "name": "Wiederholte Wörter und Phrasen finden",
+      "desc": "Wiederholte und überbenutzte Wörter, wiederholte Phrasen aus 2 bis 6 Wörtern und doppelte Wörter im Text markieren.",
+      "kw": "wortwiederholungen phrasen doppelte wörter keyword dichte schreiben"
+    },
+    "markdown-toc-generator": {
+      "name": "Markdown-Inhaltsverzeichnis-Generator",
+      "desc": "Ein verschachteltes Inhaltsverzeichnis für eine README mit GitHub-Ankern erstellen, einfügen und alle Links auflisten.",
+      "kw": "markdown inhaltsverzeichnis toc readme github anker überschriften"
+    },
     "email-viewer": {
       "name": "E-Mail-Viewer (EML / MSG)",
       "desc": "EML- und Outlook-MSG-Dateien öffnen, Anhänge speichern und in PDF umwandeln.",
@@ -1605,6 +1705,16 @@ export default {
       "name": "Ordnergrößen-Analyse",
       "desc": "Einen Ordner wählen und sehen, was Platz belegt: nach Typ, Ordner und größten Dateien.",
       "kw": "ordnergröße speicherplatz festplatte große dateien"
+    },
+    "keyboard-tester": {
+      "name": "Tastatur-Tester",
+      "desc": "Tasten drücken und aufleuchten sehen, defekte Tasten finden, Tastencodes lesen und Rollover testen.",
+      "kw": "tastatur test tasten keycode rollover ghosting"
+    },
+    "browser-info": {
+      "name": "Welchen Browser habe ich",
+      "desc": "Browser, Version, Betriebssystem, Bildschirm, Viewport, Zeitzone, GPU und unterstützte Webfunktionen anzeigen.",
+      "kw": "welcher browser version user agent bildschirmauflösung viewport"
     },
     "ebook-reader": {
       "name": "E-Book-Reader (EPUB / MOBI / FB2)",

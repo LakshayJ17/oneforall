@@ -694,4 +694,282 @@ export default {
       ['Will the diagram work in GitHub?', 'Yes. Paste the Mermaid text into a ```mermaid code block in a GitHub Markdown file.'],
     ],
   },
+  'gitignore-generator': {
+    "title": "Gitignore Generator: Build a .gitignore From Templates",
+    "desc": "Create a .gitignore by picking templates for Node, Python, Java, Go, Rust, Unity, editors and operating systems. Duplicates are removed. Free, in your browser.",
+    "h1": "Gitignore Generator",
+    "intro": "OneForAll Gitignore Generator builds a .gitignore file from 35 templates for languages, frameworks, editors, operating systems and common tools. Pick what your project uses, add your own lines, and copy or download the combined file with repeated patterns removed.",
+    "steps": [
+      "Search for a template or tap one in the list, or start from a preset such as Node + macOS + VS Code.",
+      "Add more templates for your editor and operating system; each one becomes a commented section.",
+      "Type any extra patterns under Custom lines.",
+      "Copy the result or click Download to save it as .gitignore in your project folder."
+    ],
+    "about": [
+      "Templates cover Node, Python, Java, Kotlin and Android, Go, Rust, C and C++, C# and .NET, Ruby on Rails, PHP and Laravel, Swift and Xcode, Flutter, Unity, Next.js, Vite, Django, Terraform, Jupyter, R, Elixir, Scala, Gradle and Maven, plus VS Code, JetBrains, Vim, Emacs and Sublime Text, macOS, Windows and Linux, and env files, logs, coverage and Docker.",
+      "When two templates list the same pattern, such as dist/ or build/, it is written once, in the first section that uses it, and the count of removed duplicates is shown. The patterns are short and commented so you can read and adjust them. Everything is generated in your browser."
+    ],
+    "faq": [
+      [
+        "Why is a file still tracked after I add it to .gitignore?",
+        "A .gitignore only affects untracked files. Run git rm --cached followed by the file name, then commit, and Git will stop tracking it."
+      ],
+      [
+        "Can I combine several templates?",
+        "Yes. Select as many as you need. Each becomes its own commented section, and a pattern that appears in more than one template is only written once."
+      ],
+      [
+        "Does it ignore .env files?",
+        "The Env files and secrets template ignores .env and .env.* while keeping .env.example and .env.sample, and also ignores key and certificate files such as *.pem and *.key."
+      ],
+      [
+        "Where do I put the file?",
+        "Save it as .gitignore in the root folder of your repository. Git also reads .gitignore files in subfolders."
+      ]
+    ]
+  },
+  'commit-message-helper': {
+    "title": "Conventional Commit Message Generator and Checker",
+    "desc": "Write Conventional Commits with type, scope, breaking change and footers. Live subject checks, a ready git commit command, branch name and SemVer bump.",
+    "h1": "Conventional Commit Message Helper",
+    "intro": "OneForAll Conventional Commit Message Helper builds commit messages that follow Conventional Commits 1.0.0. Choose a type and scope, write the subject with live checks, and get the full message, a git commit command with correct quoting, a branch name and the SemVer bump it implies.",
+    "steps": [
+      "Pick a type such as feat or fix and, if you like, a scope.",
+      "Write the subject and follow the hints for length, period, case and imperative mood.",
+      "Add a body, tick Breaking change if needed, and list closed issues or co-authors.",
+      "Copy the message, the git commit command or the branch name.",
+      "To review an existing message, paste it into Check a message."
+    ],
+    "about": [
+      "The header is built as type(scope)!: subject, and a counter shows its length against the 72 character limit. The body is wrapped at 72 characters, a breaking change adds both the ! marker and a BREAKING CHANGE footer, and footers such as Closes #123 and Co-authored-by are added on their own lines.",
+      "The command uses one -m per paragraph and escapes quotes for bash and zsh. The checker explains problems such as a missing colon or space, an empty scope, no blank line before the body or a lower-case breaking change footer. Types map to releases: feat is minor, fix and perf are patch, breaking is major."
+    ],
+    "faq": [
+      [
+        "What is a Conventional Commit?",
+        "A commit message format that starts with a type, an optional scope and a short description, such as fix(api): handle empty token. Tools use it to build changelogs and pick version numbers."
+      ],
+      [
+        "How do I mark a breaking change?",
+        "Tick Breaking change. The helper adds ! after the type or scope and a BREAKING CHANGE footer where you describe what breaks and how to migrate."
+      ],
+      [
+        "Which version bump does each type cause?",
+        "A breaking change is a major bump, feat is minor, and fix, perf and revert are patch. Types such as docs, style, test, build, ci and chore do not trigger a release on their own."
+      ],
+      [
+        "Why use the imperative mood?",
+        "Git itself writes messages like Merge branch, and a subject such as add login limit reads as what the commit will do when applied."
+      ]
+    ]
+  },
+  'semver-calculator': {
+    "title": "Semver Calculator: Bump, Compare and Check npm Ranges",
+    "desc": "Parse semantic versions, bump major, minor, patch or pre-release, compare two versions and test npm ranges like ^1.2.3 with plain explanations.",
+    "h1": "Semver Calculator",
+    "intro": "OneForAll Semver Calculator works with Semantic Versioning 2.0.0 versions. Parse and explain a version, bump it the way npm version does, compare two versions, check which versions satisfy an npm range such as ^1.2.3 or ~1.4, and sort a list of versions correctly.",
+    "steps": [
+      "Type a version such as 1.4.2-beta.3 to see its parts explained.",
+      "Use the bump buttons, with an identifier like beta or rc for pre-releases.",
+      "Enter two versions under Compare to see which is newer and why.",
+      "Type a range and a list of versions to see which satisfy it.",
+      "Paste versions under Sort versions to order them oldest or newest first."
+    ],
+    "about": [
+      "The range checker follows npm syntax: caret and tilde ranges, comparisons such as >=1.0.0 <2.0.0, x ranges like 1.x, hyphen ranges like 1.2.3 - 2.3 and || for alternatives. Each range is rewritten in plain comparators, so ^1.2.3 is shown as >=1.2.3 <2.0.0, and ^0.2.3 as >=0.2.3 <0.3.0.",
+      "Pre-release versions follow npm rules: a version such as 1.3.0-beta.1 only matches when the range names a pre-release on the same major, minor and patch. Comparison follows SemVer precedence, where numeric identifiers sort below text and build metadata is ignored. The results were tested against the npm semver package."
+    ],
+    "faq": [
+      [
+        "What does ^1.2.3 mean?",
+        "It means >=1.2.3 <2.0.0: any later minor or patch release of version 1, but not 2.0.0. For 0.x versions it is stricter, so ^0.2.3 means >=0.2.3 <0.3.0."
+      ],
+      [
+        "What is the difference between ^ and ~?",
+        "~1.2.3 allows only patch updates (>=1.2.3 <1.3.0), while ^1.2.3 also allows minor updates (>=1.2.3 <2.0.0)."
+      ],
+      [
+        "Why does 2.0.0-rc.1 not match >=1.0.0?",
+        "npm leaves pre-releases out of ranges unless the range itself names a pre-release on the same major.minor.patch, so unstable versions are never picked by accident."
+      ],
+      [
+        "Is 1.0.0-beta.11 newer than 1.0.0-beta.2?",
+        "Yes. Numeric identifiers compare as numbers, so 11 is greater than 2. Text identifiers compare in ASCII order, so rc is newer than beta."
+      ]
+    ]
+  },
+  'http-status-codes': {
+    "title": "HTTP Status Codes and MIME Types Reference",
+    "desc": "Look up every HTTP status code from 100 to 511 with plain meanings and when to use them, and find MIME types by extension or type. Check a file's real type.",
+    "h1": "HTTP Status Codes & MIME Types",
+    "intro": "OneForAll HTTP Status Codes & MIME Types is a searchable reference for 62 HTTP status codes and about 200 file extensions with their MIME types. It also checks a file you drop in, comparing the type your browser reports with the type from its extension and from its first bytes.",
+    "steps": [
+      "Search for a code such as 404, a class such as 4xx, or words such as rate limit.",
+      "Filter by category and click a code to read its meaning, when to use it and caching or retry notes.",
+      "Switch to MIME types and search by extension (.webp) or by type (image/webp).",
+      "Drop a file in Check a file to see its type by extension and by magic bytes."
+    ],
+    "about": [
+      "Every standard code is listed with the RFC that defines it, including newer and rarer ones such as 103 Early Hints, 308 Permanent Redirect, 421 Misdirected Request, 422 Unprocessable Content, 425 Too Early, 429 Too Many Requests, 451 Unavailable For Legal Reasons and 511 Network Authentication Required, plus WebDAV codes like 207 and 507.",
+      "The MIME table covers web, image, audio, video, font, document, archive, code and data formats. The file check reads only the first 64 bytes on your device and recognises signatures for PNG, JPEG, GIF, WebP, PDF, ZIP, GZIP, MP4, MP3, WAV, OGG, WebM and more, so a misnamed file is flagged."
+    ],
+    "faq": [
+      [
+        "What is the difference between 401 and 403?",
+        "401 means the request is not authenticated: log in or send a valid token. 403 means the server knows who you are but you are not allowed to do this."
+      ],
+      [
+        "Should I use 301 or 308 for a permanent redirect?",
+        "Both are permanent. Browsers may turn a POST into a GET when following a 301, while 308 keeps the method and body, so use 308 for APIs."
+      ],
+      [
+        "When should an API return 422 instead of 400?",
+        "Use 400 for a malformed request such as broken JSON, and 422 when the JSON is valid but the values fail validation."
+      ],
+      [
+        "What MIME type should I use for JavaScript?",
+        "text/javascript, for .js and .mjs files, as the current HTML standard recommends."
+      ],
+      [
+        "How does the file check know the real type?",
+        "Many formats start with a fixed signature, such as %PDF- for PDF or the bytes 89 50 4E 47 for PNG. The tool compares those bytes with known signatures."
+      ]
+    ]
+  },
+  'mock-data-generator': {
+    "title": "Mock Data Generator: Fake JSON, CSV and SQL Test Data",
+    "desc": "Generate repeatable fake test data from 27 field types and a seed. Export up to 10,000 rows as JSON, NDJSON, CSV, SQL INSERT or a TypeScript const.",
+    "h1": "Mock Data Generator",
+    "intro": "OneForAll Mock Data Generator is a free browser tool that creates realistic fake rows for tests, demos and database seeding. Define fields with a name and a type, choose a row count and a seed, and copy or download the result as JSON, NDJSON, CSV, SQL INSERT statements or a TypeScript or JavaScript const.",
+    "steps": [
+      "Pick a preset (Users, Products or Orders) or add your own fields.",
+      "Give each field a name and a type, and set options such as min and max, date range, list values or Blank %.",
+      "Set the number of rows (up to 10,000) and a seed.",
+      "Choose the output format, check the preview, then Copy or Download."
+    ],
+    "about": [
+      "There are 27 field types: first, last and full names, email, phone, username, password-like strings, UUID v4, integers, decimals, booleans, dates, ISO date-times, company, job title, street address, city, country, postcode, URL, IPv4, hex colour, lorem sentences and paragraphs, product names, a custom list and a sequence id. Names, phone formats, cities and postcodes come from small built-in lists for India, the US, the UK and five European countries, and stay consistent within a row.",
+      "The generator uses a seeded random number generator, so the same seed, fields and row count always give exactly the same data, which keeps test fixtures stable. Emails use reserved example domains, so no real inbox is ever addressed. SQL output can target PostgreSQL, MySQL, SQLite or SQL Server and includes a CREATE TABLE. Everything is generated on your device."
+    ],
+    "faq": [
+      [
+        "How do I get the same fake data every time?",
+        "Keep the same seed, fields and row count. The output is identical on every run and on every device; click the dice button for a new seed."
+      ],
+      [
+        "Can I generate SQL INSERT statements?",
+        "Yes. Choose SQL INSERT as the format, enter a table name and pick PostgreSQL, MySQL, SQLite or SQL Server. A CREATE TABLE with inferred column types comes first."
+      ],
+      [
+        "How do I include empty values?",
+        "Set Blank % on a field. That share of rows gets null for the field, which shows up as null in JSON, an empty cell in CSV and NULL in SQL."
+      ],
+      [
+        "Are the names and emails real?",
+        "No. They are random combinations of common first and last names, and emails use example.com, example.org and example.net, which are reserved for documentation and testing."
+      ]
+    ]
+  },
+  'sql-insert-generator': {
+    "title": "JSON and CSV to SQL INSERT Statement Generator",
+    "desc": "Turn a JSON array or CSV file into CREATE TABLE and INSERT statements for PostgreSQL, MySQL, SQLite or SQL Server, or a list into an IN clause.",
+    "h1": "JSON / CSV to SQL INSERT",
+    "intro": "OneForAll JSON / CSV to SQL INSERT is a free browser tool that turns a JSON array of objects, NDJSON or a CSV file into ready-to-run SQL. It infers column types for a CREATE TABLE, writes batched INSERT statements with correct quoting for your database, and can also turn a pasted list into an IN clause.",
+    "steps": [
+      "Paste JSON or CSV, or click Open file.",
+      "Choose the SQL dialect and enter a table name.",
+      "Set rows per INSERT and options such as CREATE TABLE, empty values as NULL and snake_case column names.",
+      "Copy the SQL or download it as a .sql file."
+    ],
+    "about": [
+      "Column types are inferred from the data: INTEGER or BIGINT, DECIMAL with precision and scale, DOUBLE, BOOLEAN, DATE, TIMESTAMP (with time zone when values carry an offset) and TEXT, named the way each dialect expects. Numbers with leading zeros such as zip codes stay text, and strings in JSON are never turned into numbers. Nested objects and arrays are stored as JSON text.",
+      "Identifiers are quoted with double quotes, backticks or square brackets depending on the dialect, single quotes inside values are doubled, and MySQL backslashes are escaped. Booleans become TRUE and FALSE or 1 and 0. SQL Server batches are capped at 1000 rows. The IN clause mode removes duplicates and leaves numbers unquoted. Nothing is uploaded."
+    ],
+    "faq": [
+      [
+        "How do I convert a CSV file to SQL INSERT statements?",
+        "Open or paste the CSV with a header row, pick your database and table name, and the CREATE TABLE and INSERT statements appear on the right."
+      ],
+      [
+        "How are quotes in my data escaped?",
+        "Single quotes are doubled, so O'Brien becomes 'O''Brien'. For MySQL, backslashes are doubled as well, and SQL Server strings with non-ASCII text get an N prefix."
+      ],
+      [
+        "Can I insert one row per statement?",
+        "Yes. Set Rows per INSERT to 1. Larger values group rows into multi-row INSERT statements, which load faster."
+      ],
+      [
+        "How do I build a WHERE IN list from a column of values?",
+        "Switch to List to IN clause, paste the values one per line or comma separated, and optionally enter a column name to get WHERE column IN (...)."
+      ]
+    ]
+  },
+  'json-tools': {
+    "title": "JSON Diff Online: Compare, Flatten and Sort JSON",
+    "desc": "Compare two JSON documents by structure, flatten or unflatten JSON to dot paths, sort keys recursively, and pretty print or minify JSON in your browser.",
+    "h1": "JSON Diff, Flatten & Sort",
+    "intro": "OneForAll JSON Diff, Flatten & Sort is a free browser tool with four JSON utilities in one place. Compare two documents and see every added, removed and changed path, flatten nested JSON to dot paths and back, sort keys alphabetically at every level, or pretty print and minify, with invalid JSON reported by line and column.",
+    "steps": [
+      "Choose a tab: Diff, Flatten / Unflatten, Sort keys or Format / Minify.",
+      "Paste your JSON or click Open file (Diff takes an original and a changed document).",
+      "Adjust the options, such as Ignore array order, separator, sort order or indent.",
+      "Copy or download the result, or the diff as a .diff file."
+    ],
+    "about": [
+      "The diff is structural: key order never counts as a change, and array items are matched by content, so inserting one item shows as one addition instead of a cascade of changes. Ignore array order compares arrays as unordered collections. Results appear as a list of paths with before and after values, as a unified diff, or side by side.",
+      "Flatten writes paths like user.roles[0] or user.roles.0 with any separator, keeps empty objects and arrays, and quotes awkward keys so Unflatten restores the original exactly. Sort keys works recursively in either direction and can also sort arrays of plain values. Format and minify keep numbers exactly as written, including very large integers. Everything runs on your device."
+    ],
+    "faq": [
+      [
+        "How do I compare two JSON files?",
+        "Open the Diff tab, paste or open the original on the left and the changed version on the right. The list shows each path that was added, removed or changed."
+      ],
+      [
+        "Does key order matter in the diff?",
+        "No. Objects are compared by key, so the same data with keys in a different order is reported as the same content."
+      ],
+      [
+        "What does flattening JSON do?",
+        "It turns nested objects and arrays into one level of path keys, such as {\"user.name\": \"Ada\"}, which is handy for spreadsheets, environment variables and translation files."
+      ],
+      [
+        "Why is my JSON invalid?",
+        "The error gives the line and column with a pointer, and names common mistakes such as trailing commas, single quotes, comments or True instead of true."
+      ]
+    ]
+  },
+  'jwt-generator': {
+    "title": "JWT Generator: Create and Sign JSON Web Tokens",
+    "desc": "Create signed JWTs with HS256, RS256, PS256, ES256, EdDSA and more. Edit header and payload, add exp, iat and nbf claims, and sign in your browser.",
+    "h1": "JWT Generator",
+    "intro": "OneForAll JWT Generator is a free browser tool that builds and signs JSON Web Tokens for testing APIs and auth flows. Edit the header and payload as JSON, add standard claims with a few clicks, and sign with an HMAC secret or a private key using the WebCrypto API, so keys never leave the page.",
+    "steps": [
+      "Choose the algorithm.",
+      "Enter a secret for HS256/384/512, or paste a private key (PEM or JWK) or click Generate key pair.",
+      "Edit the header and payload, or fill in iss, sub, aud, jti, exp and nbf and click Add to payload.",
+      "Copy the signed token, shown coloured by header, payload and signature."
+    ],
+    "about": [
+      "Supported algorithms are HS256, HS384 and HS512 with a text or base64 secret, RS256, RS384 and RS512, PS256, PS384 and PS512, ES256, ES384 and ES512, and EdDSA with Ed25519 where the browser supports it. Private keys can be PKCS#8 PEM, PKCS1 RSA PEM or JWK. Generate key pair creates a fresh key and shows the public key as PEM or JWK so you can verify the token elsewhere.",
+      "Expiry and not-before times are set from a duration such as 1 hour or 7 days, and iat is set to the current time. The tool warns when an HMAC secret is shorter than the hash size, and alg none is allowed only with a clear warning, for testing that servers reject unsigned tokens. Signing runs entirely in your browser."
+    ],
+    "faq": [
+      [
+        "How do I create a JWT signed with HS256?",
+        "Leave the algorithm on HS256, enter your secret, edit the payload and copy the token. Tick Secret is base64 encoded if your secret is stored that way."
+      ],
+      [
+        "Can it sign RS256 or ES256 tokens?",
+        "Yes. Paste an RSA or EC private key as PEM (PKCS#8) or JWK, or click Generate key pair to create one and copy the matching public key."
+      ],
+      [
+        "Is it safe to paste my secret here?",
+        "Signing uses your browser's WebCrypto API and nothing is sent over the network. Even so, use test keys rather than production secrets on any website."
+      ],
+      [
+        "How do I set the token to expire in one hour?",
+        "Under Add standard claims, set Expires in to 1 hours and click Add to payload. The exp claim is written as a Unix timestamp."
+      ]
+    ]
+  },
 };

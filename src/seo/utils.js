@@ -303,4 +303,72 @@ export default {
       ['Does the analyzer read my files?', 'No. It only reads file names, sizes and dates. File contents are never opened and nothing is uploaded.'],
     ],
   },
+  'keyboard-tester': {
+    "title": "Keyboard Tester: Check Every Key and Key Rollover Online",
+    "desc": "Test your keyboard in your browser: keys light up as you press them, tested keys stay marked, and you see codes, modifiers and how many keys register at once.",
+    "h1": "Keyboard Tester",
+    "intro": "OneForAll Keyboard Tester shows an on-screen US keyboard with function row, navigation keys and numpad that lights up as you press each key. Keys you have tested stay marked, so dead or sticky keys stand out, and a rollover counter shows how many keys your keyboard reports at the same time.",
+    "steps": [
+      "Click Start test or click the keyboard area to focus it.",
+      "Press every key; held keys turn blue and tested keys stay green.",
+      "Read the last key event for its key, code, keyCode, location, modifiers and repeat flag.",
+      "Hold down several keys together to test rollover, then click Reset to start again."
+    ],
+    "about": [
+      "Keys are only captured while the test area is focused, so page shortcuts work as usual elsewhere. While testing, keys such as Tab, Space, arrows and Page Down are stopped from scrolling the page or moving focus. Click outside the box or press Stop test to release the keyboard.",
+      "The rollover test counts the most keys held at once. Many keyboards report up to six keys plus modifiers, and some block certain combinations. Keys that are not on the layout, such as media or international keys, are listed separately. On narrow screens the numpad is hidden and the keyboard scales to fit."
+    ],
+    "faq": [
+      [
+        "How do I find a broken key?",
+        "Press every key once. Any key that does not turn green did not reach the browser, which points to a faulty switch, a remapped key or a key the operating system handles itself."
+      ],
+      [
+        "What does key rollover mean?",
+        "It is how many keys a keyboard can report at the same time. Hold several keys and the Most held at once counter shows the number your keyboard sent."
+      ],
+      [
+        "Why do some keys not register?",
+        "The operating system or browser reserves some keys and shortcuts, such as the Windows key, Cmd+Tab or Fn, so they never reach a web page."
+      ],
+      [
+        "What is the difference between key and code?",
+        "code names the physical key, such as KeyA, whatever the layout. key is the character it produced, such as a or A, which depends on layout and Shift."
+      ]
+    ]
+  },
+  'browser-info': {
+    "title": "What Is My Browser? Version, OS, Screen and Features",
+    "desc": "See your browser name and version, engine, operating system, screen, viewport, time zone, GPU and supported web features. Copy a report for support tickets.",
+    "h1": "What Is My Browser",
+    "intro": "OneForAll What Is My Browser shows the browser, version, engine and operating system you are using, along with your screen, viewport, pixel ratio, languages, time zone, GPU and which web features are available. Copy everything as text to paste into a support ticket.",
+    "steps": [
+      "Open the page: the details are read from your browser straight away.",
+      "Check the Browser, System and Display sections; the viewport updates as you resize.",
+      "Look through Supported features for WebGPU, WebAssembly, WebRTC and more.",
+      "Click Copy all as text and paste the report where you need it."
+    ],
+    "about": [
+      "The browser and system are read from the user agent string and, in Chromium browsers, from User-Agent Client Hints, which give the full version and tell Windows 10 from Windows 11. You also get device type, CPU threads, device memory when the browser reports it, touch support, colour depth, colour scheme, reduced motion, cookies, Do Not Track and online status.",
+      "Feature checks never ask for permission: geolocation and notifications show whether they are available and their current permission state. Your IP address is not shown, because this page does not contact any server, so it never sees it. Nothing you see here is sent anywhere."
+    ],
+    "faq": [
+      [
+        "Why is my IP address not shown?",
+        "Your IP address is only visible to a server you connect to. This tool runs entirely in your browser and makes no network requests, so it cannot see it."
+      ],
+      [
+        "Why does my version look rounded or say Windows 10 on Windows 11?",
+        "Browsers now freeze parts of the user agent string. Chromium browsers share the full details through Client Hints, which this page uses when they are available."
+      ],
+      [
+        "What should I send to a support team?",
+        "Click Copy all as text. The report lists browser, system, display and feature details in plain text, and the IP address is not included."
+      ],
+      [
+        "What is device pixel ratio?",
+        "The number of physical screen pixels per CSS pixel. A value of 2 or 3 means a high-density screen, such as a Retina display or most phones."
+      ]
+    ]
+  },
 };

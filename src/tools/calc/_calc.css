@@ -119,3 +119,20 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
 .sal-details > summary { cursor: pointer; font-weight: 600; font-size: 14px; }
 .sal-inner { margin-top: 12px; }
 .sal-out .calc-hero { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+/* business and marketing calculators */
+.biz-pos { color: var(--ok); }
+.biz-neg { color: var(--err); }
+table.data tr.biz-best td { background: color-mix(in srgb, var(--ok) 11%, transparent); font-weight: 600; }
+.biz-items { display: flex; flex-direction: column; }
+.biz-item { display: flex; flex-direction: column; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.biz-item:first-child { padding-top: 0; }
+.biz-item-head { display: grid; grid-template-columns: minmax(0, 1fr) 30px; gap: 8px; align-items: center; }
+.biz-three { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: end; }
+.biz-three .field-label { font-size: 12.5px; }
+.mkt-need { color: var(--text-3); font-weight: 400; font-size: 13px; }
+.mkt-ref table.data td { white-space: normal; overflow-wrap: anywhere; vertical-align: top; }
+.mkt-ref table.data td:first-child { font-weight: 600; min-width: 90px; }
+.mkt-ref table.data td:nth-child(2) { font-family: var(--mono); font-size: 12.5px; overflow-wrap: normal; min-width: 96px; }
+.mkt-ref .table-wrap { max-height: none; }
+.biz-unit-table table.data th { white-space: normal; }
+.calc-fields.biz-top { align-items: start; }

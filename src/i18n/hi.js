@@ -1071,6 +1071,16 @@ export default {
       "desc": "हाइक % से नई सैलरी, ऑफ़र का हाइक % और महंगाई के बाद असली बढ़ोतरी निकालें।",
       "kw": "salary hike increment सैलरी बढ़ोतरी अप्रेज़ल ऑफ़र महंगाई"
     },
+    "business-calculator": {
+      "name": "बिज़नेस कैलकुलेटर",
+      "desc": "ब्रेक-ईवन, ROI, कमीशन, फ्रीलांस घंटे की दर, यूनिट कीमत तुलना और महंगाई एक जगह।",
+      "kw": "break even roi commission ब्रेक ईवन कमीशन फ्रीलांस रेट महंगाई"
+    },
+    "marketing-calculator": {
+      "name": "मार्केटिंग और ऐड मेट्रिक्स कैलकुलेटर",
+      "desc": "CPM, CPC, CTR, कन्वर्ज़न रेट, CPA, ROAS और ROI निकालें, या क्लिक, इंप्रेशन और बजट प्लान करें।",
+      "kw": "cpm cpc ctr roas मार्केटिंग विज्ञापन बजट"
+    },
     "bmi-calculator": {
       "name": "BMI और सेहत कैलकुलेटर",
       "desc": "BMI, BMR, रोज़ की कैलोरी, आदर्श वज़न और अनुमानित बॉडी फ़ैट।",
@@ -1115,6 +1125,31 @@ export default {
       "name": "इनवॉइस जनरेटर",
       "desc": "लोगो, टैक्स और टोटल के साथ प्रोफ़ेशनल इनवॉइस बनाएँ और PDF डाउनलोड करें।",
       "kw": "इनवॉइस बिल चालान रसीद gst pdf"
+    },
+    "receipt-generator": {
+      "name": "रसीद जनरेटर",
+      "desc": "PAID मुहर, भुगतान तरीका, तारीख और प्राप्त राशि के साथ भुगतान रसीद बनाएं। PDF या PNG।",
+      "kw": "receipt रसीद भुगतान रसीद किराया रसीद"
+    },
+    "purchase-order-generator": {
+      "name": "परचेज़ ऑर्डर जनरेटर",
+      "desc": "वेंडर, डिलीवरी पता, तारीख, भुगतान शर्तों और GST के साथ परचेज़ ऑर्डर बनाएं। PDF या PNG।",
+      "kw": "purchase order po परचेज़ ऑर्डर खरीद आदेश वेंडर"
+    },
+    "packing-slip-generator": {
+      "name": "पैकिंग स्लिप जनरेटर",
+      "desc": "सामान, मात्रा, डिलीवरी पता और ट्रैकिंग के साथ पैकिंग स्लिप और डिलीवरी चालान बनाएं। बिना कीमत।",
+      "kw": "packing slip delivery challan पैकिंग स्लिप चालान"
+    },
+    "credit-note-generator": {
+      "name": "क्रेडिट नोट जनरेटर",
+      "desc": "किसी इनवॉइस पर कारण, सामान, GST और कुल क्रेडिट के साथ क्रेडिट नोट बनाएं। PDF या PNG।",
+      "kw": "credit note क्रेडिट नोट रिफंड वापसी"
+    },
+    "proforma-invoice-generator": {
+      "name": "प्रोफ़ॉर्मा इनवॉइस जनरेटर",
+      "desc": "सामान, टैक्स और वैधता तारीख के साथ प्रोफ़ॉर्मा इनवॉइस बनाएं, या घंटे के हिसाब से बिल करें। PDF या PNG।",
+      "kw": "proforma invoice प्रोफ़ॉर्मा इनवॉइस एडवांस"
     },
     "resume-builder": {
       "name": "रिज़्यूमे बिल्डर",
@@ -1401,6 +1436,46 @@ export default {
       "desc": "Parquet, Avro, Arrow और NDJSON फ़ाइलें खोलें, रो देखें और CSV या JSON में एक्सपोर्ट करें।",
       "kw": "parquet avro arrow डेटा व्यूअर csv"
     },
+    "gitignore-generator": {
+      "name": "Gitignore जनरेटर",
+      "desc": "भाषाओं, एडिटर और ऑपरेटिंग सिस्टम के टेम्पलेट से .gitignore बनाएं, बिना दोहराव।",
+      "kw": "gitignore git टेम्पलेट node python"
+    },
+    "commit-message-helper": {
+      "name": "कन्वेंशनल कमिट मैसेज हेल्पर",
+      "desc": "Conventional Commits वाले कमिट मैसेज लिखें और जांचें, git कमांड और ब्रांच नाम के साथ।",
+      "kw": "conventional commits git commit कमिट मैसेज"
+    },
+    "semver-calculator": {
+      "name": "सेमवर कैलकुलेटर",
+      "desc": "वर्ज़न पार्स करें, बढ़ाएं, तुलना करें और npm रेंज जैसे ^1.2.3 जांचें।",
+      "kw": "semver version वर्ज़न npm रेंज"
+    },
+    "http-status-codes": {
+      "name": "HTTP स्टेटस कोड और MIME टाइप",
+      "desc": "सभी HTTP स्टेटस कोड और आम MIME टाइप खोजें, और मैजिक बाइट्स से फ़ाइल टाइप पहचानें।",
+      "kw": "http status code 404 500 mime type"
+    },
+    "mock-data-generator": {
+      "name": "मॉक डेटा जनरेटर",
+      "desc": "सीड के साथ टेस्ट डेटा बनाएं: नाम, ईमेल, तारीख आदि JSON, CSV, SQL या TypeScript में।",
+      "kw": "mock data fake data टेस्ट डेटा json csv sql"
+    },
+    "sql-insert-generator": {
+      "name": "JSON / CSV से SQL INSERT",
+      "desc": "JSON या CSV को PostgreSQL, MySQL, SQLite या SQL Server के CREATE TABLE और INSERT में बदलें।",
+      "kw": "json to sql csv to sql insert create table"
+    },
+    "json-tools": {
+      "name": "JSON तुलना, फ़्लैट और सॉर्ट",
+      "desc": "दो JSON की संरचना से तुलना करें, पाथ फ़्लैट करें, कुंजियां सॉर्ट करें, फ़ॉर्मेट या मिनिफ़ाई करें।",
+      "kw": "json diff compare json flatten sort keys"
+    },
+    "jwt-generator": {
+      "name": "JWT जनरेटर",
+      "desc": "ब्राउज़र में HS256, RS256, PS256, ES256 या EdDSA से JSON Web Token बनाएं और साइन करें।",
+      "kw": "jwt generator json web token hs256 rs256"
+    },
     "diagram-maker": {
       "name": "डायग्राम मेकर (Mermaid)",
       "desc": "फ़्लोचार्ट, सीक्वेंस, क्लास, ER और Gantt डायग्राम टेक्स्ट से लिखें। SVG या PNG।",
@@ -1541,6 +1616,31 @@ export default {
       "desc": "प्रीफ़िक्स या सफ़िक्स जोड़ें, लाइनें जोड़ें या तोड़ें और कॉलम निकालें।",
       "kw": "प्रीफ़िक्स सफ़िक्स जोड़ें तोड़ें कॉलम लाइनें"
     },
+    "thread-splitter": {
+      "name": "थ्रेड स्प्लिटर",
+      "desc": "लंबे टेक्स्ट को X, Threads, Bluesky या Mastodon के लिए नंबर वाले थ्रेड में बांटें।",
+      "kw": "thread twitter x थ्रेड ट्वीट bluesky"
+    },
+    "social-character-counter": {
+      "name": "सोशल मीडिया कैरेक्टर काउंटर",
+      "desc": "X, Instagram, LinkedIn, TikTok, YouTube, Google, SMS आदि के लिए लाइव कैरेक्टर गिनती।",
+      "kw": "character count कैरेक्टर गिनती instagram twitter sms"
+    },
+    "caption-formatter": {
+      "name": "इंस्टाग्राम कैप्शन लाइन ब्रेक फ़ॉर्मेटर",
+      "desc": "Instagram और LinkedIn कैप्शन में खाली लाइनें बनाए रखें, हैशटैग व्यवस्थित करें और कट देखें।",
+      "kw": "instagram line break कैप्शन हैशटैग"
+    },
+    "repeated-phrase-finder": {
+      "name": "दोहराए गए शब्द और वाक्यांश खोजक",
+      "desc": "टेक्स्ट में दोहराए गए और ज़्यादा इस्तेमाल हुए शब्द, 2 से 6 शब्दों के वाक्यांश और डबल शब्द खोजें।",
+      "kw": "repeated words दोहराए शब्द वाक्यांश लेखन"
+    },
+    "markdown-toc-generator": {
+      "name": "मार्कडाउन विषय सूची जनरेटर",
+      "desc": "GitHub एंकर के साथ README के लिए विषय सूची बनाएं, डालें और सभी लिंक की सूची देखें।",
+      "kw": "markdown toc विषय सूची readme github"
+    },
     "email-viewer": {
       "name": "ईमेल व्यूअर (EML / MSG)",
       "desc": ".eml और Outlook .msg फ़ाइलें खोलें, अटैचमेंट सेव करें और PDF में बदलें।",
@@ -1605,6 +1705,16 @@ export default {
       "name": "फ़ोल्डर साइज़ एनालाइज़र",
       "desc": "फ़ोल्डर चुनें और देखें जगह किसने घेरी है: टाइप, फ़ोल्डर और सबसे बड़ी फ़ाइलें।",
       "kw": "फ़ोल्डर साइज़ जगह डिस्क बड़ी फ़ाइलें"
+    },
+    "keyboard-tester": {
+      "name": "कीबोर्ड टेस्टर",
+      "desc": "कुंजियां दबाकर उन्हें जलते देखें, खराब कुंजियां खोजें, की कोड पढ़ें और रोलओवर जांचें।",
+      "kw": "keyboard test कीबोर्ड टेस्ट keycode"
+    },
+    "browser-info": {
+      "name": "मेरा ब्राउज़र कौन सा है",
+      "desc": "अपना ब्राउज़र, वर्ज़न, OS, स्क्रीन, व्यूपोर्ट, टाइम ज़ोन, GPU और समर्थित वेब फ़ीचर देखें।",
+      "kw": "what is my browser ब्राउज़र वर्ज़न user agent स्क्रीन"
     },
     "ebook-reader": {
       "name": "ई-बुक रीडर (EPUB / MOBI / FB2)",

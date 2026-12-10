@@ -1071,6 +1071,16 @@ export default {
       "desc": "Calcule o novo salário com um aumento em %, o aumento de uma oferta e o aumento real após a inflação.",
       "kw": "aumento salarial reajuste porcentagem oferta inflação"
     },
+    "business-calculator": {
+      "name": "Calculadora de negócios",
+      "desc": "Ponto de equilíbrio, ROI, comissão, valor por hora freelance, comparação de preço unitário e inflação.",
+      "kw": "ponto de equilíbrio roi comissão valor hora freelance preço unitário inflação"
+    },
+    "marketing-calculator": {
+      "name": "Calculadora de métricas de marketing e anúncios",
+      "desc": "Calcule CPM, CPC, CTR, taxa de conversão, CPA, ROAS e ROI, ou planeje cliques, impressões e orçamento.",
+      "kw": "cpm cpc ctr taxa de conversão roas orçamento anúncios marketing"
+    },
     "bmi-calculator": {
       "name": "Calculadora de IMC e saúde",
       "desc": "IMC, taxa metabólica basal, calorias diárias, peso ideal e gordura corporal estimada.",
@@ -1115,6 +1125,31 @@ export default {
       "name": "Gerador de faturas",
       "desc": "Crie uma fatura profissional com logo, impostos e totais e baixe em PDF.",
       "kw": "fatura nota orçamento recibo pdf"
+    },
+    "receipt-generator": {
+      "name": "Gerador de recibos",
+      "desc": "Crie recibos de pagamento com carimbo PAGO, forma de pagamento, data e valor recebido. PDF ou PNG.",
+      "kw": "recibo de pagamento comprovante recibo de aluguel modelo"
+    },
+    "purchase-order-generator": {
+      "name": "Gerador de pedido de compra",
+      "desc": "Crie um pedido de compra com fornecedor, entrega, data, condições de pagamento e impostos. PDF ou PNG.",
+      "kw": "pedido de compra ordem de compra fornecedor modelo"
+    },
+    "packing-slip-generator": {
+      "name": "Gerador de romaneio",
+      "desc": "Crie romaneios e notas de entrega com itens, quantidades, endereço de envio e rastreio. Sem preços.",
+      "kw": "romaneio nota de entrega lista de embalagem envio rastreio"
+    },
+    "credit-note-generator": {
+      "name": "Gerador de nota de crédito",
+      "desc": "Emita uma nota de crédito sobre uma fatura com motivo, itens, impostos e crédito total. PDF ou PNG.",
+      "kw": "nota de crédito estorno reembolso devolução fatura"
+    },
+    "proforma-invoice-generator": {
+      "name": "Gerador de fatura proforma",
+      "desc": "Crie uma fatura proforma com itens, impostos e validade, ou cobre por hora. PDF ou PNG.",
+      "kw": "fatura proforma adiantamento orçamento por hora"
     },
     "resume-builder": {
       "name": "Criador de currículo",
@@ -1401,6 +1436,46 @@ export default {
       "desc": "Abra arquivos Parquet, Avro, Arrow e NDJSON, veja as linhas e exporte em CSV ou JSON.",
       "kw": "parquet avro arrow dados visualizador csv"
     },
+    "gitignore-generator": {
+      "name": "Gerador de gitignore",
+      "desc": "Crie um .gitignore a partir de modelos para linguagens, editores e sistemas, sem duplicatas.",
+      "kw": "gitignore git modelo node python java"
+    },
+    "commit-message-helper": {
+      "name": "Assistente de Conventional Commits",
+      "desc": "Escreva e valide mensagens de commit no padrão Conventional Commits, com comando git, branch e versão.",
+      "kw": "conventional commits git mensagem de commit branch"
+    },
+    "semver-calculator": {
+      "name": "Calculadora semver",
+      "desc": "Analise, incremente, compare e ordene versões, e verifique faixas npm como ^1.2.3 com explicações.",
+      "kw": "semver versionamento semântico comparar versões faixa npm"
+    },
+    "http-status-codes": {
+      "name": "Códigos de status HTTP e tipos MIME",
+      "desc": "Pesquise todos os códigos HTTP e tipos MIME comuns, e detecte o tipo de um arquivo pelos bytes mágicos.",
+      "kw": "códigos http 404 500 tipo mime content-type extensão"
+    },
+    "mock-data-generator": {
+      "name": "Gerador de dados de teste",
+      "desc": "Gere dados falsos com semente: nomes, e-mails, datas e mais em JSON, CSV, SQL ou TypeScript.",
+      "kw": "dados de teste dados falsos json csv sql gerador"
+    },
+    "sql-insert-generator": {
+      "name": "JSON / CSV para SQL INSERT",
+      "desc": "Converta JSON ou CSV em comandos CREATE TABLE e INSERT para PostgreSQL, MySQL, SQLite ou SQL Server.",
+      "kw": "json para sql csv para sql insert create table importar"
+    },
+    "json-tools": {
+      "name": "Comparar, achatar e ordenar JSON",
+      "desc": "Compare dois JSON pela estrutura, achate caminhos, ordene chaves, formate ou minifique.",
+      "kw": "comparar json diff json achatar ordenar chaves"
+    },
+    "jwt-generator": {
+      "name": "Gerador de JWT",
+      "desc": "Crie e assine JSON Web Tokens com HS256, RS256, PS256, ES256 ou EdDSA no navegador.",
+      "kw": "criar jwt assinar json web token hs256 rs256"
+    },
     "diagram-maker": {
       "name": "Criador de diagramas (Mermaid)",
       "desc": "Escreva fluxogramas, sequências, classes, ER e Gantt em texto. Exporte SVG ou PNG.",
@@ -1541,6 +1616,31 @@ export default {
       "desc": "Adicione prefixos ou sufixos, junte ou separe linhas e extraia colunas.",
       "kw": "prefixo sufixo juntar separar colunas linhas"
     },
+    "thread-splitter": {
+      "name": "Divisor de threads",
+      "desc": "Divida um texto longo em uma thread numerada para X, Threads, Bluesky ou Mastodon, cada post no limite.",
+      "kw": "thread twitter x dividir texto bluesky mastodon threads"
+    },
+    "social-character-counter": {
+      "name": "Contador de caracteres para redes sociais",
+      "desc": "Contagem ao vivo para X, Instagram, LinkedIn, TikTok, YouTube, Google, SMS e mais, mostrando o corte.",
+      "kw": "contador de caracteres limite instagram twitter linkedin sms meta descrição"
+    },
+    "caption-formatter": {
+      "name": "Formatador de legendas e quebras de linha do Instagram",
+      "desc": "Mantenha linhas em branco no Instagram e LinkedIn, organize marcadores e hashtags e veja o corte.",
+      "kw": "instagram quebra de linha espaço legenda hashtags linkedin"
+    },
+    "repeated-phrase-finder": {
+      "name": "Localizador de palavras e frases repetidas",
+      "desc": "Encontre palavras repetidas ou usadas demais, frases repetidas de 2 a 6 palavras e palavras duplicadas.",
+      "kw": "palavras repetidas frases repetidas densidade escrita"
+    },
+    "markdown-toc-generator": {
+      "name": "Gerador de sumário Markdown",
+      "desc": "Crie um sumário aninhado para um README com âncoras do GitHub, insira-o e liste todos os links.",
+      "kw": "markdown sumário índice toc readme github âncoras"
+    },
     "email-viewer": {
       "name": "Visualizador de e-mail (EML / MSG)",
       "desc": "Abra arquivos .eml e .msg do Outlook, salve anexos e converta em PDF.",
@@ -1605,6 +1705,16 @@ export default {
       "name": "Analisador de tamanho de pastas",
       "desc": "Escolha uma pasta e veja o que ocupa espaço: por tipo, por pasta e maiores arquivos.",
       "kw": "tamanho pasta espaço em disco arquivos grandes"
+    },
+    "keyboard-tester": {
+      "name": "Testador de teclado",
+      "desc": "Pressione teclas para vê-las acender, ache teclas mortas, leia códigos e teste o rollover.",
+      "kw": "testar teclado teclas keycode rollover ghosting"
+    },
+    "browser-info": {
+      "name": "Qual é o meu navegador",
+      "desc": "Veja navegador, versão, sistema, tela, viewport, fuso horário, GPU e recursos web suportados.",
+      "kw": "qual meu navegador versão user agent resolução de tela"
     },
     "ebook-reader": {
       "name": "Leitor de e-books (EPUB / MOBI / FB2)",

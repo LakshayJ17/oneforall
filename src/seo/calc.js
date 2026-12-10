@@ -489,4 +489,78 @@ export default {
       ]
     ]
   },
+  'business-calculator': {
+    "title": "Business Calculator: Break-even, ROI and Freelance Rate",
+    "desc": "Free business calculator for break-even point, ROI with annualised return, flat or tiered commission, freelance hourly rate, unit price and inflation.",
+    "h1": "Business Calculator",
+    "intro": "OneForAll Business Calculator is a free online tool with six small business calculators in one place: break-even, ROI, commission, freelance rate, unit price and inflation. It runs in your browser, shows a clear message instead of a broken number when the inputs do not work, and remembers your last values on your device.",
+    "steps": [
+      "Pick a tab: Break-even, ROI, Commission, Freelance rate, Unit price or Inflation.",
+      "Choose a currency, or No symbol for plain numbers.",
+      "Fill in the fields. Optional ones, like target profit or the period in years, add extra results.",
+      "Read the result and use the copy buttons next to the key figures."
+    ],
+    "about": [
+      "Break-even divides fixed costs by the contribution margin (price minus variable cost per unit) and shows break-even units, break-even revenue, the margin as an amount and a percent, the units needed for a target profit, and a table of profit at several sales volumes. ROI shows the percent return, net profit and money multiple, plus an annualised rate like CAGR when you enter a period.",
+      "Commission works with a flat rate or with tiers that apply like tax slabs, so each rate covers only its part of the sale, with a tier-by-tier breakdown and optional base pay. Freelance rate turns a yearly take-home income, business costs, tax rate, billable hours and weeks off into an hourly, day (8 hours) and monthly rate.",
+      "Unit price compares 2 to 6 products by price per kg, per litre or per piece, converting mg, g, kg, oz, lb, ml, cl, l, US fl oz, pieces and dozens, and highlights the cheapest. Inflation shows the future cost of the same thing and today's value of a future amount, with the Rule of 72 and the exact doubling time."
+    ],
+    "faq": [
+      [
+        "How do you calculate the break-even point?",
+        "Divide fixed costs by price per unit minus variable cost per unit. With fixed costs of 100,000, a price of 500 and a variable cost of 300, you break even at 500 units, or 250,000 in revenue."
+      ],
+      [
+        "What is annualised ROI?",
+        "It is the steady yearly rate that turns the amount invested into the amount returned over the period, worked out as (returned / invested) ^ (1 / years) - 1. A 50% return over 2 years is about 22.47% a year."
+      ],
+      [
+        "How does tiered commission work?",
+        "Each rate applies only to the part of the sale inside its tier, like tax slabs. With 5% up to 10,000, 7.5% up to 50,000 and 10% above, a sale of 80,000 earns 6,500."
+      ],
+      [
+        "How should I set my freelance hourly rate?",
+        "Add the tax on your target income and your yearly business costs, then divide by the hours you can actually bill in a year. The calculator does this and also shows a day rate and a monthly figure."
+      ],
+      [
+        "Is my data sent anywhere?",
+        "No. All the maths runs in your browser and your last inputs are saved only on your device."
+      ]
+    ]
+  },
+  'marketing-calculator': {
+    "title": "Marketing and Ad Metrics Calculator: CPM, CPC, ROAS",
+    "desc": "Work out CPM, CPC, CTR, conversion rate, CPA, ROAS, ROI and profit from your ad numbers, or plan the clicks, impressions and budget a goal needs.",
+    "h1": "Marketing and Ad Metrics Calculator",
+    "intro": "OneForAll Marketing and Ad Metrics Calculator is a free online tool that works out every ad metric your numbers allow, from CPM and CPC to ROAS and ROI. Enter any of spend, impressions, clicks, conversions and revenue, plan a campaign budget backwards from a goal, or read a plain-English reference of each formula.",
+    "steps": [
+      "On the Metrics tab, enter the numbers you have: spend, impressions, clicks, conversions and revenue.",
+      "Read each metric. Ones that cannot be worked out say which inputs they need.",
+      "On Plan backwards, enter a target number of conversions or a revenue target, your expected CTR, conversion rate and CPC or CPM.",
+      "Read the budget, clicks and impressions needed, and copy the figures you want."
+    ],
+    "about": [
+      "The Metrics tab computes ten figures: CPM (cost per 1,000 impressions), CPC, CTR, conversion rate, CPA or CAC, ROAS shown as a multiple and a percent, revenue per click, average order value, profit (revenue minus spend) and ROI. Leave any box empty and only the metrics that need it are skipped, with a note naming the missing inputs.",
+      "Plan backwards starts from a goal. A revenue target is divided by the average order value to get conversions, conversions are divided by the conversion rate to get clicks, and clicks by the CTR to get impressions. The budget then comes from your CPC or CPM, with the CPA, expected revenue and ROAS shown too.",
+      "The Reference tab lists each metric with its formula and what it means in plain English, which helps when reading reports from ad platforms or explaining results to a client. Everything runs in your browser, the last inputs are remembered on your device, and you can pick the currency symbol to show."
+    ],
+    "faq": [
+      [
+        "How is ROAS calculated?",
+        "ROAS is revenue divided by ad spend. 5,000 of revenue from 1,000 of spend is a ROAS of 5x, or 500%."
+      ],
+      [
+        "What is the difference between ROAS and ROI?",
+        "ROAS compares revenue to spend, while ROI compares profit to spend. A ROAS of 5x is an ROI of 400%, because the profit is revenue minus spend."
+      ],
+      [
+        "How do I calculate CPM?",
+        "Divide spend by impressions and multiply by 1,000. Spending 1,000 for 200,000 impressions is a CPM of 5."
+      ],
+      [
+        "How much budget do I need for 100 conversions?",
+        "It depends on your rates. With a 2% conversion rate you need 5,000 clicks; at a 1% CTR that is 500,000 impressions, and at a CPC of 0.50 the budget is 2,500. Plan backwards does this for your own numbers."
+      ]
+    ]
+  },
 };
