@@ -13,6 +13,7 @@ export default {
     "allTools": "Semua alat",
     "catTools": "Alat {name}",
     "moreTools": "Alat {name} lainnya",
+    "remindersDue": "Ada {n} pengingat yang jatuh tempo",
     "noMatch": "Tidak ada alat yang cocok dengan pencarian Anda.",
     "loadingTool": "Memuat alat...",
     "notFound": "Halaman tidak ditemukan",
@@ -107,6 +108,10 @@ export default {
     "text": {
       "name": "Teks dan tulisan",
       "blurb": "Hitung, bersihkan, urutkan, ubah, enkode, dan bandingkan teks."
+    },
+    "fitness": {
+      "name": "Kebugaran",
+      "blurb": "Catat latihan, atur interval, dan hitung pace lari."
     },
     "calc": {
       "name": "Kalkulator",
@@ -1091,6 +1096,21 @@ export default {
       "desc": "Kalkulator ilmiah lengkap dengan riwayat, fungsi, konstanta, dan keyboard.",
       "kw": "kalkulator ilmiah matematika sin log akar"
     },
+    "recipe-scaler": {
+      "name": "Pengubah Porsi Resep",
+      "desc": "Sesuaikan takaran bahan dengan jumlah porsi, termasuk pecahan dan rentang takaran.",
+      "kw": "masak resep bahan porsi takaran"
+    },
+    "timesheet-calculator": {
+      "name": "Kalkulator Jam Kerja Mingguan",
+      "desc": "Jumlahkan jam kerja, kurangi waktu istirahat, dan ekspor jadwal kerja ke CSV.",
+      "kw": "absensi jam kerja sif mingguan"
+    },
+    "group-expense-splitter": {
+      "name": "Pembagi Pengeluaran Kelompok",
+      "desc": "Bagi pengeluaran bersama secara merata dan lihat siapa yang harus membayar kepada siapa.",
+      "kw": "patungan biaya perjalanan utang ganti rugi"
+    },
     "tip-split-calculator": {
       "name": "Tip dan patungan tagihan",
       "desc": "Hitung tip dan bagi tagihan secara adil ke beberapa orang.",
@@ -1116,10 +1136,75 @@ export default {
       "desc": "IPK/GPA, rata-rata berbobot, persen, dan nilai yang dibutuhkan di ujian akhir.",
       "kw": "nilai ipk gpa rata-rata ujian"
     },
+    "packing-checklist": {
+      "name": "Daftar Barang Bawaan",
+      "desc": "Kelompokkan barang per tas atau kategori, catat jumlahnya, dan gunakan kembali untuk perjalanan berikutnya.",
+      "kw": "perjalanan daftar koper barang bawaan"
+    },
+    "row-counter": {
+      "name": "Penghitung Baris Rajutan",
+      "desc": "Hitung baris, bagian, dan pengulangan pola secara terpisah untuk tiap proyek rajutan.",
+      "kw": "rajut merenda penghitung baris pola"
+    },
+    "yes-no-maybe-wheel": {
+      "name": "Roda Ya, Tidak, atau Mungkin",
+      "desc": "Putar roda dengan dua atau tiga jawaban atau masukkan pilihan sendiri.",
+      "kw": "roda putar acak keputusan ya tidak mungkin"
+    },
+    "pairwise-ranker": {
+      "name": "Pemeringkat Pilihan Berpasangan",
+      "desc": "Bandingkan dua pilihan sekaligus untuk menyusun peringkat, dengan opsi seri dan urungkan.",
+      "kw": "perbandingan pasangan prioritas peringkat"
+    },
+    "pros-cons-list": {
+      "name": "Daftar Pro dan Kontra Berbobot",
+      "desc": "Beri bobot pada alasan yang mendukung atau menentang keputusan lalu salin hasilnya.",
+      "kw": "pro kontra kelebihan kekurangan keputusan"
+    },
+    "reminders": {
+      "name": "Pengingat",
+      "desc": "Jadwalkan pengingat sekali, harian, atau mingguan. Tunda pengingat atau ekspor ke kalender.",
+      "kw": "alarm pengingat tugas jadwal"
+    },
+    "barbell-plate-calculator": {
+      "name": "Kalkulator Pelat Barbel",
+      "desc": "Tentukan pelat di setiap sisi berdasarkan berat batang dan jumlah pasang pelat yang tersedia.",
+      "kw": "gym barbel angkat beban pelat"
+    },
+    "round-robin-scheduler": {
+      "name": "Penjadwal Turnamen Round Robin",
+      "desc": "Jadwalkan setiap pemain atau tim tetap melawan semua lawan, sertakan giliran istirahat, dan ekspor jadwal.",
+      "kw": "turnamen liga olahraga pertandingan"
+    },
+    "workout-log": {
+      "name": "Catatan Latihan",
+      "desc": "Catat gerakan, set, repetisi, dan beban berdasarkan tanggal lalu ekspor riwayat latihan.",
+      "kw": "gym angkat beban olahraga jurnal latihan"
+    },
+    "interval-timer": {
+      "name": "Timer Interval Latihan",
+      "desc": "Atur waktu latihan dan istirahat dengan hitungan putaran dan bunyi opsional.",
+      "kw": "gym olahraga interval tabata hiit jeda"
+    },
+    "running-pace-calculator": {
+      "name": "Kalkulator Pace Lari",
+      "desc": "Hitung pace dari waktu dan jarak atau perkirakan waktu finis untuk lari maupun jalan kaki.",
+      "kw": "lari jalan maraton kecepatan kilometer"
+    },
     "timer-stopwatch": {
       "name": "Timer, stopwatch, dan Pomodoro",
       "desc": "Timer hitung mundur, stopwatch dengan lap, dan timer Pomodoro dengan alarm.",
       "kw": "timer stopwatch hitung mundur pomodoro alarm"
+    },
+    "seating-chart-maker": {
+      "name": "Pembuat Denah Tempat Duduk Kelas",
+      "desc": "Atur siswa dalam baris, kunci kursi tertentu, acak sisanya, lalu cetak denah.",
+      "kw": "kelas murid siswa kursi denah"
+    },
+    "bingo-card-maker": {
+      "name": "Pembuat Kartu Bingo",
+      "desc": "Buat kartu bingo berbeda dari daftar kata dan cetak lembar kata untuk pemandu permainan.",
+      "kw": "bingo permainan kartu cetak"
     },
     "invoice-generator": {
       "name": "Pembuat invoice",
@@ -1705,6 +1790,11 @@ export default {
       "name": "Penganalisis ukuran folder",
       "desc": "Pilih folder dan lihat apa yang memakan ruang: per jenis, per folder, dan file terbesar.",
       "kw": "ukuran folder ruang disk file besar"
+    },
+    "typing-speed-test": {
+      "name": "Tes Kecepatan Mengetik",
+      "desc": "Ketik teks pendek untuk mengukur jumlah kata per menit dan akurasi.",
+      "kw": "papan ketik latihan mengetik kecepatan akurasi"
     },
     "keyboard-tester": {
       "name": "Penguji Keyboard",

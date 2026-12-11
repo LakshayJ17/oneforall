@@ -1,5 +1,123 @@
 // SEO and GEO copy for the Utility tools. Checked against each tool's code.
 export default {
+  'pros-cons-list': {
+    "title": "Weighted Pros and Cons List",
+    "h1": "Weighted Pros and Cons List",
+    "desc": "Weigh reasons for and against a decision, adjust their importance and copy your results.",
+    "intro": "Weigh reasons for and against a decision, adjust their importance and copy your results.",
+    "steps": [
+      "Enter your decision and a reason.",
+      "Choose Pro or Con, set its importance from one to five and add it.",
+      "Adjust individual weights and copy the list with its totals."
+    ],
+    "about": [
+      "Each reason contributes its own importance value. Several small benefits can be compared with a single drawback you consider more important."
+    ],
+    "faq": [
+      [
+        "What determines the balance?",
+        "The tool adds the importance values separately for the pros and the cons. A larger total shows which side you gave more weight."
+      ]
+    ]
+  },
+  'pairwise-ranker': {
+    "title": "Pairwise Option Ranker",
+    "h1": "Pairwise Option Ranker",
+    "desc": "Compare options two at a time to build a ranked list, with ties and undo.",
+    "intro": "Compare options two at a time to build a ranked list, with ties and undo.",
+    "steps": [
+      "Enter one option on each line and start comparing.",
+      "Choose your preferred option or select Tie for each pair.",
+      "Review the ranked list, undo a comparison or copy the results."
+    ],
+    "about": [
+      "Every possible pair appears once. Four options require six comparisons, and six options require fifteen."
+    ],
+    "faq": [
+      [
+        "How are ties scored?",
+        "A win gives the chosen option one point. A tie gives both options half a point. Equal final scores share a rank."
+      ]
+    ]
+  },
+  'yes-no-maybe-wheel': {
+    "title": "Yes / No / Maybe Picker Wheel",
+    "h1": "Yes / No / Maybe Picker Wheel",
+    "desc": "Spin for Yes, No or Maybe, switch to two answers, or make a wheel with your own choices.",
+    "intro": "Spin for Yes, No or Maybe, switch to two answers, or make a wheel with your own choices.",
+    "steps": [
+      "Choose Yes / No / Maybe, Yes / No, or Custom choices.",
+      "For a custom wheel, enter a different choice on each line.",
+      "Select Spin wheel and read the answer at the pointer."
+    ],
+    "about": [
+      "The pointer stays fixed while the wheel turns. Reduced-motion mode shows the result immediately. The most recent eight spins are kept until the choices change or you leave the tool."
+    ],
+    "faq": [
+      [
+        "Does each option have the same chance?",
+        "Yes. Each distinct option occupies one equal slice and is selected using the browser’s cryptographic random number generator."
+      ]
+    ]
+  },
+  'row-counter': {
+    "title": "Knitting and Crochet Row Counter",
+    "desc": "Keep project counters for completed rows, stitches or pieces and follow a repeating pattern.",
+    "h1": "Knitting and Crochet Row Counter",
+    "intro": "Keep project counters for completed rows, stitches or pieces and follow a repeating pattern.",
+    "steps": [
+      "Enter the project and counter name.",
+      "Choose a starting count and optionally the length of a pattern repeat.",
+      "Add or subtract one as you work."
+    ],
+    "about": [
+      "For a four-row repeat, completing row four starts a new repeat. The display shows which step comes next."
+    ],
+    "faq": [
+      [
+        "Can I count squares separately from rows?",
+        "Yes. Create a second counter under the same project name. Each count is saved in this browser."
+      ]
+    ]
+  },
+  'packing-checklist': {
+    "title": "Reusable Travel Packing Checklist",
+    "desc": "Group your travel list by bag, add quantities, check off packed items and reuse the list.",
+    "h1": "Reusable Travel Packing Checklist",
+    "intro": "Group your travel list by bag, add quantities, check off packed items and reuse the list.",
+    "steps": [
+      "Enter an item, its quantity and where you plan to pack it.",
+      "Choose a category to focus on one bag at a time.",
+      "Check off each item as you pack, or copy the visible list."
+    ],
+    "about": [
+      "The count tracks checklist entries. Two pairs of socks on one line count as one item to check."
+    ],
+    "faq": [
+      [
+        "Can I reuse the list for another trip?",
+        "Choose Unpack all for next trip. The items, quantities and categories stay in this browser and all checkboxes are cleared."
+      ]
+    ]
+  },
+  reminders: {
+    title: 'Reminders with Daily and Weekly Schedules',
+    desc: 'Set reminders in your browser, snooze them for ten minutes or download schedules for your calendar.',
+    h1: 'Schedule a reminder',
+    intro: 'Keep track of tasks with a name, local date and time. Due reminders appear on any open OneForAll page.',
+    steps: ['Enter a reminder name and a future date and time.', 'Choose Once, Daily or Weekly and add the reminder.', 'Mark a reminder done, snooze a due task or export the original schedule.'],
+    about: ['Upcoming and overdue reminders are saved on this device. Completing a repeating reminder moves it to the next scheduled occurrence.'],
+    faq: [['Can I receive an alert after closing the site?', 'Import the exported .ics file into a calendar app and enable its alerts. OneForAll itself checks due reminders when the site is open.']],
+  },
+  'typing-speed-test': {
+    title: 'Typing Speed Test with WPM and Accuracy',
+    desc: 'Practice typing a short English passage and check your words per minute, accuracy and elapsed time.',
+    h1: 'Measure typing speed and accuracy',
+    intro: 'Type the displayed passage at your own pace. The next character is underlined and mismatches have a wavy underline.',
+    steps: ['Start typing in the text box to start the clock.', 'Follow the passage through its final character.', 'Review your result, retry the same passage or choose the next one.'],
+    about: ['Speed uses a five-character word. Only characters matching the passage at the same position count toward words per minute, including spaces and punctuation.'],
+    faq: [['How does correcting a mistake affect accuracy?', 'Accuracy measures the text currently in the box. A corrected character counts as correct, while the clock keeps running during the edit.']],
+  },
   'ocr': {
     title: 'Image to Text OCR: Extract Text from Images and PDFs',
     desc: 'Free OCR in your browser: extract text from JPG, PNG and scanned PDFs in 38 languages, and make searchable PDFs. Files are processed on your device.',

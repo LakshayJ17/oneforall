@@ -1,0 +1,8 @@
+.typing-test { display: grid; gap: 16px; }
+.typing-passage { margin: 0; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-sunk); font-size: 1.125rem; line-height: 1.8; }
+.typing-match { color: var(--ok); }
+.typing-miss { background: var(--err-soft); text-decoration: underline wavy; }
+.typing-next { border-bottom: 2px solid var(--brand); }
+.typing-metrics, .typing-actions { display: flex; gap: 12px 24px; flex-wrap: wrap; }
+.typing-metrics strong { display: block; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.typing-test p.field-hint { margin: 0; }

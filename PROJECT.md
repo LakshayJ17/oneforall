@@ -73,7 +73,7 @@ npm run dev          # http://localhost:5173
 ## 4. Tool catalogue
 
 <!-- catalogue:start -->
-**347 tools in 14 categories** and **93 conversion pages**. Each tool lives at `/<id>` (for example `/merge-pdf`).
+**364 tools in 15 categories** and **93 conversion pages**. Each tool lives at `/<id>` (for example `/merge-pdf`).
 
 | Category | Tools |
 |---|---|
@@ -85,12 +85,13 @@ npm run dev          # http://localhost:5173
 | Archive | 5 |
 | 3D | 2 |
 | Text & Writing | 29 |
-| Calculators | 22 |
-| Create & Design | 26 |
+| Fitness | 5 |
+| Calculators | 25 |
+| Create & Design | 28 |
 | Developer & Data | 40 |
 | Web & SEO | 13 |
 | Security & Privacy | 13 |
-| Utilities | 15 |
+| Utilities | 22 |
 
 ### PDF (42)
 
@@ -366,7 +367,19 @@ Count, clean, sort, transform, encode and compare text.
 | Repeated Word & Phrase Finder | `/repeated-phrase-finder` | Find repeated and overused words, repeated 2-6 word phrases and doubled words, highlighted in your text. |
 | Markdown Table of Contents Generator | `/markdown-toc-generator` | Make a nested TOC for a README with GitHub anchor links, insert it between toc markers, and list all links. |
 
-### Calculators (22)
+### Fitness (5)
+
+Log strength workouts, time intervals and calculate running pace.
+
+| Tool | URL | What it does |
+|---|---|---|
+| Barbell Plate Calculator | `/barbell-plate-calculator` | Find the plates to put on each side using your actual bar weight and available pairs. |
+| Round Robin Scheduler | `/round-robin-scheduler` | Schedule every player or fixed team against every opponent, handle byes and export fixtures. |
+| Workout Log | `/workout-log` | Record exercises, sets, reps and weights by date and export your workout history. |
+| Workout Interval Timer | `/interval-timer` | Time a workout with alternating work and rest periods, round counts and optional sound cues. |
+| Running Pace Calculator | `/running-pace-calculator` | Find pace from time and distance, or estimate finish times for a run, walk or race. |
+
+### Calculators (25)
 
 Unit, currency, date, finance, health and math calculators.
 
@@ -388,6 +401,9 @@ Unit, currency, date, finance, health and math calculators.
 | Marketing & Ad Metrics Calculator | `/marketing-calculator` | Work out CPM, CPC, CTR, conversion rate, CPA, ROAS and ROI, or plan clicks, impressions and budget for a goal. |
 | BMI & Health Calculator | `/bmi-calculator` | BMI, BMR, daily calories, ideal weight and body fat estimates. |
 | Scientific Calculator | `/scientific-calculator` | A full scientific calculator with history, functions, constants and keyboard input. |
+| Recipe Scaler | `/recipe-scaler` | Resize a recipe for a different number of servings, including fractions and ingredient ranges. |
+| Weekly Timesheet Calculator | `/timesheet-calculator` | Total work hours across a week, subtract unpaid breaks and export shifts to CSV. |
+| Group Expense Splitter | `/group-expense-splitter` | Split shared expenses equally and see who pays whom after several people cover costs. |
 | Tip & Bill Split Calculator | `/tip-split-calculator` | Work out the tip and split a bill fairly between any number of people. |
 | Aspect Ratio Calculator | `/aspect-ratio-calculator` | Find missing dimensions, simplify ratios and scale sizes for screens, photos and video. |
 | Number to Words & Roman Numerals | `/number-converter` | Write numbers in words (incl. cheque/currency style) and convert Roman numerals. |
@@ -395,12 +411,14 @@ Unit, currency, date, finance, health and math calculators.
 | GPA & Grade Calculator | `/grade-calculator` | GPA, CGPA, weighted grades, percentage and the marks needed on a final. |
 | Timer, Stopwatch & Pomodoro | `/timer-stopwatch` | Countdown timer, stopwatch with laps and a Pomodoro focus timer with alerts. |
 
-### Create & Design (26)
+### Create & Design (28)
 
 Make invoices, resumes, payslips, contracts, charts, calendars and certificates.
 
 | Tool | URL | What it does |
 |---|---|---|
+| Classroom Seating Chart Maker | `/seating-chart-maker` | Arrange a roster in rows, pin occupied or empty seats, shuffle the rest and print the chart. |
+| Printable Bingo Card Maker | `/bingo-card-maker` | Turn a word list into distinct printable bingo cards with a caller sheet. |
 | Invoice Generator | `/invoice-generator` | Create a professional invoice with your logo, taxes and totals, and download it as PDF. |
 | Receipt Generator | `/receipt-generator` | Make payment receipts with a PAID stamp, payment method, date and amount received. PDF or PNG. |
 | Purchase Order Generator | `/purchase-order-generator` | Create a purchase order with vendor, ship to, delivery date, payment terms and GST. PDF or PNG. |
@@ -515,7 +533,7 @@ Encrypt files, check passwords, 2FA codes, keys and certificates.
 | Remove Document Metadata | `/office-metadata-remover` | Strip author, company, comments and hidden data from Word, Excel, PowerPoint and PDF files. |
 | Secret Sharing (Shamir) | `/secret-splitter` | Split a secret into parts so that any chosen number of them can restore it. |
 
-### Utilities (15)
+### Utilities (22)
 
 OCR, QR codes, file transfer, hashes, Base64 and file helpers.
 
@@ -534,6 +552,13 @@ OCR, QR codes, file transfer, hashes, Base64 and file helpers.
 | Duplicate File Finder | `/duplicate-finder` | Find identical files in a selection or folder by content, and see how much space they waste. |
 | File Splitter & Joiner | `/file-splitter` | Split a large file into smaller parts and join them back together. |
 | Folder Size Analyzer | `/folder-analyzer` | Pick a folder and see what takes the space: by type, by folder and largest files. |
+| Packing Checklist | `/packing-checklist` | Organize items by bag or category, track quantities and reuse your list on the next trip. |
+| Knitting & Crochet Row Counter | `/row-counter` | Keep separate counters for rows, pieces and pattern repeats across your craft projects. |
+| Yes / No / Maybe Picker Wheel | `/yes-no-maybe-wheel` | Spin for Yes, No or Maybe, switch to two answers, or make a wheel with your own choices. |
+| Pairwise Option Ranker | `/pairwise-ranker` | Compare options two at a time to build a ranked list, with ties and undo. |
+| Weighted Pros and Cons List | `/pros-cons-list` | Weigh reasons for and against a decision, adjust their importance and copy your results. |
+| Reminders | `/reminders` | Schedule one-time, daily or weekly reminders. Snooze an alert or export it to your calendar. |
+| Typing Speed Test | `/typing-speed-test` | Type a short passage to measure words per minute and accuracy, then retry or practice a new passage. |
 | Keyboard Tester | `/keyboard-tester` | Press keys to see them light up, find dead keys, read key codes and test key rollover. |
 | What Is My Browser | `/browser-info` | See your browser, version, OS, screen, viewport, time zone, GPU and supported web features. |
 

@@ -136,3 +136,9 @@ table.data tr.biz-best td { background: color-mix(in srgb, var(--ok) 11%, transp
 .mkt-ref .table-wrap { max-height: none; }
 .biz-unit-table table.data th { white-space: normal; }
 .calc-fields.biz-top { align-items: start; }
+
+.recipe-ingredients { margin: 0; padding-left: 1.4em; line-height: 1.8; overflow-wrap: anywhere; }
+.timesheet-day { display: grid; gap: 6px; }
+.timesheet-day .input { min-width: 0; }
+.reminder-entry { border-top: 1px solid var(--border); padding-top: 12px; gap: 6px; overflow-wrap: anywhere; }
+.reminder-entry p { margin: 0; }

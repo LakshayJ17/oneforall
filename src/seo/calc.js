@@ -1,5 +1,32 @@
 // SEO and GEO copy for the Calculator tools. Checked against each tool's code.
 export default {
+  'recipe-scaler': {
+    title: 'Recipe Scaler for Servings and Ingredient Fractions',
+    desc: 'Change the serving count of a recipe and copy the scaled ingredients, including mixed numbers and quantity ranges.',
+    h1: 'Scale a recipe by serving size',
+    intro: 'Use the original and target servings to resize a batch while keeping the ingredient proportions.',
+    steps: ['Enter the original and desired serving counts.', 'Paste one ingredient per line with its quantity first, such as 1 ½ cups rice.', 'Review the scaled list and copy it.'],
+    about: ['The multiplier is the target serving count divided by the original serving count. Both ends of a range such as 1–2 teaspoons are scaled.'],
+    faq: [['What happens to “salt to taste”?', 'Lines without a recognized starting quantity are kept as written and their line numbers appear below the result.']],
+  },
+  'timesheet-calculator': {
+    title: 'Weekly Timesheet Calculator with Breaks and CSV Export',
+    desc: 'Calculate time worked for each shift and the week, including overnight shifts and unpaid breaks. Download the timesheet as CSV.',
+    h1: 'Calculate weekly work hours',
+    intro: 'Enter one shift per day to see daily durations and a weekly total in hours and minutes or decimal hours.',
+    steps: ['Enter the start and end times for each day worked.', 'Add any unpaid break in whole minutes.', 'Read the weekly total or download the timesheet as CSV.'],
+    about: ['A shift is assigned to its start day. A shift from 22:00 to 06:00 with a 30-minute break counts as 7 hours and 30 minutes.'],
+    faq: [['How are overnight shifts counted?', 'An earlier end time is treated as the following day. Durations use the clock times you enter. Equal start and end times count as zero hours.']],
+  },
+  'group-expense-splitter': {
+    title: 'Group Expense Splitter for Trips and Shared Bills',
+    desc: 'Enter how much each person paid, split shared costs equally, and copy a list of payments that settles the group.',
+    h1: 'Settle expenses with a group',
+    intro: 'Combine shared purchases from a trip or household to work out who owes money after everyone has paid different amounts.',
+    steps: ['Add everyone sharing the costs.', 'Enter the total each person paid in the same currency.', 'Review or copy the suggested payments.'],
+    about: ['The splitter subtracts each person’s equal share from their contribution and matches the people who owe money with those due a reimbursement.'],
+    faq: [['Can someone join the split without having paid for anything?', 'Yes. Add their name and leave their amount blank. They will owe their share of the group total.']],
+  },
   'unit-converter': {
     title: 'Unit Converter: Length, Weight, Temperature and More',
     desc: 'Free unit converter for length, weight, temperature, area, volume, speed, data, energy, pressure, cooking and 12 more. Exact factors, every unit shown at once.',

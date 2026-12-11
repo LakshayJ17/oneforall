@@ -13,6 +13,7 @@ export default {
     "allTools": "All tools",
     "catTools": "{name} tools",
     "moreTools": "More {name} tools",
+    "remindersDue": "{n} reminders are due",
     "noMatch": "No tools match your search.",
     "loadingTool": "Loading tool...",
     "notFound": "Page not found",
@@ -107,6 +108,10 @@ export default {
     "text": {
       "name": "Text & Writing",
       "blurb": "Count, clean, sort, transform, encode and compare text."
+    },
+    "fitness": {
+      "name": "Fitness",
+      "blurb": "Log strength workouts, time intervals and calculate running pace."
     },
     "calc": {
       "name": "Calculators",
@@ -898,6 +903,18 @@ export default {
       "name": "Scientific Calculator",
       "desc": "A full scientific calculator with history, functions, constants and keyboard input."
     },
+    "recipe-scaler": {
+      "name": "Recipe Scaler",
+      "desc": "Resize a recipe for a different number of servings, including fractions and ingredient ranges."
+    },
+    "timesheet-calculator": {
+      "name": "Weekly Timesheet Calculator",
+      "desc": "Total work hours across a week, subtract unpaid breaks and export shifts to CSV."
+    },
+    "group-expense-splitter": {
+      "name": "Group Expense Splitter",
+      "desc": "Split shared expenses equally and see who pays whom after several people cover costs."
+    },
     "tip-split-calculator": {
       "name": "Tip & Bill Split Calculator",
       "desc": "Work out the tip and split a bill fairly between any number of people."
@@ -918,9 +935,61 @@ export default {
       "name": "GPA & Grade Calculator",
       "desc": "GPA, CGPA, weighted grades, percentage and the marks needed on a final."
     },
+    "packing-checklist": {
+      "name": "Packing Checklist",
+      "desc": "Organize items by bag or category, track quantities and reuse your list on the next trip."
+    },
+    "row-counter": {
+      "name": "Knitting & Crochet Row Counter",
+      "desc": "Keep separate counters for rows, pieces and pattern repeats across your craft projects."
+    },
+    "yes-no-maybe-wheel": {
+      "name": "Yes / No / Maybe Picker Wheel",
+      "desc": "Spin for Yes, No or Maybe, switch to two answers, or make a wheel with your own choices."
+    },
+    "pairwise-ranker": {
+      "name": "Pairwise Option Ranker",
+      "desc": "Compare options two at a time to build a ranked list, with ties and undo."
+    },
+    "pros-cons-list": {
+      "name": "Weighted Pros and Cons List",
+      "desc": "Weigh reasons for and against a decision, adjust their importance and copy your results."
+    },
+    "reminders": {
+      "name": "Reminders",
+      "desc": "Schedule one-time, daily or weekly reminders. Snooze an alert or export it to your calendar."
+    },
+    "barbell-plate-calculator": {
+      "name": "Barbell Plate Calculator",
+      "desc": "Find the plates to put on each side using your actual bar weight and available pairs."
+    },
+    "round-robin-scheduler": {
+      "name": "Round Robin Scheduler",
+      "desc": "Schedule every player or fixed team against every opponent, handle byes and export fixtures."
+    },
+    "workout-log": {
+      "name": "Workout Log",
+      "desc": "Record exercises, sets, reps and weights by date and export your workout history."
+    },
+    "interval-timer": {
+      "name": "Workout Interval Timer",
+      "desc": "Time a workout with alternating work and rest periods, round counts and optional sound cues."
+    },
+    "running-pace-calculator": {
+      "name": "Running Pace Calculator",
+      "desc": "Find pace from time and distance, or estimate finish times for a run, walk or race."
+    },
     "timer-stopwatch": {
       "name": "Timer, Stopwatch & Pomodoro",
       "desc": "Countdown timer, stopwatch with laps and a Pomodoro focus timer with alerts."
+    },
+    "seating-chart-maker": {
+      "name": "Classroom Seating Chart Maker",
+      "desc": "Arrange a roster in rows, pin occupied or empty seats, shuffle the rest and print the chart."
+    },
+    "bingo-card-maker": {
+      "name": "Printable Bingo Card Maker",
+      "desc": "Turn a word list into distinct printable bingo cards with a caller sheet."
     },
     "invoice-generator": {
       "name": "Invoice Generator",
@@ -1389,6 +1458,10 @@ export default {
     "folder-analyzer": {
       "name": "Folder Size Analyzer",
       "desc": "Pick a folder and see what takes the space: by type, by folder and largest files."
+    },
+    "typing-speed-test": {
+      "name": "Typing Speed Test",
+      "desc": "Type a short passage to measure words per minute and accuracy, then retry or practice a new passage."
     },
     "keyboard-tester": {
       "name": "Keyboard Tester",

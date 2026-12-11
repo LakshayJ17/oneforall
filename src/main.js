@@ -1,4 +1,5 @@
 import './styles.css';
+import { watchReminders } from './lib/reminders.js';
 import { h, icon, errorMessage, formatBytes, presetStore, hooks, results, pasteTarget } from './ui.js';
 import { CATEGORIES, TOOLS, toolById, catById } from './registry.js';
 import { CONVERSIONS, conversionBySlug } from './conversions.js';
@@ -599,6 +600,7 @@ function toast(text, action) {
     h('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Close', onclick: () => el.remove() }, icon('X', 16)));
   document.body.append(el);
   if (!action) setTimeout(() => el.remove(), 6000);
+  return el;
 }
 
 function registerSW() {
@@ -625,4 +627,11 @@ function registerSW() {
   buildShell();
   route();
   registerSW();
+  let reminderToast;
+  watchReminders((due) => {
+    reminderToast?.remove();
+    if (!due.length) return;
+    const title = due.length === 1 ? due[0].title : t('remindersDue', { n: due.length });
+    reminderToast = toast(title, { label: tTool(toolById.reminders).name, run: () => { reminderToast.remove(); navigate('reminders'); } });
+  });
 })();

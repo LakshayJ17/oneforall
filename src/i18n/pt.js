@@ -13,6 +13,7 @@ export default {
     "allTools": "Todas as ferramentas",
     "catTools": "Ferramentas de {name}",
     "moreTools": "Mais ferramentas de {name}",
+    "remindersDue": "Há {n} lembretes pendentes",
     "noMatch": "Nenhuma ferramenta corresponde à sua busca.",
     "loadingTool": "Carregando ferramenta...",
     "notFound": "Página não encontrada",
@@ -107,6 +108,10 @@ export default {
     "text": {
       "name": "Texto e escrita",
       "blurb": "Conte, limpe, ordene, transforme, codifique e compare textos."
+    },
+    "fitness": {
+      "name": "Fitness",
+      "blurb": "Registre treinos, cronometre intervalos e calcule o ritmo de corrida."
     },
     "calc": {
       "name": "Calculadoras",
@@ -1091,6 +1096,21 @@ export default {
       "desc": "Calculadora científica completa com histórico, funções, constantes e teclado.",
       "kw": "calculadora científica matemática seno log raiz"
     },
+    "recipe-scaler": {
+      "name": "Ajustar porções de uma receita",
+      "desc": "Ajuste as quantidades ao número de porções, incluindo frações e intervalos.",
+      "kw": "receita porções ingredientes cozinha"
+    },
+    "timesheet-calculator": {
+      "name": "Calculadora de horas trabalhadas",
+      "desc": "Some as horas da semana, desconte as pausas e exporte os turnos em CSV.",
+      "kw": "folha de ponto jornada trabalho turnos"
+    },
+    "group-expense-splitter": {
+      "name": "Divisão de despesas em grupo",
+      "desc": "Divida os gastos igualmente e veja quem deve pagar a quem.",
+      "kw": "viagem despesas compartilhadas dívidas reembolso"
+    },
     "tip-split-calculator": {
       "name": "Gorjeta e divisão de conta",
       "desc": "Calcule a gorjeta e divida a conta de forma justa entre várias pessoas.",
@@ -1116,10 +1136,75 @@ export default {
       "desc": "GPA, média ponderada, porcentagem e a nota necessária na prova final.",
       "kw": "notas média gpa prova ponderada"
     },
+    "packing-checklist": {
+      "name": "Lista de bagagem",
+      "desc": "Organize os itens por mala ou categoria, indique quantidades e reutilize a lista na próxima viagem.",
+      "kw": "viagem mala bagagem lista"
+    },
+    "row-counter": {
+      "name": "Contador de carreiras de tricô e crochê",
+      "desc": "Conte carreiras, peças e repetições separadamente em cada projeto.",
+      "kw": "tricô crochê pontos contador carreiras"
+    },
+    "yes-no-maybe-wheel": {
+      "name": "Roleta de sim, não ou talvez",
+      "desc": "Gire a roleta com duas ou três respostas ou adicione suas próprias opções.",
+      "kw": "sorteio roleta decisão sim não talvez"
+    },
+    "pairwise-ranker": {
+      "name": "Classificação por pares",
+      "desc": "Compare duas opções por vez para ordenar preferências, com empates e opção de desfazer.",
+      "kw": "comparação pares prioridades classificação"
+    },
+    "pros-cons-list": {
+      "name": "Lista ponderada de prós e contras",
+      "desc": "Pondere os motivos a favor e contra uma decisão e copie os resultados.",
+      "kw": "vantagens desvantagens decisão prós contras"
+    },
+    "reminders": {
+      "name": "Lembretes",
+      "desc": "Agende lembretes únicos, diários ou semanais. Adie o aviso ou exporte para seu calendário.",
+      "kw": "lembrete alarme tarefa agenda"
+    },
+    "barbell-plate-calculator": {
+      "name": "Calculadora de anilhas",
+      "desc": "Descubra quais anilhas usar de cada lado conforme o peso da barra e os pares disponíveis.",
+      "kw": "academia musculação barra pesos anilhas"
+    },
+    "round-robin-scheduler": {
+      "name": "Tabela de todos contra todos",
+      "desc": "Organize jogos entre todos os participantes ou times fixos, inclua folgas e exporte a tabela.",
+      "kw": "torneio campeonato rodadas esporte"
+    },
+    "workout-log": {
+      "name": "Diário de treino",
+      "desc": "Registre exercícios, séries, repetições e cargas por data e exporte seu histórico.",
+      "kw": "academia musculação força pesos treino"
+    },
+    "interval-timer": {
+      "name": "Cronômetro de intervalos",
+      "desc": "Alterne exercício e descanso com contagem de rodadas e sinais sonoros opcionais.",
+      "kw": "academia hiit tabata circuito timer"
+    },
+    "running-pace-calculator": {
+      "name": "Calculadora de ritmo de corrida",
+      "desc": "Calcule o ritmo com base no tempo e na distância ou estime o tempo de chegada.",
+      "kw": "corrida caminhada maratona pace quilômetro"
+    },
     "timer-stopwatch": {
       "name": "Temporizador, cronômetro e Pomodoro",
       "desc": "Temporizador regressivo, cronômetro com voltas e Pomodoro com alertas.",
       "kw": "temporizador cronômetro contagem regressiva pomodoro alarme"
+    },
+    "seating-chart-maker": {
+      "name": "Mapa de lugares da sala",
+      "desc": "Organize a turma em filas, fixe lugares, embaralhe os demais e imprima o mapa.",
+      "kw": "aula alunos carteiras sala"
+    },
+    "bingo-card-maker": {
+      "name": "Gerador de cartelas de bingo",
+      "desc": "Crie cartelas diferentes com uma lista de palavras e imprima a folha de chamada do bingo.",
+      "kw": "bingo cartela imprimir jogo"
     },
     "invoice-generator": {
       "name": "Gerador de faturas",
@@ -1705,6 +1790,11 @@ export default {
       "name": "Analisador de tamanho de pastas",
       "desc": "Escolha uma pasta e veja o que ocupa espaço: por tipo, por pasta e maiores arquivos.",
       "kw": "tamanho pasta espaço em disco arquivos grandes"
+    },
+    "typing-speed-test": {
+      "name": "Teste de velocidade de digitação",
+      "desc": "Digite um texto curto para medir as palavras por minuto e a precisão.",
+      "kw": "teclado digitação velocidade treino"
     },
     "keyboard-tester": {
       "name": "Testador de teclado",

@@ -13,6 +13,7 @@ export default {
     "allTools": "Alle Tools",
     "catTools": "{name}-Tools",
     "moreTools": "Weitere {name}-Tools",
+    "remindersDue": "{n} Erinnerungen sind fällig",
     "noMatch": "Keine Tools passen zu deiner Suche.",
     "loadingTool": "Tool wird geladen...",
     "notFound": "Seite nicht gefunden",
@@ -107,6 +108,10 @@ export default {
     "text": {
       "name": "Text und Schreiben",
       "blurb": "Text zählen, bereinigen, sortieren, umwandeln, kodieren und vergleichen."
+    },
+    "fitness": {
+      "name": "Fitness",
+      "blurb": "Training protokollieren, Intervalle stoppen und das Lauftempo berechnen."
     },
     "calc": {
       "name": "Rechner",
@@ -1091,6 +1096,21 @@ export default {
       "desc": "Voller wissenschaftlicher Rechner mit Verlauf, Funktionen, Konstanten und Tastaturbedienung.",
       "kw": "taschenrechner wissenschaftlich mathe sinus log wurzel"
     },
+    "recipe-scaler": {
+      "name": "Rezeptumrechner",
+      "desc": "Rechne Zutaten auf eine andere Portionszahl um, auch bei Brüchen und Mengenbereichen.",
+      "kw": "Rezept Portionen Zutaten Backen"
+    },
+    "timesheet-calculator": {
+      "name": "Wochenarbeitszeit berechnen",
+      "desc": "Addiere deine Schichten, ziehe Pausen ab und exportiere den Stundenzettel als CSV.",
+      "kw": "Arbeitsstunden Zeiterfassung Arbeitszeit Pause"
+    },
+    "group-expense-splitter": {
+      "name": "Gruppenausgaben aufteilen",
+      "desc": "Teile gemeinsame Kosten gleichmäßig auf und sieh, wer wem wie viel überweisen muss.",
+      "kw": "Reise WG Schulden Ausgleich Kosten teilen"
+    },
     "tip-split-calculator": {
       "name": "Trinkgeld- und Rechnungsteiler",
       "desc": "Trinkgeld berechnen und eine Rechnung fair auf mehrere Personen aufteilen.",
@@ -1116,10 +1136,75 @@ export default {
       "desc": "GPA, gewichteter Durchschnitt, Prozent und benötigte Note in der Abschlussprüfung.",
       "kw": "noten notendurchschnitt gpa prüfung gewichtet"
     },
+    "packing-checklist": {
+      "name": "Packliste",
+      "desc": "Ordne Gegenstände nach Tasche oder Kategorie, erfasse Mengen und verwende die Liste für die nächste Reise.",
+      "kw": "Koffer Reise Gepäck Packliste"
+    },
+    "row-counter": {
+      "name": "Reihenzähler für Stricken und Häkeln",
+      "desc": "Zähle Reihen, Teile und Musterrapporte für mehrere Handarbeitsprojekte getrennt.",
+      "kw": "Maschen häkeln stricken Reihen zählen"
+    },
+    "yes-no-maybe-wheel": {
+      "name": "Glücksrad für Ja, Nein oder Vielleicht",
+      "desc": "Drehe das Rad mit zwei oder drei Antworten oder trage eigene Optionen ein.",
+      "kw": "Entscheidung Zufall Drehrad ja nein vielleicht"
+    },
+    "pairwise-ranker": {
+      "name": "Rangliste per Paarvergleich",
+      "desc": "Vergleiche jeweils zwei Optionen und erstelle eine Rangliste mit Gleichständen und Rückgängig-Funktion.",
+      "kw": "Paarvergleich Prioritäten Rangfolge bewerten"
+    },
+    "pros-cons-list": {
+      "name": "Gewichtete Pro-und-Kontra-Liste",
+      "desc": "Gewichte Gründe für und gegen eine Entscheidung und kopiere das Ergebnis.",
+      "kw": "Pro Kontra Vorteile Nachteile Gewichtung"
+    },
+    "reminders": {
+      "name": "Erinnerungen",
+      "desc": "Erstelle einmalige, tägliche oder wöchentliche Erinnerungen. Verschiebe sie oder exportiere sie in den Kalender.",
+      "kw": "Erinnerung Wecker Termin Aufgabe"
+    },
+    "barbell-plate-calculator": {
+      "name": "Hantelscheiben-Rechner",
+      "desc": "Berechne die Scheiben pro Seite anhand des Stangengewichts und deiner verfügbaren Scheibenpaare.",
+      "kw": "Fitnessstudio Langhantel Gewicht Scheiben"
+    },
+    "round-robin-scheduler": {
+      "name": "Jeder-gegen-jeden-Spielplan",
+      "desc": "Plane Begegnungen für Einzelspieler oder feste Teams, berücksichtige Freilose und exportiere den Spielplan.",
+      "kw": "Turnier Liga Begegnung Spielplan"
+    },
+    "workout-log": {
+      "name": "Trainingstagebuch",
+      "desc": "Erfasse Übungen, Sätze, Wiederholungen und Gewichte nach Datum und exportiere dein Training.",
+      "kw": "Fitnessstudio Krafttraining Gewichte Protokoll"
+    },
+    "interval-timer": {
+      "name": "Intervalltimer fürs Training",
+      "desc": "Wechsle zwischen Belastung und Pause mit einstellbaren Runden und optionalen Signaltönen.",
+      "kw": "Fitnessstudio HIIT Tabata Zirkeltraining"
+    },
+    "running-pace-calculator": {
+      "name": "Lauftempo-Rechner",
+      "desc": "Berechne dein Tempo aus Strecke und Zeit oder schätze deine Zielzeit.",
+      "kw": "Laufen Pace Marathon Gehgeschwindigkeit"
+    },
     "timer-stopwatch": {
       "name": "Timer, Stoppuhr und Pomodoro",
       "desc": "Countdown-Timer, Stoppuhr mit Runden und Pomodoro-Timer mit Signalton.",
       "kw": "timer stoppuhr countdown pomodoro wecker"
+    },
+    "seating-chart-maker": {
+      "name": "Sitzplan für das Klassenzimmer",
+      "desc": "Ordne Namen in Reihen an, fixiere Plätze, mische die übrigen und drucke den Sitzplan.",
+      "kw": "Schule Klasse Schüler Sitzordnung"
+    },
+    "bingo-card-maker": {
+      "name": "Bingokarten zum Ausdrucken",
+      "desc": "Erstelle unterschiedliche Bingokarten aus einer Wortliste und drucke die Liste zum Ausrufen.",
+      "kw": "Bingo Karten Spiel drucken"
     },
     "invoice-generator": {
       "name": "Rechnungsgenerator",
@@ -1705,6 +1790,11 @@ export default {
       "name": "Ordnergrößen-Analyse",
       "desc": "Einen Ordner wählen und sehen, was Platz belegt: nach Typ, Ordner und größten Dateien.",
       "kw": "ordnergröße speicherplatz festplatte große dateien"
+    },
+    "typing-speed-test": {
+      "name": "Tippgeschwindigkeit testen",
+      "desc": "Tippe einen kurzen Text und miss Wörter pro Minute und Genauigkeit.",
+      "kw": "Tastatur Schreibtest Tipptraining Anschläge"
     },
     "keyboard-tester": {
       "name": "Tastatur-Tester",

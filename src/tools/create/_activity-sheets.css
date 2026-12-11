@@ -1,0 +1,5 @@
+.activity-sheet { border-collapse: collapse; table-layout: fixed; width: 100%; }
+.activity-sheet td { border: 1px solid var(--border-strong); height: 4.5em; padding: 6px; text-align: center; overflow-wrap: anywhere; }
+.seat-map { display: grid; gap: 6px; }
+.seat-map button { white-space: normal; overflow-wrap: anywhere; height: auto; min-height: 48px; padding: 5px; }
+.seat-map button[aria-pressed=true] { border-color: var(--brand); }

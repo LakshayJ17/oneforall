@@ -1,5 +1,45 @@
 // SEO and GEO copy for the Create tools. Checked against each tool's code.
 export default {
+  'bingo-card-maker': {
+    "title": "Printable Word Bingo Card Generator",
+    "desc": "Make a set of distinct word bingo cards and a caller sheet for a class, party or event.",
+    "h1": "Printable Word Bingo Card Generator",
+    "intro": "Make a set of distinct word bingo cards and a caller sheet for a class, party or event.",
+    "steps": [
+      "Enter a title and one word or phrase per line.",
+      "Choose the grid size, free centre and number of cards.",
+      "Generate the batch, preview the cards and print the cards and caller sheet."
+    ],
+    "about": [
+      "Each word appears at most once on a card. The caller sheet contains all distinct entries from the word list."
+    ],
+    "faq": [
+      [
+        "How many words do I need for a five-by-five card?",
+        "Use at least 24 different entries with a free centre, or 25 without it. A longer list gives the cards a wider mix of words."
+      ]
+    ]
+  },
+  'seating-chart-maker': {
+    "title": "Printable Classroom Seating Chart Maker",
+    "desc": "Make a classroom seating plan, keep chosen seats fixed and shuffle the remaining occupants.",
+    "h1": "Printable Classroom Seating Chart Maker",
+    "intro": "Make a classroom seating plan, keep chosen seats fixed and shuffle the remaining occupants.",
+    "steps": [
+      "Enter the roster in the desired starting order.",
+      "Set the number of seats per row and build the chart.",
+      "Pin seats, shuffle the rest and print the finished arrangement."
+    ],
+    "about": [
+      "Seats fill left to right starting at the front of the room. Empty desks in the last row can also be pinned."
+    ],
+    "faq": [
+      [
+        "How do I keep a student in the front row?",
+        "Place their name in the first row of the starting roster, build the chart and select their seat to pin it before shuffling."
+      ]
+    ]
+  },
   'invoice-generator': {
     title: 'Free Invoice Generator: Create PDF Invoices with GST',
     desc: 'Create invoices, quotes, receipts, purchase orders and credit notes with your logo, items and GST, VAT or sales tax. PDF or PNG, no sign-up.',

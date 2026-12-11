@@ -13,6 +13,7 @@ export default {
     "allTools": "Tous les outils",
     "catTools": "Outils {name}",
     "moreTools": "Plus d'outils {name}",
+    "remindersDue": "{n} rappels sont arrivés à échéance",
     "noMatch": "Aucun outil ne correspond à votre recherche.",
     "loadingTool": "Chargement de l'outil...",
     "notFound": "Page introuvable",
@@ -107,6 +108,10 @@ export default {
     "text": {
       "name": "Texte et écriture",
       "blurb": "Comptez, nettoyez, triez, transformez, encodez et comparez du texte."
+    },
+    "fitness": {
+      "name": "Sport et fitness",
+      "blurb": "Consignez vos séances, chronométrez les intervalles et calculez votre allure."
     },
     "calc": {
       "name": "Calculatrices",
@@ -1091,6 +1096,21 @@ export default {
       "desc": "Calculatrice scientifique complète avec historique, fonctions, constantes et clavier.",
       "kw": "calculatrice scientifique maths sinus cosinus log racine"
     },
+    "recipe-scaler": {
+      "name": "Ajuster les portions d’une recette",
+      "desc": "Adaptez les quantités au nombre de portions, y compris les fractions et les fourchettes.",
+      "kw": "cuisine recette ingrédients portions"
+    },
+    "timesheet-calculator": {
+      "name": "Calcul des heures travaillées",
+      "desc": "Additionnez les heures de la semaine, déduisez les pauses et exportez les horaires en CSV.",
+      "kw": "pointage travail semaine pauses"
+    },
+    "group-expense-splitter": {
+      "name": "Partage des dépenses de groupe",
+      "desc": "Répartissez les frais à parts égales et voyez qui doit rembourser qui.",
+      "kw": "dépenses voyage colocation dettes remboursement"
+    },
     "tip-split-calculator": {
       "name": "Calcul du pourboire et partage de l'addition",
       "desc": "Calculez le pourboire et partagez une addition équitablement entre plusieurs personnes.",
@@ -1116,10 +1136,75 @@ export default {
       "desc": "GPA, moyenne pondérée, pourcentage et la note nécessaire à l'examen final.",
       "kw": "moyenne notes gpa examen coefficient"
     },
+    "packing-checklist": {
+      "name": "Liste de bagages",
+      "desc": "Classez les articles par sac ou catégorie, indiquez les quantités et réutilisez votre liste au prochain voyage.",
+      "kw": "voyage valise bagages liste"
+    },
+    "row-counter": {
+      "name": "Compteur de rangs tricot et crochet",
+      "desc": "Suivez les rangs, pièces et répétitions de chaque ouvrage avec des compteurs distincts.",
+      "kw": "tricot crochet maille compteur rangs"
+    },
+    "yes-no-maybe-wheel": {
+      "name": "Roue oui, non ou peut-être",
+      "desc": "Faites tourner la roue avec deux ou trois réponses ou ajoutez vos propres choix.",
+      "kw": "roue hasard décision oui non peut-être"
+    },
+    "pairwise-ranker": {
+      "name": "Classement par paires",
+      "desc": "Comparez vos options deux par deux pour les classer, avec égalités et annulation.",
+      "kw": "comparaison préférences priorités classement"
+    },
+    "pros-cons-list": {
+      "name": "Liste pondérée du pour et du contre",
+      "desc": "Attribuez une importance à chaque argument pour ou contre et copiez le résultat.",
+      "kw": "avantages inconvénients décision poids"
+    },
+    "reminders": {
+      "name": "Rappels",
+      "desc": "Créez des rappels ponctuels, quotidiens ou hebdomadaires. Reportez-les ou exportez-les vers votre calendrier.",
+      "kw": "rappel alarme tâche calendrier"
+    },
+    "barbell-plate-calculator": {
+      "name": "Calculateur de disques de musculation",
+      "desc": "Trouvez les disques de chaque côté selon le poids de la barre et vos paires disponibles.",
+      "kw": "musculation poids barre disques"
+    },
+    "round-robin-scheduler": {
+      "name": "Calendrier de tournoi toutes rondes",
+      "desc": "Planifiez les rencontres entre joueurs ou équipes fixes, gérez les exemptions et exportez le calendrier.",
+      "kw": "sport tournoi championnat rencontres"
+    },
+    "workout-log": {
+      "name": "Carnet d’entraînement",
+      "desc": "Notez les exercices, séries, répétitions et charges par date, puis exportez votre historique.",
+      "kw": "musculation salle de sport journal poids"
+    },
+    "interval-timer": {
+      "name": "Minuteur d’entraînement fractionné",
+      "desc": "Alternez effort et repos avec un nombre de tours défini et des sons facultatifs.",
+      "kw": "minuteur intervalles circuit tabata hiit sport"
+    },
+    "running-pace-calculator": {
+      "name": "Calculateur d’allure",
+      "desc": "Calculez votre allure à partir du temps et de la distance ou estimez votre temps de course.",
+      "kw": "course marche marathon allure kilomètre"
+    },
     "timer-stopwatch": {
       "name": "Minuteur, chronomètre et Pomodoro",
       "desc": "Minuteur, chronomètre avec tours et minuteur Pomodoro avec alertes.",
       "kw": "minuteur chronomètre compte à rebours pomodoro alarme"
+    },
+    "seating-chart-maker": {
+      "name": "Plan de classe",
+      "desc": "Placez les élèves en rangées, bloquez des places, mélangez les autres et imprimez le plan.",
+      "kw": "classe élèves placement tables"
+    },
+    "bingo-card-maker": {
+      "name": "Créateur de grilles de bingo",
+      "desc": "Créez des grilles différentes à partir de mots et imprimez la liste de tirage.",
+      "kw": "bingo loto jeu imprimer grilles"
     },
     "invoice-generator": {
       "name": "Générateur de factures",
@@ -1705,6 +1790,11 @@ export default {
       "name": "Analyse de la taille des dossiers",
       "desc": "Choisissez un dossier et voyez ce qui prend de la place : par type, par dossier et plus gros fichiers.",
       "kw": "taille dossier espace disque gros fichiers"
+    },
+    "typing-speed-test": {
+      "name": "Test de vitesse de frappe",
+      "desc": "Mesurez votre vitesse en mots par minute et votre précision sur un court passage.",
+      "kw": "clavier dactylographie précision vitesse"
     },
     "keyboard-tester": {
       "name": "Testeur de clavier",

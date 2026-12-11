@@ -100,6 +100,13 @@ export const CATEGORY = {
       ['Can I compare two versions of a text?', 'Yes. Text Compare highlights the differences between two texts.'],
     ],
   },
+  fitness: {
+    title: 'Free Gym and Fitness Tools',
+    desc: 'Log your gym workouts, time work and rest intervals, and calculate running pace or finish times.',
+    h1: 'Gym and Fitness Tools',
+    intro: 'Use these {n} browser tools to record a strength workout, time a circuit or find the pace for a run.',
+    faq: [['Can I keep a copy of my gym log?', 'Yes. Download your workout history as CSV from the Workout Log.']],
+  },
   calc: {
     title: 'Free Online Calculators: Unit, Date, Salary and Finance',
     desc: 'Free calculators for units, dates, salary and tax, percentages, loans, BMI and time zones. No sign-up, and they work right in your browser.',
