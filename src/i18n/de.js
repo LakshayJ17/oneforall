@@ -446,6 +446,11 @@ export default {
       "desc": "Ein Bild in ein Raster aus Kacheln schneiden (z. B. für Instagram).",
       "kw": "aufteilen raster kacheln instagram"
     },
+    "drawing-reference-grid": {
+      "name": "Zeichenraster für Fotovorlagen",
+      "desc": "Lege ein Quadratgitter über ein Foto und exportiere das Bild sowie ein passendes leeres Raster.",
+      "kw": "zeichnen malen Vorlage Raster Kunst"
+    },
     "image-border": {
       "name": "Rahmen, Ecken & Kreis",
       "desc": "Rahmen, Innenabstand, abgerundete Ecken hinzufügen oder kreisförmig zuschneiden.",
@@ -695,6 +700,11 @@ export default {
       "name": "BPM-Erkennung",
       "desc": "Das Tempo (Schläge pro Minute) eines Songs erkennen.",
       "kw": "tempo schläge takt"
+    },
+    "setlist-planner": {
+      "name": "Setlist-Planer für Bands",
+      "desc": "Berechne die Spielzeit mit Übergängen, prüfe die Endzeit und drucke die Songreihenfolge.",
+      "kw": "Musik Konzert Auftritt Setliste Band Lieder"
     },
     "tone-generator": {
       "name": "Ton- & Rauschgenerator",
@@ -1096,6 +1106,11 @@ export default {
       "desc": "Voller wissenschaftlicher Rechner mit Verlauf, Funktionen, Konstanten und Tastaturbedienung.",
       "kw": "taschenrechner wissenschaftlich mathe sinus log wurzel"
     },
+    "quilt-backing-planner": {
+      "name": "Stoffrechner für Quilt-Rückseiten",
+      "desc": "Vergleiche senkrechte und waagerechte Stoffbahnen mit Nahtzugaben, Überstand und Stoffbedarf in Yards.",
+      "kw": "Nähen Quilt Patchwork Stoff Rückseite"
+    },
     "recipe-scaler": {
       "name": "Rezeptumrechner",
       "desc": "Rechne Zutaten auf eine andere Portionszahl um, auch bei Brüchen und Mengenbereichen.",
@@ -1200,6 +1215,11 @@ export default {
       "name": "Sitzplan für das Klassenzimmer",
       "desc": "Ordne Namen in Reihen an, fixiere Plätze, mische die übrigen und drucke den Sitzplan.",
       "kw": "Schule Klasse Schüler Sitzordnung"
+    },
+    "seed-starting-calendar": {
+      "name": "Aussaatkalender",
+      "desc": "Wandle die Wochenangaben auf Samentüten in Aussaattermine um und exportiere sie in deinen Kalender.",
+      "kw": "Garten Gemüse Frost Samen Aussaat Pflanzzeit"
     },
     "bingo-card-maker": {
       "name": "Bingokarten zum Ausdrucken",

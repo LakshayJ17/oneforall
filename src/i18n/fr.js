@@ -446,6 +446,11 @@ export default {
       "desc": "Découpez une image en grille de vignettes (ex. pour Instagram).",
       "kw": "découper grille vignettes instagram"
     },
+    "drawing-reference-grid": {
+      "name": "Grille de référence pour le dessin",
+      "desc": "Superposez un quadrillage à une photo et exportez l’image ainsi que la grille vierge correspondante.",
+      "kw": "art peinture dessin quadrillage modèle"
+    },
     "image-border": {
       "name": "Bordure, coins arrondis et cercle",
       "desc": "Ajoutez une bordure, une marge, des coins arrondis ou recadrez en cercle.",
@@ -695,6 +700,11 @@ export default {
       "name": "Détecteur de BPM",
       "desc": "Détectez le tempo (battements par minute) d'un morceau.",
       "kw": "tempo battements rythme"
+    },
+    "setlist-planner": {
+      "name": "Planificateur de setlist",
+      "desc": "Calculez la durée du concert avec les transitions et imprimez l’ordre de passage des morceaux.",
+      "kw": "musique groupe scène concert morceaux"
     },
     "tone-generator": {
       "name": "Générateur de sons et de bruit",
@@ -1096,6 +1106,11 @@ export default {
       "desc": "Calculatrice scientifique complète avec historique, fonctions, constantes et clavier.",
       "kw": "calculatrice scientifique maths sinus cosinus log racine"
     },
+    "quilt-backing-planner": {
+      "name": "Calcul du tissu de dos de quilt",
+      "desc": "Comparez les panneaux verticaux et horizontaux avec les marges de couture, le débord et la quantité de tissu en yards.",
+      "kw": "patchwork matelassage couture tissu doublure"
+    },
     "recipe-scaler": {
       "name": "Ajuster les portions d’une recette",
       "desc": "Adaptez les quantités au nombre de portions, y compris les fractions et les fourchettes.",
@@ -1200,6 +1215,11 @@ export default {
       "name": "Plan de classe",
       "desc": "Placez les élèves en rangées, bloquez des places, mélangez les autres et imprimez le plan.",
       "kw": "classe élèves placement tables"
+    },
+    "seed-starting-calendar": {
+      "name": "Calendrier des semis",
+      "desc": "Transformez les indications des sachets de graines en dates de semis et exportez-les vers votre agenda.",
+      "kw": "potager jardin graines gel plantation semis"
     },
     "bingo-card-maker": {
       "name": "Créateur de grilles de bingo",

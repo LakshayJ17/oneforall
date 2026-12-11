@@ -1,5 +1,25 @@
 // SEO and GEO copy for the Create tools. Checked against each tool's code.
 export default {
+  'seed-starting-calendar': {
+    "title": "Seed Starting Calendar",
+    "h1": "Seed Starting Calendar",
+    "desc": "Turn the week ranges on your seed packets into planting dates and export them to your calendar.",
+    "intro": "Turn the week ranges on your seed packets into planting dates and export them to your calendar.",
+    "steps": [
+      "Enter the local last frost date you plan around.",
+      "Add a crop and task with the week range on its packet. Use the same number twice for a single date.",
+      "Review the planting windows and export them as an iCalendar file."
+    ],
+    "about": [
+      "Changing the frost date moves all planting windows together. Dates use whole calendar days."
+    ],
+    "faq": [
+      [
+        "Does the planner look up local frost dates?",
+        "You supply the frost date and the timing for each variety. The calendar reflects those inputs."
+      ]
+    ]
+  },
   'bingo-card-maker': {
     "title": "Printable Word Bingo Card Generator",
     "desc": "Make a set of distinct word bingo cards and a caller sheet for a class, party or event.",

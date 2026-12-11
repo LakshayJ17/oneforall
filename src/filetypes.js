@@ -26,7 +26,7 @@ export const TOOL_INPUTS = {
   'heic-to-jpg': ['heic', 'heif'], 'watermark-image': IMG, 'image-editor': IMG, 'remove-exif': ['jpg', 'jpeg', 'png', 'webp', 'heic', 'heif', 'tif', 'tiff'],
   'combine-images': IMG, 'gif-maker': IMG, 'favicon-generator': IMG, 'svg-to-png': ['svg'], 'image-to-base64': IMG,
   'color-picker': IMG, 'remove-background': RASTER, 'blur-face': RASTER, 'upscale-image': RASTER, 'meme-generator': RASTER,
-  'add-text-image': RASTER, 'image-splitter': RASTER, 'image-border': RASTER, 'image-compare': RASTER, 'image-to-svg': RASTER,
+  'add-text-image': RASTER, 'image-splitter': RASTER, 'drawing-reference-grid': RASTER, 'image-border': RASTER, 'image-compare': RASTER, 'image-to-svg': RASTER,
   'exif-viewer': ['jpg', 'jpeg', 'png', 'webp', 'heic', 'heif', 'tif', 'tiff'], 'change-dpi': ['jpg', 'jpeg', 'png', 'heic', 'heif'],
   'passport-photo': RASTER, 'image-to-ascii': RASTER, 'tiff-psd-converter': ['tif', 'tiff', 'psd', 'tga', ...RASTER],
   // Video

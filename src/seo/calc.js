@@ -1,5 +1,25 @@
 // SEO and GEO copy for the Calculator tools. Checked against each tool's code.
 export default {
+  'quilt-backing-planner': {
+    "title": "Quilt Backing Fabric Planner",
+    "h1": "Quilt Backing Fabric Planner",
+    "desc": "Compare vertical and horizontal backing panels, including seam allowances, overhang and fabric yardage.",
+    "intro": "Compare vertical and horizontal backing panels, including seam allowances, overhang and fabric yardage.",
+    "steps": [
+      "Enter the finished quilt dimensions in inches.",
+      "Enter usable fabric width, overhang per side and seam allowance per edge.",
+      "Compare the number and length of full-width cuts and the yardage for each direction."
+    ],
+    "about": [
+      "Overhang is added on all four sides. Joining two panels consumes two seam allowances. The planner compares two full-width layouts and rounds purchases up to the next eighth of a yard."
+    ],
+    "faq": [
+      [
+        "What about a directional print?",
+        "Use the panel direction that keeps the motif oriented correctly. Pattern matching may need extra fabric."
+      ]
+    ]
+  },
   'recipe-scaler': {
     title: 'Recipe Scaler for Servings and Ingredient Fractions',
     desc: 'Change the serving count of a recipe and copy the scaled ingredients, including mixed numbers and quantity ranges.',

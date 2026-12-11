@@ -1,5 +1,25 @@
 // SEO and GEO copy for the Image tools. Checked against each tool's code.
 export default {
+  'drawing-reference-grid': {
+    "title": "Drawing Reference Grid",
+    "h1": "Drawing Reference Grid",
+    "desc": "Overlay a square grid on a reference photo and export both the gridded image and a matching blank guide.",
+    "intro": "Overlay a square grid on a reference photo and export both the gridded image and a matching blank guide.",
+    "steps": [
+      "Choose a reference photo.",
+      "Set the number of squares along the longest edge and adjust the line colour and opacity.",
+      "Export the reference or a blank grey grid as a PNG."
+    ],
+    "about": [
+      "The square spacing is identical in both exports. The short edge may end in a partial square. Images over 36 megapixels are scaled down for editing."
+    ],
+    "faq": [
+      [
+        "Can I draw on a blank copy of the same grid?",
+        "Yes. Export the blank grey grid for an image with the same dimensions and spacing as the reference."
+      ]
+    ]
+  },
   'compress-image': {
     title: 'Compress Image Online: Reduce JPG, PNG and WEBP Size',
     desc: 'Compress JPG, PNG, WEBP and AVIF images free in your browser. Set a quality or a target size in KB, batch many photos. No upload, no sign-up.',

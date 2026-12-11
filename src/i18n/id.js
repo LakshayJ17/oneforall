@@ -446,6 +446,11 @@ export default {
       "desc": "Potong gambar menjadi grid ubin (mis. untuk Instagram).",
       "kw": "bagi grid potong instagram"
     },
+    "drawing-reference-grid": {
+      "name": "Kisi Referensi Menggambar",
+      "desc": "Tambahkan kisi persegi pada foto lalu ekspor gambar berkisi dan panduan kosong dengan ukuran yang sama.",
+      "kw": "seni gambar lukis kisi referensi foto"
+    },
     "image-border": {
       "name": "Bingkai, Sudut Bulat & Lingkaran",
       "desc": "Tambahkan bingkai, padding, sudut membulat, atau potong menjadi lingkaran.",
@@ -695,6 +700,11 @@ export default {
       "name": "Pendeteksi BPM",
       "desc": "Deteksi tempo (ketukan per menit) sebuah lagu.",
       "kw": "tempo ketukan irama"
+    },
+    "setlist-planner": {
+      "name": "Perencana Setlist Band",
+      "desc": "Hitung durasi pertunjukan termasuk transisi, periksa waktu selesai, dan cetak urutan lagu.",
+      "kw": "musik konser band panggung lagu setlist"
     },
     "tone-generator": {
       "name": "Generator Nada & Noise",
@@ -1096,6 +1106,11 @@ export default {
       "desc": "Kalkulator ilmiah lengkap dengan riwayat, fungsi, konstanta, dan keyboard.",
       "kw": "kalkulator ilmiah matematika sin log akar"
     },
+    "quilt-backing-planner": {
+      "name": "Kalkulator Kain Belakang Quilt",
+      "desc": "Bandingkan panel vertikal dan horizontal beserta kampuh, lebihan tepi, dan kebutuhan kain dalam yard.",
+      "kw": "jahit quilting kain perca selimut"
+    },
     "recipe-scaler": {
       "name": "Pengubah Porsi Resep",
       "desc": "Sesuaikan takaran bahan dengan jumlah porsi, termasuk pecahan dan rentang takaran.",
@@ -1200,6 +1215,11 @@ export default {
       "name": "Pembuat Denah Tempat Duduk Kelas",
       "desc": "Atur siswa dalam baris, kunci kursi tertentu, acak sisanya, lalu cetak denah.",
       "kw": "kelas murid siswa kursi denah"
+    },
+    "seed-starting-calendar": {
+      "name": "Kalender Penyemaian Benih",
+      "desc": "Ubah petunjuk minggu pada kemasan benih menjadi tanggal tanam dan ekspor ke kalender Anda.",
+      "kw": "kebun benih semai tanam embun beku"
     },
     "bingo-card-maker": {
       "name": "Pembuat Kartu Bingo",

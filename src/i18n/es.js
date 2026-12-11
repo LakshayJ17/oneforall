@@ -446,6 +446,11 @@ export default {
       "desc": "Corta una imagen en una cuadrícula de piezas (p. ej. para Instagram).",
       "kw": "dividir cuadrícula cortar instagram"
     },
+    "drawing-reference-grid": {
+      "name": "Cuadrícula de referencia para dibujo",
+      "desc": "Añade una cuadrícula a una foto y exporta la imagen y una guía en blanco a la misma escala.",
+      "kw": "arte pintura dibujo cuadrícula referencia"
+    },
     "image-border": {
       "name": "Borde, esquinas y círculo",
       "desc": "Añade bordes, márgenes, esquinas redondeadas o recorta en círculo.",
@@ -695,6 +700,11 @@ export default {
       "name": "Detector de BPM",
       "desc": "Detecta el tempo (pulsaciones por minuto) de una canción.",
       "kw": "tempo pulsaciones ritmo"
+    },
+    "setlist-planner": {
+      "name": "Planificador de repertorio en directo",
+      "desc": "Calcula la duración del concierto con sus transiciones e imprime el orden de las canciones.",
+      "kw": "música banda concierto repertorio canciones"
     },
     "tone-generator": {
       "name": "Generador de tonos y ruido",
@@ -1096,6 +1106,11 @@ export default {
       "desc": "Calculadora científica completa con historial, funciones, constantes y teclado.",
       "kw": "calculadora científica matemáticas seno coseno logaritmo raíz"
     },
+    "quilt-backing-planner": {
+      "name": "Calculadora de tela para el reverso de un quilt",
+      "desc": "Compara paneles verticales y horizontales teniendo en cuenta costuras, sobrantes y yardas de tela.",
+      "kw": "acolchado costura colcha tela patchwork"
+    },
     "recipe-scaler": {
       "name": "Ajustar porciones de una receta",
       "desc": "Ajusta los ingredientes al número de porciones, incluidas fracciones y rangos.",
@@ -1200,6 +1215,11 @@ export default {
       "name": "Plano de asientos del aula",
       "desc": "Coloca al alumnado en filas, fija asientos, mezcla el resto e imprime el plano.",
       "kw": "clase pupitres aula alumnos"
+    },
+    "seed-starting-calendar": {
+      "name": "Calendario de siembra",
+      "desc": "Convierte las semanas indicadas en los sobres de semillas en fechas de siembra y expórtalas al calendario.",
+      "kw": "huerto jardín semillas helada trasplante siembra"
     },
     "bingo-card-maker": {
       "name": "Creador de cartones de bingo",

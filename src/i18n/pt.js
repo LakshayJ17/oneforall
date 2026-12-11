@@ -446,6 +446,11 @@ export default {
       "desc": "Corte uma imagem em uma grade de partes (ex.: para Instagram).",
       "kw": "dividir grade cortar instagram"
     },
+    "drawing-reference-grid": {
+      "name": "Grade de referência para desenho",
+      "desc": "Adicione uma grade quadrada à foto e exporte a imagem e uma grade em branco correspondente.",
+      "kw": "arte desenho pintura grade referência"
+    },
     "image-border": {
       "name": "Borda, cantos e círculo",
       "desc": "Adicione bordas, espaçamento, cantos arredondados ou recorte em círculo.",
@@ -695,6 +700,11 @@ export default {
       "name": "Detector de BPM",
       "desc": "Detecte o andamento (batidas por minuto) de uma música.",
       "kw": "andamento batidas ritmo"
+    },
+    "setlist-planner": {
+      "name": "Planejador de repertório para shows",
+      "desc": "Calcule a duração do show com os intervalos entre músicas e imprima a ordem do repertório.",
+      "kw": "banda música setlist show palco repertório"
     },
     "tone-generator": {
       "name": "Gerador de tons e ruído",
@@ -1096,6 +1106,11 @@ export default {
       "desc": "Calculadora científica completa com histórico, funções, constantes e teclado.",
       "kw": "calculadora científica matemática seno log raiz"
     },
+    "quilt-backing-planner": {
+      "name": "Calculadora de tecido para forro de quilt",
+      "desc": "Compare painéis verticais e horizontais considerando margens de costura, sobras e tecido em jardas.",
+      "kw": "costura patchwork colcha tecido forro"
+    },
     "recipe-scaler": {
       "name": "Ajustar porções de uma receita",
       "desc": "Ajuste as quantidades ao número de porções, incluindo frações e intervalos.",
@@ -1200,6 +1215,11 @@ export default {
       "name": "Mapa de lugares da sala",
       "desc": "Organize a turma em filas, fixe lugares, embaralhe os demais e imprima o mapa.",
       "kw": "aula alunos carteiras sala"
+    },
+    "seed-starting-calendar": {
+      "name": "Calendário de semeadura",
+      "desc": "Converta os intervalos em semanas dos pacotes de sementes em datas de plantio e exporte para o calendário.",
+      "kw": "horta jardim sementes geada plantio transplante"
     },
     "bingo-card-maker": {
       "name": "Gerador de cartelas de bingo",

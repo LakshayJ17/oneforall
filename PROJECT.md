@@ -73,21 +73,21 @@ npm run dev          # http://localhost:5173
 ## 4. Tool catalogue
 
 <!-- catalogue:start -->
-**364 tools in 15 categories** and **93 conversion pages**. Each tool lives at `/<id>` (for example `/merge-pdf`).
+**368 tools in 15 categories** and **93 conversion pages**. Each tool lives at `/<id>` (for example `/merge-pdf`).
 
 | Category | Tools |
 |---|---|
 | PDF | 42 |
-| Image | 41 |
+| Image | 42 |
 | Video | 33 |
-| Audio | 29 |
+| Audio | 30 |
 | Office & Docs | 37 |
 | Archive | 5 |
 | 3D | 2 |
 | Text & Writing | 29 |
 | Fitness | 5 |
-| Calculators | 25 |
-| Create & Design | 28 |
+| Calculators | 26 |
+| Create & Design | 29 |
 | Developer & Data | 40 |
 | Web & SEO | 13 |
 | Security & Privacy | 13 |
@@ -142,7 +142,7 @@ Merge, split, compress, convert, sign and secure PDFs.
 | Digital Signature (Certificate) | `/digital-signature` | Sign a PDF cryptographically with a .p12/.pfx certificate. |
 | Verify PDF Signature | `/verify-signature` | Check digital signatures in a PDF and see who signed it. |
 
-### Image (41)
+### Image (42)
 
 Compress, resize, crop, convert and edit images.
 
@@ -169,6 +169,7 @@ Compress, resize, crop, convert and edit images.
 | Meme Generator | `/meme-generator` | Add top and bottom captions to any image. |
 | Add Text & Draw on Image | `/add-text-image` | Annotate images with text, arrows, shapes and freehand drawing. |
 | Split Image | `/image-splitter` | Slice an image into a grid of tiles (e.g. for Instagram). |
+| Drawing Reference Grid | `/drawing-reference-grid` | Overlay a square grid on a reference photo and export both the gridded image and a matching blank guide. |
 | Border, Rounded & Circle Crop | `/image-border` | Add borders, padding, rounded corners or crop to a circle. |
 | Compare Images | `/image-compare` | Compare two images with a slider and pixel difference. |
 | Image to SVG (Vectorize) | `/image-to-svg` | Trace a bitmap image into a scalable SVG. |
@@ -230,7 +231,7 @@ Convert, compress, trim and transform videos.
 | Auto Subtitle Generator | `/auto-subtitles` | Generate subtitles from speech with AI, edit them, and download SRT or burn them into the video. |
 | Edit Video Metadata | `/video-metadata` | Edit title and tags, strip location and device data, or change the cover image of a video. |
 
-### Audio (29)
+### Audio (30)
 
 Convert, cut, join and adjust audio.
 
@@ -253,6 +254,7 @@ Convert, cut, join and adjust audio.
 | Audio to Video | `/audio-to-video` | Combine audio with an image or waveform into an MP4. |
 | Waveform Image | `/waveform-image` | Render an audio waveform as PNG or SVG. |
 | BPM Detector | `/bpm-detector` | Detect the tempo (beats per minute) of a song. |
+| Band Setlist Planner | `/setlist-planner` | Time a live set with song lengths and transitions, check the finish time, and print the running order. |
 | Tone & Noise Generator | `/tone-generator` | Generate sine/square tones, white/pink noise and save as WAV. |
 | Speech to Text (Transcribe) | `/transcribe-audio` | Transcribe audio or video to text and subtitles with Whisper AI. |
 | Stem Splitter (AI) | `/stem-splitter` | Separate a song into vocals, drums, bass and other with AI. |
@@ -379,7 +381,7 @@ Log strength workouts, time intervals and calculate running pace.
 | Workout Interval Timer | `/interval-timer` | Time a workout with alternating work and rest periods, round counts and optional sound cues. |
 | Running Pace Calculator | `/running-pace-calculator` | Find pace from time and distance, or estimate finish times for a run, walk or race. |
 
-### Calculators (25)
+### Calculators (26)
 
 Unit, currency, date, finance, health and math calculators.
 
@@ -401,6 +403,7 @@ Unit, currency, date, finance, health and math calculators.
 | Marketing & Ad Metrics Calculator | `/marketing-calculator` | Work out CPM, CPC, CTR, conversion rate, CPA, ROAS and ROI, or plan clicks, impressions and budget for a goal. |
 | BMI & Health Calculator | `/bmi-calculator` | BMI, BMR, daily calories, ideal weight and body fat estimates. |
 | Scientific Calculator | `/scientific-calculator` | A full scientific calculator with history, functions, constants and keyboard input. |
+| Quilt Backing Fabric Planner | `/quilt-backing-planner` | Compare vertical and horizontal backing panels, including seam allowances, overhang and fabric yardage. |
 | Recipe Scaler | `/recipe-scaler` | Resize a recipe for a different number of servings, including fractions and ingredient ranges. |
 | Weekly Timesheet Calculator | `/timesheet-calculator` | Total work hours across a week, subtract unpaid breaks and export shifts to CSV. |
 | Group Expense Splitter | `/group-expense-splitter` | Split shared expenses equally and see who pays whom after several people cover costs. |
@@ -411,13 +414,14 @@ Unit, currency, date, finance, health and math calculators.
 | GPA & Grade Calculator | `/grade-calculator` | GPA, CGPA, weighted grades, percentage and the marks needed on a final. |
 | Timer, Stopwatch & Pomodoro | `/timer-stopwatch` | Countdown timer, stopwatch with laps and a Pomodoro focus timer with alerts. |
 
-### Create & Design (28)
+### Create & Design (29)
 
 Make invoices, resumes, payslips, contracts, charts, calendars and certificates.
 
 | Tool | URL | What it does |
 |---|---|---|
 | Classroom Seating Chart Maker | `/seating-chart-maker` | Arrange a roster in rows, pin occupied or empty seats, shuffle the rest and print the chart. |
+| Seed Starting Calendar | `/seed-starting-calendar` | Turn the week ranges on your seed packets into planting dates and export them to your calendar. |
 | Printable Bingo Card Maker | `/bingo-card-maker` | Turn a word list into distinct printable bingo cards with a caller sheet. |
 | Invoice Generator | `/invoice-generator` | Create a professional invoice with your logo, taxes and totals, and download it as PDF. |
 | Receipt Generator | `/receipt-generator` | Make payment receipts with a PAID stamp, payment method, date and amount received. PDF or PNG. |

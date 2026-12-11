@@ -383,6 +383,10 @@ export default {
       "name": "Split Image",
       "desc": "Slice an image into a grid of tiles (e.g. for Instagram)."
     },
+    "drawing-reference-grid": {
+      "name": "Drawing Reference Grid",
+      "desc": "Overlay a square grid on a reference photo and export both the gridded image and a matching blank guide."
+    },
     "image-border": {
       "name": "Border, Rounded & Circle Crop",
       "desc": "Add borders, padding, rounded corners or crop to a circle."
@@ -582,6 +586,10 @@ export default {
     "bpm-detector": {
       "name": "BPM Detector",
       "desc": "Detect the tempo (beats per minute) of a song."
+    },
+    "setlist-planner": {
+      "name": "Band Setlist Planner",
+      "desc": "Time a live set with song lengths and transitions, check the finish time, and print the running order."
     },
     "tone-generator": {
       "name": "Tone & Noise Generator",
@@ -903,6 +911,10 @@ export default {
       "name": "Scientific Calculator",
       "desc": "A full scientific calculator with history, functions, constants and keyboard input."
     },
+    "quilt-backing-planner": {
+      "name": "Quilt Backing Fabric Planner",
+      "desc": "Compare vertical and horizontal backing panels, including seam allowances, overhang and fabric yardage."
+    },
     "recipe-scaler": {
       "name": "Recipe Scaler",
       "desc": "Resize a recipe for a different number of servings, including fractions and ingredient ranges."
@@ -986,6 +998,10 @@ export default {
     "seating-chart-maker": {
       "name": "Classroom Seating Chart Maker",
       "desc": "Arrange a roster in rows, pin occupied or empty seats, shuffle the rest and print the chart."
+    },
+    "seed-starting-calendar": {
+      "name": "Seed Starting Calendar",
+      "desc": "Turn the week ranges on your seed packets into planting dates and export them to your calendar."
     },
     "bingo-card-maker": {
       "name": "Printable Bingo Card Maker",

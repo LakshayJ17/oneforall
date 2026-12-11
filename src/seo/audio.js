@@ -1,5 +1,25 @@
 // SEO and GEO copy for the Audio tools. Checked against each tool's code.
 export default {
+  'setlist-planner': {
+    "title": "Band Setlist Planner",
+    "h1": "Band Setlist Planner",
+    "desc": "Time a live set with song lengths and transitions, check the finish time, and print the running order.",
+    "intro": "Time a live set with song lengths and transitions, check the finish time, and print the running order.",
+    "steps": [
+      "Enter the duration and title of each song in playing order.",
+      "Set the start time, transition length and available slot.",
+      "Read the song start times and copy or print the setlist."
+    ],
+    "about": [
+      "A transition is added between successive songs. The forecast includes the final song’s duration and shows a day offset for a set that crosses midnight."
+    ],
+    "faq": [
+      [
+        "Can I change the order of the songs?",
+        "Move the lines in the setlist input. The running order and finish time update as you type."
+      ]
+    ]
+  },
   'convert-audio': {
     title: 'Convert Audio Online: MP3, WAV, M4A, FLAC, OGG, OPUS',
     desc: 'Convert audio files to MP3, WAV, M4A, OGG, OPUS or FLAC in your browser. Set bitrate, sample rate and channels, and batch convert. Free, no upload.',
